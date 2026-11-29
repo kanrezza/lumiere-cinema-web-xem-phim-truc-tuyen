@@ -69,3 +69,5 @@ node --test tests/*.test.cjs
 ## Quality tiers and editorial premieres
 
 `cinema/video_quality.py` owns rendition metadata, source sizing and per-viewer quality authorization. `process_videos` writes flat private HLS files; playback endpoints check session, current plan and optional premiere scope on each request. `cinema/premieres.py` owns the server clock and audience policy; `views/premieres.py` owns discovery, bounded chat and versioned editorial commands. `admin_components/premieres.py` requires the explicit `manage_premieres` permission. Premiere state and player lifecycle live in `frontend/src/viewing/premiere-state.ts` and `PremiereExperience.vue`, reusing the shared player, captions and quality controls. Private rooms retain their independent 3/10-person policies and social features.
+
+`cinema/premiere_history.py` supplies effective-clock query aliases and phase scopes shared by public history and Studio filters. Its integer-microsecond duration expressions support both SQLite and MySQL. Display times remain consistent with `premieres.premiere_times`; ending a screening never grants a new premiere ticket or changes the separate VOD policy.

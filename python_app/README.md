@@ -65,6 +65,52 @@ Mở `http://127.0.0.1:8000/`; admin tại `/admin/`. Không tạo tài khoản 
 
 Worker kết thúc khi xử lý xong các mục đang chờ; local chạy lại sau mỗi đợt upload. Production dùng service/timer mẫu trong `deploy/`. Chạy FFmpeg dưới tài khoản riêng, giới hạn CPU/RAM/dung lượng và chặn Internet ra ngoài, chỉ mở kết nối database cần thiết. Không chạy worker bằng root. Không bật thư mục `private_media` làm static/media trên web server; cả file gốc lẫn HLS đều riêng tư. Xóa metadata phim/tập không đồng nghĩa dọn toàn bộ file; cần chính sách kiểm kê/dọn file có kiểm soát trước khi dùng lâu dài.
 
+### Chuẩn bị danh mục Phineas and Ferb mùa 1
+
+```bash
+python manage.py migrate
+python manage.py prepare_phineas_ferb_catalog
+```
+
+Lệnh tạo **Phineas and Ferb — Mùa 1** ở bản nháp cùng 26 mục tập theo cách ghép tập, giữ tên gốc để đối chiếu nguồn. Danh mục và các liên kết tham chiếu Disney+/Apple TV nằm trong `cinema/catalog_data/phineas_and_ferb_season_1.json`. Đây là thông tin tập phim, chưa phải bộ video đầy đủ. Không kèm video, poster, phụ đề hoặc nguồn tải phim.
+
+Các mục có trạng thái **Chờ video** (`planned`); worker bỏ qua chúng. Quản trị có thể chỉnh tên/số tập khi chưa có video, rồi mở từng mục trong **Tập phim và video** để upload nguồn được phép sử dụng. Upload thành công chuyển tập sang **Chờ xử lý**; chạy `process_videos --episode ID` để tạo HLS. Chỉ công khai phim sau khi kiểm tra nguồn, số tập và khả năng phát. Nếu video đầu vào chia từng câu chuyện riêng thay vì tập ghép, cần đối chiếu lại danh mục trước khi gán file.
+
+Chạy lại lệnh không nhân bản hoặc thay tên, file nguồn, mã video và trạng thái của các mục đã có. Lệnh từ chối đường dẫn bị dùng cho phim khác và từ chối bổ sung vào phim đã công khai. Migration `0025_episode_planned_status` chỉ thêm lựa chọn trạng thái, giữ nguyên video và trạng thái hiện tại.
+
+### Danh mục Tom and Jerry
+
+```bash
+python manage.py prepare_tom_jerry_catalog
+```
+
+Lệnh chuẩn bị các nhóm riêng cho **161 phim ngắn kinh điển (1940–1967)**, các mùa truyền hình và **18 phim dài độc lập**. Các loạt truyền hình gồm bản 1975, *The Tom and Jerry Comedy Show*, *Tom & Jerry Kids*, *Tom and Jerry Tales*, *The Tom and Jerry Show* (2014), *Tom and Jerry in New York* cùng các nhóm phim ngắn/đặc biệt về sau đã đối chiếu. Từng mùa có danh sách và số tập riêng; tập ghép giữ tên các câu chuyện và thông tin ánh xạ phân đoạn trong JSON.
+
+Dữ liệu nằm trong `cinema/catalog_data/tom_and_jerry/`. Mỗi file lưu nguồn tham khảo, cách đánh số và trường `completeness` mô tả phạm vi/giới hạn. Mục chỉ có thông tin tổng quan hoặc chưa đối chiếu đủ tập được ghi rõ, không sinh số tập giả. Phim dài kể chuyện độc lập được tách khỏi phim ngắn, các biến thể tên và bản tái phát hành. Danh mục không khẳng định có sẵn video, lồng tiếng, phụ đề hoặc mọi ấn bản tuyển tập.
+
+Tất cả mục mới đều là bản nháp **Chờ video**. Lệnh không tải phim; chạy lại giữ nguyên các mục đã có, file nguồn và chỉnh sửa của quản trị. Nếu có xung đột đường dẫn hoặc phim đã công khai, toàn bộ lần nhập được hoàn tác. Sao lưu database trước khi nhập trên môi trường có dữ liệu. Hai lệnh danh mục dùng chung `cinema/catalog_preparation.py`; không tự đổi quyền VIP hoặc trạng thái xuất bản theo dữ liệu JSON.
+
+### Danh mục mở rộng và poster/trailer đã đối chiếu
+
+```bash
+python manage.py prepare_reference_catalog --collection phineas-ferb --with-artwork
+python manage.py prepare_reference_catalog --collection tom-jerry --with-artwork
+python manage.py prepare_reference_catalog --collection courage --with-artwork
+python manage.py prepare_reference_catalog --collection lam-ching-ying --with-artwork
+# Hoặc chuẩn bị cả bốn nhóm:
+python manage.py prepare_reference_catalog --collection all --with-artwork
+# Hiển thị thông tin trên Khám phá/tìm kiếm sau khi chuẩn bị xong:
+python manage.py publish_reference_catalog --collection all
+```
+
+Chuẩn bị danh mục và hiển thị thông tin là hai bước riêng. `publish_reference_catalog` chỉ đổi trạng thái hiển thị của các phim thuộc bộ được chọn sau khi kiểm tra giới thiệu và ảnh; giữ nguyên các bản nháp khác và toàn bộ trạng thái tập phim. Người xem có thể tìm phim, xem poster, mô tả, danh sách tập và trailer có sẵn. Phim chưa có video vẫn hiện **Đang chuẩn bị / Chưa có bản xem**, không có liên kết phát bản đầy đủ. Các bộ lọc **Đã có phim** và **Chưa có bản xem** phản ánh trạng thái video thật. Có thể dùng cùng các lựa chọn `--collection` để hiển thị từng bộ và chạy lại mà không tạo bản sao.
+
+Danh mục mở rộng Phineas and Ferb gồm sáu mùa đã có tập phát hành và hai phim dài. Mùa 6 chỉ thêm tập đã công chiếu, không suy đoán các tập tương lai. Các phần đặc biệt, tập ghép hoặc tập bị dịch vụ chia lại đều có ghi chú đánh số trong JSON. Courage (Chú chó nhút nhát) gồm bốn mùa, tập thử nghiệm, *The Fog of Courage* và phim crossover *Straight Outta Nowhere*. Nhóm Lâm Chánh Anh tách phim lẻ siêu nhiên khỏi *Cương Thi Đạo Trưởng I/II* (30/50 tập), gắn đúng diễn viên và ghi rõ các vai khách mời; không trộn phim khác chỉ dựa trên tên “Mr. Vampire”. Đây không phải toàn bộ filmography ở mọi thể loại của diễn viên.
+
+`--with-artwork` bổ sung **phần còn trống**: poster/ảnh nền có nguồn đối chiếu và liên kết trailer YouTube của nhà phát hành. Các mùa có thể dùng chung poster chính thức của loạt phim; trailer chung hoặc video quảng bá DVD được ghi rõ ở nguồn/ghi công. Những tác phẩm chưa tìm được trailer chính thức vẫn để trống. Không tạo poster bằng AI, dùng trailer fan-made hoặc gắn clip bất kỳ làm trailer. Nguồn ảnh, trailer và giới hạn phạm vi được lưu ngay trong từng JSON.
+
+Ảnh tải qua danh sách máy chủ HTTPS cố định trong `cinema/catalog_artwork.py`, giới hạn 8 MB/20 megapixel, kiểm tra ảnh tĩnh và chuyển WebP giữ tỷ lệ, bỏ EXIF. Poster dọc và ảnh nền ngang được phân biệt; redirect sang máy chủ khác bị từ chối. Video phim không đi qua lệnh này. Nếu tải ảnh lỗi, danh mục đã chuẩn bị vẫn được giữ; chạy lại sẽ bổ sung các tài nguyên còn thiếu. Dữ liệu người quản trị đã nhập, poster/trailer hiện có và quyền xem không bị ghi đè. Các thay đổi database/file media cục bộ không tự đi theo Git; dùng lệnh trên để tái tạo từ danh mục sau khi triển khai.
+
 ## Trailer và phim chiếu rạp
 
 Sau khi chạy `migrate` (bao gồm `0006_movie_trailers_and_cinema` và `0007_movie_trailer_credit`), mở Movie trong `/admin/`:
@@ -75,7 +121,15 @@ Sau khi chạy `migrate` (bao gồm `0006_movie_trailers_and_cinema` và `0007_m
 
 MP4 tối đa 50 MiB, thời lượng trên 0 đến 5 phút, một luồng H.264, tối đa một luồng âm thanh AAC và kích thước tối đa 4096×2160. Server kiểm tra nội dung bằng `ffprobe`; đổi đuôi file không đủ. Trailer không đi qua worker chuyển mã, vì vậy cần chuẩn bị file tương thích trước khi upload. Chỉ nhân viên có quyền thêm/sửa Movie mới upload trailer qua admin. File dùng tên UUID trong kho **public** `MEDIA_ROOT/trailers`, tách khỏi Episode và kho phim riêng tư. Thay/xóa metadata không tự dọn mọi file trailer cũ; áp dụng chính sách dọn file có kiểm kê như kho video.
 
-Trang `/movies/<slug>/trailer/` mở cho khách khi phim đã công khai và có nguồn hợp lệ. YouTube chỉ tải iframe sau khi bấm Phát trailer, dùng `youtube-nocookie.com`; CSP chỉ cho phép nguồn iframe này. Nhà cung cấp có thể giới hạn nhúng/xóa video, khi đó người xem có liên kết mở YouTube. Phát được một video bên ngoài vẫn cần kiểm tra thực tế.
+Nút trailer trên thẻ phim, cửa sổ xem nhanh và trang chi tiết mở trình phát ngay trên trang hiện tại. Chỉ khi bấm mới tải dữ liệu từ `/movies/<slug>/trailer-data/` và tạo video/iframe; đóng bằng nút X, Escape hoặc vùng nền sẽ dừng phát và trả focus về nút đã bấm. YouTube dùng `youtube-nocookie.com`; CSP chỉ cho phép nguồn iframe này. Trang `/movies/<slug>/trailer/` giữ làm đường dẫn dự phòng khi không chạy JavaScript. Cả hai luồng mở cho khách khi phim đã công khai và có nguồn hợp lệ. Nhà cung cấp có thể giới hạn nhúng/xóa video, khi đó người xem có liên kết mở YouTube. Phát được một video bên ngoài vẫn cần kiểm tra thực tế.
+
+Cửa sổ trailer giới hạn 640px, phần nguồn nằm sau nút thông tin. Khi YouTube báo lỗi nhúng hoặc không phát được, iframe được dừng và thay bằng thông báo nhỏ có liên kết mở nguồn. IFrame Player API chính thức chỉ tải sau thao tác mở trailer YouTube; iframe cố định `enablejsapi=1` và `origin` của trang hiện tại. Chỉ các trang HTML có thẻ/nút trailer được bổ sung hai đường dẫn script `https://www.youtube.com/iframe_api` và `https://www.youtube.com/s/player/` vào CSP; trang đăng nhập/quản trị, JSON và các chỉ thị CSP khác giữ nguyên giới hạn. Không dùng script nội tuyến, wildcard hoặc lấy lại video để vượt quyền nhúng của nhà phát hành.
+
+Nút **Yêu thích** dùng biểu tượng tim và đổi thành **Đã yêu thích** khi lưu, không tải lại trang. Yêu cầu gửi trạng thái mong muốn (`saved=1/0`), nên gửi lại cùng yêu cầu không đảo trạng thái ngoài ý muốn; nút bị khóa trong lúc gửi và báo lỗi để thử lại. Backend giữ kiểm tra đăng nhập, CSRF và phim công khai; biểu mẫu không có JavaScript vẫn hoạt động.
+
+### Sắp xếp theo lượt bấm poster
+
+Sau migration `0026_movie_poster_clicks`, lựa chọn **Xem nhiều nhất** (`/browse/?sort=popular`) sắp theo `Movie.poster_clicks`, rồi ngày tạo và ID để phân trang ổn định khi bằng lượt. Bộ lọc và phân trang giữ lựa chọn này. Mỗi lần người dùng mở chi tiết bằng thẻ/poster phim gửi một POST có CSRF; backend cộng đúng một lượt bằng phép cập nhật nguyên tử. Mở trailer, xem nhanh, truy cập trực tiếp hoặc tải lại chi tiết không tăng lượt. Bộ đếm bắt đầu từ 0, không suy đoán số liệu quá khứ; đây là tổng lượt bấm, không phải người xem duy nhất hoặc lượt phát video. Chỉ lưu số tổng hợp trên phim, không thêm danh sách người/IP đã bấm. Studio hiển thị bộ đếm ở chế độ chỉ đọc và việc sửa metadata không ghi đè lượt bấm vừa phát sinh.
 
 Trailer không cấp quyền xem phim, VIP, ticket HLS hoặc tiến độ bản đầy đủ. Phim chưa có tập `ready` vẫn ghi **Đang chuẩn bị/Chưa có bản xem**, dù có trailer. **Phim chiếu rạp** và **Có trailer** là hai nhãn độc lập với trạng thái này; chưa có dữ liệu lịch phát hành để tự gọi là “Sắp chiếu”.
 
@@ -114,6 +168,20 @@ python manage.py process_videos --episode <id> --reencode
 Chạy `python manage.py migrate` để tạo bảng công chiếu. Mở **Studio → Công chiếu** để chọn tập đã công khai/xử lý xong (tối thiểu 13 giây để tạo bộ đệm HLS), giờ bắt đầu và đối tượng Thường/VIP. Chỉ nhân viên đang hoạt động có quyền **Tổ chức và điều khiển công chiếu** (`cinema.manage_premieres`) mới được tạo, đổi lịch, chiếu ngay, kết thúc hoặc hủy; tài khoản VIP không có quyền phát sóng. Superuser có quyền này mặc định.
 
 Trang `/premieres/` hiển thị lịch. Mỗi suất có đếm ngược, phát đồng bộ theo đồng hồ server và chat có kiểm duyệt/giới hạn tốc độ; không dùng mic hay giới hạn 3/10 ghế của phòng riêng. Nguồn phim công chiếu chỉ cấp ticket khi đang diễn ra và người xem đủ quyền. Manifest/segment được giới hạn theo phần đã chiếu; trình phát có độ trễ đệm khoảng 12 giây. Khi kết thúc tự nhiên, nguồn đang phát có thể nhận các đoạn cuối; hủy hoặc kết thúc thủ công dừng giao diện. Thao tác quản lý có phiên bản chống ghi đè và được ghi nhật ký admin.
+
+**Lịch sử công chiếu** tại `/premieres/?view=history` lưu các buổi đã kết thúc, gồm cả buổi tự hết thời lượng. Tab **Đã hủy** tách riêng các lịch bị hủy. Mỗi mục ghi phim/tập, giờ bắt đầu, kết thúc và đối tượng xem; phân trang giữ nguyên tab. Trang chi tiết buổi đã qua không phát lại nguồn trực tiếp: nút **Xem phim** chỉ mở bản VOD khi tài khoản có quyền. Studio cũng lọc được Đã lên lịch/Đang công chiếu/Đã kết thúc/Đã hủy theo cùng đồng hồ thực tế, cùng bộ lọc ngày hẹn.
+
+Tạo ví dụ trên local bằng video thật đã có trong kho (chỉ cho phép `DEBUG=1` và `PUBLIC_ORIGIN` loopback; tài khoản phải có quyền công chiếu):
+
+```bash
+python manage.py seed_premiere_demo --host admin
+# Hoặc chỉ rõ tập phim đã ready; lệnh không upload hay xử lý lại video.
+python manage.py seed_premiere_demo --host admin --episode 2
+# Chủ động bắt đầu lại suất Demo khi cần thử thêm.
+python manage.py seed_premiere_demo --host admin --episode 2 --restart
+```
+
+Lệnh tạo một suất đang chiếu và một ví dụ lịch sử có nhãn **Demo**, ưu tiên phim miễn phí dài nhất có video gốc và HLS. Chạy lại mặc định giữ nguyên hai bản ghi, không tự cấp quyền hay gia hạn tài khoản. Dữ liệu lịch sử minh họa không đại diện cho một sự kiện công chiếu thực đã tổ chức.
 
 Đây là **công chiếu video có sẵn**, chưa nhận luồng OBS/RTMP. Tập phim vẫn có quyền VOD độc lập: lên lịch công chiếu không tự khóa đường xem thông thường trước giờ chiếu và không phải cơ chế phát hành sớm độc quyền.
 

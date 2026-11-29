@@ -50,11 +50,17 @@ Free viewers receive video up to 720p; VIP/staff viewers can use 1080p and 1440p
 
 [Premieres](http://127.0.0.1:8000/premieres/) are scheduled screenings of uploaded episodes, separate from private rooms. Only active staff with `cinema.manage_premieres` can schedule or control a screening in Studio. Screenings use a server clock, text chat and free/VIP admission; viewers join behind the live edge so only fully aired HLS segments are served. This is a video premiere, not an OBS ingest service. Regular on-demand availability stays independent.
 
+The [screening history](http://127.0.0.1:8000/premieres/?view=history) lists completed screenings with their effective start/end times, including natural completion; cancelled screenings have a separate tab. Studio uses the same clock for phase filters. For a labelled local example with existing encoded media, run `python manage.py seed_premiere_demo --host admin`; reruns preserve the example unless `--restart` is supplied.
+
 The backend lives in [`cinema/`](python_app/cinema/). VNPay checkout reuses the same order when a signed checkout form is submitted again. A verified successful server callback records each purchased VIP period. Members can buy an annual plan while using a monthly plan: the new period starts after all previously purchased VIP time ends. The membership page shows current and paid queued periods, and checkout previews the dates. Repeated callbacks never extend the period twice. Viewers can request account erasure from their profile, and superusers review those requests in Studio.
 
 HTTP endpoints are grouped by feature in [`cinema/views/`](python_app/cinema/views/). Shared access policies, catalog queries and room operations live outside the view layer; model admin implementations live in `cinema/admin_components/`. Frontend room state, voice transport and WebRTC peers have separate modules. See the [code organization guide](python_app/docs/ARCHITECTURE.md) for entry points and reuse rules.
 
 The header suggests published films and performers as you type, including Vietnamese searches without accents. The saved library supports search, viewing-status filters, sorting, pagination and bulk removal without deleting watch history. A **For you** shelf uses the current account's saved films, viewing history and positive ratings, with a real reason on each card; it sends no activity to external services. Studio adds 7/30/90-day payment reports and permission-aware content checks with links to the exact movie-list filter.
+
+Trailer buttons on film cards, quick previews and film details open a player over the current page. Closing it stops playback and returns focus to the button. The heart button saves or removes a favourite in place, with a clear saved state and retry feedback. Visitors sign in before saving a film.
+
+The catalog's **Xem nhiều nhất** sort ranks films by recorded poster/card clicks into film details. These are aggregate click counts, starting from migration `0026`; they are not unique viewers or video plays. Reloads and direct page visits do not add clicks. The sort works with the existing filters and pagination, and Studio displays the counter as read-only.
 
 ## Checks
 
