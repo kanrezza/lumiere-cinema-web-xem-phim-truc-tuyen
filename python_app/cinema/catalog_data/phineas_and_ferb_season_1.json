@@ -1,0 +1,157 @@
+{
+  "season": 1,
+  "episode_count": 26,
+  "numbering_note": "Thứ tự 26 tập ghép; dấu / ngăn hai câu chuyện trong cùng một tập. Cần đối chiếu lại khi nhập nguồn phát chia thành các phân đoạn riêng.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://www.disneyplus.com/browse/entity-671bc3fd-114f-4044-986b-b961ca527024",
+    "https://cdnvideo.dolimg.com/cdn_assets/797b8a27e53b73fcea18ba077ba8420b5b38f1b6.pdf",
+    "https://tv.apple.com/us/episode/got-game--comet-kermilian/umc.cmc.u0d391t1hrkwc35a5mimp110",
+    "https://tv.apple.com/us/episode/out-of-toon--hail-doofania/umc.cmc.d6nhcglqt9omqy2jp20ys638",
+    "https://tv.apple.com/us/show/phineas-and-ferb/umc.cmc.7drszvnx2vrwbtsv8nrf5tolv",
+    "https://www.tvmaze.com/shows/672/phineas-and-ferb"
+  ],
+  "movie": {
+    "slug": "phineas-and-ferb-season-1",
+    "title": "Phineas and Ferb — Mùa 1",
+    "kind": "series",
+    "year": 2007,
+    "country": "Mỹ",
+    "description": "Hai anh em Phineas và Ferb biến kỳ nghỉ hè thành chuỗi thử nghiệm sáng tạo. Candace tìm cách báo cho mẹ, còn thú mỏ vịt Perry bí mật đối đầu với tiến sĩ Doofenshmirtz. Mùa 1 của loạt phim hoạt hình Disney."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "phieu-luu",
+      "name": "Phiêu lưu"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://static.tvmaze.com/uploads/images/original_untouched/595/1489325.jpg",
+    "poster_source": "https://www.tvmaze.com/shows/672/phineas-and-ferb",
+    "scope": "series",
+    "note": "Ảnh nhận diện đúng loạt Phineas and Ferb; dùng chung khi chưa có poster riêng của mùa, không dùng bìa đĩa Complete Series của các mùa cũ."
+  },
+  "completeness": {
+    "status": "complete",
+    "coverage": "Đủ 26 tập ghép của mùa 1 theo danh mục Disney+, giữ nguyên số tập đã chuẩn bị trước đó.",
+    "limits": [
+      "Ảnh bìa là poster chung chính xác của loạt Phineas and Ferb do Apple TV cung cấp; chưa xác minh poster riêng cho từng mùa.",
+      "Dấu / ghép hai phân đoạn trong một tập; các nhà cung cấp có thể dùng thứ tự hoặc cách chia phần khác nhau.",
+      "Chưa xác minh được trailer chính thức dành riêng cho mùa 1."
+    ]
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Rollercoaster / Candace Loses Her Head"
+    },
+    {
+      "number": 2,
+      "title": "The Fast and the Phineas / Lawn Gnome Beach Party of Terror!"
+    },
+    {
+      "number": 3,
+      "title": "The Magnificent Few / S'Winter"
+    },
+    {
+      "number": 4,
+      "title": "Are You My Mummy? / Flop Starz"
+    },
+    {
+      "number": 5,
+      "title": "Raging Bully / Lights, Candace, Action!"
+    },
+    {
+      "number": 6,
+      "title": "Get That Bigfoot Outa My Face! / Tree to Get Ready"
+    },
+    {
+      "number": 7,
+      "title": "It's About Time!"
+    },
+    {
+      "number": 8,
+      "title": "Jerk De Soleil / Toy to the World"
+    },
+    {
+      "number": 9,
+      "title": "One Good Scare Ought To Do It!"
+    },
+    {
+      "number": 10,
+      "title": "A Hard Day's Knight / I, Brobot"
+    },
+    {
+      "number": 11,
+      "title": "Mom's Birthday / Journey to the Center of Candace"
+    },
+    {
+      "number": 12,
+      "title": "Run Away Runway / I Scream, You Scream"
+    },
+    {
+      "number": 13,
+      "title": "It's a Mud, Mud, Mud, Mud World / The Ballad of Badbeard"
+    },
+    {
+      "number": 14,
+      "title": "Dude, We're Gettin' the Band Back Together!"
+    },
+    {
+      "number": 15,
+      "title": "Ready for the Bettys / The Flying Fishmonger"
+    },
+    {
+      "number": 16,
+      "title": "Phineas and Ferb Get Busted!"
+    },
+    {
+      "number": 17,
+      "title": "Greece Lightning / Leave the Busting to Us!"
+    },
+    {
+      "number": 18,
+      "title": "Crack That Whip / The Best Lazy Day Ever"
+    },
+    {
+      "number": 19,
+      "title": "Boyfriend from 27,000 B.C. / Voyage to the Bottom of Buford"
+    },
+    {
+      "number": 20,
+      "title": "Put that Putter Away / Does This Duckbill Make Me Look Fat?"
+    },
+    {
+      "number": 21,
+      "title": "Traffic Cam Caper / Bowl-R-Ama Drama"
+    },
+    {
+      "number": 22,
+      "title": "The Monster of Phineas-n-Ferbenstein / Oil on Candace"
+    },
+    {
+      "number": 23,
+      "title": "Unfair Science Fair / Unfair Science Fair Redux"
+    },
+    {
+      "number": 24,
+      "title": "Out to Launch"
+    },
+    {
+      "number": 25,
+      "title": "Got Game? / Comet Kermilian"
+    },
+    {
+      "number": 26,
+      "title": "Out of Toon / Hail Doofania!"
+    }
+  ]
+}

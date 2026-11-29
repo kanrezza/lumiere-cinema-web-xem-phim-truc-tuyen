@@ -1,0 +1,212 @@
+{
+  "season": 2,
+  "episode_count": 39,
+  "numbering_note": "Thứ tự các tập ghép theo danh mục phát trực tuyến Disney+, đối chiếu tên và cách chia phần với Apple TV và danh sách phát hành. Dấu / ngăn hai phân đoạn trong cùng một tập. Summer Belongs to You được chia thành phần 1 và phần 2 ở tập 37–38; Rollercoaster: The Musical! là tập 39.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://www.disneyplus.com/browse/entity-671bc3fd-114f-4044-986b-b961ca527024",
+    "https://tv.apple.com/us/show/phineas-and-ferb/umc.cmc.7drszvnx2vrwbtsv8nrf5tolv",
+    "https://cdnvideo.dolimg.com/cdn_assets/797b8a27e53b73fcea18ba077ba8420b5b38f1b6.pdf",
+    "https://thetvdb.com/series/phineas-and-ferb/allseasons/alternate",
+    "https://en.wikipedia.org/wiki/Phineas_and_Ferb_season_2",
+    "https://tv.apple.com/ca/episode/summer-belongs-to-you---part-1/umc.cmc.4rf021ncf8fnghjxjkx1fa75v",
+    "https://tv.apple.com/ca/episode/summer-belongs-to-you---part-2/umc.cmc.30da0toh79fby6z9nxdurdkqj",
+    "https://tv.apple.com/us/episode/rollercoaster-the-musical/umc.cmc.5ukpe2taocbpe9lnzr2i3pll2",
+    "https://www.tvmaze.com/shows/672/phineas-and-ferb"
+  ],
+  "movie": {
+    "slug": "phineas-and-ferb-season-2",
+    "title": "Phineas and Ferb — Mùa 2",
+    "kind": "series",
+    "year": 2009,
+    "country": "Mỹ",
+    "description": "Phineas và Ferb tiếp tục biến kỳ nghỉ hè thành những phát minh không tưởng, từ khám phá hồ bí ẩn đến chuyến đi vòng quanh thế giới. Candace theo đuổi kế hoạch bắt quả tang hai em, còn Perry ngăn các âm mưu mới của Doofenshmirtz."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "phieu-luu",
+      "name": "Phiêu lưu"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://static.tvmaze.com/uploads/images/original_untouched/595/1489325.jpg",
+    "poster_source": "https://www.tvmaze.com/shows/672/phineas-and-ferb",
+    "scope": "series",
+    "note": "Ảnh nhận diện đúng loạt Phineas and Ferb; dùng chung khi chưa có poster riêng của mùa, không dùng bìa đĩa Complete Series của các mùa cũ."
+  },
+  "completeness": {
+    "status": "complete",
+    "coverage": "Đủ 39 tập ghép hoặc phần của mùa 2 đã phát hành.",
+    "limits": [
+      "Ảnh bìa là poster chung chính xác của loạt Phineas and Ferb do Apple TV cung cấp; chưa xác minh poster riêng cho từng mùa.",
+      "Dấu / ghép hai phân đoạn trong một tập; các nhà cung cấp có thể dùng thứ tự hoặc cách chia phần khác nhau.",
+      "Chưa xác minh được trailer chính thức dành riêng cho mùa 2."
+    ]
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "The Lake Nose Monster"
+    },
+    {
+      "number": 2,
+      "title": "Interview with a Platypus / Tip of the Day"
+    },
+    {
+      "number": 3,
+      "title": "Attack of the 50-Foot Sister / Backyard Aquarium"
+    },
+    {
+      "number": 4,
+      "title": "Day of the Living Gelatin! / Elementary, My Dear Stacy"
+    },
+    {
+      "number": 5,
+      "title": "Don't Even Blink / Chez Platypus"
+    },
+    {
+      "number": 6,
+      "title": "Perry Lays an Egg / Gaming the System"
+    },
+    {
+      "number": 7,
+      "title": "The Chronicles of Meap"
+    },
+    {
+      "number": 8,
+      "title": "Thaddeus and Thor / De Plane! De Plane!"
+    },
+    {
+      "number": 9,
+      "title": "Let's Take a Quiz / At the Car Wash"
+    },
+    {
+      "number": 10,
+      "title": "Oh, There You Are, Perry / Swiss Family Phineas"
+    },
+    {
+      "number": 11,
+      "title": "Phineas and Ferb's Musical Cliptastic Countdown"
+    },
+    {
+      "number": 12,
+      "title": "Phineas and Ferb's Quantum Boogaloo"
+    },
+    {
+      "number": 13,
+      "title": "Hide and Seek / That Sinking Feeling"
+    },
+    {
+      "number": 14,
+      "title": "The Baljeatles / Vanessassary Roughness"
+    },
+    {
+      "number": 15,
+      "title": "No More Bunny Business / Spa Day"
+    },
+    {
+      "number": 16,
+      "title": "Bubble Boys / Isabella and the Temple of Sap"
+    },
+    {
+      "number": 17,
+      "title": "Cheer Up Candace / Fireside Girl Jamboree"
+    },
+    {
+      "number": 18,
+      "title": "The Bully Code / Finding Mary McGuffin"
+    },
+    {
+      "number": 19,
+      "title": "What Do It Do? / Atlantis"
+    },
+    {
+      "number": 20,
+      "title": "Picture This / Nerdy Dancin'"
+    },
+    {
+      "number": 21,
+      "title": "I Was a Middle Aged Robot / Suddenly Suzy"
+    },
+    {
+      "number": 22,
+      "title": "Phineas and Ferb Christmas Vacation!"
+    },
+    {
+      "number": 23,
+      "title": "Undercover Carl / Hip Hip Parade"
+    },
+    {
+      "number": 24,
+      "title": "Just Passing Through / Candace's Big Day"
+    },
+    {
+      "number": 25,
+      "title": "Invasion of the Ferb Snatchers / Ain't No Kiddie Ride"
+    },
+    {
+      "number": 26,
+      "title": "Wizard of Odd"
+    },
+    {
+      "number": 27,
+      "title": "The Beak"
+    },
+    {
+      "number": 28,
+      "title": "Not Phineas and Ferb / Phineas and Ferb-Busters"
+    },
+    {
+      "number": 29,
+      "title": "The Lizard Whisperer / Robot Rodeo"
+    },
+    {
+      "number": 30,
+      "title": "The Secret of Success / The Doof Side of the Moon"
+    },
+    {
+      "number": 31,
+      "title": "She's the Mayor / The Lemonade Stand"
+    },
+    {
+      "number": 32,
+      "title": "We Call it Maze / Ladies and Gentlemen, Meet Max Modem!"
+    },
+    {
+      "number": 33,
+      "title": "Nerds of a Feather"
+    },
+    {
+      "number": 34,
+      "title": "Phineas and Ferb Hawaiian Vacation"
+    },
+    {
+      "number": 35,
+      "title": "Split Personality / Brain Drain"
+    },
+    {
+      "number": 36,
+      "title": "Make Play / Candace Gets Busted"
+    },
+    {
+      "number": 37,
+      "title": "Summer Belongs to You - Part 1"
+    },
+    {
+      "number": 38,
+      "title": "Summer Belongs to You - Part 2"
+    },
+    {
+      "number": 39,
+      "title": "Rollercoaster: The Musical!"
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "season": 4,
+  "episode_count": 37,
+  "numbering_note": "Thứ tự các tập ghép theo danh mục phát trực tuyến Disney+, đối chiếu tên và cách chia phần với Apple TV và danh sách phát hành. Dấu / ngăn hai phân đoạn trong cùng một tập. Giữ 36 vị trí của danh mục Disney+, bao gồm các tập đặc biệt chia hai phần; tập 37 bổ sung chương trình Musical Cliptastic Countdown Hosted by Kelly Osbourne phát hành năm 2013, ngoài danh mục Disney+.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://www.disneyplus.com/browse/entity-671bc3fd-114f-4044-986b-b961ca527024",
+    "https://tv.apple.com/us/show/phineas-and-ferb/umc.cmc.7drszvnx2vrwbtsv8nrf5tolv",
+    "https://cdnvideo.dolimg.com/cdn_assets/797b8a27e53b73fcea18ba077ba8420b5b38f1b6.pdf",
+    "https://thetvdb.com/series/phineas-and-ferb/allseasons/alternate",
+    "https://en.wikipedia.org/wiki/Phineas_and_Ferb_season_4",
+    "https://tv.apple.com/us/episode/phineas-and-ferb-save-summer-part-1/umc.cmc.1qd8mulksiytyqwfwgt8z36eu",
+    "https://tv.apple.com/us/episode/phineas-and-ferb-save-summer-part-2/umc.cmc.5p9g5ilz9023z97ldaelpaaqy",
+    "https://tv.apple.com/us/episode/night-of-the-living-pharmacists---part-1/umc.cmc.17t7b40xm8tfk24hwn8qg7b3k",
+    "https://tv.apple.com/us/episode/last-day-of-summer-part-1/umc.cmc.5lhq794tn2nlgkb604p8e43t3",
+    "https://tv.apple.com/us/episode/last-day-of-summer-part-2/umc.cmc.4v4iosyfpqt0t6y3rx2w1zh4b",
+    "https://tv.apple.com/us/episode/the-owca-files---part-1/umc.cmc.4rsacdtjelzrfz35ybth6fyez",
+    "https://tv.apple.com/us/episode/phineas-and-ferb-musical-cliptastic-countdown/umc.cmc.2ybk4pgtit8lwdixdw6dw5b0w",
+    "https://www.tvmaze.com/shows/672/phineas-and-ferb"
+  ],
+  "movie": {
+    "slug": "phineas-and-ferb-season-4",
+    "title": "Phineas and Ferb — Mùa 4",
+    "kind": "series",
+    "year": 2012,
+    "country": "Mỹ",
+    "description": "Phineas, Ferb và bạn bè đón những thử thách cuối kỳ nghỉ hè, gặp các siêu anh hùng Marvel và bước vào thế giới Star Wars. Bên cạnh những phát minh mới là các câu chuyện về tương lai, chiều không gian khác và đội đặc vụ O.W.C.A."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "phieu-luu",
+      "name": "Phiêu lưu"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://static.tvmaze.com/uploads/images/original_untouched/595/1489325.jpg",
+    "poster_source": "https://www.tvmaze.com/shows/672/phineas-and-ferb",
+    "scope": "series",
+    "note": "Ảnh nhận diện đúng loạt Phineas and Ferb; dùng chung khi chưa có poster riêng của mùa, không dùng bìa đĩa Complete Series của các mùa cũ."
+  },
+  "completeness": {
+    "status": "complete",
+    "coverage": "Đủ 36 tập hoặc phần thuộc danh mục Disney+ của mùa 4, cộng chương trình truyền hình đặc biệt Musical Cliptastic Countdown Hosted by Kelly Osbourne (2013), tổng cộng 37 đơn vị danh mục.",
+    "limits": [
+      "Ảnh bìa là poster chung chính xác của loạt Phineas and Ferb do Apple TV cung cấp; chưa xác minh poster riêng cho từng mùa.",
+      "Dấu / ghép hai phân đoạn trong một tập; các nhà cung cấp có thể dùng thứ tự hoặc cách chia phần khác nhau.",
+      "Tập 37 là vị trí bổ sung của thư viện này; một số cửa hàng gắn số 38 cho cùng chương trình đặc biệt.",
+      "Chưa xác minh được trailer chính thức dành riêng cho mùa 4."
+    ]
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Fly on the Wall / My Sweet Ride"
+    },
+    {
+      "number": 2,
+      "title": "For Your Ice Only / Happy New Year!"
+    },
+    {
+      "number": 3,
+      "title": "Bully Bust / Backyard Hodge Podge"
+    },
+    {
+      "number": 4,
+      "title": "Der Kinderlumper / Just Desserts"
+    },
+    {
+      "number": 5,
+      "title": "Bee Day / Bee Story"
+    },
+    {
+      "number": 6,
+      "title": "Sidetracked"
+    },
+    {
+      "number": 7,
+      "title": "Knot My Problem / Mind Share"
+    },
+    {
+      "number": 8,
+      "title": "Primal Perry"
+    },
+    {
+      "number": 9,
+      "title": "La Candace-Cabra / Happy Birthday, Isabella"
+    },
+    {
+      "number": 10,
+      "title": "Great Balls of Water / Where's Pinky?"
+    },
+    {
+      "number": 11,
+      "title": "Phineas and Ferb: Mission Marvel"
+    },
+    {
+      "number": 12,
+      "title": "Phineas and Ferb: Mission Marvel Part II"
+    },
+    {
+      "number": 13,
+      "title": "Thanks But No Thanks / Troy Story"
+    },
+    {
+      "number": 14,
+      "title": "Love at First Byte / One Good Turn"
+    },
+    {
+      "number": 15,
+      "title": "Cheers for Fears / Just Our Luck"
+    },
+    {
+      "number": 16,
+      "title": "Return Policy / Imperfect Storm"
+    },
+    {
+      "number": 17,
+      "title": "Steampunx / It's No Picnic"
+    },
+    {
+      "number": 18,
+      "title": "Terrifying Tri-State Trilogy of Terror"
+    },
+    {
+      "number": 19,
+      "title": "Druselsteinoween / Face Your Fear"
+    },
+    {
+      "number": 20,
+      "title": "The Klimpaloon Ultimatum"
+    },
+    {
+      "number": 21,
+      "title": "Doof 101 / Father's Day"
+    },
+    {
+      "number": 22,
+      "title": "Operation Crumb Cake / Mandace"
+    },
+    {
+      "number": 23,
+      "title": "Tales from the Resistance"
+    },
+    {
+      "number": 24,
+      "title": "The Return of the Rogue Rabbit / Live and Let Drive"
+    },
+    {
+      "number": 25,
+      "title": "Lost in Danville / The Inator Method"
+    },
+    {
+      "number": 26,
+      "title": "Act Your Age"
+    },
+    {
+      "number": 27,
+      "title": "Phineas and Ferb Save Summer: Part 1"
+    },
+    {
+      "number": 28,
+      "title": "Phineas and Ferb Save Summer: Part 2"
+    },
+    {
+      "number": 29,
+      "title": "Night of the Living Pharmacists - Part 1"
+    },
+    {
+      "number": 30,
+      "title": "Night of the Living Pharmacists - Part 2"
+    },
+    {
+      "number": 31,
+      "title": "Phineas and Ferb: Star Wars - Part 1"
+    },
+    {
+      "number": 32,
+      "title": "Phineas and Ferb: Star Wars - Part 2"
+    },
+    {
+      "number": 33,
+      "title": "Last Day of Summer: Part 1"
+    },
+    {
+      "number": 34,
+      "title": "Last Day of Summer: Part 2"
+    },
+    {
+      "number": 35,
+      "title": "The O.W.C.A. Files - Part 1"
+    },
+    {
+      "number": 36,
+      "title": "The O.W.C.A. Files - Part 2"
+    },
+    {
+      "number": 37,
+      "title": "Phineas and Ferb's Musical Cliptastic Countdown Hosted by Kelly Osbourne"
+    }
+  ]
+}

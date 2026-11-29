@@ -1,0 +1,60 @@
+{
+  "season": 6,
+  "episode_count": 1,
+  "numbering_note": "Một tập ghép nửa giờ gồm Night of the Living Candace Suits / Terrors of the AltSpace, phát trên Disney Channel ngày 06-10-2026 và Disney+ ngày 07-10-2026.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://www.disneyplus.com/browse/entity-671bc3fd-114f-4044-986b-b961ca527024",
+    "https://tv.apple.com/us/show/phineas-and-ferb/umc.cmc.7drszvnx2vrwbtsv8nrf5tolv",
+    "https://disneynow.com/show/eea5a201-1633-473b-a84a-1d9f1f36a92b",
+    "https://en.wikipedia.org/wiki/Phineas_and_Ferb_season_6",
+    "https://press.disneyplus.com/news/next-on-disney-plus-october-2026?pubDate=20260921",
+    "https://www.youtube.com/watch?v=EEYqGLubei4",
+    "https://www.youtube.com/watch?v=7uyP0udAYw4",
+    "https://www.tvmaze.com/shows/672/phineas-and-ferb"
+  ],
+  "movie": {
+    "slug": "phineas-and-ferb-season-6",
+    "title": "Phineas and Ferb — Mùa 6",
+    "kind": "series",
+    "year": 2026,
+    "country": "Mỹ",
+    "description": "Halloween ở Danville trở nên hỗn loạn khi những bộ đồ Candace xuất hiện hàng loạt. Cùng lúc đó, Baljeet và Buford mắc kẹt trong AltSpace, khoảng không kỳ lạ nằm giữa các chiều không gian."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "phieu-luu",
+      "name": "Phiêu lưu"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://static.tvmaze.com/uploads/images/original_untouched/595/1489325.jpg",
+    "poster_source": "https://www.tvmaze.com/shows/672/phineas-and-ferb",
+    "scope": "series",
+    "note": "Ảnh nhận diện đúng loạt Phineas and Ferb; dùng chung khi chưa có poster riêng của mùa, không dùng bìa đĩa Complete Series của các mùa cũ."
+  },
+  "completeness": {
+    "status": "released_to_date",
+    "coverage": "Toàn bộ phần đã phát hành được xác minh đến 29-11-2026: 1 tập ghép gồm 2 phân đoạn. Mùa 6 vẫn đang phát hành.",
+    "limits": [
+      "Ảnh bìa là poster chung chính xác của loạt Phineas and Ferb do Apple TV cung cấp; chưa xác minh poster riêng cho từng mùa.",
+      "Dấu / ghép hai phân đoạn trong một tập; các nhà cung cấp có thể dùng thứ tự hoặc cách chia phần khác nhau.",
+      "Không coi mùa 6 đã hoàn tất; chưa thêm các tập dự kiến hoặc chưa phát hành sau ngày đối chiếu.",
+      "Chưa xác minh được trailer chính thức dành riêng cho mùa 6."
+    ]
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Night of the Living Candace Suits / Terrors of the AltSpace"
+    }
+  ]
+}

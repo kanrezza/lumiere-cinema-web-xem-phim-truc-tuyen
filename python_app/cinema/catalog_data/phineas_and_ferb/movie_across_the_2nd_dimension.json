@@ -1,0 +1,52 @@
+{
+  "movie": {
+    "slug": "phineas-ferb-across-the-2nd-dimension",
+    "title": "Phineas and Ferb the Movie: Across the 2nd Dimension",
+    "kind": "movie",
+    "year": 2011,
+    "country": "Mỹ",
+    "description": "Phineas và Ferb vô tình mở cánh cửa sang chiều không gian khác, nơi Doofenshmirtz đã thống trị Danville. Khi bí mật điệp viên của Perry bị lộ, hai anh em phải cùng bạn bè tìm đường trở về và ngăn cuộc xâm lăng."
+  },
+  "artwork": {
+    "poster_url": "https://lumiere-a.akamaihd.net/v1/images/p_phineasandferbthemovieacrossthe2nddimension_19912_13e80c5b.jpeg",
+    "poster_source": "https://movies.disney.com/phineas-and-ferb-the-movie-across-the-2nd-dimension"
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=jwfNAPIfip4",
+    "source": "https://www.youtube.com/@DisneyClubUK",
+    "publisher": "Disney Club UK (Disney Channel UK)"
+  },
+  "references": [
+    "https://movies.disney.com/phineas-and-ferb-the-movie-across-the-2nd-dimension",
+    "https://d23.com/app/uploads/2012/08/azsupp_082712.pdf",
+    "https://www.youtube.com/watch?v=jwfNAPIfip4"
+  ],
+  "episode_count": 1,
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "phieu-luu",
+      "name": "Phiêu lưu"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "numbering_note": "Phim dài độc lập; không gộp hoặc đánh số tiếp vào danh mục các mùa truyền hình.",
+  "reference_checked_on": "2026-11-29",
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Một phim dài Phineas and Ferb đã phát hành, với poster chính thức và trailer từ kênh Disney.",
+    "limits": "Chưa có video phim, lồng tiếng hoặc phụ đề. Phim thứ ba được công bố phát triển trong năm 2026 chưa được tạo thành mục có thể xem."
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "season": 5,
+  "episode_count": 20,
+  "numbering_note": "Thứ tự 20 tập nửa giờ của mùa 5 trên DisneyNOW, đối chiếu danh sách 20 tập trong video tổng hợp chính thức của Disney Channel Animation. Các phân đoạn ghép giữ chung một số tập.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://www.disneyplus.com/browse/entity-671bc3fd-114f-4044-986b-b961ca527024",
+    "https://tv.apple.com/us/show/phineas-and-ferb/umc.cmc.7drszvnx2vrwbtsv8nrf5tolv",
+    "https://disneynow.com/show/eea5a201-1633-473b-a84a-1d9f1f36a92b",
+    "https://en.wikipedia.org/wiki/Phineas_and_Ferb_season_5",
+    "https://www.youtube.com/watch?v=mYQSheaIsxA",
+    "https://d23.com/phineas-and-ferb-trailer-and-premiere-date-revealed/",
+    "https://www.youtube.com/watch?v=pj7aDHPfzZU",
+    "https://www.tvmaze.com/shows/672/phineas-and-ferb"
+  ],
+  "movie": {
+    "slug": "phineas-and-ferb-season-5",
+    "title": "Phineas and Ferb — Mùa 5",
+    "kind": "series",
+    "year": 2025,
+    "country": "Mỹ",
+    "description": "Phineas và Ferb trở lại với một mùa hè mới đầy phát minh, âm nhạc và những cuộc thử nghiệm táo bạo. Candace quyết tâm bắt quả tang hai em, còn đặc vụ Perry tiếp tục đối phó với các cỗ máy và ý tưởng kỳ quặc của Doofenshmirtz."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "phieu-luu",
+      "name": "Phiêu lưu"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://static.tvmaze.com/uploads/images/original_untouched/595/1489325.jpg",
+    "poster_source": "https://www.tvmaze.com/shows/672/phineas-and-ferb",
+    "scope": "series",
+    "note": "Ảnh nhận diện đúng loạt Phineas and Ferb; dùng chung khi chưa có poster riêng của mùa, không dùng bìa đĩa Complete Series của các mùa cũ."
+  },
+  "completeness": {
+    "status": "complete",
+    "coverage": "Đủ 20 tập nửa giờ của mùa 5, từ Summer Block Buster / Cloudy With a Chance of Mom đến Vendpocalypse: The Musical; mùa đã kết thúc ngày 16-01-2026.",
+    "limits": [
+      "Ảnh bìa là poster chung chính xác của loạt Phineas and Ferb do Apple TV cung cấp; chưa xác minh poster riêng cho từng mùa.",
+      "Dấu / ghép hai phân đoạn trong một tập; các nhà cung cấp có thể dùng thứ tự hoặc cách chia phần khác nhau."
+    ]
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=pj7aDHPfzZU",
+    "source": "https://d23.com/phineas-and-ferb-trailer-and-premiere-date-revealed/"
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Summer Block Buster / Cloudy With a Chance of Mom"
+    },
+    {
+      "number": 2,
+      "title": "Submarine Sandwich Submarine / License to Bust"
+    },
+    {
+      "number": 3,
+      "title": "Dry Another Day / Deconstructing Doof"
+    },
+    {
+      "number": 4,
+      "title": "Tropey McTropeFace / Biblio-Blast!"
+    },
+    {
+      "number": 5,
+      "title": "A Chip to the Vet / More Than an Intern"
+    },
+    {
+      "number": 6,
+      "title": "The Aurora Perry-Alis / Lord of the Firesides"
+    },
+    {
+      "number": 7,
+      "title": "The Candace Suit / Agent T (for Teen)"
+    },
+    {
+      "number": 8,
+      "title": "The Haberdasher / Out of Character"
+    },
+    {
+      "number": 9,
+      "title": "The Chronicles of Meap Ep. 42 Meap Me In St. Louis"
+    },
+    {
+      "number": 10,
+      "title": "No Slumber Party / The Ballad of Bubba Doof"
+    },
+    {
+      "number": 11,
+      "title": "Attack Of the Candace Suit / Book Flub"
+    },
+    {
+      "number": 12,
+      "title": "The Bad Old Days / Mantis Fact!"
+    },
+    {
+      "number": 13,
+      "title": "The Nightmare-Inator / Doof in Retrograde"
+    },
+    {
+      "number": 14,
+      "title": "Bend It Like Doof / Dooflicated"
+    },
+    {
+      "number": 15,
+      "title": "Space Adventure / Droogenfest"
+    },
+    {
+      "number": 16,
+      "title": "Doofercise / Croquet Y-8"
+    },
+    {
+      "number": 17,
+      "title": "Dinner Reservations / Bread Bowl Hot Tub"
+    },
+    {
+      "number": 18,
+      "title": "Entrance Exam / Dungeons & Dating"
+    },
+    {
+      "number": 19,
+      "title": "Elevator Irritator / Master of Fate"
+    },
+    {
+      "number": 20,
+      "title": "VENDPOCALYPSE THE MUSICAL"
+    }
+  ]
+}

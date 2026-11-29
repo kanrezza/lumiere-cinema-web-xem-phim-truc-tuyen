@@ -1,0 +1,53 @@
+{
+  "movie": {
+    "slug": "phineas-ferb-candace-against-the-universe",
+    "title": "Phineas and Ferb the Movie: Candace Against the Universe",
+    "kind": "movie",
+    "year": 2020,
+    "country": "Mỹ",
+    "description": "Candace bị đưa đến một hành tinh nơi cô được tôn vinh và không còn bị lu mờ bởi những phát minh của hai em. Phineas, Ferb và nhóm bạn lên đường giải cứu chị, trong khi bí mật về thiên đường mới dần được hé lộ."
+  },
+  "artwork": {
+    "poster_url": "https://lumiere-a.akamaihd.net/v1/images/cau_27x40_aug28_act21102_55127bf1.jpeg?region=0%2C0%2C1688%2C2500",
+    "poster_source": "https://press.disneyplus.com/media-kits/phineas-and-ferb-the-movie"
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=jcqziqIcJ_g",
+    "source": "https://www.youtube.com/@Disney",
+    "publisher": "Disney"
+  },
+  "references": [
+    "https://press.disneyplus.com/media-kits/phineas-and-ferb-the-movie",
+    "https://www.disneyplus.com/browse/entity-6a3faa36-4dbd-44db-8092-2f3c9053da36",
+    "https://video.disney.com/watch/phineas-and-ferb-the-movie-candace-against-the-universe-official-trailer-disney-5ac11ebd9e82bebd6b4f2a72",
+    "https://www.youtube.com/watch?v=jcqziqIcJ_g"
+  ],
+  "episode_count": 1,
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "phieu-luu",
+      "name": "Phiêu lưu"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "numbering_note": "Phim dài độc lập; không gộp hoặc đánh số tiếp vào danh mục các mùa truyền hình.",
+  "reference_checked_on": "2026-11-29",
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Một phim dài Phineas and Ferb đã phát hành, với poster chính thức và trailer từ kênh Disney.",
+    "limits": "Chưa có video phim, lồng tiếng hoặc phụ đề. Phim thứ ba được công bố phát triển trong năm 2026 chưa được tạo thành mục có thể xem."
+  }
+}

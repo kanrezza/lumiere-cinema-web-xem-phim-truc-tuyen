@@ -1,0 +1,195 @@
+{
+  "season": 3,
+  "episode_count": 35,
+  "numbering_note": "Thứ tự các tập ghép theo danh mục phát trực tuyến Disney+, đối chiếu tên và cách chia phần với Apple TV và danh sách phát hành. Dấu / ngăn hai phân đoạn trong cùng một tập. Tập 17 giữ cặp A Phineas and Ferb Family Christmas / S'Winter như trang Disney+; S'Winter là phân đoạn phát lại từ mùa 1.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://www.disneyplus.com/browse/entity-671bc3fd-114f-4044-986b-b961ca527024",
+    "https://tv.apple.com/us/show/phineas-and-ferb/umc.cmc.7drszvnx2vrwbtsv8nrf5tolv",
+    "https://cdnvideo.dolimg.com/cdn_assets/797b8a27e53b73fcea18ba077ba8420b5b38f1b6.pdf",
+    "https://thetvdb.com/series/phineas-and-ferb/allseasons/alternate",
+    "https://en.wikipedia.org/wiki/Phineas_and_Ferb_season_3",
+    "https://disneynow.com/show/eea5a201-1633-473b-a84a-1d9f1f36a92b",
+    "https://tv.apple.com/us/episode/this-is-your-backstory/umc.cmc.3dxdqcncpsprhncuo5jhh3cy7",
+    "https://www.tvmaze.com/shows/672/phineas-and-ferb"
+  ],
+  "movie": {
+    "slug": "phineas-and-ferb-season-3",
+    "title": "Phineas and Ferb — Mùa 3",
+    "kind": "series",
+    "year": 2011,
+    "country": "Mỹ",
+    "description": "Những trò sáng tạo của Phineas và Ferb đưa cả nhóm qua các cuộc phiêu lưu thời tiền sử, truyền thuyết và những sự cố khoa học bất ngờ. Candace vẫn tìm cách gọi mẹ đến chứng kiến, trong khi nhiệm vụ của Perry ngày càng rắc rối."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "phieu-luu",
+      "name": "Phiêu lưu"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://static.tvmaze.com/uploads/images/original_untouched/595/1489325.jpg",
+    "poster_source": "https://www.tvmaze.com/shows/672/phineas-and-ferb",
+    "scope": "series",
+    "note": "Ảnh nhận diện đúng loạt Phineas and Ferb; dùng chung khi chưa có poster riêng của mùa, không dùng bìa đĩa Complete Series của các mùa cũ."
+  },
+  "completeness": {
+    "status": "complete",
+    "coverage": "Đủ 35 tập ghép hoặc phần của mùa 3 đã phát hành.",
+    "limits": [
+      "Ảnh bìa là poster chung chính xác của loạt Phineas and Ferb do Apple TV cung cấp; chưa xác minh poster riêng cho từng mùa.",
+      "Dấu / ghép hai phân đoạn trong một tập; các nhà cung cấp có thể dùng thứ tự hoặc cách chia phần khác nhau.",
+      "Chưa xác minh được trailer chính thức dành riêng cho mùa 3."
+    ]
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Run Candace, Run / Last Train to Bustville"
+    },
+    {
+      "number": 2,
+      "title": "The Great Indoors / Canderemy"
+    },
+    {
+      "number": 3,
+      "title": "The Belly of the Beast / Moon Farm"
+    },
+    {
+      "number": 4,
+      "title": "Phineas' Birthday Clip-O-Rama!"
+    },
+    {
+      "number": 5,
+      "title": "Ask a Foolish Question / Misperceived Monotreme"
+    },
+    {
+      "number": 6,
+      "title": "Candace Disconnected / Magic Carpet Ride"
+    },
+    {
+      "number": 7,
+      "title": "Bad Hair Day / Meatloaf Surprise"
+    },
+    {
+      "number": 8,
+      "title": "Tri-Stone Area / Doof Dynasty"
+    },
+    {
+      "number": 9,
+      "title": "Phineas and Ferb Interrupted / A Real Boy"
+    },
+    {
+      "number": 10,
+      "title": "Mommy Can You Hear Me? / Road Trip"
+    },
+    {
+      "number": 11,
+      "title": "Skiddley Whiffers / Tour de Ferb"
+    },
+    {
+      "number": 12,
+      "title": "My Fair Goalie"
+    },
+    {
+      "number": 13,
+      "title": "Perry the Actorpus / Bullseye!"
+    },
+    {
+      "number": 14,
+      "title": "That's the Spirit! / The Curse of Candace"
+    },
+    {
+      "number": 15,
+      "title": "Escape from Phineas Tower / The Remains of the Platypus"
+    },
+    {
+      "number": 16,
+      "title": "Ferb Latin / Lotsa Latkes"
+    },
+    {
+      "number": 17,
+      "title": "A Phineas and Ferb Family Christmas / S'Winter"
+    },
+    {
+      "number": 18,
+      "title": "What a Croc! / Ferb TV"
+    },
+    {
+      "number": 19,
+      "title": "Mom's in the House / Minor Monogram"
+    },
+    {
+      "number": 20,
+      "title": "Excaliferb (Parts 1 and 2)"
+    },
+    {
+      "number": 21,
+      "title": "Monster from the Id / Gi-Ants"
+    },
+    {
+      "number": 22,
+      "title": "Agent Doof / Phineas and Ferb and the Temple of Juatchadoon"
+    },
+    {
+      "number": 23,
+      "title": "Delivery of Destiny / Let's Bounce"
+    },
+    {
+      "number": 24,
+      "title": "Quietest Day Ever / Bully Bromance Breakup"
+    },
+    {
+      "number": 25,
+      "title": "The Doonkelberry Imperative / Buford Confidential"
+    },
+    {
+      "number": 26,
+      "title": "Sleepwalk Surprise / Sci-Fi Pie Fly"
+    },
+    {
+      "number": 27,
+      "title": "Meapless in Seattle"
+    },
+    {
+      "number": 28,
+      "title": "The Mom Attractor / Cranius Maximus"
+    },
+    {
+      "number": 29,
+      "title": "Sipping with the Enemy / Tri-State Treasure: Boot of Secrets"
+    },
+    {
+      "number": 30,
+      "title": "Doofapus / Norm Unleashed"
+    },
+    {
+      "number": 31,
+      "title": "When Worlds Collide / Road to Danville"
+    },
+    {
+      "number": 32,
+      "title": "Where's Perry? Part I"
+    },
+    {
+      "number": 33,
+      "title": "Where's Perry? Part II"
+    },
+    {
+      "number": 34,
+      "title": "Blackout! / What'd I Miss?"
+    },
+    {
+      "number": 35,
+      "title": "This Is Your Backstory"
+    }
+  ]
+}
