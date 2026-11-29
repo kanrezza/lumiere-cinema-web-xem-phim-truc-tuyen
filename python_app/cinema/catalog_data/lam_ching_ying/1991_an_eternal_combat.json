@@ -1,0 +1,64 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; chưa có video.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://en.wikipedia.org/wiki/An_Eternal_Combat",
+    "https://www.filmarchive.gov.hk/documents/6.-Research-and-Publication/06-04_Electronic-Publications/ebook_eng_03.pdf",
+    "https://zh.wikipedia.org/wiki/天地玄门",
+    "https://en.wikipedia.org/wiki/Lam_Ching-ying_filmography",
+    "https://www.filmarchive.gov.hk/documents/6.-Research-and-Publication/06-02-Filmmakers-Search/English/LAM-Ching-ying_e.pdf",
+    "https://vinegarsyndrome.com/products/an-eternal-combat"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Một phim dài độc lập với một mục Phim đầy đủ; vai diễn của Lâm Chánh Anh đã được đối chiếu.",
+    "limits": "Chưa có video phim hoặc xác minh bản lồng tiếng/phụ đề; chưa tìm được trailer từ kênh chính thức để gắn. ",
+    "collection_scope": "Danh mục phim cương thi, ma quỷ, trừ tà và kỳ ảo có vai diễn của Lâm Chánh Anh đã được đối chiếu; gồm vai chính, vai phụ và vai khách mời ghi rõ. Không phải toàn bộ sự nghiệp điện ảnh; không gồm Mr. Vampire IV, Ghostly Vixen (1990) hoặc My Date with a Vampire (1998) vì không xác minh được ông trong dàn diễn viên."
+  },
+  "movie": {
+    "slug": "lam-ching-ying-an-eternal-combat",
+    "title": "An Eternal Combat",
+    "kind": "movie",
+    "year": 1991,
+    "country": "Hồng Kông",
+    "description": "Thiên địa huyền môn: cuộc chiến với quỷ vương đưa một đạo sĩ cùng các cộng sự từ thời Minh tới Hồng Kông hiện đại, nơi họ tiếp tục tìm cách đánh bại kẻ thù."
+  },
+  "categories": [
+    {
+      "slug": "sieu-nhien",
+      "name": "Siêu nhiên"
+    },
+    {
+      "slug": "hanh-dong",
+      "name": "Hành động"
+    },
+    {
+      "slug": "phieu-luu",
+      "name": "Phiêu lưu"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Lâm Chánh Anh",
+      "bio": "Diễn viên Hồng Kông nổi tiếng qua Mr. Vampire."
+    }
+  ],
+  "cast_notes": [
+    {
+      "actor": "Lâm Chánh Anh",
+      "role": "Đạo sĩ Caolu Jushi"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://cdn.shopify.com/s/files/1/0092/3025/4180/files/aneternalcombatslipfront.jpg?v=1762199074",
+    "poster_source": "https://vinegarsyndrome.com/products/an-eternal-combat",
+    "note": "Ảnh đúng tác phẩm, đối chiếu tiêu đề và dàn diễn viên; bản bìa đĩa của nhà phát hành được giữ nguyên khi dùng làm ảnh đại diện."
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ]
+}

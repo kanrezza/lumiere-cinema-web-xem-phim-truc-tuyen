@@ -1,0 +1,65 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; chưa có video.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://www.filmarchive.gov.hk/documents/6.-Research-and-Publication/06-04_Electronic-Publications/ebook_eng_03.pdf",
+    "https://www.moviefone.com/movie/the-tantana/flgWosY5vXDpfzrvaZz2j6/main/",
+    "https://www.ethaicd.com/show.php?pid=4153",
+    "https://zh.wikipedia.org/wiki/密宗威龙",
+    "https://en.wikipedia.org/wiki/Lam_Ching-ying_filmography",
+    "https://www.filmarchive.gov.hk/documents/6.-Research-and-Publication/06-02-Filmmakers-Search/English/LAM-Ching-ying_e.pdf",
+    "https://watch.plex.tv/movie/the-tantana"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Một phim dài độc lập với một mục Phim đầy đủ; vai diễn của Lâm Chánh Anh đã được đối chiếu.",
+    "limits": "Chưa có video phim hoặc xác minh bản lồng tiếng/phụ đề; chưa tìm được trailer từ kênh chính thức để gắn. Lâm Chánh Anh đóng vai lạt ma Mud Yuet; không dùng mô tả bị gán nhầm từ Magic Cop ở một số cửa hàng.",
+    "collection_scope": "Danh mục phim cương thi, ma quỷ, trừ tà và kỳ ảo có vai diễn của Lâm Chánh Anh đã được đối chiếu; gồm vai chính, vai phụ và vai khách mời ghi rõ. Không phải toàn bộ sự nghiệp điện ảnh; không gồm Mr. Vampire IV, Ghostly Vixen (1990) hoặc My Date with a Vampire (1998) vì không xác minh được ông trong dàn diễn viên."
+  },
+  "movie": {
+    "slug": "lam-ching-ying-the-tantana",
+    "title": "The Tantana",
+    "kind": "movie",
+    "year": 1991,
+    "country": "Hồng Kông",
+    "description": "Mật tông uy long: một lạt ma lên đường tìm người có thể ngăn thế lực tà ác rồi cùng các đồng minh bước vào cuộc đối đầu pháp thuật."
+  },
+  "categories": [
+    {
+      "slug": "sieu-nhien",
+      "name": "Siêu nhiên"
+    },
+    {
+      "slug": "hanh-dong",
+      "name": "Hành động"
+    },
+    {
+      "slug": "phieu-luu",
+      "name": "Phiêu lưu"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Lâm Chánh Anh",
+      "bio": "Diễn viên Hồng Kông nổi tiếng qua Mr. Vampire."
+    }
+  ],
+  "cast_notes": [
+    {
+      "actor": "Lâm Chánh Anh",
+      "role": "Lạt ma Mud Yuet"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://image.tmdb.org/t/p/original/ssIgymOqztFOo030yPSkMAh0dDD.jpg",
+    "poster_source": "https://watch.plex.tv/movie/the-tantana",
+    "note": "Ảnh đúng tác phẩm, đối chiếu tiêu đề và dàn diễn viên; bản bìa đĩa của nhà phát hành được giữ nguyên khi dùng làm ảnh đại diện."
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ]
+}

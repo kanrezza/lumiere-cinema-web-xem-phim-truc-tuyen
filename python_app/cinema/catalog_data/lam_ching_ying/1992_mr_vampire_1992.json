@@ -1,0 +1,56 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; chưa có video.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://en.wikipedia.org/wiki/Mr._Vampire_1992",
+    "https://www.filmarchive.gov.hk/documents/6.-Research-and-Publication/06-02-Filmmakers-Search/English/LAU-Koon-wai_e.pdf",
+    "https://www.filmarchive.gov.hk/documents/6.-Research-and-Publication/06-02-Filmmakers-Search/English/LAM-Ching-ying_e.pdf",
+    "https://en.wikipedia.org/wiki/Lam_Ching-ying_filmography"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Một phim dài độc lập với một mục Phim đầy đủ; diễn viên Lâm Chánh Anh đã được đối chiếu.",
+    "limits": "Chưa có video phim hoặc xác minh bản lồng tiếng/phụ đề; chỉ gắn trailer khi xác minh được nhà phát hành. Còn có tên Chinese Vampire Story; không phải New Mr. Vampire năm 1986/1987 với dàn diễn viên khác.",
+    "collection_scope": "Danh mục phim cương thi, ma quỷ, trừ tà và kỳ ảo có vai diễn của Lâm Chánh Anh đã được đối chiếu; gồm vai chính, vai phụ và vai khách mời ghi rõ. Không phải toàn bộ sự nghiệp điện ảnh; không gồm Mr. Vampire IV, Ghostly Vixen (1990) hoặc My Date with a Vampire (1998) vì không xác minh được ông trong dàn diễn viên."
+  },
+  "movie": {
+    "slug": "lam-ching-ying-mr-vampire-1992",
+    "title": "Mr. Vampire 1992",
+    "kind": "movie",
+    "year": 1992,
+    "country": "Hồng Kông",
+    "description": "Tân cương thi tiên sinh: Cửu thúc cùng các đồ đệ vừa tìm cách chữa người bị nhiễm độc cương thi vừa ngăn một ác linh đầu thai vào thai nhi."
+  },
+  "categories": [
+    {
+      "slug": "cuong-thi",
+      "name": "Cương thi"
+    },
+    {
+      "slug": "kinh-di",
+      "name": "Kinh dị"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Lâm Chánh Anh",
+      "bio": "Diễn viên Hồng Kông nổi tiếng qua Mr. Vampire."
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://image.tmdb.org/t/p/original/7CAdzx1bB2aeEGd6Kl83yR46AXl.jpg",
+    "poster_source": "https://watch.plex.tv/movie/mr-vampire-1992",
+    "poster_note": "Poster từ metadata Movie trên Plex cho Mr Vampire 1992, đạo diễn Ricky Lau, có Lam Ching-ying và Ricky Hui; giữ phân biệt với Mr. Vampire (1985)."
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ]
+}

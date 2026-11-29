@@ -1,0 +1,60 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; chưa có video.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://eurekavideo.co.uk/movie/encounter-of-the-spooky-kind/",
+    "https://en.wikipedia.org/wiki/Encounters_of_the_Spooky_Kind",
+    "https://www.filmarchive.gov.hk/documents/6.-Research-and-Publication/06-02-Filmmakers-Search/English/LAM-Ching-ying_e.pdf",
+    "https://en.wikipedia.org/wiki/Lam_Ching-ying_filmography",
+    "https://www.youtube.com/watch?v=dpDhXY31aDs"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Một phim dài độc lập với một mục Phim đầy đủ; diễn viên Lâm Chánh Anh đã được đối chiếu.",
+    "limits": "Chưa có video phim hoặc xác minh bản lồng tiếng/phụ đề; chỉ gắn trailer khi xác minh được nhà phát hành. Lâm Chánh Anh đóng vai viên thanh tra; vai đạo sĩ trong phim do diễn viên khác đảm nhiệm.",
+    "collection_scope": "Danh mục phim cương thi, ma quỷ, trừ tà và kỳ ảo có vai diễn của Lâm Chánh Anh đã được đối chiếu; gồm vai chính, vai phụ và vai khách mời ghi rõ. Không phải toàn bộ sự nghiệp điện ảnh; không gồm Mr. Vampire IV, Ghostly Vixen (1990) hoặc My Date with a Vampire (1998) vì không xác minh được ông trong dàn diễn viên."
+  },
+  "movie": {
+    "slug": "lam-ching-ying-encounters-of-the-spooky-kind",
+    "title": "Encounters of the Spooky Kind",
+    "kind": "movie",
+    "year": 1980,
+    "country": "Hồng Kông",
+    "description": "Quỷ đả quỷ: một người đánh xe nổi tiếng gan dạ bị lừa qua đêm trong ngôi đền có cương thi và phải tìm cách thoát khỏi âm mưu hãm hại."
+  },
+  "categories": [
+    {
+      "slug": "cuong-thi",
+      "name": "Cương thi"
+    },
+    {
+      "slug": "kinh-di",
+      "name": "Kinh dị"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Lâm Chánh Anh",
+      "bio": "Diễn viên Hồng Kông nổi tiếng qua Mr. Vampire."
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://eurekavideo.co.uk/wp-content/uploads/2022/05/EKA70425_EncounterOfTheSpookyKind_StdEd_website-500px.jpg",
+    "poster_source": "https://eurekavideo.co.uk/movie/encounter-of-the-spooky-kind/"
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=dpDhXY31aDs",
+    "source": "https://www.youtube.com/watch?v=dpDhXY31aDs"
+  }
+}

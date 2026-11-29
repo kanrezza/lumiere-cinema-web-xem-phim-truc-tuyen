@@ -1,0 +1,55 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; chưa có video.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://en.wikipedia.org/wiki/Crazy_Safari",
+    "https://www.imdb.com/title/tt0101864/",
+    "https://www.filmarchive.gov.hk/documents/6.-Research-and-Publication/06-02-Filmmakers-Search/English/LAM-Ching-ying_e.pdf",
+    "https://en.wikipedia.org/wiki/Lam_Ching-ying_filmography"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Một phim dài độc lập với một mục Phim đầy đủ; diễn viên Lâm Chánh Anh đã được đối chiếu.",
+    "limits": "Chưa có video phim hoặc xác minh bản lồng tiếng/phụ đề; chỉ gắn trailer khi xác minh được nhà phát hành. Còn có tên The Gods Must Be Crazy III; không gộp với các phần khác không có Lâm Chánh Anh.",
+    "collection_scope": "Danh mục phim cương thi, ma quỷ, trừ tà và kỳ ảo có vai diễn của Lâm Chánh Anh đã được đối chiếu; gồm vai chính, vai phụ và vai khách mời ghi rõ. Không phải toàn bộ sự nghiệp điện ảnh; không gồm Mr. Vampire IV, Ghostly Vixen (1990) hoặc My Date with a Vampire (1998) vì không xác minh được ông trong dàn diễn viên."
+  },
+  "movie": {
+    "slug": "lam-ching-ying-crazy-safari",
+    "title": "Crazy Safari",
+    "kind": "movie",
+    "year": 1991,
+    "country": "Hồng Kông, Botswana",
+    "description": "Phi Châu hòa thượng: tai nạn máy bay khiến một đạo sĩ và người hộ tống thi hài tổ tiên mắc kẹt ở châu Phi, nơi họ phải tìm lại cương thi thất lạc."
+  },
+  "categories": [
+    {
+      "slug": "cuong-thi",
+      "name": "Cương thi"
+    },
+    {
+      "slug": "kinh-di",
+      "name": "Kinh dị"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Lâm Chánh Anh",
+      "bio": "Diễn viên Hồng Kông nổi tiếng qua Mr. Vampire."
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://upload.wikimedia.org/wikipedia/en/d/dc/Crazy_Safari.jpg",
+    "poster_source": "https://en.wikipedia.org/wiki/Crazy_Safari"
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ]
+}

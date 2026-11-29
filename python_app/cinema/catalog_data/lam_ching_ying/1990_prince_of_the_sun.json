@@ -1,0 +1,56 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; chưa có video.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://www.imdb.com/title/tt0100410/fullcredits/",
+    "https://chinesemov.com/1990/Prince-of-the-Sun",
+    "https://www.filmarchive.gov.hk/documents/6.-Research-and-Publication/06-02-Filmmakers-Search/English/LAM-Ching-ying_e.pdf"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Một phim dài độc lập với một mục Phim đầy đủ; vai diễn của Lâm Chánh Anh đã được đối chiếu.",
+    "limits": "Chưa có video phim hoặc xác minh bản lồng tiếng/phụ đề; chưa tìm được trailer từ kênh chính thức để gắn. Ảnh bìa phát hành tiếng Đức của đúng phim; Lâm Chánh Anh đóng vai phụ Khenlun.",
+    "collection_scope": "Danh mục phim cương thi, ma quỷ, trừ tà và kỳ ảo có vai diễn của Lâm Chánh Anh đã được đối chiếu; gồm vai chính, vai phụ và vai khách mời ghi rõ. Không phải toàn bộ sự nghiệp điện ảnh; không gồm Mr. Vampire IV, Ghostly Vixen (1990) hoặc My Date with a Vampire (1998) vì không xác minh được ông trong dàn diễn viên."
+  },
+  "movie": {
+    "slug": "lam-ching-ying-prince-of-the-sun",
+    "title": "Prince of the Sun",
+    "kind": "movie",
+    "year": 1990,
+    "country": "Hồng Kông",
+    "description": "Thái dương chi tử: một đứa trẻ được cho là hiện thân của Phật sống bị thế lực tà ác săn đuổi, khiến những người bảo hộ phải hợp sức bảo vệ em."
+  },
+  "categories": [
+    {
+      "slug": "sieu-nhien",
+      "name": "Siêu nhiên"
+    },
+    {
+      "slug": "hanh-dong",
+      "name": "Hành động"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Lâm Chánh Anh",
+      "bio": "Diễn viên Hồng Kông nổi tiếng qua Mr. Vampire."
+    }
+  ],
+  "cast_notes": [
+    {
+      "actor": "Lâm Chánh Anh",
+      "role": "Vai phụ: nhà sư Khenlun"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://m.media-amazon.com/images/M/MV5BY2M3YTYyOTctM2JhMy00YjQ2LThlYjQtZTcyYjY3YzY0Y2NjXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg",
+    "poster_source": "https://www.imdb.com/title/tt0100410/mediaviewer/rm452609280/"
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ]
+}

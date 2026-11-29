@@ -1,0 +1,59 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; chưa có video.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://en.wikipedia.org/wiki/The_Gambling_Ghost",
+    "https://www.imdb.com/title/tt0102055/fullcredits/",
+    "https://www.rottentomatoes.com/m/gambling-ghost-hong-fu-qi-tian/cast-and-crew",
+    "https://www.filmarchive.gov.hk/documents/6.-Research-and-Publication/06-02-Filmmakers-Search/English/LAM-Ching-ying_e.pdf",
+    "https://watch.plex.tv/movie/the-gambling-ghost"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Một phim dài độc lập với một mục Phim đầy đủ; vai diễn của Lâm Chánh Anh đã được đối chiếu.",
+    "limits": "Chưa có video phim hoặc xác minh bản lồng tiếng/phụ đề; chưa tìm được trailer từ kênh chính thức để gắn. Lâm Chánh Anh xuất hiện trong vai phụ ngắn người trừ tà; ảnh là bìa DVD của phim.",
+    "collection_scope": "Danh mục phim cương thi, ma quỷ, trừ tà và kỳ ảo có vai diễn của Lâm Chánh Anh đã được đối chiếu; gồm vai chính, vai phụ và vai khách mời ghi rõ. Không phải toàn bộ sự nghiệp điện ảnh; không gồm Mr. Vampire IV, Ghostly Vixen (1990) hoặc My Date with a Vampire (1998) vì không xác minh được ông trong dàn diễn viên."
+  },
+  "movie": {
+    "slug": "lam-ching-ying-the-gambling-ghost",
+    "title": "The Gambling Ghost",
+    "kind": "movie",
+    "year": 1991,
+    "country": "Hồng Kông",
+    "description": "Hồng phúc tề thiên: một kẻ mê cờ bạc nhận sự trợ giúp của hồn ông nội và bị cuốn vào cuộc đối đầu với giới tội phạm."
+  },
+  "categories": [
+    {
+      "slug": "sieu-nhien",
+      "name": "Siêu nhiên"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Lâm Chánh Anh",
+      "bio": "Diễn viên Hồng Kông nổi tiếng qua Mr. Vampire."
+    }
+  ],
+  "cast_notes": [
+    {
+      "actor": "Lâm Chánh Anh",
+      "role": "Vai phụ ngắn: người trừ tà"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://metadata-static.plex.tv/3/gracenote/30051011f832bce989224c231300f0ca.jpg",
+    "poster_source": "https://watch.plex.tv/movie/the-gambling-ghost",
+    "note": "Poster dọc từ schema.org Movie.image của đúng trang phim; đối chiếu tên phim, đạo diễn và dàn diễn viên."
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ]
+}

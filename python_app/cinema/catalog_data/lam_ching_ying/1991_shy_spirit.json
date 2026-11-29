@@ -1,0 +1,61 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; chưa có video.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://www.yesasia.com/global/shy-spirit-dvd-malaysia-version/1011708293-0-0-0-en/info.html",
+    "https://cinemasie.com/en/fiche/oeuvre/shyspirit/",
+    "https://www.cineamo.com/en/movies/shy-spirit",
+    "https://www.filmarchive.gov.hk/documents/6.-Research-and-Publication/06-02-Filmmakers-Search/English/LAM-Ching-ying_e.pdf"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Một phim dài độc lập với một mục Phim đầy đủ; vai diễn của Lâm Chánh Anh đã được đối chiếu.",
+    "limits": "Chưa có video phim hoặc xác minh bản lồng tiếng/phụ đề; chưa tìm được trailer từ kênh chính thức để gắn. Dàn diễn viên xác nhận có Lâm Chánh Anh nhưng chưa xác minh được tên nhân vật. Năm phát hành 1991 được đối chiếu qua các danh mục phim, không dùng mốc 1988 xuất hiện ở một số filmography.",
+    "collection_scope": "Danh mục phim cương thi, ma quỷ, trừ tà và kỳ ảo có vai diễn của Lâm Chánh Anh đã được đối chiếu; gồm vai chính, vai phụ và vai khách mời ghi rõ. Không phải toàn bộ sự nghiệp điện ảnh; không gồm Mr. Vampire IV, Ghostly Vixen (1990) hoặc My Date with a Vampire (1998) vì không xác minh được ông trong dàn diễn viên."
+  },
+  "movie": {
+    "slug": "lam-ching-ying-shy-spirit",
+    "title": "Shy Spirit",
+    "kind": "movie",
+    "year": 1991,
+    "country": "Hồng Kông",
+    "description": "Tu tu quỷ: một tai nạn khiến cô gái trẻ trở thành hồn ma lang thang, buộc người thân và những người theo đuổi tìm cách giúp cô yên nghỉ."
+  },
+  "categories": [
+    {
+      "slug": "sieu-nhien",
+      "name": "Siêu nhiên"
+    },
+    {
+      "slug": "kinh-di",
+      "name": "Kinh dị"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Lâm Chánh Anh",
+      "bio": "Diễn viên Hồng Kông nổi tiếng qua Mr. Vampire."
+    }
+  ],
+  "cast_notes": [
+    {
+      "actor": "Lâm Chánh Anh",
+      "role": "Vai diễn phụ; nguồn đối chiếu chưa ghi tên nhân vật"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://image.tmdb.org/t/p/w780/zqrxQ9Wo1lvwpoZTXFOEtKqZEyV.jpg",
+    "poster_source": "https://www.cineamo.com/en/movies/shy-spirit"
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ]
+}

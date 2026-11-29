@@ -1,0 +1,56 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; chưa có video.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://en.wikipedia.org/wiki/Encounters_of_the_Spooky_Kind_II",
+    "https://eurekavideo.co.uk/movie/mr-vampire-limited-edition/",
+    "https://www.filmarchive.gov.hk/documents/6.-Research-and-Publication/06-02-Filmmakers-Search/English/LAM-Ching-ying_e.pdf",
+    "https://en.wikipedia.org/wiki/Lam_Ching-ying_filmography"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Một phim dài độc lập với một mục Phim đầy đủ; diễn viên Lâm Chánh Anh đã được đối chiếu.",
+    "limits": "Chưa có video phim hoặc xác minh bản lồng tiếng/phụ đề; chỉ gắn trailer khi xác minh được nhà phát hành. Phần tiếp theo độc lập về cốt truyện, không ghép thành cùng một phim với bản năm 1980.",
+    "collection_scope": "Danh mục phim cương thi, ma quỷ, trừ tà và kỳ ảo có vai diễn của Lâm Chánh Anh đã được đối chiếu; gồm vai chính, vai phụ và vai khách mời ghi rõ. Không phải toàn bộ sự nghiệp điện ảnh; không gồm Mr. Vampire IV, Ghostly Vixen (1990) hoặc My Date with a Vampire (1998) vì không xác minh được ông trong dàn diễn viên."
+  },
+  "movie": {
+    "slug": "lam-ching-ying-encounters-of-the-spooky-kind-ii",
+    "title": "Encounters of the Spooky Kind II",
+    "kind": "movie",
+    "year": 1990,
+    "country": "Hồng Kông",
+    "description": "Quỷ giảo quỷ: tranh chấp tình cảm của chàng trai Abao biến thành cuộc đấu phép khi đối thủ thuê một pháp sư tà ác ra tay."
+  },
+  "categories": [
+    {
+      "slug": "cuong-thi",
+      "name": "Cương thi"
+    },
+    {
+      "slug": "kinh-di",
+      "name": "Kinh dị"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Lâm Chánh Anh",
+      "bio": "Diễn viên Hồng Kông nổi tiếng qua Mr. Vampire."
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://image.tmdb.org/t/p/original/507qRm263Ar50SAmckEFOrGTMsE.jpg",
+    "poster_source": "https://watch.plex.tv/movie/encounter-of-the-spooky-kind-ii",
+    "poster_note": "Poster đúng Encounters of the Spooky Kind II / 鬼咬鬼, đạo diễn Ricky Lau, có Sammo Hung và Lam Ching-ying. Plex dùng mốc phát hành Đài Loan 23-12-1989; danh mục giữ năm phát hành Hồng Kông 1990."
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ]
+}

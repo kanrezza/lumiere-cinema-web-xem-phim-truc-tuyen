@@ -1,0 +1,59 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; chưa có video.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://repertoire.cinema.mcc.gouv.qc.ca/film/exorcist-master-54035/",
+    "https://en.wikipedia.org/wiki/Exorcist_Master",
+    "https://www.1905.com/mdb/film/1988002/",
+    "https://www.filmarchive.gov.hk/documents/6.-Research-and-Publication/06-02-Filmmakers-Search/English/LAM-Ching-ying_e.pdf",
+    "https://en.wikipedia.org/wiki/Lam_Ching-ying_filmography",
+    "https://watch.plex.tv/movie/exorcist-master"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Một phim dài độc lập với một mục Phim đầy đủ; diễn viên Lâm Chánh Anh đã được đối chiếu.",
+    "limits": "Chưa có video phim hoặc xác minh bản lồng tiếng/phụ đề; chỉ gắn trailer khi xác minh được nhà phát hành. Dùng năm phát hành 1993 theo 1905 và hồ sơ diễn viên; danh mục Québec và Wikipedia ghi 1992, được giữ riêng làm dữ liệu xuất xứ, không xem là ngày công chiếu được xác minh.",
+    "collection_scope": "Danh mục phim cương thi, ma quỷ, trừ tà và kỳ ảo có vai diễn của Lâm Chánh Anh đã được đối chiếu; gồm vai chính, vai phụ và vai khách mời ghi rõ. Không phải toàn bộ sự nghiệp điện ảnh; không gồm Mr. Vampire IV, Ghostly Vixen (1990) hoặc My Date with a Vampire (1998) vì không xác minh được ông trong dàn diễn viên."
+  },
+  "movie": {
+    "slug": "lam-ching-ying-exorcist-master",
+    "title": "Exorcist Master",
+    "kind": "movie",
+    "year": 1993,
+    "country": "Hồng Kông",
+    "description": "Khu ma đạo trưởng: việc mở lại nhà thờ đánh thức một giáo sĩ đã hóa ma cà rồng, buộc đạo sĩ và linh mục hợp sức cứu dân thị trấn."
+  },
+  "categories": [
+    {
+      "slug": "cuong-thi",
+      "name": "Cương thi"
+    },
+    {
+      "slug": "kinh-di",
+      "name": "Kinh dị"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Lâm Chánh Anh",
+      "bio": "Diễn viên Hồng Kông nổi tiếng qua Mr. Vampire."
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://metadata-static.plex.tv/8/gracenote/85b3e0793118a1d7d0fffb3738948ffc.jpg",
+    "poster_source": "https://watch.plex.tv/movie/exorcist-master",
+    "note": "Poster dọc từ schema.org Movie.image của đúng trang phim; đối chiếu tên phim, đạo diễn và dàn diễn viên."
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "production_year": 1992
+}

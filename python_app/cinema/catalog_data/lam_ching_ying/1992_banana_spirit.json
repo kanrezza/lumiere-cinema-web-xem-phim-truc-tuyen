@@ -1,0 +1,59 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; chưa có video.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://www.1905.com/mdb/film/2156890/",
+    "https://m.1905.com/m/film/starlist/2156890.shtml",
+    "https://m.tvmao.com/mip_movie/LikiMGk%3D",
+    "https://zh.wikipedia.org/wiki/精靈變",
+    "https://en.wikipedia.org/wiki/Lam_Ching-ying_filmography",
+    "https://www.filmarchive.gov.hk/documents/6.-Research-and-Publication/06-02-Filmmakers-Search/English/LAM-Ching-ying_e.pdf"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Một phim dài độc lập với một mục Phim đầy đủ; vai diễn của Lâm Chánh Anh đã được đối chiếu.",
+    "limits": "Chưa có video phim hoặc xác minh bản lồng tiếng/phụ đề; chưa tìm được trailer từ kênh chính thức để gắn. Lâm Chánh Anh đóng Trần Phúc Sinh, người chú làm nghề chữa chấn thương; không mô tả nhầm nhân vật thành Cửu thúc của Mr. Vampire.",
+    "collection_scope": "Danh mục phim cương thi, ma quỷ, trừ tà và kỳ ảo có vai diễn của Lâm Chánh Anh đã được đối chiếu; gồm vai chính, vai phụ và vai khách mời ghi rõ. Không phải toàn bộ sự nghiệp điện ảnh; không gồm Mr. Vampire IV, Ghostly Vixen (1990) hoặc My Date with a Vampire (1998) vì không xác minh được ông trong dàn diễn viên."
+  },
+  "movie": {
+    "slug": "lam-ching-ying-banana-spirit",
+    "title": "Banana Spirit",
+    "kind": "movie",
+    "year": 1992,
+    "country": "Hồng Kông",
+    "description": "Tinh linh biến: hai người bạn vì một cuộc cá cược đã gọi yêu tinh chuối rồi mắc vào chuỗi biến cố giữa con người và thế giới ma quỷ."
+  },
+  "categories": [
+    {
+      "slug": "sieu-nhien",
+      "name": "Siêu nhiên"
+    },
+    {
+      "slug": "kinh-di",
+      "name": "Kinh dị"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Lâm Chánh Anh",
+      "bio": "Diễn viên Hồng Kông nổi tiếng qua Mr. Vampire."
+    }
+  ],
+  "cast_notes": [
+    {
+      "actor": "Lâm Chánh Anh",
+      "role": "Trần Phúc Sinh"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://image11.m1905.cn/uploadfile/2013/0507/thumb_1_327_450_20130507013857820.jpg",
+    "poster_source": "https://www.1905.com/mdb/film/2156890/"
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ]
+}

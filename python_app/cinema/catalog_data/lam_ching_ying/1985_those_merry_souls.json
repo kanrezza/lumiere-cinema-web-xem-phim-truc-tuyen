@@ -1,0 +1,60 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; chưa có video.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://www.youtube.com/watch?v=_acrM1bTzoU",
+    "https://en.wikipedia.org/wiki/Those_Merry_Souls",
+    "https://www.filmarchive.gov.hk/documents/6.-Research-and-Publication/06-02-Filmmakers-Search/English/LAM-Ching-ying_e.pdf",
+    "https://en.wikipedia.org/wiki/Lam_Ching-ying_filmography"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Một phim dài độc lập với một mục Phim đầy đủ; diễn viên Lâm Chánh Anh đã được đối chiếu.",
+    "limits": "Chưa có video phim hoặc xác minh bản lồng tiếng/phụ đề; chỉ gắn trailer khi xác minh được nhà phát hành.",
+    "collection_scope": "Danh mục phim cương thi, ma quỷ, trừ tà và kỳ ảo có vai diễn của Lâm Chánh Anh đã được đối chiếu; gồm vai chính, vai phụ và vai khách mời ghi rõ. Không phải toàn bộ sự nghiệp điện ảnh; không gồm Mr. Vampire IV, Ghostly Vixen (1990) hoặc My Date with a Vampire (1998) vì không xác minh được ông trong dàn diễn viên."
+  },
+  "movie": {
+    "slug": "lam-ching-ying-those-merry-souls",
+    "title": "Those Merry Souls",
+    "kind": "movie",
+    "year": 1985,
+    "country": "Hồng Kông",
+    "description": "Thời lai vận chuyển: hai diễn viên đóng thế vướng vào những biến cố siêu nhiên khi phát hiện người cha của một trong hai là sứ giả dẫn hồn người chết."
+  },
+  "categories": [
+    {
+      "slug": "sieu-nhien",
+      "name": "Siêu nhiên"
+    },
+    {
+      "slug": "kinh-di",
+      "name": "Kinh dị"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Lâm Chánh Anh",
+      "bio": "Diễn viên Hồng Kông nổi tiếng qua Mr. Vampire."
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://image.tmdb.org/t/p/original/wrzvAyR47ruprQxDFjYNVdAysvY.jpg",
+    "poster_source": "https://watch.plex.tv/movie/those-merry-souls",
+    "poster_note": "Poster từ metadata Movie trên Plex cho Those Merry Souls (1985), đạo diễn Lau Kar-Wing, với Yuen Biao và Eric Tsang."
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=_acrM1bTzoU",
+    "source": "https://www.youtube.com/watch?v=_acrM1bTzoU"
+  }
+}

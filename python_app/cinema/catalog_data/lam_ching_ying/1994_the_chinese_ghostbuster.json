@@ -1,0 +1,59 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; chưa có video.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://en.wikipedia.org/wiki/The_Chinese_Ghostbuster",
+    "https://chinesemov.com/1994/The%20Chinese%20Ghostbuster",
+    "https://en.wikipedia.org/wiki/Lam_Ching-ying_filmography",
+    "https://www.filmarchive.gov.hk/documents/6.-Research-and-Publication/06-02-Filmmakers-Search/English/LAM-Ching-ying_e.pdf",
+    "https://watch.plex.tv/es/movie/the-chinese-ghostbuster"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Một phim dài độc lập với một mục Phim đầy đủ; vai diễn của Lâm Chánh Anh đã được đối chiếu.",
+    "limits": "Chưa có video phim hoặc xác minh bản lồng tiếng/phụ đề; chưa tìm được trailer từ kênh chính thức để gắn. Không khẳng định ngày/tháng phát hành vì các danh mục hoán đổi 03-05 và 05-03; năm 1994 thống nhất.",
+    "collection_scope": "Danh mục phim cương thi, ma quỷ, trừ tà và kỳ ảo có vai diễn của Lâm Chánh Anh đã được đối chiếu; gồm vai chính, vai phụ và vai khách mời ghi rõ. Không phải toàn bộ sự nghiệp điện ảnh; không gồm Mr. Vampire IV, Ghostly Vixen (1990) hoặc My Date with a Vampire (1998) vì không xác minh được ông trong dàn diễn viên."
+  },
+  "movie": {
+    "slug": "lam-ching-ying-the-chinese-ghostbuster",
+    "title": "The Chinese Ghostbuster",
+    "kind": "movie",
+    "year": 1994,
+    "country": "Hồng Kông",
+    "description": "Chung Quỳ giá muội: khi những hồn ma từ cõi âm tìm chú rể ở trần gian, chàng trai bị chọn cầu cứu một đạo sĩ để thoát khỏi cuộc hôn nhân siêu nhiên."
+  },
+  "categories": [
+    {
+      "slug": "sieu-nhien",
+      "name": "Siêu nhiên"
+    },
+    {
+      "slug": "kinh-di",
+      "name": "Kinh dị"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Lâm Chánh Anh",
+      "bio": "Diễn viên Hồng Kông nổi tiếng qua Mr. Vampire."
+    }
+  ],
+  "cast_notes": [
+    {
+      "actor": "Lâm Chánh Anh",
+      "role": "Đạo sĩ trừ tà"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://image.tmdb.org/t/p/original/o2yhCeVLIvCJ3Vplasw3LN0jjCh.jpg",
+    "poster_source": "https://watch.plex.tv/es/movie/the-chinese-ghostbuster",
+    "note": "Poster dọc từ schema.org Movie.image của đúng trang phim; đối chiếu tên phim, đạo diễn và dàn diễn viên."
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ]
+}

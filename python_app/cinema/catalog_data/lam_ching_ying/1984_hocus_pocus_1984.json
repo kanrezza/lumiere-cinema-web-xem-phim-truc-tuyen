@@ -1,0 +1,61 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; chưa có video.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://www.youtube.com/watch?v=4zAZdOlTkNE",
+    "https://www.netflix.com/title/60027329",
+    "https://zh.wikipedia.org/wiki/人吓鬼",
+    "https://www.filmarchive.gov.hk/documents/6.-Research-and-Publication/06-02-Filmmakers-Search/English/LAM-Ching-ying_e.pdf",
+    "https://en.wikipedia.org/wiki/Lam_Ching-ying_filmography"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Một phim dài độc lập với một mục Phim đầy đủ; diễn viên Lâm Chánh Anh đã được đối chiếu.",
+    "limits": "Chưa có video phim hoặc xác minh bản lồng tiếng/phụ đề; chỉ gắn trailer khi xác minh được nhà phát hành. Đây là phim Hồng Kông năm 1984, không phải phim Disney cùng tên năm 1993.",
+    "collection_scope": "Danh mục phim cương thi, ma quỷ, trừ tà và kỳ ảo có vai diễn của Lâm Chánh Anh đã được đối chiếu; gồm vai chính, vai phụ và vai khách mời ghi rõ. Không phải toàn bộ sự nghiệp điện ảnh; không gồm Mr. Vampire IV, Ghostly Vixen (1990) hoặc My Date with a Vampire (1998) vì không xác minh được ông trong dàn diễn viên."
+  },
+  "movie": {
+    "slug": "lam-ching-ying-hocus-pocus-1984",
+    "title": "Hocus Pocus",
+    "kind": "movie",
+    "year": 1984,
+    "country": "Hồng Kông",
+    "description": "Nhân hách quỷ: một đoàn hát bị ma quấy phá, và nỗ lực an táng hài cốt để giúp hồn ma yên nghỉ lại đánh thức một ác quỷ nguy hiểm."
+  },
+  "categories": [
+    {
+      "slug": "sieu-nhien",
+      "name": "Siêu nhiên"
+    },
+    {
+      "slug": "kinh-di",
+      "name": "Kinh dị"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Lâm Chánh Anh",
+      "bio": "Diễn viên Hồng Kông nổi tiếng qua Mr. Vampire."
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://image.tmdb.org/t/p/original/e4e5dH2ML1zqHoeksIGKkd3FHZW.jpg",
+    "poster_source": "https://watch.plex.tv/movie/hocus-pocus-1984",
+    "poster_note": "Poster từ metadata Movie trên Plex cho phim Hocus Pocus (1984) của Chin Yuet-Sang, có Lam Ching-ying và Stephen Tung Wai; không phải phim Disney cùng tên."
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=4zAZdOlTkNE",
+    "source": "https://www.youtube.com/watch?v=4zAZdOlTkNE"
+  }
+}

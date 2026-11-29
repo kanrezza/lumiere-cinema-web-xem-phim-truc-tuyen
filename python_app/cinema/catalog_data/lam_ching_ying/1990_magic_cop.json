@@ -1,0 +1,62 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; chưa có video.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://limelightcollection.co.uk/products/magic-cop",
+    "https://repertoire.cinema.mcc.gouv.qc.ca/film/magic-cop-35074/",
+    "https://en.wikipedia.org/wiki/Magic_Cop",
+    "https://www.filmarchive.gov.hk/documents/6.-Research-and-Publication/06-02-Filmmakers-Search/English/LAM-Ching-ying_e.pdf",
+    "https://en.wikipedia.org/wiki/Lam_Ching-ying_filmography",
+    "https://www.youtube.com/watch?v=tOfT3XE9FMk"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Một phim dài độc lập với một mục Phim đầy đủ; diễn viên Lâm Chánh Anh đã được đối chiếu.",
+    "limits": "Chưa có video phim hoặc xác minh bản lồng tiếng/phụ đề; chỉ gắn trailer khi xác minh được nhà phát hành. Đôi khi được quảng bá là Mr. Vampire 5; đây là một tác phẩm độc lập, không tạo thêm mục trùng dưới tên đó.",
+    "collection_scope": "Danh mục phim cương thi, ma quỷ, trừ tà và kỳ ảo có vai diễn của Lâm Chánh Anh đã được đối chiếu; gồm vai chính, vai phụ và vai khách mời ghi rõ. Không phải toàn bộ sự nghiệp điện ảnh; không gồm Mr. Vampire IV, Ghostly Vixen (1990) hoặc My Date with a Vampire (1998) vì không xác minh được ông trong dàn diễn viên."
+  },
+  "movie": {
+    "slug": "lam-ching-ying-magic-cop",
+    "title": "Magic Cop",
+    "kind": "movie",
+    "year": 1990,
+    "country": "Hồng Kông",
+    "description": "Đặc cảnh diệt ma: một cảnh sát tinh thông đạo thuật điều tra đường dây buôn ma túy sử dụng xác sống tại Hồng Kông."
+  },
+  "categories": [
+    {
+      "slug": "cuong-thi",
+      "name": "Cương thi"
+    },
+    {
+      "slug": "kinh-di",
+      "name": "Kinh dị"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Lâm Chánh Anh",
+      "bio": "Diễn viên Hồng Kông nổi tiếng qua Mr. Vampire."
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://cdn.shopify.com/s/files/1/0583/4614/3918/files/88FB526MagicCop2DSlip.jpg?v=1738931039",
+    "poster_source": "https://limelightcollection.co.uk/products/magic-cop",
+    "poster_note": "Ảnh bìa slipcase Blu-ray Magic Cop do 88 Films phát hành, từ trang nhà phân phối Limelight Collection. Ảnh sản phẩm dọc 1040×1420; không nhận là poster chiếu rạp gốc."
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=tOfT3XE9FMk",
+    "source": "https://www.youtube.com/watch?v=tOfT3XE9FMk"
+  }
+}

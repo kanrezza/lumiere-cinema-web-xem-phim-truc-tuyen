@@ -1,0 +1,173 @@
+{
+  "season": 1,
+  "episode_count": 30,
+  "numbering_note": "30 tập đánh số liên tục trong phần này; tên Tập N dịch nhãn số 第N集 của nguồn chính thức, không phải tự đặt tên cốt truyện; chưa có video.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://tvbanywherena.com/series/2127-Vampire-Expert",
+    "https://zh.wikipedia.org/wiki/殭屍道長",
+    "https://www.filmarchive.gov.hk/documents/6.-Research-and-Publication/06-02-Filmmakers-Search/English/LAM-Ching-ying_e.pdf",
+    "https://www.youtube.com/watch?v=BZDZSqB2its"
+  ],
+  "completeness": {
+    "status": "complete_numbered_metadata",
+    "coverage": "Đủ danh mục 30 tập của phần 1, theo số tập của TVBAnywhere; không ghép hai phần hoặc tự chia thêm mùa.",
+    "limits": "Nguồn TVBAnywhere hiển thị năm 1990 không phù hợp; dùng năm 1995 đối chiếu từ lịch phát sóng ATV và nguồn bổ sung. Chỉ có nhãn số tập, chưa có video hoặc xác minh bản lồng tiếng/phụ đề; chưa tìm được trailer chính thức riêng để gắn.",
+    "collection_scope": "Danh mục phim cương thi, ma quỷ, trừ tà và kỳ ảo có vai diễn của Lâm Chánh Anh đã được đối chiếu; gồm vai chính, vai phụ và vai khách mời ghi rõ. Không phải toàn bộ sự nghiệp điện ảnh; không gồm Mr. Vampire IV, Ghostly Vixen (1990) hoặc My Date with a Vampire (1998) vì không xác minh được ông trong dàn diễn viên."
+  },
+  "movie": {
+    "slug": "lam-ching-ying-vampire-expert-1",
+    "title": "Vampire Expert — Cương Thi Đạo Trưởng I",
+    "kind": "series",
+    "year": 1995,
+    "country": "Hồng Kông",
+    "description": "Cương Thi Đạo Trưởng I: đạo trưởng Mao Tiểu Phương tới Hồng Kông truy bắt cương thi và bị cuốn vào âm mưu tà thuật của Dương Phi Vân."
+  },
+  "categories": [
+    {
+      "slug": "cuong-thi",
+      "name": "Cương thi"
+    },
+    {
+      "slug": "sieu-nhien",
+      "name": "Siêu nhiên"
+    },
+    {
+      "slug": "kinh-di",
+      "name": "Kinh dị"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Lâm Chánh Anh",
+      "bio": "Diễn viên Hồng Kông nổi tiếng qua Mr. Vampire."
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://img.tvbaw.com/eyJidWNrZXQiOiJ0dmJhdy1uYSIsImtleSI6ImltYWdlcy9yZWd1bGFyLzg3MTU4ZTViLWFhZTQtNDRkYi1iMjFmLWQ4ZTljNjVkZDVjZC5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE5MjAsImZpdCI6ImNvdmVyIn19fQ==",
+    "poster_source": "https://tvbanywherena.com/series/2127-Vampire-Expert",
+    "note": "Ảnh đúng loạt phim từ TVBAnywhere; URL base64 giữ padding = để máy chủ ảnh nhận đúng tài nguyên."
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Tập 1"
+    },
+    {
+      "number": 2,
+      "title": "Tập 2"
+    },
+    {
+      "number": 3,
+      "title": "Tập 3"
+    },
+    {
+      "number": 4,
+      "title": "Tập 4"
+    },
+    {
+      "number": 5,
+      "title": "Tập 5"
+    },
+    {
+      "number": 6,
+      "title": "Tập 6"
+    },
+    {
+      "number": 7,
+      "title": "Tập 7"
+    },
+    {
+      "number": 8,
+      "title": "Tập 8"
+    },
+    {
+      "number": 9,
+      "title": "Tập 9"
+    },
+    {
+      "number": 10,
+      "title": "Tập 10"
+    },
+    {
+      "number": 11,
+      "title": "Tập 11"
+    },
+    {
+      "number": 12,
+      "title": "Tập 12"
+    },
+    {
+      "number": 13,
+      "title": "Tập 13"
+    },
+    {
+      "number": 14,
+      "title": "Tập 14"
+    },
+    {
+      "number": 15,
+      "title": "Tập 15"
+    },
+    {
+      "number": 16,
+      "title": "Tập 16"
+    },
+    {
+      "number": 17,
+      "title": "Tập 17"
+    },
+    {
+      "number": 18,
+      "title": "Tập 18"
+    },
+    {
+      "number": 19,
+      "title": "Tập 19"
+    },
+    {
+      "number": 20,
+      "title": "Tập 20"
+    },
+    {
+      "number": 21,
+      "title": "Tập 21"
+    },
+    {
+      "number": 22,
+      "title": "Tập 22"
+    },
+    {
+      "number": 23,
+      "title": "Tập 23"
+    },
+    {
+      "number": 24,
+      "title": "Tập 24"
+    },
+    {
+      "number": 25,
+      "title": "Tập 25"
+    },
+    {
+      "number": 26,
+      "title": "Tập 26"
+    },
+    {
+      "number": 27,
+      "title": "Tập 27"
+    },
+    {
+      "number": 28,
+      "title": "Tập 28"
+    },
+    {
+      "number": 29,
+      "title": "Tập 29"
+    },
+    {
+      "number": 30,
+      "title": "Tập 30"
+    }
+  ]
+}
