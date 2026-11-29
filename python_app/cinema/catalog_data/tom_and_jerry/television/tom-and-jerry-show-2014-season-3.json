@@ -1,0 +1,334 @@
+{
+  "season": 3,
+  "episode_count": 26,
+  "segment_count": 78,
+  "numbering_note": "26 tập ghép, mỗi tập gồm 3 phân đoạn; dấu / ngăn tiêu đề các phân đoạn theo thứ tự trong nguồn. source_season và source_episode giữ số mùa/tập gốc. Các dịch vụ có thể tách từng phân đoạn thành mục riêng: mùa 1 có 52 phân đoạn; mùa 2–4 mỗi mùa có 78; mùa 5 có 39. Santa's Little Helpers được ghi riêng trong tuyển tập đặc biệt, hai phim năm 2022 thuộc danh mục phim dài.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_The_Tom_and_Jerry_Show_(2014_TV_series)_episodes",
+    "https://www.thetvdb.com/series/the-tom-and-jerry-show-2014",
+    "https://press.wbd.com/emea/media-release/boomerangs-tom-and-jerry-start-march-brand-new-slate-and-chase?language_content_entity=en",
+    "https://www.tvmaze.com/shows/4296/the-tom-and-jerry-show"
+  ],
+  "movie": {
+    "slug": "tom-and-jerry-show-2014-season-3",
+    "title": "The Tom and Jerry Show (2014) — Mùa 3",
+    "kind": "series",
+    "year": 2019,
+    "country": "Mỹ",
+    "description": "Tom và Jerry tiếp tục trò mèo đuổi chuột qua các câu chuyện gia đình, bí ẩn và tưởng tượng. Mùa 3 của phiên bản The Tom and Jerry Show khởi đầu năm 2014."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Someone's in the Kitchen with Mynah / When You Leash Expect It / Don't Cut the Cheese",
+      "source_season": 3,
+      "source_episode": 1,
+      "source_segment_titles": [
+        "Someone's in the Kitchen with Mynah",
+        "When You Leash Expect It",
+        "Don't Cut the Cheese"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Calamari Jerry / Cattyshack / Drone Sweet Drone",
+      "source_season": 3,
+      "source_episode": 2,
+      "source_segment_titles": [
+        "Calamari Jerry",
+        "Cattyshack",
+        "Drone Sweet Drone"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Home Away from Home / From Riches to Rags / Chew Toy",
+      "source_season": 3,
+      "source_episode": 3,
+      "source_segment_titles": [
+        "Home Away from Home",
+        "From Riches to Rags",
+        "Chew Toy"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Live and Let Diet / Auntie Social / A Snootful",
+      "source_season": 3,
+      "source_episode": 4,
+      "source_segment_titles": [
+        "Live and Let Diet",
+        "Auntie Social",
+        "A Snootful"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Lame Duck / It's All Relative / Vegged Out",
+      "source_season": 3,
+      "source_episode": 5,
+      "source_segment_titles": [
+        "Lame Duck",
+        "It's All Relative",
+        "Vegged Out"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Faux Hunt / Frown and Country / Lost Marbles",
+      "source_season": 3,
+      "source_episode": 6,
+      "source_segment_titles": [
+        "Faux Hunt",
+        "Frown and Country",
+        "Lost Marbles"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Vocal Yokel / Hamster Hoopla / Tuff Shooting",
+      "source_season": 3,
+      "source_episode": 7,
+      "source_segment_titles": [
+        "Vocal Yokel",
+        "Hamster Hoopla",
+        "Tuff Shooting"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Anger Mismanagement / Vampire State / It Ain't Over Until the Cat Lady Sings",
+      "source_season": 3,
+      "source_episode": 8,
+      "source_segment_titles": [
+        "Anger Mismanagement",
+        "Vampire State",
+        "It Ain't Over Until the Cat Lady Sings"
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Eggstra Credit / Costume Party Smarty / Battle of the Butlers",
+      "source_season": 3,
+      "source_episode": 9,
+      "source_segment_titles": [
+        "Eggstra Credit",
+        "Costume Party Smarty",
+        "Battle of the Butlers"
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Kid Stuff / Stolen Heart / The Last Laugh",
+      "source_season": 3,
+      "source_episode": 10,
+      "source_segment_titles": [
+        "Kid Stuff",
+        "Stolen Heart",
+        "The Last Laugh"
+      ]
+    },
+    {
+      "number": 11,
+      "title": "The Invisible Cat / Eagle Eye Jerry / Catching Some Z's",
+      "source_season": 3,
+      "source_episode": 11,
+      "source_segment_titles": [
+        "The Invisible Cat",
+        "Eagle Eye Jerry",
+        "Catching Some Z's"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Frenemies / You Are What You Eat / Not My Tyke",
+      "source_season": 3,
+      "source_episode": 12,
+      "source_segment_titles": [
+        "Frenemies",
+        "You Are What You Eat",
+        "Not My Tyke"
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Everyone Into the Pool / A Head for Science / Cat Cop",
+      "source_season": 3,
+      "source_episode": 13,
+      "source_segment_titles": [
+        "Everyone Into the Pool",
+        "A Head for Science",
+        "Cat Cop"
+      ]
+    },
+    {
+      "number": 14,
+      "title": "Dis-Repair Man / Double Dog Trouble / Hockey Jockeys",
+      "source_season": 3,
+      "source_episode": 14,
+      "source_segment_titles": [
+        "Dis-Repair Man",
+        "Double Dog Trouble",
+        "Hockey Jockeys"
+      ]
+    },
+    {
+      "number": 15,
+      "title": "Hyde and Shriek / Lightning Bug Blues / Perfume Party",
+      "source_season": 3,
+      "source_episode": 15,
+      "source_segment_titles": [
+        "Hyde and Shriek",
+        "Lightning Bug Blues",
+        "Perfume Party"
+      ]
+    },
+    {
+      "number": 16,
+      "title": "The Royal Treatment / The Beast from the Bayou / Alley Oops!",
+      "source_season": 3,
+      "source_episode": 16,
+      "source_segment_titles": [
+        "The Royal Treatment",
+        "The Beast from the Bayou",
+        "Alley Oops!"
+      ]
+    },
+    {
+      "number": 17,
+      "title": "All Cat Jazz / Wrap Star / Magic Hat Cat",
+      "source_season": 3,
+      "source_episode": 17,
+      "source_segment_titles": [
+        "All Cat Jazz",
+        "Wrap Star",
+        "Magic Hat Cat"
+      ]
+    },
+    {
+      "number": 18,
+      "title": "Charm School Dropouts / Driven Crazy / A Star Forlorn",
+      "source_season": 3,
+      "source_episode": 18,
+      "source_segment_titles": [
+        "Charm School Dropouts",
+        "Driven Crazy",
+        "A Star Forlorn"
+      ]
+    },
+    {
+      "number": 19,
+      "title": "Bird Flue / Tom's Tangled Web / Saddle Soreheads",
+      "source_season": 3,
+      "source_episode": 19,
+      "source_segment_titles": [
+        "Bird Flue",
+        "Tom's Tangled Web",
+        "Saddle Soreheads"
+      ]
+    },
+    {
+      "number": 20,
+      "title": "Rosemary's Gravy / Eggs on a Train / Truffle Trouble",
+      "source_season": 3,
+      "source_episode": 20,
+      "source_segment_titles": [
+        "Rosemary's Gravy",
+        "Eggs on a Train",
+        "Truffle Trouble"
+      ]
+    },
+    {
+      "number": 21,
+      "title": "Bars and Stripes / Cuckoo Clock / Plant Food",
+      "source_season": 3,
+      "source_episode": 21,
+      "source_segment_titles": [
+        "Bars and Stripes",
+        "Cuckoo Clock",
+        "Plant Food"
+      ]
+    },
+    {
+      "number": 22,
+      "title": "Whack a Gopher / Hula Whoops / A Game of Bones",
+      "source_season": 3,
+      "source_episode": 22,
+      "source_segment_titles": [
+        "Whack a Gopher",
+        "Hula Whoops",
+        "A Game of Bones"
+      ]
+    },
+    {
+      "number": 23,
+      "title": "Bull Fight / No Contest / Calorie Count",
+      "source_season": 3,
+      "source_episode": 23,
+      "source_segment_titles": [
+        "Bull Fight",
+        "No Contest",
+        "Calorie Count"
+      ]
+    },
+    {
+      "number": 24,
+      "title": "Fortune Hunters / Game Changer / Kiss and Makeup",
+      "source_season": 3,
+      "source_episode": 24,
+      "source_segment_titles": [
+        "Fortune Hunters",
+        "Game Changer",
+        "Kiss and Makeup"
+      ]
+    },
+    {
+      "number": 25,
+      "title": "Suitable for Framing / Springtime for Spike / Knighty Knight Knight",
+      "source_season": 3,
+      "source_episode": 25,
+      "source_segment_titles": [
+        "Suitable for Framing",
+        "Springtime for Spike",
+        "Knighty Knight Knight"
+      ]
+    },
+    {
+      "number": 26,
+      "title": "Phan-Tom of the Oompah / Ballad of the Catnip Kid / Mirror Image",
+      "source_season": 3,
+      "source_episode": 26,
+      "source_segment_titles": [
+        "Phan-Tom of the Oompah",
+        "Ballad of the Catnip Kid",
+        "Mirror Image"
+      ]
+    }
+  ],
+  "completeness": {
+    "status": "complete",
+    "coverage": "Danh sách đủ 26 tập ghép (78 phân đoạn) của phần này theo bảng tập đã đối chiếu; chỉ là siêu dữ liệu, không có nguồn phát.",
+    "limits": "Đủ theo phạm vi mùa/phần được ghi; không bao gồm bản dựng lại, tuyển tập phát lại hoặc mọi thứ tự phát hành theo từng vùng. Không có video hoặc nguồn phát. Chưa xác minh được trailer chính thức phù hợp."
+  },
+  "artwork": {
+    "poster_url": "https://static.tvmaze.com/uploads/images/original_untouched/20/51195.jpg",
+    "poster_source": "https://www.tvmaze.com/shows/4296/the-tom-and-jerry-show",
+    "scope": "series",
+    "note": "Poster đúng loạt và năm khởi chiếu; dùng ảnh chung của series cho các mùa, không nhận là poster riêng từng mùa."
+  },
+  "trailer_status": {
+    "status": "not_verified",
+    "note": "Chưa gắn trailer nếu chưa xác minh được video giới thiệu chính thức đúng loạt; không dùng đoạn phim đầy đủ, video tuyển tập hoặc trailer do người hâm mộ dựng."
+  }
+}

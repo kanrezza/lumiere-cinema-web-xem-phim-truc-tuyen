@@ -1,0 +1,261 @@
+{
+  "episode_count": 30,
+  "numbering_note": "Giữ thứ tự Nhật Bản 1–30, không tự chia mùa vì các tuyển tập quốc tế đánh số khác nhau. Tiêu đề tiếng Nhật theo kênh Warner Japan; tập 5 đối chiếu danh sách Bangumi. Tập 10 có tên むぎゅっ, bản chính thức mang nhãn short không ghi số 10, ánh xạ vị trí dựa trên danh sách tập thứ cấp. Không gộp trailer, đoạn quảng bá hoặc video tuyển tập thành tập mới.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://wwws.warnerbros.co.jp/tomandjerry/short-animation/",
+    "https://www.warnerbros.co.jp/character/",
+    "https://bangumi.tv/subject/407771/ep",
+    "https://kamikai.fourgetkun.com/anime/53907",
+    "https://www.youtube.com/watch?v=XhagHfcGgM8",
+    "https://www.youtube.com/watch?v=y71_nEi_1l8",
+    "https://www.youtube.com/watch?v=8FdBLZmenrM",
+    "https://www.youtube.com/watch?v=d6JQvUdYX4k",
+    "https://www.youtube.com/watch?v=eYnw48Hyxj0",
+    "https://www.youtube.com/watch?v=vngIbCcb1Dk",
+    "https://www.youtube.com/watch?v=Ezk7jcNGQIE",
+    "https://www.youtube.com/watch?v=l2h5e1_wOJo",
+    "https://www.youtube.com/watch?v=1zWIRHWsEgo",
+    "https://www.youtube.com/watch?v=MfsXWkIYRoQ",
+    "https://www.youtube.com/watch?v=SkCCVUbwMQo",
+    "https://www.youtube.com/watch?v=EwijIg1zLt8",
+    "https://www.youtube.com/watch?v=BGMfVRxRkFQ",
+    "https://www.youtube.com/watch?v=tkQ32Za6m8s",
+    "https://www.youtube.com/watch?v=RSad3mzXzMM",
+    "https://www.youtube.com/watch?v=8wGtU41Ka2I",
+    "https://www.youtube.com/watch?v=LaDdUzXFIsI",
+    "https://www.youtube.com/watch?v=X8AiAZ0G8hQ",
+    "https://www.youtube.com/watch?v=4tAHimcfhRo",
+    "https://www.youtube.com/watch?v=h3MJJllNMqY",
+    "https://www.youtube.com/watch?v=Q2jQOXbo-X0",
+    "https://www.youtube.com/watch?v=BaxTJ1-QEe8",
+    "https://www.youtube.com/watch?v=lyPd8L-u9SM",
+    "https://www.youtube.com/watch?v=GZyP_cOxUCs",
+    "https://www.youtube.com/watch?v=XX01hUJly2I",
+    "https://www.youtube.com/watch?v=Hzzux07U28w",
+    "https://www.youtube.com/watch?v=tfpefP0XIT8",
+    "https://www.youtube.com/watch?v=emL8iMPHJFw",
+    "https://www.youtube.com/watch?v=TjBTXAfuS44",
+    "https://www.youtube.com/watch?v=rqYfWyFdZmo",
+    "https://www.tvmaze.com/shows/65489/tom-and-jerry-gokko",
+    "https://www.youtube.com/watch?v=_Bvwqnme6M4"
+  ],
+  "completeness": {
+    "status": "complete",
+    "coverage": "Đủ 30 mục của danh sách Nhật Bản đã đối chiếu tới 29-11-2026, gồm các tập 25–30 năm 2026 không có trên trang giới thiệu cũ chỉ hiển thị đến tập 24.",
+    "limits": "Nguồn chính thức và các bản phát quốc tế khác nhau về số mùa. Tập 5 chỉ đối chiếu được tên/số từ danh sách thứ cấp; số 10 là ánh xạ danh sách cho short むぎゅっ. Không khẳng định mọi clip quảng bá đều thuộc 30 tập."
+  },
+  "movie": {
+    "slug": "tom-and-jerry-gokko",
+    "title": "Tom and Jerry Gokko (とむとじぇりーごっこ)",
+    "kind": "series",
+    "year": 2022,
+    "country": "Nhật Bản",
+    "description": "Tom, Jerry và Tuffy có diện mạo nhỏ nhắn, rực rỡ trong loạt phim ngắn sản xuất tại Nhật Bản. Những màn đuổi bắt quen thuộc được thể hiện bằng nét vẽ và các biến hóa giàu tính vui nhộn."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "どきどき！パーティータイム！",
+      "source_episode": 1,
+      "reference_url": "https://www.youtube.com/watch?v=y71_nEi_1l8"
+    },
+    {
+      "number": 2,
+      "title": "にじいろキャンディショップ",
+      "source_episode": 2,
+      "reference_url": "https://www.youtube.com/watch?v=8FdBLZmenrM"
+    },
+    {
+      "number": 3,
+      "title": "ふわふわ！ベーカリー",
+      "source_episode": 3,
+      "reference_url": "https://www.youtube.com/watch?v=d6JQvUdYX4k"
+    },
+    {
+      "number": 4,
+      "title": "あわあわ！バスタイム",
+      "source_episode": 4,
+      "reference_url": "https://www.youtube.com/watch?v=eYnw48Hyxj0"
+    },
+    {
+      "number": 5,
+      "title": "ねむれぬ夜",
+      "source_episode": 5,
+      "reference_url": "https://bangumi.tv/subject/407771/ep"
+    },
+    {
+      "number": 6,
+      "title": "キッチンファイト",
+      "source_episode": 6,
+      "reference_url": "https://www.youtube.com/watch?v=vngIbCcb1Dk"
+    },
+    {
+      "number": 7,
+      "title": "ドールハウス",
+      "source_episode": 7,
+      "reference_url": "https://www.youtube.com/watch?v=Ezk7jcNGQIE"
+    },
+    {
+      "number": 8,
+      "title": "チーズデー",
+      "source_episode": 8,
+      "reference_url": "https://www.youtube.com/watch?v=l2h5e1_wOJo"
+    },
+    {
+      "number": 9,
+      "title": "とむとじぇりーダイナー",
+      "source_episode": 9,
+      "reference_url": "https://www.youtube.com/watch?v=1zWIRHWsEgo"
+    },
+    {
+      "number": 10,
+      "title": "むぎゅっ",
+      "source_episode": 10,
+      "reference_url": "https://www.youtube.com/watch?v=rqYfWyFdZmo",
+      "numbering_source": "Danh sách tập Bangumi/TMDB; bản chính thức được đặt nhãn short, không ghi số tập."
+    },
+    {
+      "number": 11,
+      "title": "ピクニック",
+      "source_episode": 11,
+      "reference_url": "https://www.youtube.com/watch?v=MfsXWkIYRoQ"
+    },
+    {
+      "number": 12,
+      "title": "トラベル",
+      "source_episode": 12,
+      "reference_url": "https://www.youtube.com/watch?v=TjBTXAfuS44"
+    },
+    {
+      "number": 13,
+      "title": "スクールデイズ",
+      "source_episode": 13,
+      "reference_url": "https://www.youtube.com/watch?v=emL8iMPHJFw"
+    },
+    {
+      "number": 14,
+      "title": "ハロウィン",
+      "source_episode": 14,
+      "reference_url": "https://www.youtube.com/watch?v=tfpefP0XIT8"
+    },
+    {
+      "number": 15,
+      "title": "ゆきあそび",
+      "source_episode": 15,
+      "reference_url": "https://www.youtube.com/watch?v=Hzzux07U28w"
+    },
+    {
+      "number": 16,
+      "title": "ハッピー・ホリデー",
+      "source_episode": 16,
+      "reference_url": "https://www.youtube.com/watch?v=XX01hUJly2I"
+    },
+    {
+      "number": 17,
+      "title": "ニュー・イヤー",
+      "source_episode": 17,
+      "reference_url": "https://www.youtube.com/watch?v=GZyP_cOxUCs"
+    },
+    {
+      "number": 18,
+      "title": "ハッピー・バースデー",
+      "source_episode": 18,
+      "reference_url": "https://www.youtube.com/watch?v=lyPd8L-u9SM"
+    },
+    {
+      "number": 19,
+      "title": "さくら",
+      "source_episode": 19,
+      "reference_url": "https://www.youtube.com/watch?v=BaxTJ1-QEe8"
+    },
+    {
+      "number": 20,
+      "title": "ハッピー・イースター",
+      "source_episode": 20,
+      "reference_url": "https://www.youtube.com/watch?v=Q2jQOXbo-X0"
+    },
+    {
+      "number": 21,
+      "title": "こいのぼり（ごっこの日）",
+      "source_episode": 21,
+      "reference_url": "https://www.youtube.com/watch?v=h3MJJllNMqY"
+    },
+    {
+      "number": 22,
+      "title": "てるてるぼうず",
+      "source_episode": 22,
+      "reference_url": "https://www.youtube.com/watch?v=4tAHimcfhRo"
+    },
+    {
+      "number": 23,
+      "title": "レッツゴー！収穫祭（ハーベスト）",
+      "source_episode": 23,
+      "reference_url": "https://www.youtube.com/watch?v=X8AiAZ0G8hQ"
+    },
+    {
+      "number": 24,
+      "title": "レッツゴー！カーニバル",
+      "source_episode": 24,
+      "reference_url": "https://www.youtube.com/watch?v=LaDdUzXFIsI"
+    },
+    {
+      "number": 25,
+      "title": "レッツゴー！カフェ",
+      "source_episode": 25,
+      "reference_url": "https://www.youtube.com/watch?v=SkCCVUbwMQo"
+    },
+    {
+      "number": 26,
+      "title": "レッツゴー！ピアノ・コンサート",
+      "source_episode": 26,
+      "reference_url": "https://www.youtube.com/watch?v=EwijIg1zLt8"
+    },
+    {
+      "number": 27,
+      "title": "レッツゴー！ボウリング",
+      "source_episode": 27,
+      "reference_url": "https://www.youtube.com/watch?v=BGMfVRxRkFQ"
+    },
+    {
+      "number": 28,
+      "title": "レッツゴー！おすし屋さん",
+      "source_episode": 28,
+      "reference_url": "https://www.youtube.com/watch?v=tkQ32Za6m8s"
+    },
+    {
+      "number": 29,
+      "title": "レッツゴー！アヒルの子",
+      "source_episode": 29,
+      "reference_url": "https://www.youtube.com/watch?v=RSad3mzXzMM"
+    },
+    {
+      "number": 30,
+      "title": "レッツゴー！洋菓子屋さん",
+      "source_episode": 30,
+      "reference_url": "https://www.youtube.com/watch?v=8wGtU41Ka2I"
+    }
+  ],
+  "segment_count": 30,
+  "artwork": {
+    "poster_url": "https://static.tvmaze.com/uploads/images/original_untouched/432/1081582.jpg",
+    "poster_source": "https://www.tvmaze.com/shows/65489/tom-and-jerry-gokko",
+    "scope": "series",
+    "note": "Poster đúng loạt và năm khởi chiếu; dùng ảnh chung của series cho các mùa, không nhận là poster riêng từng mùa."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=_Bvwqnme6M4",
+    "source": "https://www.youtube.com/@wbkids",
+    "scope": "series"
+  }
+}

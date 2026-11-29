@@ -1,0 +1,190 @@
+{
+  "season": 1,
+  "episode_count": 13,
+  "segment_count": 39,
+  "numbering_note": "13 tập ghép, mỗi tập gồm 3 phân đoạn; dấu / ngăn tiêu đề các phân đoạn theo thứ tự trong nguồn. source_season và source_episode giữ số mùa/tập gốc. Giữ toàn bộ các phân đoạn của chương trình, kể cả câu chuyện nhân vật phụ trong cùng tập; thứ tự mùa theo lịch phát sóng gốc.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_Tom_%26_Jerry_Kids_episodes",
+    "https://www.thetvdb.com/series/tom-and-jerry-kids-show",
+    "https://www.tvmaze.com/shows/4584/tom-jerry-kids-show"
+  ],
+  "movie": {
+    "slug": "tom-and-jerry-kids-season-1",
+    "title": "Tom & Jerry Kids — Mùa 1",
+    "kind": "series",
+    "year": 1990,
+    "country": "Mỹ",
+    "description": "Tom và Jerry ở phiên bản nhỏ tuổi biến các cuộc đuổi bắt thành trò nghịch ngợm. Mùa 1 gồm các tập truyền hình gốc cùng những câu chuyện của Droopy, Dripple, Spike và Tyke."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Flippin' Fido / Dakota Droopy & the Lost Dutch Boy Mine / Dog Daze Afternoon",
+      "source_season": 1,
+      "source_episode": 1,
+      "source_segment_titles": [
+        "Flippin' Fido",
+        "Dakota Droopy & the Lost Dutch Boy Mine",
+        "Dog Daze Afternoon"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Toys Will Be Toys / Droopy Delivers / My Pal",
+      "source_season": 1,
+      "source_episode": 2,
+      "source_segment_titles": [
+        "Toys Will Be Toys",
+        "Droopy Delivers",
+        "My Pal"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Prehistoric Pals / Super Droop & Dripple Boy Meet the Yolker / Marvelous Marvin",
+      "source_season": 1,
+      "source_episode": 3,
+      "source_segment_titles": [
+        "Prehistoric Pals",
+        "Super Droop & Dripple Boy Meet the Yolker",
+        "Marvelous Marvin"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Bat Mouse / Puss 'n Pups / Outer Space Rover",
+      "source_season": 1,
+      "source_episode": 4,
+      "source_segment_titles": [
+        "Bat Mouse",
+        "Puss 'n Pups",
+        "Outer Space Rover"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "The Vermin / Aerobic Droopy / Mouse Scouts",
+      "source_season": 1,
+      "source_episode": 5,
+      "source_segment_titles": [
+        "The Vermin",
+        "Aerobic Droopy",
+        "Mouse Scouts"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Sugar Belle Loves Tom, Sometimes / Super Duper Spike / Mall Mouse",
+      "source_season": 1,
+      "source_episode": 6,
+      "source_segment_titles": [
+        "Sugar Belle Loves Tom, Sometimes",
+        "Super Duper Spike",
+        "Mall Mouse"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Cosmic Chaos / Droopy of the Opera / Beach Bummers",
+      "source_season": 1,
+      "source_episode": 7,
+      "source_segment_titles": [
+        "Cosmic Chaos",
+        "Droopy of the Opera",
+        "Beach Bummers"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Gator, Baiter / Hoodwinked Cat / Medieval Mouse",
+      "source_season": 1,
+      "source_episode": 8,
+      "source_segment_titles": [
+        "Gator, Baiter",
+        "Hoodwinked Cat",
+        "Medieval Mouse"
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Clyde to the Rescue / Droopio & Juliet / Maze Monster Zap Men",
+      "source_season": 1,
+      "source_episode": 9,
+      "source_segment_titles": [
+        "Clyde to the Rescue",
+        "Droopio & Juliet",
+        "Maze Monster Zap Men"
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Crash Condor / Yo Ho Ho... Bub / Scrub-a-Dub Tom",
+      "source_season": 1,
+      "source_episode": 10,
+      "source_segment_titles": [
+        "Crash Condor",
+        "Yo Ho Ho... Bub",
+        "Scrub-a-Dub Tom"
+      ]
+    },
+    {
+      "number": 11,
+      "title": "No Biz Like a Snow Biz / The Maltese Poodle / Cast Away Tom",
+      "source_season": 1,
+      "source_episode": 11,
+      "source_segment_titles": [
+        "No Biz Like a Snow Biz",
+        "The Maltese Poodle",
+        "Cast Away Tom"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "The Little Urfulls / Droopo: The First Bloodhound / Indy Mouse 500",
+      "source_season": 1,
+      "source_episode": 12,
+      "source_segment_titles": [
+        "The Little Urfulls",
+        "Droopo: The First Bloodhound",
+        "Indy Mouse 500"
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Exterminator Cometh / Foreign Legion Frenzy / Urfo Returns",
+      "source_season": 1,
+      "source_episode": 13,
+      "source_segment_titles": [
+        "Exterminator Cometh",
+        "Foreign Legion Frenzy",
+        "Urfo Returns"
+      ]
+    }
+  ],
+  "completeness": {
+    "status": "complete",
+    "coverage": "Danh sách đủ 13 tập ghép (39 phân đoạn) của phần này theo bảng tập đã đối chiếu; chỉ là siêu dữ liệu, không có nguồn phát.",
+    "limits": "Đủ theo phạm vi mùa/phần được ghi; không bao gồm bản dựng lại, tuyển tập phát lại hoặc mọi thứ tự phát hành theo từng vùng. Không có video hoặc nguồn phát. Chưa xác minh được trailer chính thức phù hợp."
+  },
+  "artwork": {
+    "poster_url": "https://static.tvmaze.com/uploads/images/original_untouched/341/853958.jpg",
+    "poster_source": "https://www.tvmaze.com/shows/4584/tom-jerry-kids-show",
+    "scope": "series",
+    "note": "Poster đúng loạt và năm khởi chiếu; dùng ảnh chung của series cho các mùa, không nhận là poster riêng từng mùa."
+  },
+  "trailer_status": {
+    "status": "not_verified",
+    "note": "Chưa gắn trailer nếu chưa xác minh được video giới thiệu chính thức đúng loạt; không dùng đoạn phim đầy đủ, video tuyển tập hoặc trailer do người hâm mộ dựng."
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "season": 1,
+  "episode_count": 26,
+  "segment_count": 52,
+  "numbering_note": "26 tập ghép, mỗi tập gồm 2 phân đoạn; dấu / ngăn tiêu đề các phân đoạn theo thứ tự trong nguồn. source_season và source_episode giữ số mùa/tập gốc. Các dịch vụ có thể tách từng phân đoạn thành mục riêng: mùa 1 có 52 phân đoạn; mùa 2–4 mỗi mùa có 78; mùa 5 có 39. Santa's Little Helpers được ghi riêng trong tuyển tập đặc biệt, hai phim năm 2022 thuộc danh mục phim dài.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_The_Tom_and_Jerry_Show_(2014_TV_series)_episodes",
+    "https://www.thetvdb.com/series/the-tom-and-jerry-show-2014",
+    "https://press.wbd.com/emea/media-release/boomerangs-tom-and-jerry-start-march-brand-new-slate-and-chase?language_content_entity=en",
+    "https://www.tvmaze.com/shows/4296/the-tom-and-jerry-show"
+  ],
+  "movie": {
+    "slug": "tom-and-jerry-show-2014-season-1",
+    "title": "The Tom and Jerry Show (2014) — Mùa 1",
+    "kind": "series",
+    "year": 2014,
+    "country": "Mỹ",
+    "description": "Tom và Jerry tiếp tục trò mèo đuổi chuột qua các câu chuyện gia đình, bí ẩn và tưởng tượng. Mùa 1 của phiên bản The Tom and Jerry Show khởi đầu năm 2014."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Spike Gets Skooled / Cat's Ruffled Fur-niture",
+      "source_season": 1,
+      "source_episode": 1,
+      "source_segment_titles": [
+        "Spike Gets Skooled",
+        "Cat's Ruffled Fur-niture"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Sleep Disorder / Tom's In-Tents Adventure",
+      "source_season": 1,
+      "source_episode": 2,
+      "source_segment_titles": [
+        "Sleep Disorder",
+        "Tom's In-Tents Adventure"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Birthday Bashed / Feline Fatale",
+      "source_season": 1,
+      "source_episode": 3,
+      "source_segment_titles": [
+        "Birthday Bashed",
+        "Feline Fatale"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Cat Nippy / Ghost of a Chance",
+      "source_season": 1,
+      "source_episode": 4,
+      "source_segment_titles": [
+        "Cat Nippy",
+        "Ghost of a Chance"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Holed-Up / One of a Kind",
+      "source_season": 1,
+      "source_episode": 5,
+      "source_segment_titles": [
+        "Holed-Up",
+        "One of a Kind"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Belly Achin' / Dog Daze",
+      "source_season": 1,
+      "source_episode": 6,
+      "source_segment_titles": [
+        "Belly Achin'",
+        "Dog Daze"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Birds of a Feather / Vampire Mouse",
+      "source_season": 1,
+      "source_episode": 7,
+      "source_segment_titles": [
+        "Birds of a Feather",
+        "Vampire Mouse"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Entering and Breaking / Franken Kitty",
+      "source_season": 1,
+      "source_episode": 8,
+      "source_segment_titles": [
+        "Entering and Breaking",
+        "Franken Kitty"
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Tom Foolery / Haunted Mouse",
+      "source_season": 1,
+      "source_episode": 9,
+      "source_segment_titles": [
+        "Tom Foolery",
+        "Haunted Mouse"
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Here's Lookin' A-Choo, Kid / Superfied",
+      "source_season": 1,
+      "source_episode": 10,
+      "source_segment_titles": [
+        "Here's Lookin' A-Choo, Kid",
+        "Superfied"
+      ]
+    },
+    {
+      "number": 11,
+      "title": "What a Pain! / Hop to It",
+      "source_season": 1,
+      "source_episode": 11,
+      "source_segment_titles": [
+        "What a Pain!",
+        "Hop to It"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "For the Love of Ruggles / Sleuth or Consequences",
+      "source_season": 1,
+      "source_episode": 12,
+      "source_segment_titles": [
+        "For the Love of Ruggles",
+        "Sleuth or Consequences"
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Dinner is Swerved / Bottled-Up Emotions",
+      "source_season": 1,
+      "source_episode": 13,
+      "source_segment_titles": [
+        "Dinner is Swerved",
+        "Bottled-Up Emotions"
+      ]
+    },
+    {
+      "number": 14,
+      "title": "Turn About / The Plight Before Christmas",
+      "source_season": 1,
+      "source_episode": 14,
+      "source_segment_titles": [
+        "Turn About",
+        "The Plight Before Christmas"
+      ]
+    },
+    {
+      "number": 15,
+      "title": "Tuffy Love / Poof!",
+      "source_season": 1,
+      "source_episode": 15,
+      "source_segment_titles": [
+        "Tuffy Love",
+        "Poof!"
+      ]
+    },
+    {
+      "number": 16,
+      "title": "Top Cat / Mummy Dearest",
+      "source_season": 1,
+      "source_episode": 16,
+      "source_segment_titles": [
+        "Top Cat",
+        "Mummy Dearest"
+      ]
+    },
+    {
+      "number": 17,
+      "title": "Domestic Kingdom / Molecular Break-Up",
+      "source_season": 1,
+      "source_episode": 17,
+      "source_segment_titles": [
+        "Domestic Kingdom",
+        "Molecular Break-Up"
+      ]
+    },
+    {
+      "number": 18,
+      "title": "Just Plane Nuts / Pets Not Welcome",
+      "source_season": 1,
+      "source_episode": 18,
+      "source_segment_titles": [
+        "Just Plane Nuts",
+        "Pets Not Welcome"
+      ]
+    },
+    {
+      "number": 19,
+      "title": "Cruisin' for a Bruisin' / Road Trippin'",
+      "source_season": 1,
+      "source_episode": 19,
+      "source_segment_titles": [
+        "Cruisin' for a Bruisin'",
+        "Road Trippin'"
+      ]
+    },
+    {
+      "number": 20,
+      "title": "Magic Mirror / Bone Dry",
+      "source_season": 1,
+      "source_episode": 20,
+      "source_segment_titles": [
+        "Magic Mirror",
+        "Bone Dry"
+      ]
+    },
+    {
+      "number": 21,
+      "title": "My Bot-y Guard / Little Quacker and Mister Fuzzy Hide",
+      "source_season": 1,
+      "source_episode": 21,
+      "source_segment_titles": [
+        "My Bot-y Guard",
+        "Little Quacker and Mister Fuzzy Hide"
+      ]
+    },
+    {
+      "number": 22,
+      "title": "Pipeline / No Brain, No Gain",
+      "source_season": 1,
+      "source_episode": 22,
+      "source_segment_titles": [
+        "Pipeline",
+        "No Brain, No Gain"
+      ]
+    },
+    {
+      "number": 23,
+      "title": "Cat Napped / Black Cat",
+      "source_season": 1,
+      "source_episode": 23,
+      "source_segment_titles": [
+        "Cat Napped",
+        "Black Cat"
+      ]
+    },
+    {
+      "number": 24,
+      "title": "Hunger Strikes / Gravi-Tom",
+      "source_season": 1,
+      "source_episode": 24,
+      "source_segment_titles": [
+        "Hunger Strikes",
+        "Gravi-Tom"
+      ]
+    },
+    {
+      "number": 25,
+      "title": "Ghost Party / Cat-Astrophe",
+      "source_season": 1,
+      "source_episode": 25,
+      "source_segment_titles": [
+        "Ghost Party",
+        "Cat-Astrophe"
+      ]
+    },
+    {
+      "number": 26,
+      "title": "Curse Case Scenario / Say Cheese",
+      "source_season": 1,
+      "source_episode": 26,
+      "source_segment_titles": [
+        "Curse Case Scenario",
+        "Say Cheese"
+      ]
+    }
+  ],
+  "completeness": {
+    "status": "complete",
+    "coverage": "Danh sách đủ 26 tập ghép (52 phân đoạn) của phần này theo bảng tập đã đối chiếu; chỉ là siêu dữ liệu, không có nguồn phát.",
+    "limits": "Đủ theo phạm vi mùa/phần được ghi; không bao gồm bản dựng lại, tuyển tập phát lại hoặc mọi thứ tự phát hành theo từng vùng. Không có video hoặc nguồn phát. Chưa xác minh được trailer chính thức phù hợp."
+  },
+  "artwork": {
+    "poster_url": "https://static.tvmaze.com/uploads/images/original_untouched/20/51195.jpg",
+    "poster_source": "https://www.tvmaze.com/shows/4296/the-tom-and-jerry-show",
+    "scope": "series",
+    "note": "Poster đúng loạt và năm khởi chiếu; dùng ảnh chung của series cho các mùa, không nhận là poster riêng từng mùa."
+  },
+  "trailer_status": {
+    "status": "not_verified",
+    "note": "Chưa gắn trailer nếu chưa xác minh được video giới thiệu chính thức đúng loạt; không dùng đoạn phim đầy đủ, video tuyển tập hoặc trailer do người hâm mộ dựng."
+  }
+}

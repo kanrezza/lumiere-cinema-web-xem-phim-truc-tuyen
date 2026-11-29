@@ -1,0 +1,49 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; chưa có video.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://www.youtube.com/watch?v=OdAVwckh_EE",
+    "https://en.wikipedia.org/wiki/List_of_Tom_and_Jerry_feature_films"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Phim kể chuyện độc lập phát hành thẳng qua video/DVD/kỹ thuật số; có một mục phim đầy đủ, không chia thành tập truyền hình.",
+    "release_type": "direct_to_video",
+    "limits": "Chỉ chuẩn bị metadata; chưa có nguồn video, chưa xác minh bản lồng tiếng/phụ đề hoặc thời lượng của từng bản phát hành. Năm 2017 theo thông báo DVD và Digital HD trong trailer chính thức của Warner Bros.; không dùng năm 2016 ghi ở một số cửa hàng.",
+    "collection_scope": "Phạm vi phim dài: 18 phim kể chuyện độc lập đã phát hành đến 2026-11-29, gồm 3 phim điện ảnh và 15 phim phát hành thẳng qua video; không bao gồm phim tuyển tập, bản tái bản, phim ngắn, chương trình đặc biệt ngắn hoặc vai khách mời trong phim khác."
+  },
+  "movie": {
+    "slug": "tom-and-jerry-willy-wonka-chocolate-factory",
+    "title": "Tom and Jerry: Willy Wonka and the Chocolate Factory",
+    "kind": "movie",
+    "year": 2017,
+    "country": "Mỹ",
+    "description": "Tom và Jerry giúp Charlie Bucket có cơ hội ghé thăm nhà máy sô cô la của Willy Wonka rồi cùng cậu bước vào chuyến tham quan đầy bất ngờ."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://irs.www.warnerbros.com/keyart-jpeg/movies/media/browser/tom_jerry_willy_wonka_keyart.jpg",
+    "poster_source": "https://www.warnerbros.com/movies/tom-and-jerry-willy-wonka-and-chocolate-factory",
+    "poster_note": "Key art đúng phim được công bố trong trang phim chính thức Warner Bros."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=OdAVwckh_EE",
+    "source": "https://www.youtube.com/@warnerbrosentertainment"
+  }
+}

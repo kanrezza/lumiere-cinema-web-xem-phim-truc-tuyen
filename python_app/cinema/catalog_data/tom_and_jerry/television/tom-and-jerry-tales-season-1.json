@@ -1,0 +1,191 @@
+{
+  "season": 1,
+  "episode_count": 13,
+  "segment_count": 39,
+  "numbering_note": "13 tập ghép, mỗi tập gồm 3 phân đoạn; dấu / ngăn tiêu đề các phân đoạn theo thứ tự trong nguồn. source_season và source_episode giữ số mùa/tập gốc. Một số dịch vụ tách 39 phân đoạn thành 39 mục; danh mục này dùng 13 tập ghép mỗi mùa. Tiêu đề giữ cách viết trong bảng tập Wikipedia; mô tả Warner có vài biến thể chính tả.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_Tom_and_Jerry_Tales_episodes",
+    "https://www.thetvdb.com/series/tom-and-jerry-tales/allseasons/official",
+    "https://www.youtube.com/watch?v=PS_T3Jg3uaY",
+    "https://www.tvmaze.com/shows/7358/tom-and-jerry-tales"
+  ],
+  "movie": {
+    "slug": "tom-and-jerry-tales-season-1",
+    "title": "Tom and Jerry Tales — Mùa 1",
+    "kind": "series",
+    "year": 2006,
+    "country": "Mỹ",
+    "description": "Tom và Jerry mang cuộc đối đầu quen thuộc tới nhiều bối cảnh mới, từ cuộc sống thường ngày đến những thế giới tưởng tượng. Mùa 1 của loạt Tom and Jerry Tales."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Tiger Cat / Feeding Time / Polar Peril",
+      "source_season": 1,
+      "source_episode": 1,
+      "source_segment_titles": [
+        "Tiger Cat",
+        "Feeding Time",
+        "Polar Peril"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Joy Riding Jokers / Cat Got Your Luggage? / City Dump Chumps",
+      "source_season": 1,
+      "source_episode": 2,
+      "source_segment_titles": [
+        "Joy Riding Jokers",
+        "Cat Got Your Luggage?",
+        "City Dump Chumps"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Way-Off Broadway / Egg Beats / Cry Uncle",
+      "source_season": 1,
+      "source_episode": 3,
+      "source_segment_titles": [
+        "Way-Off Broadway",
+        "Egg Beats",
+        "Cry Uncle"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Bats What I Like About the South / Fraidycat Scat / Tomb It May Concern",
+      "source_season": 1,
+      "source_episode": 4,
+      "source_segment_titles": [
+        "Bats What I Like About the South",
+        "Fraidycat Scat",
+        "Tomb It May Concern"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Din-O-Sores / Freaky Tiki / Prehisterics",
+      "source_season": 1,
+      "source_episode": 5,
+      "source_segment_titles": [
+        "Din-O-Sores",
+        "Freaky Tiki",
+        "Prehisterics"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Digital Dilemma / Hi, Robot / Tomcat Jetpack",
+      "source_season": 1,
+      "source_episode": 6,
+      "source_segment_titles": [
+        "Digital Dilemma",
+        "Hi, Robot",
+        "Tomcat Jetpack"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Fire Breathing Tom Cat / Medieval Menace / The Itch",
+      "source_season": 1,
+      "source_episode": 7,
+      "source_segment_titles": [
+        "Fire Breathing Tom Cat",
+        "Medieval Menace",
+        "The Itch"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Ho Ho Horrors / Doggone Hill Hog / Northern Light Fish Fight",
+      "source_season": 1,
+      "source_episode": 8,
+      "source_segment_titles": [
+        "Ho Ho Horrors",
+        "Doggone Hill Hog",
+        "Northern Light Fish Fight"
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Cat Nebula / Martian Mice / Spaced Out Cat",
+      "source_season": 1,
+      "source_episode": 9,
+      "source_segment_titles": [
+        "Cat Nebula",
+        "Martian Mice",
+        "Spaced Out Cat"
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Octo Suave / Beach Bully Bingo / Treasure Map Scrap",
+      "source_season": 1,
+      "source_episode": 10,
+      "source_segment_titles": [
+        "Octo Suave",
+        "Beach Bully Bingo",
+        "Treasure Map Scrap"
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Destruction Junction / Battle of the Power Tools / Jackhammered Cat",
+      "source_season": 1,
+      "source_episode": 11,
+      "source_segment_titles": [
+        "Destruction Junction",
+        "Battle of the Power Tools",
+        "Jackhammered Cat"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Tin Cat of Tomorrow / Beefcake Tom / Tomcat Superstar",
+      "source_season": 1,
+      "source_episode": 12,
+      "source_segment_titles": [
+        "Tin Cat of Tomorrow",
+        "Beefcake Tom",
+        "Tomcat Superstar"
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Piranha Be Loved by You / Spook House Mouse / Abracadumb",
+      "source_season": 1,
+      "source_episode": 13,
+      "source_segment_titles": [
+        "Piranha Be Loved by You",
+        "Spook House Mouse",
+        "Abracadumb"
+      ]
+    }
+  ],
+  "completeness": {
+    "status": "complete",
+    "coverage": "Danh sách đủ 13 tập ghép (39 phân đoạn) của phần này theo bảng tập đã đối chiếu; chỉ là siêu dữ liệu, không có nguồn phát.",
+    "limits": "Đủ theo phạm vi mùa/phần được ghi; không bao gồm bản dựng lại, tuyển tập phát lại hoặc mọi thứ tự phát hành theo từng vùng. Không có video hoặc nguồn phát. Chưa xác minh được trailer chính thức phù hợp."
+  },
+  "artwork": {
+    "poster_url": "https://static.tvmaze.com/uploads/images/original_untouched/27/67824.jpg",
+    "poster_source": "https://www.tvmaze.com/shows/7358/tom-and-jerry-tales",
+    "scope": "series",
+    "note": "Poster đúng loạt và năm khởi chiếu; dùng ảnh chung của series cho các mùa, không nhận là poster riêng từng mùa."
+  },
+  "trailer_status": {
+    "status": "not_verified",
+    "note": "Chưa gắn trailer nếu chưa xác minh được video giới thiệu chính thức đúng loạt; không dùng đoạn phim đầy đủ, video tuyển tập hoặc trailer do người hâm mộ dựng."
+  }
+}

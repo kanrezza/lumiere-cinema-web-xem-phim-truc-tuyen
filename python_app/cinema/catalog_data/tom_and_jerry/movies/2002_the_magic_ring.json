@@ -1,0 +1,47 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; chưa có video.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://www.warnerbros.it/scheda-film/genere-animazione/tom-jerry-e-lanello-incantato/",
+    "https://en.wikipedia.org/wiki/Tom_and_Jerry:_The_Magic_Ring",
+    "https://en.wikipedia.org/wiki/List_of_Tom_and_Jerry_feature_films",
+    "https://en.wikipedia.org/wiki/Tom_and_Jerry%3A_The_Magic_Ring"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Phim kể chuyện độc lập phát hành thẳng qua video/DVD/kỹ thuật số; có một mục phim đầy đủ, không chia thành tập truyền hình.",
+    "release_type": "direct_to_video",
+    "limits": "Chỉ chuẩn bị metadata; chưa có nguồn video, chưa xác minh bản lồng tiếng/phụ đề hoặc thời lượng của từng bản phát hành. Dùng năm phát hành DVD tại Mỹ 2002; một số danh mục bán phim ghi 2001 nên không suy rộng thành ngày phát hành đầu tiên toàn cầu.",
+    "collection_scope": "Phạm vi phim dài: 18 phim kể chuyện độc lập đã phát hành đến 2026-11-29, gồm 3 phim điện ảnh và 15 phim phát hành thẳng qua video; không bao gồm phim tuyển tập, bản tái bản, phim ngắn, chương trình đặc biệt ngắn hoặc vai khách mời trong phim khác."
+  },
+  "movie": {
+    "slug": "tom-and-jerry-the-magic-ring",
+    "title": "Tom and Jerry: The Magic Ring",
+    "kind": "movie",
+    "year": 2002,
+    "country": "Mỹ",
+    "description": "Tom phải thu hồi chiếc nhẫn phép được giao trông giữ khi nó mắc trên đầu Jerry và gây ra hàng loạt rắc rối trong thành phố."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://upload.wikimedia.org/wikipedia/en/0/0f/Tom_and_Jerry_The_Magic_Ring_DVD_cover.jpg",
+    "poster_source": "https://en.wikipedia.org/wiki/Tom_and_Jerry%3A_The_Magic_Ring",
+    "poster_note": "Poster của đúng phim được đối chiếu từ ảnh đại diện bài phim; chưa xác minh ấn bản lồng tiếng."
+  }
+}

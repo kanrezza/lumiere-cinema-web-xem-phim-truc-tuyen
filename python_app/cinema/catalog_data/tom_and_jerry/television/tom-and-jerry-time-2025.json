@@ -1,0 +1,65 @@
+{
+  "episode_count": 2,
+  "numbering_note": "Hai phân đoạn đã định danh được đánh số 1–2 theo TVDB; các kênh Cartoonito phát hành dưới dạng video/tuyển tập và không cung cấp một lịch đánh số mùa đầy đủ.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://press.wbd.com/pt/media-release/warnermedia-kids-family-greenlights-tom-and-jerry-time-cartoonito-hbo-max-and-cartoon?language_content_entity=en",
+    "https://www.thetvdb.com/series/tom-and-jerry-time/seasons/official/1",
+    "https://www.youtube.com/watch?v=WB2X_3DpLXg",
+    "https://www.youtube.com/watch?v=zAWGt9bm6tQ",
+    "https://www.thetvdb.com/series/tom-and-jerry-time"
+  ],
+  "completeness": {
+    "status": "partial",
+    "coverage": "Hai phân đoạn công khai đã định danh: Apples Away và Picture Perfect, được lưu hành trong các video chính thức từ năm 2025.",
+    "limits": "Không khẳng định đây là toàn bộ số tập đã sản xuất hoặc một mùa hoàn chỉnh; không tạo tập TBA hay tự đặt tiêu đề cho nội dung chưa xác minh. Chưa xác minh được trailer chính thức phù hợp."
+  },
+  "movie": {
+    "slug": "tom-and-jerry-time-2025",
+    "title": "Tom and Jerry Time",
+    "kind": "series",
+    "year": 2025,
+    "country": "Mỹ",
+    "description": "Tom và Jerry xuất hiện trong những câu chuyện ngắn dành cho trẻ nhỏ, kết hợp trò nghịch ngợm với bài hát và các khái niệm học tập đầu đời."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Apples Away",
+      "source_season": 1,
+      "source_episode": 1
+    },
+    {
+      "number": 2,
+      "title": "Picture Perfect",
+      "source_season": 1,
+      "source_episode": 2
+    }
+  ],
+  "season": 1,
+  "segment_count": 2,
+  "trailer_status": {
+    "status": "not_verified",
+    "note": "Chưa gắn trailer nếu chưa xác minh được video giới thiệu chính thức đúng loạt; không dùng đoạn phim đầy đủ, video tuyển tập hoặc trailer do người hâm mộ dựng."
+  },
+  "artwork": {
+    "backdrop_url": "https://artworks.thetvdb.com/banners/v4/series/464712/backgrounds/684bfd0b0424c.jpg",
+    "backdrop_source": "https://www.thetvdb.com/series/tom-and-jerry-time",
+    "scope": "series",
+    "note": "Ảnh nền ngang đúng Tom and Jerry Time từ TVDB series464712; không dùng làm poster dọc."
+  },
+  "artwork_status": {
+    "status": "poster_not_verified",
+    "note": "Hồ sơ TVDB chưa có poster dọc. Chỉ giữ ảnh nền đã xác minh, không tạo poster từ thumbnail."
+  }
+}

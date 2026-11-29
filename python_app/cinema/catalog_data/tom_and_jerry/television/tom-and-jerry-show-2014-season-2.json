@@ -1,0 +1,334 @@
+{
+  "season": 2,
+  "episode_count": 26,
+  "segment_count": 78,
+  "numbering_note": "26 tập ghép, mỗi tập gồm 3 phân đoạn; dấu / ngăn tiêu đề các phân đoạn theo thứ tự trong nguồn. source_season và source_episode giữ số mùa/tập gốc. Các dịch vụ có thể tách từng phân đoạn thành mục riêng: mùa 1 có 52 phân đoạn; mùa 2–4 mỗi mùa có 78; mùa 5 có 39. Santa's Little Helpers được ghi riêng trong tuyển tập đặc biệt, hai phim năm 2022 thuộc danh mục phim dài.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_The_Tom_and_Jerry_Show_(2014_TV_series)_episodes",
+    "https://www.thetvdb.com/series/the-tom-and-jerry-show-2014",
+    "https://press.wbd.com/emea/media-release/boomerangs-tom-and-jerry-start-march-brand-new-slate-and-chase?language_content_entity=en",
+    "https://www.tvmaze.com/shows/4296/the-tom-and-jerry-show"
+  ],
+  "movie": {
+    "slug": "tom-and-jerry-show-2014-season-2",
+    "title": "The Tom and Jerry Show (2014) — Mùa 2",
+    "kind": "series",
+    "year": 2016,
+    "country": "Mỹ",
+    "description": "Tom và Jerry tiếp tục trò mèo đuổi chuột qua các câu chuyện gia đình, bí ẩn và tưởng tượng. Mùa 2 của phiên bản The Tom and Jerry Show khởi đầu năm 2014."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Dental Case / Picture Imperfect / One-Way Cricket",
+      "source_season": 2,
+      "source_episode": 1,
+      "source_segment_titles": [
+        "Dental Case",
+        "Picture Imperfect",
+        "One-Way Cricket"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Slinging in the Rain / Squeaky Clean / Tough Luck Duck",
+      "source_season": 2,
+      "source_episode": 2,
+      "source_segment_titles": [
+        "Slinging in the Rain",
+        "Squeaky Clean",
+        "Tough Luck Duck"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "The Paper Airplane Chase / Round Tripped / Smitten with the Kitten",
+      "source_season": 2,
+      "source_episode": 3,
+      "source_segment_titles": [
+        "The Paper Airplane Chase",
+        "Round Tripped",
+        "Smitten with the Kitten"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Cheesy Ball Run / Say Uncle / Here Comes the Bribe",
+      "source_season": 2,
+      "source_episode": 4,
+      "source_segment_titles": [
+        "Cheesy Ball Run",
+        "Say Uncle",
+        "Here Comes the Bribe"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Slap Happy Birthday / Tuffy's Big Adventure / Dragon Down the Holidays",
+      "source_season": 2,
+      "source_episode": 5,
+      "source_segment_titles": [
+        "Slap Happy Birthday",
+        "Tuffy's Big Adventure",
+        "Dragon Down the Holidays"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Big Top Tom / Reward If Lost / Build-A-Beast",
+      "source_season": 2,
+      "source_episode": 6,
+      "source_segment_titles": [
+        "Big Top Tom",
+        "Reward If Lost",
+        "Build-A-Beast"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "To Kill a Mockingbird / From Nuts to Soup / No Fly Zone",
+      "source_season": 2,
+      "source_episode": 7,
+      "source_segment_titles": [
+        "To Kill a Mockingbird",
+        "From Nuts to Soup",
+        "No Fly Zone"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "X Marks the Thumpin' / Charity Case / Duck, Duck, Loose",
+      "source_season": 2,
+      "source_episode": 8,
+      "source_segment_titles": [
+        "X Marks the Thumpin'",
+        "Charity Case",
+        "Duck, Duck, Loose"
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Dandy Do-Gooders / Shadow Boxin' / Baby Blues",
+      "source_season": 2,
+      "source_episode": 9,
+      "source_segment_titles": [
+        "Dandy Do-Gooders",
+        "Shadow Boxin'",
+        "Baby Blues"
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Life's a Beach / Meanie Genie / Flea Bitten",
+      "source_season": 2,
+      "source_episode": 10,
+      "source_segment_titles": [
+        "Life's a Beach",
+        "Meanie Genie",
+        "Flea Bitten"
+      ]
+    },
+    {
+      "number": 11,
+      "title": "I Quit / Art of the Deal / Hiccup and Away",
+      "source_season": 2,
+      "source_episode": 11,
+      "source_segment_titles": [
+        "I Quit",
+        "Art of the Deal",
+        "Hiccup and Away"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Tom-Fu / You Can't Handle the Tooth / Pain for Sale",
+      "source_season": 2,
+      "source_episode": 12,
+      "source_segment_titles": [
+        "Tom-Fu",
+        "You Can't Handle the Tooth",
+        "Pain for Sale"
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Downton Tabby / Growing Pains / Toodle Boom",
+      "source_season": 2,
+      "source_episode": 13,
+      "source_segment_titles": [
+        "Downton Tabby",
+        "Growing Pains",
+        "Toodle Boom"
+      ]
+    },
+    {
+      "number": 14,
+      "title": "Bringing Down the House / Return to Sender / Jerry Rigged",
+      "source_season": 2,
+      "source_episode": 14,
+      "source_segment_titles": [
+        "Bringing Down the House",
+        "Return to Sender",
+        "Jerry Rigged"
+      ]
+    },
+    {
+      "number": 15,
+      "title": "The Art of War / Pillow Case / Home Insecurity",
+      "source_season": 2,
+      "source_episode": 15,
+      "source_segment_titles": [
+        "The Art of War",
+        "Pillow Case",
+        "Home Insecurity"
+      ]
+    },
+    {
+      "number": 16,
+      "title": "Tail of Two Kitties / Vanishing Creamed / Unhappily Harried After",
+      "source_season": 2,
+      "source_episode": 16,
+      "source_segment_titles": [
+        "Tail of Two Kitties",
+        "Vanishing Creamed",
+        "Unhappily Harried After"
+      ]
+    },
+    {
+      "number": 17,
+      "title": "Splinter of Discontent / Forget Me Not / In the Beginning",
+      "source_season": 2,
+      "source_episode": 17,
+      "source_segment_titles": [
+        "Splinter of Discontent",
+        "Forget Me Not",
+        "In the Beginning"
+      ]
+    },
+    {
+      "number": 18,
+      "title": "Uncle Pecos Rides Again / Out with the Old / Tic-Tyke-Do'h",
+      "source_season": 2,
+      "source_episode": 18,
+      "source_segment_titles": [
+        "Uncle Pecos Rides Again",
+        "Out with the Old",
+        "Tic-Tyke-Do'h"
+      ]
+    },
+    {
+      "number": 19,
+      "title": "Tom and Jerry-Geddon / No Strings Attached / Move It or Lose It",
+      "source_season": 2,
+      "source_episode": 19,
+      "source_segment_titles": [
+        "Tom and Jerry-Geddon",
+        "No Strings Attached",
+        "Move It or Lose It"
+      ]
+    },
+    {
+      "number": 20,
+      "title": "Wing Nuts / Cat Dance Fever / Hunger Games",
+      "source_season": 2,
+      "source_episode": 20,
+      "source_segment_titles": [
+        "Wing Nuts",
+        "Cat Dance Fever",
+        "Hunger Games"
+      ]
+    },
+    {
+      "number": 21,
+      "title": "Hair Today, Gone Tomorrow / Missing in Traction / Funnel Face",
+      "source_season": 2,
+      "source_episode": 21,
+      "source_segment_titles": [
+        "Hair Today, Gone Tomorrow",
+        "Missing in Traction",
+        "Funnel Face"
+      ]
+    },
+    {
+      "number": 22,
+      "title": "Dirty Rat / Cat-titude Adjustment / Pinch Hitter",
+      "source_season": 2,
+      "source_episode": 22,
+      "source_segment_titles": [
+        "Dirty Rat",
+        "Cat-titude Adjustment",
+        "Pinch Hitter"
+      ]
+    },
+    {
+      "number": 23,
+      "title": "Fight in the Museum / Kitten Grifters / School of Hard Knocks",
+      "source_season": 2,
+      "source_episode": 23,
+      "source_segment_titles": [
+        "Fight in the Museum",
+        "Kitten Grifters",
+        "School of Hard Knocks"
+      ]
+    },
+    {
+      "number": 24,
+      "title": "Cat-a-Tonic Mouse / Brain Food / Wish Bone",
+      "source_season": 2,
+      "source_episode": 24,
+      "source_segment_titles": [
+        "Cat-a-Tonic Mouse",
+        "Brain Food",
+        "Wish Bone"
+      ]
+    },
+    {
+      "number": 25,
+      "title": "Going, Going, Gone Viral / The Tortoise Don't Play Fair / Fish Out of Water",
+      "source_season": 2,
+      "source_episode": 25,
+      "source_segment_titles": [
+        "Going, Going, Gone Viral",
+        "The Tortoise Don't Play Fair",
+        "Fish Out of Water"
+      ]
+    },
+    {
+      "number": 26,
+      "title": "Cat Match Fever / Cold Snap / Novel Idea",
+      "source_season": 2,
+      "source_episode": 26,
+      "source_segment_titles": [
+        "Cat Match Fever",
+        "Cold Snap",
+        "Novel Idea"
+      ]
+    }
+  ],
+  "completeness": {
+    "status": "complete",
+    "coverage": "Danh sách đủ 26 tập ghép (78 phân đoạn) của phần này theo bảng tập đã đối chiếu; chỉ là siêu dữ liệu, không có nguồn phát.",
+    "limits": "Đủ theo phạm vi mùa/phần được ghi; không bao gồm bản dựng lại, tuyển tập phát lại hoặc mọi thứ tự phát hành theo từng vùng. Không có video hoặc nguồn phát. Chưa xác minh được trailer chính thức phù hợp."
+  },
+  "artwork": {
+    "poster_url": "https://static.tvmaze.com/uploads/images/original_untouched/20/51195.jpg",
+    "poster_source": "https://www.tvmaze.com/shows/4296/the-tom-and-jerry-show",
+    "scope": "series",
+    "note": "Poster đúng loạt và năm khởi chiếu; dùng ảnh chung của series cho các mùa, không nhận là poster riêng từng mùa."
+  },
+  "trailer_status": {
+    "status": "not_verified",
+    "note": "Chưa gắn trailer nếu chưa xác minh được video giới thiệu chính thức đúng loạt; không dùng đoạn phim đầy đủ, video tuyển tập hoặc trailer do người hâm mộ dựng."
+  }
+}

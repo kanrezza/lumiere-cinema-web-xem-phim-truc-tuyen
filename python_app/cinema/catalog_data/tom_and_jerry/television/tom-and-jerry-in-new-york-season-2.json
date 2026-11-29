@@ -1,0 +1,121 @@
+{
+  "season": 2,
+  "episode_count": 6,
+  "segment_count": 24,
+  "numbering_note": "6 tập ghép, mỗi tập gồm 4 phân đoạn; dấu / ngăn tiêu đề các phân đoạn theo thứ tự trong nguồn. source_season và source_episode giữ số mùa/tập gốc. Mùa 1 có 7 tập ghép/28 phân đoạn; mùa 2 có 6 tập ghép/24 phân đoạn. Thứ tự phân đoạn có thể được dịch vụ phát hành đánh số riêng.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://en.wikipedia.org/wiki/Tom_and_Jerry_in_New_York",
+    "https://www.hbomax.com/show/e54d023e-55ad-4c1a-9b16-319a41cb6a4f/s2",
+    "https://www.youtube.com/watch?v=id7XSe3UFzk",
+    "https://www.tvmaze.com/shows/55833/tom-and-jerry-in-new-york"
+  ],
+  "movie": {
+    "slug": "tom-and-jerry-in-new-york-season-2",
+    "title": "Tom and Jerry in New York — Mùa 2",
+    "kind": "series",
+    "year": 2021,
+    "country": "Mỹ",
+    "description": "Tom và Jerry đem những màn đuổi bắt đến New York, với khách sạn và đường phố thành nơi diễn ra các tình huống hài hước. Mùa 2 của loạt hoạt hình phát hành năm 2021."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Top of the Heap / Stunt Double Trouble / Surfer Supreme / Kabuki Cat",
+      "source_season": 2,
+      "source_episode": 1,
+      "source_segment_titles": [
+        "Top of the Heap",
+        "Stunt Double Trouble",
+        "Surfer Supreme",
+        "Kabuki Cat"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Too Much Monkey Business / Doggie Championship / Snow Day / Toots the Terrible",
+      "source_season": 2,
+      "source_episode": 2,
+      "source_segment_titles": [
+        "Too Much Monkey Business",
+        "Doggie Championship",
+        "Snow Day",
+        "Toots the Terrible"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "The Spa's the Limit / The Hair Dignitary / Year of the Mouse / Relativity",
+      "source_season": 2,
+      "source_episode": 3,
+      "source_segment_titles": [
+        "The Spa's the Limit",
+        "The Hair Dignitary",
+        "Year of the Mouse",
+        "Relativity"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Cat and Mouse Burglars / Caterpillar and Mouse / Pied Piper of Harlem / Lazy Jerry",
+      "source_season": 2,
+      "source_episode": 4,
+      "source_segment_titles": [
+        "Cat and Mouse Burglars",
+        "Caterpillar and Mouse",
+        "Pied Piper of Harlem",
+        "Lazy Jerry"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "To Your Health / Golf Brawl / Tom's Swan Song / King Spike the First and Last",
+      "source_season": 2,
+      "source_episode": 5,
+      "source_segment_titles": [
+        "To Your Health",
+        "Golf Brawl",
+        "Tom's Swan Song",
+        "King Spike the First and Last"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Planet of the Mice / Ball of Fun / Big Apple / Flamingo A-Go-Go",
+      "source_season": 2,
+      "source_episode": 6,
+      "source_segment_titles": [
+        "Planet of the Mice",
+        "Ball of Fun",
+        "Big Apple",
+        "Flamingo A-Go-Go"
+      ]
+    }
+  ],
+  "completeness": {
+    "status": "complete",
+    "coverage": "Danh sách đủ 6 tập ghép (24 phân đoạn) của phần này theo bảng tập đã đối chiếu; chỉ là siêu dữ liệu, không có nguồn phát.",
+    "limits": "Đủ theo phạm vi mùa/phần được ghi; không bao gồm bản dựng lại, tuyển tập phát lại hoặc mọi thứ tự phát hành theo từng vùng. Không có video hoặc nguồn phát."
+  },
+  "artwork": {
+    "poster_url": "https://static.tvmaze.com/uploads/images/original_untouched/334/837419.jpg",
+    "poster_source": "https://www.tvmaze.com/shows/55833/tom-and-jerry-in-new-york",
+    "scope": "series",
+    "note": "Poster đúng loạt và năm khởi chiếu; dùng ảnh chung của series cho các mùa, không nhận là poster riêng từng mùa."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=id7XSe3UFzk",
+    "source": "https://www.youtube.com/@StreamOnMaxFamily",
+    "scope": "series"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "episode_count": 2,
+  "numbering_note": "Mỗi mục là một phim ngắn độc lập; thứ tự 1–2 theo danh sách phát hành ngày 20-02-2021.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://en.wikipedia.org/wiki/Tom_and_Jerry_Special_Shorts",
+    "https://www.tvmaze.com/shows/53694/tom-and-jerry-special-shorts",
+    "https://www.tvguide.com/tvshows/tom-and-jerry-special-shorts/episodes-season-1/1060027039/"
+  ],
+  "completeness": {
+    "status": "complete",
+    "coverage": "Đủ hai phim ngắn của Tom and Jerry Special Shorts (2021).",
+    "limits": "Không gộp với The Tom and Jerry Show (2014), Tom and Jerry in New York hoặc phim dài Tom & Jerry (2021). Chưa xác minh được trailer chính thức phù hợp."
+  },
+  "movie": {
+    "slug": "tom-and-jerry-special-shorts-2021",
+    "title": "Tom and Jerry Special Shorts",
+    "kind": "series",
+    "year": 2021,
+    "country": "Mỹ",
+    "description": "Hai phim ngắn hoạt hình đưa Tom và Jerry trở lại những cuộc đối đầu bằng hình ảnh và trò nghịch ngợm, do Warner Bros. Animation sản xuất cho HBO Max."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "On a Roll",
+      "source_season": 1,
+      "source_episode": 1
+    },
+    {
+      "number": 2,
+      "title": "The House That Cat Built",
+      "source_season": 1,
+      "source_episode": 2
+    }
+  ],
+  "season": 1,
+  "segment_count": 2,
+  "artwork": {
+    "poster_url": "https://static.tvmaze.com/uploads/images/original_untouched/297/743761.jpg",
+    "poster_source": "https://www.tvmaze.com/shows/53694/tom-and-jerry-special-shorts",
+    "scope": "series",
+    "note": "Poster đúng loạt và năm khởi chiếu; dùng ảnh chung của series cho các mùa, không nhận là poster riêng từng mùa."
+  },
+  "trailer_status": {
+    "status": "not_verified",
+    "note": "Chưa gắn trailer nếu chưa xác minh được video giới thiệu chính thức đúng loạt; không dùng đoạn phim đầy đủ, video tuyển tập hoặc trailer do người hâm mộ dựng."
+  }
+}

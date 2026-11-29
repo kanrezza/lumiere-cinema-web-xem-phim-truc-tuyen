@@ -1,0 +1,723 @@
+{
+  "episode_count": 161,
+  "numbering_note": "Đánh số liên tục 1–161 theo trình tự phát hành chiếu rạp thường dùng, đối chiếu thứ tự trong ba bộ sưu tập Warner: 114 phim Hanna–Barbera, 13 phim Gene Deitch và 34 phim Chuck Jones. Đây là số thứ tự danh mục, không phải số mùa/tập của các bản phát lại truyền hình.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://www.animationscoop.com/warner-archive-announces-tom-and-jerry-the-golden-era-anthology-1940-1958-arriving-on-blu-ray-in-december/",
+    "https://insidepulse.com/2015/02/11/tom-and-jerry-the-gene-deitch-collection-explodes-in-june/",
+    "https://www.awn.com/news/inkheart-waltz-bashir-dvdblu-ray-tom-jerry-chuck-jones-collection",
+    "https://en.wikipedia.org/wiki/Tom_and_Jerry:_The_Golden_Era_Anthology",
+    "https://en.wikipedia.org/wiki/Tom_and_Jerry:_The_Gene_Deitch_Collection",
+    "https://en.wikipedia.org/wiki/Tom_and_Jerry:_The_Chuck_Jones_Collection",
+    "https://en.wikipedia.org/wiki/Tom_and_Jerry_filmography",
+    "https://thetvdb.com/series/tom-and-jerry"
+  ],
+  "movie": {
+    "slug": "tom-and-jerry-classic-shorts",
+    "title": "Tom and Jerry — Phim ngắn kinh điển",
+    "kind": "series",
+    "year": 1940,
+    "country": "Mỹ",
+    "description": "Những cuộc rượt đuổi và màn đấu trí giữa mèo Tom và chuột Jerry trong loạt phim ngắn hoạt hình chiếu rạp của MGM giai đoạn 1940–1967. Danh mục gồm ba thời kỳ Hanna–Barbera, Gene Deitch và Chuck Jones."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "completeness": {
+    "status": "complete_within_scope",
+    "coverage": "Đủ 161 phim ngắn chiếu rạp gốc từ 1940 đến 1967, theo ba thời kỳ Hanna–Barbera, Gene Deitch và Chuck Jones.",
+    "limits": "Chỉ là danh mục, chưa có video. Phim ngắn sau 1967, các loạt truyền hình, phim dài, cameo và nội dung phụ được quản lý ở nhóm riêng; không khẳng định toàn bộ thương hiệu đã đầy đủ.",
+    "complete_within_scope": true,
+    "entire_franchise_complete": false,
+    "coverage_note": "Đủ 161 phim ngắn thuộc loạt chiếu rạp gốc do MGM phát hành từ 1940 đến 1967, kể cả những phim tổng hợp và bản làm lại được phát hành thành phim riêng trong giai đoạn này. Không tính bản tái phát hành của cùng một phim thành tập mới.",
+    "periods": [
+      {
+        "label": "Hanna–Barbera / MGM",
+        "years": "1940–1958",
+        "episode_count": 114,
+        "first_number": 1,
+        "last_number": 114
+      },
+      {
+        "label": "Gene Deitch / Rembrandt Films",
+        "years": "1961–1962",
+        "episode_count": 13,
+        "first_number": 115,
+        "last_number": 127
+      },
+      {
+        "label": "Chuck Jones / Sib Tower 12 / MGM Animation–Visual Arts",
+        "years": "1963–1967",
+        "episode_count": 34,
+        "first_number": 128,
+        "last_number": 161
+      }
+    ],
+    "excludes": [
+      "Phim ngắn sản xuất sau 1967, gồm The Mansion Cat (2001) và The Karate Guard (2005).",
+      "Các loạt phim truyền hình, tập đặc biệt và phim phát hành trên mạng.",
+      "Phim điện ảnh dài, phim phát hành thẳng tại nhà và các lần xuất hiện trong phim khác.",
+      "Phim phụ hoặc tư liệu tặng kèm bộ sưu tập, gồm Good Will to Men, Give and Tyke và Scat Cats."
+    ],
+    "ordering_note": "Thứ tự được đối chiếu với nội dung ba bộ sưu tập Warner, thay vì lấy mọi ngày chiếu lẻ trên trang filmography. Một số nguồn ghi ngày công chiếu, năm bản quyền hoặc ngày tái phát hành khác nhau; vì vậy từng tập chỉ lưu tên gốc và số thứ tự, không suy đoán ngày phát hành."
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Puss Gets the Boot"
+    },
+    {
+      "number": 2,
+      "title": "The Midnight Snack"
+    },
+    {
+      "number": 3,
+      "title": "The Night Before Christmas"
+    },
+    {
+      "number": 4,
+      "title": "Fraidy Cat"
+    },
+    {
+      "number": 5,
+      "title": "Dog Trouble"
+    },
+    {
+      "number": 6,
+      "title": "Puss n' Toots"
+    },
+    {
+      "number": 7,
+      "title": "The Bowling Alley-Cat"
+    },
+    {
+      "number": 8,
+      "title": "Fine Feathered Friend"
+    },
+    {
+      "number": 9,
+      "title": "Sufferin' Cats!"
+    },
+    {
+      "number": 10,
+      "title": "The Lonesome Mouse"
+    },
+    {
+      "number": 11,
+      "title": "The Yankee Doodle Mouse"
+    },
+    {
+      "number": 12,
+      "title": "Baby Puss"
+    },
+    {
+      "number": 13,
+      "title": "The Zoot Cat"
+    },
+    {
+      "number": 14,
+      "title": "The Million Dollar Cat"
+    },
+    {
+      "number": 15,
+      "title": "The Bodyguard"
+    },
+    {
+      "number": 16,
+      "title": "Puttin' on the Dog"
+    },
+    {
+      "number": 17,
+      "title": "Mouse Trouble"
+    },
+    {
+      "number": 18,
+      "title": "The Mouse Comes to Dinner"
+    },
+    {
+      "number": 19,
+      "title": "Mouse in Manhattan"
+    },
+    {
+      "number": 20,
+      "title": "Tee for Two"
+    },
+    {
+      "number": 21,
+      "title": "Flirty Birdy"
+    },
+    {
+      "number": 22,
+      "title": "Quiet Please!"
+    },
+    {
+      "number": 23,
+      "title": "Springtime for Thomas"
+    },
+    {
+      "number": 24,
+      "title": "The Milky Waif"
+    },
+    {
+      "number": 25,
+      "title": "Trap Happy"
+    },
+    {
+      "number": 26,
+      "title": "Solid Serenade"
+    },
+    {
+      "number": 27,
+      "title": "Cat Fishin'"
+    },
+    {
+      "number": 28,
+      "title": "Part Time Pal"
+    },
+    {
+      "number": 29,
+      "title": "The Cat Concerto"
+    },
+    {
+      "number": 30,
+      "title": "Dr. Jekyll and Mr. Mouse"
+    },
+    {
+      "number": 31,
+      "title": "Salt Water Tabby"
+    },
+    {
+      "number": 32,
+      "title": "A Mouse in the House"
+    },
+    {
+      "number": 33,
+      "title": "The Invisible Mouse"
+    },
+    {
+      "number": 34,
+      "title": "Kitty Foiled"
+    },
+    {
+      "number": 35,
+      "title": "The Truce Hurts"
+    },
+    {
+      "number": 36,
+      "title": "Old Rockin' Chair Tom"
+    },
+    {
+      "number": 37,
+      "title": "Professor Tom"
+    },
+    {
+      "number": 38,
+      "title": "Mouse Cleaning"
+    },
+    {
+      "number": 39,
+      "title": "Polka-Dot Puss"
+    },
+    {
+      "number": 40,
+      "title": "The Little Orphan"
+    },
+    {
+      "number": 41,
+      "title": "Hatch Up Your Troubles"
+    },
+    {
+      "number": 42,
+      "title": "Heavenly Puss"
+    },
+    {
+      "number": 43,
+      "title": "The Cat and the Mermouse"
+    },
+    {
+      "number": 44,
+      "title": "Love That Pup"
+    },
+    {
+      "number": 45,
+      "title": "Jerry's Diary"
+    },
+    {
+      "number": 46,
+      "title": "Tennis Chumps"
+    },
+    {
+      "number": 47,
+      "title": "Little Quacker"
+    },
+    {
+      "number": 48,
+      "title": "Saturday Evening Puss"
+    },
+    {
+      "number": 49,
+      "title": "Texas Tom"
+    },
+    {
+      "number": 50,
+      "title": "Jerry and the Lion"
+    },
+    {
+      "number": 51,
+      "title": "Safety Second"
+    },
+    {
+      "number": 52,
+      "title": "The Hollywood Bowl"
+    },
+    {
+      "number": 53,
+      "title": "The Framed Cat"
+    },
+    {
+      "number": 54,
+      "title": "Cue Ball Cat"
+    },
+    {
+      "number": 55,
+      "title": "Casanova Cat"
+    },
+    {
+      "number": 56,
+      "title": "Jerry and the Goldfish"
+    },
+    {
+      "number": 57,
+      "title": "Jerry's Cousin"
+    },
+    {
+      "number": 58,
+      "title": "Sleepy-Time Tom"
+    },
+    {
+      "number": 59,
+      "title": "His Mouse Friday"
+    },
+    {
+      "number": 60,
+      "title": "Slicked-up Pup"
+    },
+    {
+      "number": 61,
+      "title": "Nit-Witty Kitty"
+    },
+    {
+      "number": 62,
+      "title": "Cat Napping"
+    },
+    {
+      "number": 63,
+      "title": "The Flying Cat"
+    },
+    {
+      "number": 64,
+      "title": "The Duck Doctor"
+    },
+    {
+      "number": 65,
+      "title": "The Two Mouseketeers"
+    },
+    {
+      "number": 66,
+      "title": "Smitten Kitten"
+    },
+    {
+      "number": 67,
+      "title": "Triplet Trouble"
+    },
+    {
+      "number": 68,
+      "title": "Little Runaway"
+    },
+    {
+      "number": 69,
+      "title": "Fit to Be Tied"
+    },
+    {
+      "number": 70,
+      "title": "Push-Button Kitty"
+    },
+    {
+      "number": 71,
+      "title": "Cruise Cat"
+    },
+    {
+      "number": 72,
+      "title": "The Dog House"
+    },
+    {
+      "number": 73,
+      "title": "The Missing Mouse"
+    },
+    {
+      "number": 74,
+      "title": "Jerry and Jumbo"
+    },
+    {
+      "number": 75,
+      "title": "Johann Mouse"
+    },
+    {
+      "number": 76,
+      "title": "That's My Pup!"
+    },
+    {
+      "number": 77,
+      "title": "Just Ducky"
+    },
+    {
+      "number": 78,
+      "title": "Two Little Indians"
+    },
+    {
+      "number": 79,
+      "title": "Life with Tom"
+    },
+    {
+      "number": 80,
+      "title": "Puppy Tale"
+    },
+    {
+      "number": 81,
+      "title": "Posse Cat"
+    },
+    {
+      "number": 82,
+      "title": "Hic-cup Pup"
+    },
+    {
+      "number": 83,
+      "title": "Little School Mouse"
+    },
+    {
+      "number": 84,
+      "title": "Baby Butch"
+    },
+    {
+      "number": 85,
+      "title": "Mice Follies"
+    },
+    {
+      "number": 86,
+      "title": "Neapolitan Mouse"
+    },
+    {
+      "number": 87,
+      "title": "Downhearted Duckling"
+    },
+    {
+      "number": 88,
+      "title": "Pet Peeve"
+    },
+    {
+      "number": 89,
+      "title": "Touché, Pussy Cat!"
+    },
+    {
+      "number": 90,
+      "title": "Southbound Duckling"
+    },
+    {
+      "number": 91,
+      "title": "Pup on a Picnic"
+    },
+    {
+      "number": 92,
+      "title": "Mouse for Sale"
+    },
+    {
+      "number": 93,
+      "title": "Designs on Jerry"
+    },
+    {
+      "number": 94,
+      "title": "Tom and Chérie"
+    },
+    {
+      "number": 95,
+      "title": "Smarty Cat"
+    },
+    {
+      "number": 96,
+      "title": "Pecos Pest"
+    },
+    {
+      "number": 97,
+      "title": "That's My Mommy"
+    },
+    {
+      "number": 98,
+      "title": "The Flying Sorceress"
+    },
+    {
+      "number": 99,
+      "title": "The Egg and Jerry"
+    },
+    {
+      "number": 100,
+      "title": "Busy Buddies"
+    },
+    {
+      "number": 101,
+      "title": "Muscle Beach Tom"
+    },
+    {
+      "number": 102,
+      "title": "Down Beat Bear"
+    },
+    {
+      "number": 103,
+      "title": "Blue Cat Blues"
+    },
+    {
+      "number": 104,
+      "title": "Barbecue Brawl"
+    },
+    {
+      "number": 105,
+      "title": "Tops with Pops"
+    },
+    {
+      "number": 106,
+      "title": "Timid Tabby"
+    },
+    {
+      "number": 107,
+      "title": "Feedin' the Kiddie"
+    },
+    {
+      "number": 108,
+      "title": "Mucho Mouse"
+    },
+    {
+      "number": 109,
+      "title": "Tom's Photo Finish"
+    },
+    {
+      "number": 110,
+      "title": "Happy Go Ducky"
+    },
+    {
+      "number": 111,
+      "title": "Royal Cat Nap"
+    },
+    {
+      "number": 112,
+      "title": "The Vanishing Duck"
+    },
+    {
+      "number": 113,
+      "title": "Robin Hoodwinked"
+    },
+    {
+      "number": 114,
+      "title": "Tot Watchers"
+    },
+    {
+      "number": 115,
+      "title": "Switchin' Kitten"
+    },
+    {
+      "number": 116,
+      "title": "Down and Outing"
+    },
+    {
+      "number": 117,
+      "title": "It's Greek to Me-ow!"
+    },
+    {
+      "number": 118,
+      "title": "High Steaks"
+    },
+    {
+      "number": 119,
+      "title": "Mouse into Space"
+    },
+    {
+      "number": 120,
+      "title": "Landing Stripling"
+    },
+    {
+      "number": 121,
+      "title": "Calypso Cat"
+    },
+    {
+      "number": 122,
+      "title": "Dicky Moe"
+    },
+    {
+      "number": 123,
+      "title": "The Tom and Jerry Cartoon Kit"
+    },
+    {
+      "number": 124,
+      "title": "Tall in the Trap"
+    },
+    {
+      "number": 125,
+      "title": "Sorry Safari"
+    },
+    {
+      "number": 126,
+      "title": "Buddies... Thicker Than Water"
+    },
+    {
+      "number": 127,
+      "title": "Carmen Get It!"
+    },
+    {
+      "number": 128,
+      "title": "Pent-House Mouse"
+    },
+    {
+      "number": 129,
+      "title": "The Cat Above and the Mouse Below"
+    },
+    {
+      "number": 130,
+      "title": "Is There a Doctor in the Mouse?"
+    },
+    {
+      "number": 131,
+      "title": "Much Ado About Mousing"
+    },
+    {
+      "number": 132,
+      "title": "Snowbody Loves Me"
+    },
+    {
+      "number": 133,
+      "title": "The Unshrinkable Jerry Mouse"
+    },
+    {
+      "number": 134,
+      "title": "Ah, Sweet Mouse-Story of Life"
+    },
+    {
+      "number": 135,
+      "title": "Tom-ic Energy"
+    },
+    {
+      "number": 136,
+      "title": "Bad Day at Cat Rock"
+    },
+    {
+      "number": 137,
+      "title": "The Brothers Carry-Mouse-Off"
+    },
+    {
+      "number": 138,
+      "title": "Haunted Mouse"
+    },
+    {
+      "number": 139,
+      "title": "I'm Just Wild About Jerry"
+    },
+    {
+      "number": 140,
+      "title": "Of Feline Bondage"
+    },
+    {
+      "number": 141,
+      "title": "The Year of the Mouse"
+    },
+    {
+      "number": 142,
+      "title": "The Cat's Me-Ouch!"
+    },
+    {
+      "number": 143,
+      "title": "Duel Personality"
+    },
+    {
+      "number": 144,
+      "title": "Jerry, Jerry, Quite Contrary"
+    },
+    {
+      "number": 145,
+      "title": "Jerry-Go-Round"
+    },
+    {
+      "number": 146,
+      "title": "Love Me, Love My Mouse"
+    },
+    {
+      "number": 147,
+      "title": "Puss 'n' Boats"
+    },
+    {
+      "number": 148,
+      "title": "Filet Meow"
+    },
+    {
+      "number": 149,
+      "title": "Matinee Mouse"
+    },
+    {
+      "number": 150,
+      "title": "The A-Tom-inable Snowman"
+    },
+    {
+      "number": 151,
+      "title": "Catty-Cornered"
+    },
+    {
+      "number": 152,
+      "title": "Cat and Dupli-cat"
+    },
+    {
+      "number": 153,
+      "title": "O-Solar-Meow"
+    },
+    {
+      "number": 154,
+      "title": "Guided Mouse-ille"
+    },
+    {
+      "number": 155,
+      "title": "Rock 'n' Rodent"
+    },
+    {
+      "number": 156,
+      "title": "Cannery Rodent"
+    },
+    {
+      "number": 157,
+      "title": "The Mouse from H.U.N.G.E.R."
+    },
+    {
+      "number": 158,
+      "title": "Surf-Bored Cat"
+    },
+    {
+      "number": 159,
+      "title": "Shutter Bugged Cat"
+    },
+    {
+      "number": 160,
+      "title": "Advance and Be Mechanized"
+    },
+    {
+      "number": 161,
+      "title": "Purr-Chance to Dream"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://artworks.thetvdb.com/banners/posters/72860-8.jpg",
+    "poster_source": "https://thetvdb.com/series/tom-and-jerry",
+    "scope": "series",
+    "note": "Ảnh đại diện đúng loạt Tom and Jerry kinh điển trên TVDB; không nhận là bìa của một ấn bản đĩa 161 phim."
+  }
+}

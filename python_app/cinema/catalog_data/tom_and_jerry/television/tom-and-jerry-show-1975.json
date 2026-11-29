@@ -1,0 +1,223 @@
+{
+  "season": 1,
+  "episode_count": 16,
+  "segment_count": 48,
+  "numbering_note": "16 tập ghép, mỗi tập gồm 3 phân đoạn; dấu / ngăn tiêu đề các phân đoạn theo thứ tự trong nguồn. source_season và source_episode giữ số mùa/tập gốc. Không gồm các phân đoạn Grape Ape hoặc Mumbly thuộc chương trình ghép khác.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://en.wikipedia.org/wiki/The_Tom_%26_Jerry_Show_(1975_TV_series)",
+    "https://www.bcdb.com/cartoons/530-the-tom-jerry-show",
+    "https://www.tvmaze.com/shows/18963/the-new-tom-jerry-show"
+  ],
+  "movie": {
+    "slug": "tom-and-jerry-show-1975",
+    "title": "The Tom & Jerry Show (1975)",
+    "kind": "series",
+    "year": 1975,
+    "country": "Mỹ",
+    "description": "Tom và Jerry xuất hiện trong những cuộc đuổi bắt và các chuyến phiêu lưu ngắn do Hanna-Barbera sản xuất năm 1975. Tuyển tập gồm phần Tom và Jerry của chương trình truyền hình gốc."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "No Way, Stowaways / The Ski Bunny / Stay Awake or Else...",
+      "source_season": 1,
+      "source_episode": 1,
+      "source_segment_titles": [
+        "No Way, Stowaways",
+        "The Ski Bunny",
+        "Stay Awake or Else..."
+      ]
+    },
+    {
+      "number": 2,
+      "title": "No Bones About It / An Ill Wind / Beach Bully",
+      "source_season": 1,
+      "source_episode": 2,
+      "source_segment_titles": [
+        "No Bones About It",
+        "An Ill Wind",
+        "Beach Bully"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "The Mammoth Manhunt / The Wacky World of Sports / Robin Ho Ho",
+      "source_season": 1,
+      "source_episode": 3,
+      "source_segment_titles": [
+        "The Mammoth Manhunt",
+        "The Wacky World of Sports",
+        "Robin Ho Ho"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Safe But Not Sorry / Gopher Broke / The Super Bowler",
+      "source_season": 1,
+      "source_episode": 4,
+      "source_segment_titles": [
+        "Safe But Not Sorry",
+        "Gopher Broke",
+        "The Super Bowler"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Tricky McTrout / The Tennis Menace / Cosmic Cat and Meteor Mouse",
+      "source_season": 1,
+      "source_episode": 5,
+      "source_segment_titles": [
+        "Tricky McTrout",
+        "The Tennis Menace",
+        "Cosmic Cat and Meteor Mouse"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "The Castle Wiz / Grim and Bear It / The Flying Sorceress",
+      "source_season": 1,
+      "source_episode": 6,
+      "source_segment_titles": [
+        "The Castle Wiz",
+        "Grim and Bear It",
+        "The Flying Sorceress"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "The Kitten Sitters / Termites Plus Two / Planet's Pest",
+      "source_season": 1,
+      "source_episode": 7,
+      "source_segment_titles": [
+        "The Kitten Sitters",
+        "Termites Plus Two",
+        "Planet's Pest"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "The Hypochondriac Lion / Give 'Em the Air / The Egg and Tom and Jerry",
+      "source_season": 1,
+      "source_episode": 8,
+      "source_segment_titles": [
+        "The Hypochondriac Lion",
+        "Give 'Em the Air",
+        "The Egg and Tom and Jerry"
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Watch Out, Watch Dog / The Super Cyclists / The Police Kitten",
+      "source_season": 1,
+      "source_episode": 9,
+      "source_segment_titles": [
+        "Watch Out, Watch Dog",
+        "The Super Cyclists",
+        "The Police Kitten"
+      ]
+    },
+    {
+      "number": 10,
+      "title": "The Outfoxed Fox / The Towering Fiasco / The Lost Duckling",
+      "source_season": 1,
+      "source_episode": 10,
+      "source_segment_titles": [
+        "The Outfoxed Fox",
+        "The Towering Fiasco",
+        "The Lost Duckling"
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Beanstalk Buddies / Two Stars Are Born / Son of Gopher Broke",
+      "source_season": 1,
+      "source_episode": 11,
+      "source_segment_titles": [
+        "Beanstalk Buddies",
+        "Two Stars Are Born",
+        "Son of Gopher Broke"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "The Sorcerer's Apprentices / Hold That Pose / The Supercape Caper",
+      "source_season": 1,
+      "source_episode": 12,
+      "source_segment_titles": [
+        "The Sorcerer's Apprentices",
+        "Hold That Pose",
+        "The Supercape Caper"
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Chickenrella / Double Trouble Crow / Jerry's Nephew",
+      "source_season": 1,
+      "source_episode": 13,
+      "source_segment_titles": [
+        "Chickenrella",
+        "Double Trouble Crow",
+        "Jerry's Nephew"
+      ]
+    },
+    {
+      "number": 14,
+      "title": "See Dr. Jackal and Hide / Planet of the Dogs / The Campout Cutup",
+      "source_season": 1,
+      "source_episode": 14,
+      "source_segment_titles": [
+        "See Dr. Jackal and Hide",
+        "Planet of the Dogs",
+        "The Campout Cutup"
+      ]
+    },
+    {
+      "number": 15,
+      "title": "Triple Trouble / The Bull Fighters / The Cruise Kitty",
+      "source_season": 1,
+      "source_episode": 15,
+      "source_segment_titles": [
+        "Triple Trouble",
+        "The Bull Fighters",
+        "The Cruise Kitty"
+      ]
+    },
+    {
+      "number": 16,
+      "title": "It's No Picnic / The Big Feet / The Great Motorboat Race",
+      "source_season": 1,
+      "source_episode": 16,
+      "source_segment_titles": [
+        "It's No Picnic",
+        "The Big Feet",
+        "The Great Motorboat Race"
+      ]
+    }
+  ],
+  "completeness": {
+    "status": "complete",
+    "coverage": "Danh sách đủ 16 tập ghép (48 phân đoạn) của phần này theo bảng tập đã đối chiếu; chỉ là siêu dữ liệu, không có nguồn phát.",
+    "limits": "Đủ theo phạm vi mùa/phần được ghi; không bao gồm bản dựng lại, tuyển tập phát lại hoặc mọi thứ tự phát hành theo từng vùng. Không có video hoặc nguồn phát. Chưa xác minh được trailer chính thức phù hợp."
+  },
+  "artwork": {
+    "poster_url": "https://static.tvmaze.com/uploads/images/original_untouched/637/1594273.jpg",
+    "poster_source": "https://www.tvmaze.com/shows/18963/the-new-tom-jerry-show",
+    "scope": "series",
+    "note": "Poster đúng loạt và năm khởi chiếu; dùng ảnh chung của series cho các mùa, không nhận là poster riêng từng mùa."
+  },
+  "trailer_status": {
+    "status": "not_verified",
+    "note": "Chưa gắn trailer nếu chưa xác minh được video giới thiệu chính thức đúng loạt; không dùng đoạn phim đầy đủ, video tuyển tập hoặc trailer do người hâm mộ dựng."
+  }
+}

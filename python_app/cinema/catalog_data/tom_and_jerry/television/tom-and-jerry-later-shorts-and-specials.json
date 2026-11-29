@@ -1,0 +1,82 @@
+{
+  "episode_count": 4,
+  "numbering_note": "Đánh số nội bộ 1–4 theo ngày phát hành; đây là tuyển mục biên soạn, không phải một mùa truyền hình gốc. The Karate Guard ra rạp giới hạn năm 2005 trước khi chiếu TV năm 2006. Santa's Little Helpers là tác phẩm đặc biệt khoảng 22 phút, không dùng thời lượng của DVD tuyển tập.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://en.wikipedia.org/wiki/Tom_and_Jerry_filmography",
+    "https://en.wikipedia.org/wiki/The_Mansion_Cat",
+    "https://www.bcdb.com/cartoon/25053-the-mansion-cat",
+    "https://en.wikipedia.org/wiki/The_Karate_Guard",
+    "https://www.intanibase.com/iad_entries/entry?shortID=7870",
+    "https://en.wikipedia.org/wiki/List_of_The_Tom_and_Jerry_Show_(2014_TV_series)_episodes",
+    "https://gruv.com/collections/tom-and-jerry/products/tom-and-jerry-santas-little-helpers-dvd-dvd-_1000497403",
+    "https://en.wikipedia.org/wiki/Children_in_Need_2014",
+    "https://www.digitalspy.com/tv/a610292/children-in-need-see-tom-and-jerry-face-strictly-come-dancing-judges/",
+    "https://thetvdb.com/series/tom-and-jerry"
+  ],
+  "completeness": {
+    "status": "partial",
+    "coverage": "Bốn phim ngắn/đặc biệt độc lập đã định danh, bổ sung cho 161 phim ngắn MGM năm 1940–1967.",
+    "limits": "Không phải danh sách mọi lần xuất hiện/cameo/quảng cáo của Tom và Jerry. Không gồm chương trình tạp kỹ Hanna-Barbera's 50th hoặc tuyển tập chiếu lại. Danh sách series khác được ghi riêng. Chưa xác minh được trailer chính thức phù hợp."
+  },
+  "movie": {
+    "slug": "tom-and-jerry-later-shorts-and-specials",
+    "title": "Tom and Jerry — Phim ngắn và đặc biệt (2001–2014)",
+    "kind": "series",
+    "year": 2001,
+    "country": "Mỹ / Anh",
+    "description": "Tuyển mục biên soạn gồm bốn tác phẩm ngắn hoặc đặc biệt độc lập của Tom và Jerry sau thời kỳ MGM: The Mansion Cat, The Karate Guard và hai tác phẩm năm 2014."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "The Mansion Cat",
+      "year": 2001,
+      "original_release_date": "2001-04-08",
+      "format": "television_short",
+      "source_filmography_number": 162
+    },
+    {
+      "number": 2,
+      "title": "The Karate Guard",
+      "year": 2005,
+      "original_release_date": "2005-09-27",
+      "format": "theatrical_short",
+      "source_filmography_number": 163
+    },
+    {
+      "number": 3,
+      "title": "Tom and Jerry: Santa's Little Helpers",
+      "year": 2014,
+      "original_release_date": "2014-10-07",
+      "format": "direct_to_video_special"
+    },
+    {
+      "number": 4,
+      "title": "Tom and Jerry: A Fundraising Adventure",
+      "year": 2014,
+      "original_release_date": "2014-11-14",
+      "format": "television_charity_short"
+    }
+  ],
+  "trailer_status": {
+    "status": "not_verified",
+    "note": "Chưa gắn trailer nếu chưa xác minh được video giới thiệu chính thức đúng loạt; không dùng đoạn phim đầy đủ, video tuyển tập hoặc trailer do người hâm mộ dựng."
+  },
+  "artwork": {
+    "poster_url": "https://artworks.thetvdb.com/banners/posters/72860-8.jpg",
+    "poster_source": "https://thetvdb.com/series/tom-and-jerry",
+    "scope": "franchise",
+    "note": "Ảnh nhận diện chung Tom and Jerry cho nhóm tuyển chọn; nhóm này không có poster phát hành riêng."
+  }
+}

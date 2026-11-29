@@ -1,0 +1,191 @@
+{
+  "season": 5,
+  "episode_count": 13,
+  "segment_count": 39,
+  "numbering_note": "13 tập ghép, mỗi tập gồm 3 phân đoạn; dấu / ngăn tiêu đề các phân đoạn theo thứ tự trong nguồn. source_season và source_episode giữ số mùa/tập gốc. Các dịch vụ có thể tách từng phân đoạn thành mục riêng: mùa 1 có 52 phân đoạn; mùa 2–4 mỗi mùa có 78; mùa 5 có 39. Santa's Little Helpers được ghi riêng trong tuyển tập đặc biệt, hai phim năm 2022 thuộc danh mục phim dài.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_The_Tom_and_Jerry_Show_(2014_TV_series)_episodes",
+    "https://www.thetvdb.com/series/the-tom-and-jerry-show-2014",
+    "https://press.wbd.com/emea/media-release/boomerangs-tom-and-jerry-start-march-brand-new-slate-and-chase?language_content_entity=en",
+    "https://www.tvmaze.com/shows/4296/the-tom-and-jerry-show"
+  ],
+  "movie": {
+    "slug": "tom-and-jerry-show-2014-season-5",
+    "title": "The Tom and Jerry Show (2014) — Mùa 5",
+    "kind": "series",
+    "year": 2021,
+    "country": "Mỹ",
+    "description": "Tom và Jerry tiếp tục trò mèo đuổi chuột qua các câu chuyện gia đình, bí ẩn và tưởng tượng. Mùa 5 của phiên bản The Tom and Jerry Show khởi đầu năm 2014."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Giant Problems / Eight Legs, No Waiting / Ape for Tom and Jerry",
+      "source_season": 5,
+      "source_episode": 1,
+      "source_segment_titles": [
+        "Giant Problems",
+        "Eight Legs, No Waiting",
+        "Ape for Tom and Jerry"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Hold the Cheese / Cave Cat / Not So Grand Canyon",
+      "source_season": 5,
+      "source_episode": 2,
+      "source_segment_titles": [
+        "Hold the Cheese",
+        "Cave Cat",
+        "Not So Grand Canyon"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "The Three Little Mice / A Kick in the Butler / Tom Thumblestein",
+      "source_season": 5,
+      "source_episode": 3,
+      "source_segment_titles": [
+        "The Three Little Mice",
+        "A Kick in the Butler",
+        "Tom Thumblestein"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Sock It to Me / Pumpkin Punks / Para-Abnormal Activities",
+      "source_season": 5,
+      "source_episode": 4,
+      "source_segment_titles": [
+        "Sock It to Me",
+        "Pumpkin Punks",
+        "Para-Abnormal Activities"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "I Dream of Jerry / Piñata Yadda Yadda / Mr. Nobody",
+      "source_season": 5,
+      "source_episode": 5,
+      "source_segment_titles": [
+        "I Dream of Jerry",
+        "Piñata Yadda Yadda",
+        "Mr. Nobody"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Me and My Big Foot / Little Red Katzen Hood / Professor Meathead",
+      "source_season": 5,
+      "source_episode": 6,
+      "source_segment_titles": [
+        "Me and My Big Foot",
+        "Little Red Katzen Hood",
+        "Professor Meathead"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Pranks for Nothing / Dry Hard / Tom Quixote",
+      "source_season": 5,
+      "source_episode": 7,
+      "source_segment_titles": [
+        "Pranks for Nothing",
+        "Dry Hard",
+        "Tom Quixote"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Top Dog / Rikki Tikki Tabby / Day of the Jackalope",
+      "source_season": 5,
+      "source_episode": 8,
+      "source_segment_titles": [
+        "Top Dog",
+        "Rikki Tikki Tabby",
+        "Day of the Jackalope"
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Diamonds Are for Never / Camelot Cat / Big Pig",
+      "source_season": 5,
+      "source_episode": 9,
+      "source_segment_titles": [
+        "Diamonds Are for Never",
+        "Camelot Cat",
+        "Big Pig"
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Millennium Mouse / Grumpelstiltskin / Tuxedo Junction",
+      "source_season": 5,
+      "source_episode": 10,
+      "source_segment_titles": [
+        "Millennium Mouse",
+        "Grumpelstiltskin",
+        "Tuxedo Junction"
+      ]
+    },
+    {
+      "number": 11,
+      "title": "A Treehouse Divided / Crazy for Ewe / Tommy Appleseed",
+      "source_season": 5,
+      "source_episode": 11,
+      "source_segment_titles": [
+        "A Treehouse Divided",
+        "Crazy for Ewe",
+        "Tommy Appleseed"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Doghouse Rock / Downsizing / Lord Spike",
+      "source_season": 5,
+      "source_episode": 12,
+      "source_segment_titles": [
+        "Doghouse Rock",
+        "Downsizing",
+        "Lord Spike"
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Disappearing Tom / Officer Tyke / The Not So Ugly Duckling",
+      "source_season": 5,
+      "source_episode": 13,
+      "source_segment_titles": [
+        "Disappearing Tom",
+        "Officer Tyke",
+        "The Not So Ugly Duckling"
+      ]
+    }
+  ],
+  "completeness": {
+    "status": "complete",
+    "coverage": "Danh sách đủ 13 tập ghép (39 phân đoạn) của phần này theo bảng tập đã đối chiếu; chỉ là siêu dữ liệu, không có nguồn phát.",
+    "limits": "Đủ theo phạm vi mùa/phần được ghi; không bao gồm bản dựng lại, tuyển tập phát lại hoặc mọi thứ tự phát hành theo từng vùng. Không có video hoặc nguồn phát. Chưa xác minh được trailer chính thức phù hợp."
+  },
+  "artwork": {
+    "poster_url": "https://static.tvmaze.com/uploads/images/original_untouched/20/51195.jpg",
+    "poster_source": "https://www.tvmaze.com/shows/4296/the-tom-and-jerry-show",
+    "scope": "series",
+    "note": "Poster đúng loạt và năm khởi chiếu; dùng ảnh chung của series cho các mùa, không nhận là poster riêng từng mùa."
+  },
+  "trailer_status": {
+    "status": "not_verified",
+    "note": "Chưa gắn trailer nếu chưa xác minh được video giới thiệu chính thức đúng loạt; không dùng đoạn phim đầy đủ, video tuyển tập hoặc trailer do người hâm mộ dựng."
+  }
+}

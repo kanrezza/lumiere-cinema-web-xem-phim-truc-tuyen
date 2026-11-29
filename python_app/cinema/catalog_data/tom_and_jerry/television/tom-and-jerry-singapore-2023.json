@@ -1,0 +1,98 @@
+{
+  "episode_count": 7,
+  "numbering_note": "Danh mục đánh số liên tục 1–7, gồm tập thử nghiệm. Thứ tự và tiêu đề theo mô tả tuyển tập chính thức Cartoon Network Asia ngày 16-12-2023: pilot, rồi Episode 1–6; source_episode=0 là pilot. Một số danh sách theo lịch đăng YouTube đặt Count on Merli sau Colorful Chase; không trộn hai thứ tự.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://press.wbd.com/gb/media-release/warner-bros/wbd-unveils-new-tom-and-jerry-series-set-asia",
+    "https://www.youtube.com/watch?v=eedud2UtN-w",
+    "https://en.wikipedia.org/wiki/Tom_and_Jerry_(2023_TV_series)",
+    "https://www.tvmaze.com/shows/72278/tom-and-jerry"
+  ],
+  "completeness": {
+    "status": "complete",
+    "coverage": "Đủ bảy phim ngắn (gồm pilot) của loạt Singapore năm 2023 theo công bố WBD và tuyển tập chính thức Cartoon Network Asia.",
+    "limits": "Thứ tự nguồn là tuyển tập chính thức, không suy ra là thứ tự ngày phát sóng ở mọi quốc gia. Giữ Colorful theo cách viết trong nguồn chính thức."
+  },
+  "movie": {
+    "slug": "tom-and-jerry-singapore-2023",
+    "title": "Tom and Jerry Singapore",
+    "kind": "series",
+    "year": 2023,
+    "country": "Singapore / Ấn Độ / Mỹ",
+    "description": "Tom và Jerry mang những cuộc rượt đuổi đến các địa điểm ở Singapore. Loạt bảy phim ngắn được sản xuất tại châu Á với những chi tiết gắn với đời sống địa phương."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "What's That Smell?",
+      "source_season": 1,
+      "source_episode": 0,
+      "pilot": true
+    },
+    {
+      "number": 2,
+      "title": "Sky's The Limit",
+      "source_season": 1,
+      "source_episode": 1,
+      "pilot": false
+    },
+    {
+      "number": 3,
+      "title": "What Goes Around Comes Around",
+      "source_season": 1,
+      "source_episode": 2,
+      "pilot": false
+    },
+    {
+      "number": 4,
+      "title": "Be Careful What You Fish For",
+      "source_season": 1,
+      "source_episode": 3,
+      "pilot": false
+    },
+    {
+      "number": 5,
+      "title": "Count on Merli",
+      "source_season": 1,
+      "source_episode": 4,
+      "pilot": false
+    },
+    {
+      "number": 6,
+      "title": "Ice Ice Paradise",
+      "source_season": 1,
+      "source_episode": 5,
+      "pilot": false
+    },
+    {
+      "number": 7,
+      "title": "Colorful Chase",
+      "source_season": 1,
+      "source_episode": 6,
+      "pilot": false
+    }
+  ],
+  "season": 1,
+  "segment_count": 7,
+  "artwork": {
+    "poster_url": "https://static.tvmaze.com/uploads/images/original_untouched/483/1209807.jpg",
+    "poster_source": "https://www.tvmaze.com/shows/72278/tom-and-jerry",
+    "scope": "series",
+    "note": "Poster đúng loạt và năm khởi chiếu; dùng ảnh chung của series cho các mùa, không nhận là poster riêng từng mùa."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=ZeFFV7i2LZY",
+    "source": "https://www.youtube.com/@CartoonNetworkAsia",
+    "type": "official_teaser"
+  }
+}

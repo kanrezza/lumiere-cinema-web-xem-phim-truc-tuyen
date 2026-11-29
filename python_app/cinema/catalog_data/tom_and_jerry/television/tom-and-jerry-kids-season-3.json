@@ -1,0 +1,333 @@
+{
+  "season": 3,
+  "episode_count": 26,
+  "segment_count": 78,
+  "numbering_note": "26 tập ghép, mỗi tập gồm 3 phân đoạn; dấu / ngăn tiêu đề các phân đoạn theo thứ tự trong nguồn. source_season và source_episode giữ số mùa/tập gốc. Giữ toàn bộ các phân đoạn của chương trình, kể cả câu chuyện nhân vật phụ trong cùng tập; thứ tự mùa theo lịch phát sóng gốc.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_Tom_%26_Jerry_Kids_episodes",
+    "https://www.thetvdb.com/series/tom-and-jerry-kids-show",
+    "https://www.tvmaze.com/shows/4584/tom-jerry-kids-show"
+  ],
+  "movie": {
+    "slug": "tom-and-jerry-kids-season-3",
+    "title": "Tom & Jerry Kids — Mùa 3",
+    "kind": "series",
+    "year": 1992,
+    "country": "Mỹ",
+    "description": "Tom và Jerry ở phiên bản nhỏ tuổi biến các cuộc đuổi bắt thành trò nghịch ngợm. Mùa 3 gồm các tập truyền hình gốc cùng những câu chuyện của Droopy, Dripple, Spike và Tyke."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "The Planet Dogmania / McWolfula / Catawumpus Cat",
+      "source_season": 3,
+      "source_episode": 1,
+      "source_segment_titles": [
+        "The Planet Dogmania",
+        "McWolfula",
+        "Catawumpus Cat"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Pest in the West / Double 'O' Droopy / Tom, the Babysitter",
+      "source_season": 3,
+      "source_episode": 2,
+      "source_segment_titles": [
+        "Pest in the West",
+        "Double 'O' Droopy",
+        "Tom, the Babysitter"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Gas Blaster Puss / Fear of Flying / Mess Hall Mouser",
+      "source_season": 3,
+      "source_episode": 3,
+      "source_segment_titles": [
+        "Gas Blaster Puss",
+        "Fear of Flying",
+        "Mess Hall Mouser"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Toliver's Twist / Boomer Beaver / Pony Express Droopy",
+      "source_season": 3,
+      "source_episode": 4,
+      "source_segment_titles": [
+        "Toliver's Twist",
+        "Boomer Beaver",
+        "Pony Express Droopy"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Krazy Klaws / Tyke on a Bike / Tarmutt of the Apes",
+      "source_season": 3,
+      "source_episode": 5,
+      "source_segment_titles": [
+        "Krazy Klaws",
+        "Tyke on a Bike",
+        "Tarmutt of the Apes"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Tom's Mermouse Mess-Up / Here's Sand in Your Face / Deep Space Droopy",
+      "source_season": 3,
+      "source_episode": 6,
+      "source_segment_titles": [
+        "Tom's Mermouse Mess-Up",
+        "Here's Sand in Your Face",
+        "Deep Space Droopy"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Termi-Maid / The Fish That Shoulda Got Away / Droopy's Rhino",
+      "source_season": 3,
+      "source_episode": 7,
+      "source_segment_titles": [
+        "Termi-Maid",
+        "The Fish That Shoulda Got Away",
+        "Droopy's Rhino"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "The Break 'n' Entry Boyz / Love Me, Love My Zebra / Dakota Droopy Returns",
+      "source_season": 3,
+      "source_episode": 8,
+      "source_segment_titles": [
+        "The Break 'n' Entry Boyz",
+        "Love Me, Love My Zebra",
+        "Dakota Droopy Returns"
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Doom Manor / Barbecue Bust-Up / The Fabulous Droopy & Dripple",
+      "source_season": 3,
+      "source_episode": 9,
+      "source_segment_titles": [
+        "Doom Manor",
+        "Barbecue Bust-Up",
+        "The Fabulous Droopy & Dripple"
+      ]
+    },
+    {
+      "number": 10,
+      "title": "S.O.S. Ninja / The Pink Powder Puff Racer / Car Wash Droopy",
+      "source_season": 3,
+      "source_episode": 10,
+      "source_segment_titles": [
+        "S.O.S. Ninja",
+        "The Pink Powder Puff Racer",
+        "Car Wash Droopy"
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Go-pher Help / Downhill Droopy / Down in the Dumps",
+      "source_season": 3,
+      "source_episode": 11,
+      "source_segment_titles": [
+        "Go-pher Help",
+        "Downhill Droopy",
+        "Down in the Dumps"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Catastrophe Cat / Droopy and the Dragon / Wild Mouse II",
+      "source_season": 3,
+      "source_episode": 12,
+      "source_segment_titles": [
+        "Catastrophe Cat",
+        "Droopy and the Dragon",
+        "Wild Mouse II"
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Tom's Double Trouble / High Seas Hijinks / Just Rambling Along",
+      "source_season": 3,
+      "source_episode": 13,
+      "source_segment_titles": [
+        "Tom's Double Trouble",
+        "High Seas Hijinks",
+        "Just Rambling Along"
+      ]
+    },
+    {
+      "number": 14,
+      "title": "The Watchcat / Go with the Floe / Pooches in Peril",
+      "source_season": 3,
+      "source_episode": 14,
+      "source_segment_titles": [
+        "The Watchcat",
+        "Go with the Floe",
+        "Pooches in Peril"
+      ]
+    },
+    {
+      "number": 15,
+      "title": "Catch as Cat Can / I Dream of Cheezy / Fraidy Cat",
+      "source_season": 3,
+      "source_episode": 15,
+      "source_segment_titles": [
+        "Catch as Cat Can",
+        "I Dream of Cheezy",
+        "Fraidy Cat"
+      ]
+    },
+    {
+      "number": 16,
+      "title": "Sing Along with Slowpoke / Dakota Droopy and the Great Train Robbery / Droopy Law",
+      "source_season": 3,
+      "source_episode": 16,
+      "source_segment_titles": [
+        "Sing Along with Slowpoke",
+        "Dakota Droopy and the Great Train Robbery",
+        "Droopy Law"
+      ]
+    },
+    {
+      "number": 17,
+      "title": "Stunt Cat / See No Evil / This Is No Picnic",
+      "source_season": 3,
+      "source_episode": 17,
+      "source_segment_titles": [
+        "Stunt Cat",
+        "See No Evil",
+        "This Is No Picnic"
+      ]
+    },
+    {
+      "number": 18,
+      "title": "Scrapheap Symphony / Circus Cat / Cajun Gumbo",
+      "source_season": 3,
+      "source_episode": 18,
+      "source_segment_titles": [
+        "Scrapheap Symphony",
+        "Circus Cat",
+        "Cajun Gumbo"
+      ]
+    },
+    {
+      "number": 19,
+      "title": "Hunter Pierre / Battered Up! / The Conquest of the Planet Irwin",
+      "source_season": 3,
+      "source_episode": 19,
+      "source_segment_titles": [
+        "Hunter Pierre",
+        "Battered Up!",
+        "The Conquest of the Planet Irwin"
+      ]
+    },
+    {
+      "number": 20,
+      "title": "Big Top Droopy / Jerry and the Beanstalk / High Speed Hounds",
+      "source_season": 3,
+      "source_episode": 20,
+      "source_segment_titles": [
+        "Big Top Droopy",
+        "Jerry and the Beanstalk",
+        "High Speed Hounds"
+      ]
+    },
+    {
+      "number": 21,
+      "title": "Penthouse Mouse / Twelve Angry Sheep / The Ant Attack",
+      "source_season": 3,
+      "source_episode": 21,
+      "source_segment_titles": [
+        "Penthouse Mouse",
+        "Twelve Angry Sheep",
+        "The Ant Attack"
+      ]
+    },
+    {
+      "number": 22,
+      "title": "Mouse with a Message / It's the Mad, Mad, Mad, Mad, Dr. McWolf / Wild World of Bowling",
+      "source_season": 3,
+      "source_episode": 22,
+      "source_segment_titles": [
+        "Mouse with a Message",
+        "It's the Mad, Mad, Mad, Mad, Dr. McWolf",
+        "Wild World of Bowling"
+      ]
+    },
+    {
+      "number": 23,
+      "title": "Star Wrek / Droop and Deliver / Swallow the Swallow",
+      "source_season": 3,
+      "source_episode": 23,
+      "source_segment_titles": [
+        "Star Wrek",
+        "Droop and Deliver",
+        "Swallow the Swallow"
+      ]
+    },
+    {
+      "number": 24,
+      "title": "Lightning Bolt – The Super Squirrel Strikes Again / Surely You Joust / Rootin' Tootin' Slowpoke",
+      "source_season": 3,
+      "source_episode": 24,
+      "source_segment_titles": [
+        "Lightning Bolt – The Super Squirrel Strikes Again",
+        "Surely You Joust",
+        "Rootin' Tootin' Slowpoke"
+      ]
+    },
+    {
+      "number": 25,
+      "title": "Firehouse Mouse / The Wrath of Dark Wolf / Pound Hound",
+      "source_season": 3,
+      "source_episode": 25,
+      "source_segment_titles": [
+        "Firehouse Mouse",
+        "The Wrath of Dark Wolf",
+        "Pound Hound"
+      ]
+    },
+    {
+      "number": 26,
+      "title": "The Ghost of Castle McLochjaw / A Thousand Clones / Roughing It",
+      "source_season": 3,
+      "source_episode": 26,
+      "source_segment_titles": [
+        "The Ghost of Castle McLochjaw",
+        "A Thousand Clones",
+        "Roughing It"
+      ]
+    }
+  ],
+  "completeness": {
+    "status": "complete",
+    "coverage": "Danh sách đủ 26 tập ghép (78 phân đoạn) của phần này theo bảng tập đã đối chiếu; chỉ là siêu dữ liệu, không có nguồn phát.",
+    "limits": "Đủ theo phạm vi mùa/phần được ghi; không bao gồm bản dựng lại, tuyển tập phát lại hoặc mọi thứ tự phát hành theo từng vùng. Không có video hoặc nguồn phát. Chưa xác minh được trailer chính thức phù hợp."
+  },
+  "artwork": {
+    "poster_url": "https://static.tvmaze.com/uploads/images/original_untouched/341/853958.jpg",
+    "poster_source": "https://www.tvmaze.com/shows/4584/tom-jerry-kids-show",
+    "scope": "series",
+    "note": "Poster đúng loạt và năm khởi chiếu; dùng ảnh chung của series cho các mùa, không nhận là poster riêng từng mùa."
+  },
+  "trailer_status": {
+    "status": "not_verified",
+    "note": "Chưa gắn trailer nếu chưa xác minh được video giới thiệu chính thức đúng loạt; không dùng đoạn phim đầy đủ, video tuyển tập hoặc trailer do người hâm mộ dựng."
+  }
+}

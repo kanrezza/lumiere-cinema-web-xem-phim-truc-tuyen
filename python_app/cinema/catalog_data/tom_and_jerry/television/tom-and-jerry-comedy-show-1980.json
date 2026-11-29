@@ -1,0 +1,212 @@
+{
+  "season": 1,
+  "episode_count": 15,
+  "segment_count": 45,
+  "numbering_note": "15 tập ghép, mỗi tập gồm 3 phân đoạn; dấu / ngăn tiêu đề các phân đoạn theo thứ tự trong nguồn. source_season và source_episode giữ số mùa/tập gốc. Giữ cả ba phân đoạn trong mỗi tập truyền hình, bao gồm phân đoạn Droopy; không ghi nhầm 45 phân đoạn thành 45 tập ghép Tom và Jerry.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://en.wikipedia.org/wiki/The_Tom_and_Jerry_Comedy_Show",
+    "https://epguides.com/TomandJerryComedyShow/",
+    "https://www.tvmaze.com/shows/18964/the-tom-and-jerry-comedy-show"
+  ],
+  "movie": {
+    "slug": "tom-and-jerry-comedy-show-1980",
+    "title": "The Tom and Jerry Comedy Show",
+    "kind": "series",
+    "year": 1980,
+    "country": "Mỹ",
+    "description": "Tom và Jerry tiếp tục những màn rượt đuổi trong loạt hoạt hình do Filmation thực hiện. Các tập truyền hình còn có những câu chuyện riêng của Droopy."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Farewell, Sweet Mouse / Droopy's Restless Night / New Mouse in the House",
+      "source_season": 1,
+      "source_episode": 1,
+      "source_segment_titles": [
+        "Farewell, Sweet Mouse",
+        "Droopy's Restless Night",
+        "New Mouse in the House"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Heavy Booking / Matterhorn Droopy / The Puppy Sitter",
+      "source_season": 1,
+      "source_episode": 2,
+      "source_segment_titles": [
+        "Heavy Booking",
+        "Matterhorn Droopy",
+        "The Puppy Sitter"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Most Wanted Cat / Pest in the West / Cat in the Fiddle",
+      "source_season": 1,
+      "source_episode": 3,
+      "source_segment_titles": [
+        "Most Wanted Cat",
+        "Pest in the West",
+        "Cat in the Fiddle"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Invasion of the Mouse Snatchers / The Incredible Droop / The Plaid Baron Strikes Again",
+      "source_season": 1,
+      "source_episode": 4,
+      "source_segment_titles": [
+        "Invasion of the Mouse Snatchers",
+        "The Incredible Droop",
+        "The Plaid Baron Strikes Again"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Incredible Shrinking Cat / Scared Bear / When the Rooster Crows",
+      "source_season": 1,
+      "source_episode": 5,
+      "source_segment_titles": [
+        "Incredible Shrinking Cat",
+        "Scared Bear",
+        "When the Rooster Crows"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "School for Cats / Disco Droopy / Pied Piper Puss",
+      "source_season": 1,
+      "source_episode": 6,
+      "source_segment_titles": [
+        "School for Cats",
+        "Disco Droopy",
+        "Pied Piper Puss"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Under the Big Top / Lumber Jerks / Gopher It, Tom",
+      "source_season": 1,
+      "source_episode": 7,
+      "source_segment_titles": [
+        "Under the Big Top",
+        "Lumber Jerks",
+        "Gopher It, Tom"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Snowbrawl / Getting the Foot / Kitty Hawk Kitty",
+      "source_season": 1,
+      "source_episode": 8,
+      "source_segment_titles": [
+        "Snowbrawl",
+        "Getting the Foot",
+        "Kitty Hawk Kitty"
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Get Along, Little Jerry / Star-Crossed Wolf / Spike's Birthday",
+      "source_season": 1,
+      "source_episode": 9,
+      "source_segment_titles": [
+        "Get Along, Little Jerry",
+        "Star-Crossed Wolf",
+        "Spike's Birthday"
+      ]
+    },
+    {
+      "number": 10,
+      "title": "No Museum Peace / A Day at the Bakery / Mouse Over Miami",
+      "source_season": 1,
+      "source_episode": 10,
+      "source_segment_titles": [
+        "No Museum Peace",
+        "A Day at the Bakery",
+        "Mouse Over Miami"
+      ]
+    },
+    {
+      "number": 11,
+      "title": "The Trojan Dog / Foreign Legion Droopy / Pie in the Sky",
+      "source_season": 1,
+      "source_episode": 11,
+      "source_segment_titles": [
+        "The Trojan Dog",
+        "Foreign Legion Droopy",
+        "Pie in the Sky"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Save That Mouse / Old Mother Hubbard / Say What?",
+      "source_season": 1,
+      "source_episode": 12,
+      "source_segment_titles": [
+        "Save That Mouse",
+        "Old Mother Hubbard",
+        "Say What?"
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Superstocker / Droopy's Good Luck Charm / The Great Mousini",
+      "source_season": 1,
+      "source_episode": 13,
+      "source_segment_titles": [
+        "Superstocker",
+        "Droopy's Good Luck Charm",
+        "The Great Mousini"
+      ]
+    },
+    {
+      "number": 14,
+      "title": "Jerry's Country Cousin / The Great Diamond Heist / Mechanical Failure",
+      "source_season": 1,
+      "source_episode": 14,
+      "source_segment_titles": [
+        "Jerry's Country Cousin",
+        "The Great Diamond Heist",
+        "Mechanical Failure"
+      ]
+    },
+    {
+      "number": 15,
+      "title": "A Connecticut Mouse in King Arthur's Cork / The Great Train Rubbery / Stage Struck",
+      "source_season": 1,
+      "source_episode": 15,
+      "source_segment_titles": [
+        "A Connecticut Mouse in King Arthur's Cork",
+        "The Great Train Rubbery",
+        "Stage Struck"
+      ]
+    }
+  ],
+  "completeness": {
+    "status": "complete",
+    "coverage": "Danh sách đủ 15 tập ghép (45 phân đoạn) của phần này theo bảng tập đã đối chiếu; chỉ là siêu dữ liệu, không có nguồn phát.",
+    "limits": "Đủ theo phạm vi mùa/phần được ghi; không bao gồm bản dựng lại, tuyển tập phát lại hoặc mọi thứ tự phát hành theo từng vùng. Không có video hoặc nguồn phát. Chưa xác minh được trailer chính thức phù hợp."
+  },
+  "artwork": {
+    "poster_url": "https://static.tvmaze.com/uploads/images/original_untouched/65/164056.jpg",
+    "poster_source": "https://www.tvmaze.com/shows/18964/the-tom-and-jerry-comedy-show",
+    "scope": "series",
+    "note": "Poster đúng loạt và năm khởi chiếu; dùng ảnh chung của series cho các mùa, không nhận là poster riêng từng mùa."
+  },
+  "trailer_status": {
+    "status": "not_verified",
+    "note": "Chưa gắn trailer nếu chưa xác minh được video giới thiệu chính thức đúng loạt; không dùng đoạn phim đầy đủ, video tuyển tập hoặc trailer do người hâm mộ dựng."
+  }
+}

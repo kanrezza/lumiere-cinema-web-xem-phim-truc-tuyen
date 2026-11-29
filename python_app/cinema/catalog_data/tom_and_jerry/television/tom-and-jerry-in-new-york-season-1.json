@@ -1,0 +1,133 @@
+{
+  "season": 1,
+  "episode_count": 7,
+  "segment_count": 28,
+  "numbering_note": "7 tập ghép, mỗi tập gồm 4 phân đoạn; dấu / ngăn tiêu đề các phân đoạn theo thứ tự trong nguồn. source_season và source_episode giữ số mùa/tập gốc. Mùa 1 có 7 tập ghép/28 phân đoạn; mùa 2 có 6 tập ghép/24 phân đoạn. Thứ tự phân đoạn có thể được dịch vụ phát hành đánh số riêng.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://en.wikipedia.org/wiki/Tom_and_Jerry_in_New_York",
+    "https://www.hbomax.com/show/e54d023e-55ad-4c1a-9b16-319a41cb6a4f/s1",
+    "https://www.youtube.com/watch?v=id7XSe3UFzk",
+    "https://www.tvmaze.com/shows/55833/tom-and-jerry-in-new-york"
+  ],
+  "movie": {
+    "slug": "tom-and-jerry-in-new-york-season-1",
+    "title": "Tom and Jerry in New York — Mùa 1",
+    "kind": "series",
+    "year": 2021,
+    "country": "Mỹ",
+    "description": "Tom và Jerry đem những màn đuổi bắt đến New York, với khách sạn và đường phố thành nơi diễn ra các tình huống hài hước. Mùa 1 của loạt hoạt hình phát hành năm 2021."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Put a Ring on It / Come Fly with Me / Bubble Gum Crisis / Mousequerade",
+      "source_season": 1,
+      "source_episode": 1,
+      "source_segment_titles": [
+        "Put a Ring on It",
+        "Come Fly with Me",
+        "Bubble Gum Crisis",
+        "Mousequerade"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Museum Peace / Here Kite-y Kite-y / Street Wise Guys / Chameleon Story",
+      "source_season": 1,
+      "source_episode": 2,
+      "source_segment_titles": [
+        "Museum Peace",
+        "Here Kite-y Kite-y",
+        "Street Wise Guys",
+        "Chameleon Story"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Telepathic Tabby / Shoe-In / It's a Gift / Stormin' the Doorman",
+      "source_season": 1,
+      "source_episode": 3,
+      "source_segment_titles": [
+        "Telepathic Tabby",
+        "Shoe-In",
+        "It's a Gift",
+        "Stormin' the Doorman"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "The Great Doughnut Robbery / Torpedon't / Billboard Jumble / Horticulture Clash",
+      "source_season": 1,
+      "source_episode": 4,
+      "source_segment_titles": [
+        "The Great Doughnut Robbery",
+        "Torpedon't",
+        "Billboard Jumble",
+        "Horticulture Clash"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Room Service Robots / Coney Island Adventure / Scents and Sensibility / Wrecking Ball",
+      "source_season": 1,
+      "source_episode": 5,
+      "source_segment_titles": [
+        "Room Service Robots",
+        "Coney Island Adventure",
+        "Scents and Sensibility",
+        "Wrecking Ball"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Cat Hair / Shhh! / Torched Song / Quacker's Lucky Penny",
+      "source_season": 1,
+      "source_episode": 6,
+      "source_segment_titles": [
+        "Cat Hair",
+        "Shhh!",
+        "Torched Song",
+        "Quacker's Lucky Penny"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Ready Teddy / Swiss Cuckoo / Dream Team / Private Tom",
+      "source_season": 1,
+      "source_episode": 7,
+      "source_segment_titles": [
+        "Ready Teddy",
+        "Swiss Cuckoo",
+        "Dream Team",
+        "Private Tom"
+      ]
+    }
+  ],
+  "completeness": {
+    "status": "complete",
+    "coverage": "Danh sách đủ 7 tập ghép (28 phân đoạn) của phần này theo bảng tập đã đối chiếu; chỉ là siêu dữ liệu, không có nguồn phát.",
+    "limits": "Đủ theo phạm vi mùa/phần được ghi; không bao gồm bản dựng lại, tuyển tập phát lại hoặc mọi thứ tự phát hành theo từng vùng. Không có video hoặc nguồn phát."
+  },
+  "artwork": {
+    "poster_url": "https://static.tvmaze.com/uploads/images/original_untouched/334/837419.jpg",
+    "poster_source": "https://www.tvmaze.com/shows/55833/tom-and-jerry-in-new-york",
+    "scope": "series",
+    "note": "Poster đúng loạt và năm khởi chiếu; dùng ảnh chung của series cho các mùa, không nhận là poster riêng từng mùa."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=id7XSe3UFzk",
+    "source": "https://www.youtube.com/@StreamOnMaxFamily",
+    "scope": "series"
+  }
+}

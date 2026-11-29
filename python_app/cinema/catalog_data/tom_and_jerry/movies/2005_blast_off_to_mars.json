@@ -1,0 +1,47 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; chưa có video.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://auth-web.moviesanywhere.com/movie/tom-and-jerry-blast-off-to-mars-2005",
+    "https://tv.apple.com/us/movie/tom-and-jerry-blast-off-to-mars/umc.cmc.35wfyqsmxmtb3qo3ejijaawoo",
+    "https://en.wikipedia.org/wiki/List_of_Tom_and_Jerry_feature_films",
+    "https://en.wikipedia.org/wiki/Tom_and_Jerry%3A_Blast_Off_to_Mars"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Phim kể chuyện độc lập phát hành thẳng qua video/DVD/kỹ thuật số; có một mục phim đầy đủ, không chia thành tập truyền hình.",
+    "release_type": "direct_to_video",
+    "limits": "Chỉ chuẩn bị metadata; chưa có nguồn video, chưa xác minh bản lồng tiếng/phụ đề hoặc thời lượng của từng bản phát hành.",
+    "collection_scope": "Phạm vi phim dài: 18 phim kể chuyện độc lập đã phát hành đến 2026-11-29, gồm 3 phim điện ảnh và 15 phim phát hành thẳng qua video; không bao gồm phim tuyển tập, bản tái bản, phim ngắn, chương trình đặc biệt ngắn hoặc vai khách mời trong phim khác."
+  },
+  "movie": {
+    "slug": "tom-and-jerry-blast-off-to-mars",
+    "title": "Tom and Jerry: Blast Off to Mars",
+    "kind": "movie",
+    "year": 2005,
+    "country": "Mỹ",
+    "description": "Vô tình theo tàu vũ trụ lên Sao Hỏa, Tom và Jerry phải hợp sức ngăn người ngoài hành tinh xâm lược Trái Đất."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://upload.wikimedia.org/wikipedia/en/6/60/Tom_and_Jerry_Blast_Off_to_Mars_cover.jpg",
+    "poster_source": "https://en.wikipedia.org/wiki/Tom_and_Jerry%3A_Blast_Off_to_Mars",
+    "poster_note": "Poster của đúng phim được đối chiếu từ ảnh đại diện bài phim; chưa xác minh ấn bản lồng tiếng."
+  }
+}
