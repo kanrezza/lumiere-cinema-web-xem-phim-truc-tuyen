@@ -64,6 +64,8 @@ class BoundedUploadHandler(FileUploadHandler):
         self.received = 0
         self.limit = settings.MAX_VIDEO_BYTES if self.field_name == 'source' else 8 * 1024**2
         if self.content_length and self.content_length > self.limit:
+            if self.field_name == 'source':
+                self.request._video_upload_error = 'Video vượt quá dung lượng cho phép.'
             raise StopUpload(connection_reset=True)
     def receive_data_chunk(self, raw_data, start):
         self.received += len(raw_data)
@@ -74,6 +76,8 @@ class BoundedUploadHandler(FileUploadHandler):
                 self.request._trailer_upload_error = 'Trailer tối đa 50 MB.'
             if self.field_name == 'upload_file':
                 self.request._subtitle_upload_error = 'Phụ đề tối đa 2 MB.'
+            if self.field_name == 'source':
+                self.request._video_upload_error = 'Video vượt quá dung lượng cho phép.'
             raise StopUpload(connection_reset=True)
         return raw_data
     def file_complete(self, file_size): return None

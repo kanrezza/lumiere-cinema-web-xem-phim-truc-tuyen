@@ -1,6 +1,7 @@
 """Film, episode, genre and actor editing."""
 from django.contrib import admin
 
+from ..search import normalize_search
 from .common import LocalizedAdminMixin, MovieCountAdminMixin, UploadValidationAdminMixin, preview_text
 from .readiness import ContentHealthFilter
 
@@ -9,10 +10,11 @@ class MovieAdmin(UploadValidationAdminMixin, LocalizedAdminMixin, admin.ModelAdm
     upload_error_attribute = '_trailer_upload_error'
     model_label = 'Phim'
     model_label_plural = 'Phim'
-    list_display = ('movie_title', 'release_year', 'movie_kind', 'imdb_score', 'cinema_release', 'vip_only', 'is_published')
+    list_display = ('movie_title', 'release_year', 'movie_kind', 'imdb_score', 'poster_clicks', 'cinema_release', 'vip_only', 'is_published')
+    readonly_fields = ('poster_clicks',)
     list_filter = (ContentHealthFilter, 'is_vip', 'is_cinema_release', 'published', 'kind', 'country', 'year')
-    search_fields = ('title', 'imdb_id')
-    search_help_text = 'Tìm theo tên phim hoặc mã IMDb.'
+    search_fields = ('search_title', 'search_description', 'actors__search_name', 'imdb_id')
+    search_help_text = 'Tìm tên phim, tên Việt trong mô tả, diễn viên hoặc mã IMDb; có thể nhập không dấu.'
     prepopulated_fields = {'slug': ('title',)}
     autocomplete_fields = ('categories', 'actors')
     field_labels = {
@@ -37,7 +39,20 @@ class MovieAdmin(UploadValidationAdminMixin, LocalizedAdminMixin, admin.ModelAdm
         ('Trailer', {'fields': ('trailer_url', 'trailer_file', 'trailer_credit'), 'description': 'Chọn một nguồn trailer: liên kết YouTube hoặc file MP4.', 'classes': ('studio-trailer',)}),
         ('Điểm IMDb', {'fields': ('imdb_id', ('imdb_rating', 'imdb_rating_checked_at')), 'classes': ('studio-imdb',)}),
         ('Xuất bản và quyền xem', {'fields': ('published', 'is_vip', 'is_cinema_release'), 'classes': ('studio-publishing',)}),
+        ('Tương tác', {'fields': ('poster_clicks',), 'description': 'Tổng số lần bấm poster/thẻ phim để mở thông tin; không phải lượt phát video.'}),
     )
+
+    def get_search_results(self, request, queryset, search_term):
+        return super().get_search_results(request, queryset, normalize_search(search_term))
+
+    def save_model(self, request, obj, form, change):
+        if not change:
+            return super().save_model(request, obj, form, change)
+        concrete = {field.name for field in obj._meta.concrete_fields if not field.primary_key and field.name != 'poster_clicks'}
+        fields = set(form.changed_data) & concrete
+        if fields:
+            # Keep click increments that arrive while an editor saves metadata.
+            obj.save(update_fields=fields)
 
     @admin.display(description='Tên phim', ordering='title')
     def movie_title(self, obj): return obj.title
@@ -80,6 +95,26 @@ class EpisodeAdmin(LocalizedAdminMixin, admin.ModelAdmin):
             sections.append(('Tải video', {'fields': ('source',)}))
         sections.append(('Trạng thái xử lý', {'fields': ('processing_state', 'duration_display', 'processing_error', 'asset_identifier')}))
         return sections
+
+    def get_form(self, request, obj=None, **kwargs):
+        base = super().get_form(request, obj, **kwargs)
+        waiting_for_video = bool(obj and obj.status == 'planned' and not obj.source)
+
+        class EpisodeForm(base):
+            def __init__(self, *args, **form_kwargs):
+                super().__init__(*args, **form_kwargs)
+                if waiting_for_video and 'source' in self.fields:
+                    self.fields['source'].required = False
+                    self.fields['source'].help_text += ' Có thể để trống khi tập đang chờ video.'
+
+            def clean(self):
+                cleaned = super().clean()
+                error = getattr(request, '_video_upload_error', None)
+                if error:
+                    self.add_error('source' if 'source' in self.fields else None, error)
+                return cleaned
+
+        return EpisodeForm
 
     @admin.display(description='Tên tập phim', ordering='title')
     def episode_title(self, obj): return obj.title

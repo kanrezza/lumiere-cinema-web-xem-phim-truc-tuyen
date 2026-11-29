@@ -96,6 +96,7 @@ class Movie(SearchableModel):
     is_vip = models.BooleanField(default=False)
     published = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
+    poster_clicks = models.PositiveBigIntegerField('Lượt bấm poster', default=0, editable=False, db_index=True)
     search_title = models.CharField(max_length=600, blank=True, editable=False, db_index=True)
     search_description = models.TextField(blank=True, editable=False)
     search_sources = {'search_title': 'title', 'search_description': 'description'}
@@ -147,13 +148,19 @@ class Episode(models.Model):
     title = models.CharField(max_length=200)
     source = models.FileField(storage=private_storage, upload_to=video_path, validators=[FileExtensionValidator(['mp4', 'mkv', 'mov', 'webm']), validate_video])
     asset_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
-    status = models.CharField(max_length=20, choices=[('pending', 'Chờ xử lý'), ('processing', 'Đang xử lý'), ('ready', 'Sẵn sàng'), ('failed', 'Lỗi')], default='pending')
+    status = models.CharField(max_length=20, choices=[('planned', 'Chờ video'), ('pending', 'Chờ xử lý'), ('processing', 'Đang xử lý'), ('ready', 'Sẵn sàng'), ('failed', 'Lỗi')], default='pending')
     duration = models.FloatField(default=0)
     error = models.CharField(max_length=500, blank=True)
     class Meta:
         ordering = ['number']
         constraints = [models.UniqueConstraint(fields=['movie', 'number'], name='unique_episode')]
     def __str__(self): return f'{self.movie} — {self.number}'
+
+    def clean_fields(self, exclude=None):
+        # Catalog rows can precede their video; ordinary uploads still require one.
+        if self.status == 'planned' and not self.source:
+            exclude = set(exclude or ()) | {'source'}
+        return super().clean_fields(exclude=exclude)
 
 class Subtitle(models.Model):
     episode = models.ForeignKey(Episode, on_delete=models.CASCADE, related_name='subtitles', verbose_name='Tập phim')
