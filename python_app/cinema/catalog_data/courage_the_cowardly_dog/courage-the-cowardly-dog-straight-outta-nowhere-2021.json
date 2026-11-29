@@ -1,0 +1,55 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Một phim dài hoàn chỉnh, không chia thành các tập truyền hình.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://www.warnerbros.com/movies/straight-out-nowhere-scooby-doo-meets-courage-cowardly-dog",
+    "https://www.youtube.com/watch?v=2vnTvMK3vVc",
+    "https://www.youtube.com/watch?v=_yku_UyiPE8",
+    "https://en.wikipedia.org/wiki/Straight_Outta_Nowhere:_Scooby-Doo!_Meets_Courage_the_Cowardly_Dog"
+  ],
+  "completeness": {
+    "status": "complete",
+    "coverage": "Phim dài crossover độc lập phát hành DVD/kỹ thuật số ngày 14-09-2021.",
+    "limits": "Không tính phim dài này vào 52 tập ghép truyền hình. Chưa có video phim; chỉ lưu metadata, poster và trailer chính thức."
+  },
+  "movie": {
+    "slug": "straight-outta-nowhere-scooby-doo-courage",
+    "title": "Straight Outta Nowhere: Scooby-Doo! Meets Courage the Cowardly Dog",
+    "kind": "movie",
+    "year": 2021,
+    "country": "Mỹ",
+    "description": "Tác phẩm thuộc loạt Chú chó nhút nhát (Courage the Cowardly Dog). Scooby-Doo và nhóm Mystery Inc. lần theo một vật thể kỳ lạ đến thị trấn Nowhere, nơi Courage sống cùng Muriel và Eustace. Hai chú chó nhút nhát phải hợp sức khi những con ve sầu khổng lồ biến cuộc điều tra thành mối nguy cho cả nhóm."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    },
+    {
+      "slug": "kinh-di",
+      "name": "Kinh dị"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "release_type": "direct_to_video_feature",
+  "artwork": {
+    "poster_url": "https://irs.www.warnerbros.com/keyart-jpeg/movies/media/browser/sd_meets_courage_keyart.jpg",
+    "poster_source": "https://www.warnerbros.com/movies/straight-out-nowhere-scooby-doo-meets-courage-cowardly-dog",
+    "scope": "film",
+    "note": "Key art sd_meets_courage_keyart từ trang phim chính thức Warner Bros."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=2vnTvMK3vVc",
+    "source": "https://www.youtube.com/@warnerbrosentertainment"
+  }
+}

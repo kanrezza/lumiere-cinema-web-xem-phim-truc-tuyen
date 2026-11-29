@@ -1,0 +1,56 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Một tác phẩm ngắn độc lập, không tự đặt thành mùa 5.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_Courage_the_Cowardly_Dog_episodes",
+    "https://www.stretchfilms.com/",
+    "https://www.imdb.com/title/tt3278662/companycredits/",
+    "https://watch.plex.tv/movie/the-fog-of-courage"
+  ],
+  "completeness": {
+    "status": "complete",
+    "coverage": "Một tác phẩm CGI đặc biệt phát sóng tại Đông Nam Á ngày 31-10-2014, ngoài bốn mùa truyền hình chính.",
+    "limits": "Trang nhà sản xuất ghi năm sản xuất 2013; danh mục dùng năm phát sóng 2014. Chưa có poster/trailer riêng xác minh được; dùng poster chung đúng loạt với scope=series. Chưa có video."
+  },
+  "movie": {
+    "slug": "courage-the-cowardly-dog-the-fog-of-courage",
+    "title": "The Fog of Courage",
+    "kind": "movie",
+    "year": 2014,
+    "country": "Mỹ",
+    "description": "Tác phẩm thuộc loạt Chú chó nhút nhát (Courage the Cowardly Dog). Một màn sương siêu nhiên bao vây ngôi nhà ở Nowhere sau khi Eustace nhặt được chiếc vòng vàng. Courage phải bảo vệ Muriel và tìm cách trả lại món đồ trước khi màn sương nuốt chửng họ. Tác phẩm đặc biệt của Courage được thực hiện bằng hoạt hình CGI."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    },
+    {
+      "slug": "kinh-di",
+      "name": "Kinh dị"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "The Fog of Courage"
+    }
+  ],
+  "production_year": 2013,
+  "release_type": "television_special",
+  "artwork": {
+    "poster_url": "https://image.tmdb.org/t/p/original/qAp90bFmZqLtF8N6G9IfF3dLKD9.jpg",
+    "poster_source": "https://watch.plex.tv/movie/the-fog-of-courage",
+    "scope": "special",
+    "note": "Ảnh đại diện đúng bản đặc biệt CGI năm 2014; đối chiếu schema.org Movie.image của trang phim, không dùng poster chung của bản hoạt hình 2D."
+  },
+  "trailer_status": {
+    "status": "not_verified",
+    "note": "Chưa xác minh được trailer hoặc teaser do nhà phát hành đăng chính thức."
+  }
+}

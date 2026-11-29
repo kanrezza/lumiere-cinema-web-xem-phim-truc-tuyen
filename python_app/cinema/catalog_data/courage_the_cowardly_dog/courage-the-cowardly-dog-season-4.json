@@ -1,0 +1,181 @@
+{
+  "episode_count": 13,
+  "numbering_note": "13 tập truyền hình trong mùa; dấu / ngăn hai câu chuyện trong cùng một tập. The Mask là một câu chuyện dài chiếm trọn tập 7, nên mùa này có 25 phân đoạn. source_season và source_episode giữ số mùa/tập gốc; các dịch vụ chia từng phân đoạn sẽ có số mục khác.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_Courage_the_Cowardly_Dog_episodes",
+    "https://www.hbomax.com/ai/en/show/7768bbde-9895-494b-8469-bd7ff909ac64/s4",
+    "https://www.thetvdb.com/series/courage-the-cowardly-dog/allseasons/official",
+    "https://www.tvmaze.com/shows/1956/courage-the-cowardly-dog"
+  ],
+  "completeness": {
+    "status": "complete",
+    "coverage": "Đủ 13 tập ghép / 25 phân đoạn của mùa 4; cả bốn mùa có 52 tập ghép / 102 phân đoạn.",
+    "limits": "Chỉ là siêu dữ liệu chưa có video. Poster chung đúng loạt phim được dùng cho mùa; chưa xác minh được trailer mùa/series từ kênh chính thức, nên không gắn trailer do người hâm mộ dựng."
+  },
+  "movie": {
+    "slug": "courage-the-cowardly-dog-season-4",
+    "title": "Courage the Cowardly Dog (Chú chó nhút nhát) — Mùa 4",
+    "kind": "series",
+    "year": 2002,
+    "country": "Mỹ",
+    "description": "Tác phẩm thuộc loạt Chú chó nhút nhát (Courage the Cowardly Dog). Courage là chú chó màu hồng nhút nhát sống cùng bà Muriel và ông Eustace tại vùng quê Nowhere, Kansas. Khi những vị khách kỳ quái và hiện tượng siêu nhiên xuất hiện, Courage phải vượt qua nỗi sợ để bảo vệ gia đình. Mùa 4 của loạt hoạt hình do John R. Dilworth sáng tạo."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    },
+    {
+      "slug": "kinh-di",
+      "name": "Kinh dị"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "A Beaver's Tale / The Nutcracker",
+      "source_season": 4,
+      "source_episode": 1,
+      "source_segment_titles": [
+        "A Beaver's Tale",
+        "The Nutcracker"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Rumpledkiltskin / House Calls",
+      "source_season": 4,
+      "source_episode": 2,
+      "source_segment_titles": [
+        "Rumpledkiltskin",
+        "House Calls"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Le Quack Balloon / Windmill Vandals",
+      "source_season": 4,
+      "source_episode": 3,
+      "source_segment_titles": [
+        "Le Quack Balloon",
+        "Windmill Vandals"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "The Uncommon Cold / Farmer-Hunter, Farmer-Hunted",
+      "source_season": 4,
+      "source_episode": 4,
+      "source_segment_titles": [
+        "The Uncommon Cold",
+        "Farmer-Hunter, Farmer-Hunted"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Bride of Swamp Monster / Goat Pain",
+      "source_season": 4,
+      "source_episode": 5,
+      "source_segment_titles": [
+        "Bride of Swamp Monster",
+        "Goat Pain"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Muriel Blows Up / Profiles in Courage",
+      "source_season": 4,
+      "source_episode": 6,
+      "source_segment_titles": [
+        "Muriel Blows Up",
+        "Profiles in Courage"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "The Mask",
+      "source_season": 4,
+      "source_episode": 7,
+      "source_segment_titles": [
+        "The Mask"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Squatting Tiger, Hidden Dog / Muted Muriel",
+      "source_season": 4,
+      "source_episode": 8,
+      "source_segment_titles": [
+        "Squatting Tiger, Hidden Dog",
+        "Muted Muriel"
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Aqua-Farmer / Food of the Dragon",
+      "source_season": 4,
+      "source_episode": 9,
+      "source_segment_titles": [
+        "Aqua-Farmer",
+        "Food of the Dragon"
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Last of the Starmakers / Son of the Chicken from Outer Space",
+      "source_season": 4,
+      "source_episode": 10,
+      "source_segment_titles": [
+        "Last of the Starmakers",
+        "Son of the Chicken from Outer Space"
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Courageous Cure / Ball of Revenge",
+      "source_season": 4,
+      "source_episode": 11,
+      "source_segment_titles": [
+        "Courageous Cure",
+        "Ball of Revenge"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Cabaret Courage / Wrath of the Librarian",
+      "source_season": 4,
+      "source_episode": 12,
+      "source_segment_titles": [
+        "Cabaret Courage",
+        "Wrath of the Librarian"
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Remembrance of Courage Past / Perfect",
+      "source_season": 4,
+      "source_episode": 13,
+      "source_segment_titles": [
+        "Remembrance of Courage Past",
+        "Perfect"
+      ]
+    }
+  ],
+  "season": 4,
+  "segment_count": 25,
+  "artwork": {
+    "poster_url": "https://static.tvmaze.com/uploads/images/original_untouched/609/1523655.jpg",
+    "poster_source": "https://www.tvmaze.com/shows/1956/courage-the-cowardly-dog",
+    "scope": "series",
+    "note": "Poster chung của Courage the Cowardly Dog, không phải ảnh mùa hoặc poster riêng của phim ngắn."
+  },
+  "trailer_status": {
+    "status": "not_verified",
+    "note": "Không tìm thấy trailer chính thức cho mùa; không dùng video concept hoặc bản đăng lại không rõ quyền."
+  }
+}

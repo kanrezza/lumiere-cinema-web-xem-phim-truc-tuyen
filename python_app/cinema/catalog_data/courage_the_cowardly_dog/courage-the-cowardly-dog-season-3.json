@@ -1,0 +1,182 @@
+{
+  "episode_count": 13,
+  "numbering_note": "13 tập truyền hình trong mùa; dấu / ngăn hai câu chuyện trong cùng một tập. Mỗi tập gồm hai phân đoạn, tổng cộng 26 câu chuyện. source_season và source_episode giữ số mùa/tập gốc; các dịch vụ chia từng phân đoạn sẽ có số mục khác.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_Courage_the_Cowardly_Dog_episodes",
+    "https://www.hbomax.com/ai/en/show/7768bbde-9895-494b-8469-bd7ff909ac64/s3",
+    "https://www.thetvdb.com/series/courage-the-cowardly-dog/allseasons/official",
+    "https://www.tvmaze.com/shows/1956/courage-the-cowardly-dog"
+  ],
+  "completeness": {
+    "status": "complete",
+    "coverage": "Đủ 13 tập ghép / 26 phân đoạn của mùa 3; cả bốn mùa có 52 tập ghép / 102 phân đoạn.",
+    "limits": "Chỉ là siêu dữ liệu chưa có video. Poster chung đúng loạt phim được dùng cho mùa; chưa xác minh được trailer mùa/series từ kênh chính thức, nên không gắn trailer do người hâm mộ dựng."
+  },
+  "movie": {
+    "slug": "courage-the-cowardly-dog-season-3",
+    "title": "Courage the Cowardly Dog (Chú chó nhút nhát) — Mùa 3",
+    "kind": "series",
+    "year": 2002,
+    "country": "Mỹ",
+    "description": "Tác phẩm thuộc loạt Chú chó nhút nhát (Courage the Cowardly Dog). Courage là chú chó màu hồng nhút nhát sống cùng bà Muriel và ông Eustace tại vùng quê Nowhere, Kansas. Khi những vị khách kỳ quái và hiện tượng siêu nhiên xuất hiện, Courage phải vượt qua nỗi sợ để bảo vệ gia đình. Mùa 3 của loạt hoạt hình do John R. Dilworth sáng tạo."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    },
+    {
+      "slug": "kinh-di",
+      "name": "Kinh dị"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Muriel Meets Her Match / Courage vs. Mecha-Courage",
+      "source_season": 3,
+      "source_episode": 1,
+      "source_segment_titles": [
+        "Muriel Meets Her Match",
+        "Courage vs. Mecha-Courage"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Campsite of Terror / Record Deal",
+      "source_season": 3,
+      "source_episode": 2,
+      "source_segment_titles": [
+        "Campsite of Terror",
+        "Record Deal"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Stormy Weather / The Sandman Sleeps",
+      "source_season": 3,
+      "source_episode": 3,
+      "source_segment_titles": [
+        "Stormy Weather",
+        "The Sandman Sleeps"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Hard Drive Courage / The Ride of the Valkyries",
+      "source_season": 3,
+      "source_episode": 4,
+      "source_segment_titles": [
+        "Hard Drive Courage",
+        "The Ride of the Valkyries"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Scuba Scuba Doo / Conway the Contaminationist",
+      "source_season": 3,
+      "source_episode": 5,
+      "source_segment_titles": [
+        "Scuba Scuba Doo",
+        "Conway the Contaminationist"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Katz Under the Sea / Curtain of Cruelty",
+      "source_season": 3,
+      "source_episode": 6,
+      "source_segment_titles": [
+        "Katz Under the Sea",
+        "Curtain of Cruelty"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Feast of the Bullfrogs / Tulip's Worm",
+      "source_season": 3,
+      "source_episode": 7,
+      "source_segment_titles": [
+        "Feast of the Bullfrogs",
+        "Tulip's Worm"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "So in Louvre Are We Two / Night of the Scarecrow",
+      "source_season": 3,
+      "source_episode": 8,
+      "source_segment_titles": [
+        "So in Louvre Are We Two",
+        "Night of the Scarecrow"
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Mondo Magic / Watch the Birdies",
+      "source_season": 3,
+      "source_episode": 9,
+      "source_segment_titles": [
+        "Mondo Magic",
+        "Watch the Birdies"
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Fishy Business / Angry Nasty People",
+      "source_season": 3,
+      "source_episode": 10,
+      "source_segment_titles": [
+        "Fishy Business",
+        "Angry Nasty People"
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Dome of Doom / Snowman's Revenge",
+      "source_season": 3,
+      "source_episode": 11,
+      "source_segment_titles": [
+        "Dome of Doom",
+        "Snowman's Revenge"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "The Quilt Club / Swindlin' Wind",
+      "source_season": 3,
+      "source_episode": 12,
+      "source_segment_titles": [
+        "The Quilt Club",
+        "Swindlin' Wind"
+      ]
+    },
+    {
+      "number": 13,
+      "title": "King of Flan / Courage Under the Volcano",
+      "source_season": 3,
+      "source_episode": 13,
+      "source_segment_titles": [
+        "King of Flan",
+        "Courage Under the Volcano"
+      ]
+    }
+  ],
+  "season": 3,
+  "segment_count": 26,
+  "artwork": {
+    "poster_url": "https://static.tvmaze.com/uploads/images/original_untouched/609/1523655.jpg",
+    "poster_source": "https://www.tvmaze.com/shows/1956/courage-the-cowardly-dog",
+    "scope": "series",
+    "note": "Poster chung của Courage the Cowardly Dog, không phải ảnh mùa hoặc poster riêng của phim ngắn."
+  },
+  "trailer_status": {
+    "status": "not_verified",
+    "note": "Không tìm thấy trailer chính thức cho mùa; không dùng video concept hoặc bản đăng lại không rõ quyền."
+  }
+}

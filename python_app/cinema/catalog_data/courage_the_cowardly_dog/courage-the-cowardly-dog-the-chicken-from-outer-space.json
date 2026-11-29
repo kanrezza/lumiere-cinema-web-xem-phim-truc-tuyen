@@ -1,0 +1,55 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Một phim ngắn độc lập, không tính vào 52 tập ghép của bốn mùa chính.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_Courage_the_Cowardly_Dog_episodes",
+    "https://www.stretchfilms.com/about",
+    "https://www.oscars.org/oscars/ceremonies/1996"
+  ],
+  "completeness": {
+    "status": "complete",
+    "coverage": "Một phim ngắn thử nghiệm hoàn chỉnh, chiếu trong What a Cartoon! ngày 18-02-1996.",
+    "limits": "Stretch Films và hồ sơ Oscar ghi năm sản xuất 1995; mục này dùng năm phát truyền hình 1996 để phân biệt với bốn mùa bắt đầu năm 1999. Chưa có poster/trailer riêng xác minh được; dùng poster chung đúng loạt với scope=series. Chưa có video."
+  },
+  "movie": {
+    "slug": "courage-chicken-from-outer-space-pilot",
+    "title": "The Chicken from Outer Space (Courage — Tập thử nghiệm)",
+    "kind": "movie",
+    "year": 1996,
+    "country": "Mỹ",
+    "description": "Tác phẩm thuộc loạt Chú chó nhút nhát (Courage the Cowardly Dog). Courage phát hiện một con gà ngoài hành tinh đang đe dọa trang trại của Muriel và Eustace. Chú chó phải tìm cách ngăn nó trước khi kế hoạch kỳ quái lan rộng. Phim ngắn mở đường cho loạt Courage the Cowardly Dog."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    },
+    {
+      "slug": "kinh-di",
+      "name": "Kinh dị"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "The Chicken from Outer Space"
+    }
+  ],
+  "production_year": 1995,
+  "release_type": "television_pilot",
+  "artwork": {
+    "poster_url": "https://static.tvmaze.com/uploads/images/original_untouched/609/1523655.jpg",
+    "poster_source": "https://www.tvmaze.com/shows/1956/courage-the-cowardly-dog",
+    "scope": "series",
+    "note": "Poster chung của Courage the Cowardly Dog, không phải ảnh mùa hoặc poster riêng của phim ngắn."
+  },
+  "trailer_status": {
+    "status": "not_verified",
+    "note": "Không gắn phim đầy đủ hoặc video của người hâm mộ làm trailer."
+  }
+}

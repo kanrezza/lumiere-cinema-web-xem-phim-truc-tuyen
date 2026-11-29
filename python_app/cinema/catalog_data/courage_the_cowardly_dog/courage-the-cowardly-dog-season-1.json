@@ -1,0 +1,182 @@
+{
+  "episode_count": 13,
+  "numbering_note": "13 tập truyền hình trong mùa; dấu / ngăn hai câu chuyện trong cùng một tập. Mỗi tập gồm hai phân đoạn, tổng cộng 26 câu chuyện. source_season và source_episode giữ số mùa/tập gốc; các dịch vụ chia từng phân đoạn sẽ có số mục khác.",
+  "reference_checked_on": "2026-11-29",
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_Courage_the_Cowardly_Dog_episodes",
+    "https://www.hbomax.com/ai/en/show/7768bbde-9895-494b-8469-bd7ff909ac64/s1",
+    "https://www.thetvdb.com/series/courage-the-cowardly-dog/allseasons/official",
+    "https://www.tvmaze.com/shows/1956/courage-the-cowardly-dog"
+  ],
+  "completeness": {
+    "status": "complete",
+    "coverage": "Đủ 13 tập ghép / 26 phân đoạn của mùa 1; cả bốn mùa có 52 tập ghép / 102 phân đoạn.",
+    "limits": "Chỉ là siêu dữ liệu chưa có video. Poster chung đúng loạt phim được dùng cho mùa; chưa xác minh được trailer mùa/series từ kênh chính thức, nên không gắn trailer do người hâm mộ dựng."
+  },
+  "movie": {
+    "slug": "courage-the-cowardly-dog-season-1",
+    "title": "Courage the Cowardly Dog (Chú chó nhút nhát) — Mùa 1",
+    "kind": "series",
+    "year": 1999,
+    "country": "Mỹ",
+    "description": "Tác phẩm thuộc loạt Chú chó nhút nhát (Courage the Cowardly Dog). Courage là chú chó màu hồng nhút nhát sống cùng bà Muriel và ông Eustace tại vùng quê Nowhere, Kansas. Khi những vị khách kỳ quái và hiện tượng siêu nhiên xuất hiện, Courage phải vượt qua nỗi sợ để bảo vệ gia đình. Mùa 1 của loạt hoạt hình do John R. Dilworth sáng tạo."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    },
+    {
+      "slug": "kinh-di",
+      "name": "Kinh dị"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "A Night at the Katz Motel / Cajun Granny Stew",
+      "source_season": 1,
+      "source_episode": 1,
+      "source_segment_titles": [
+        "A Night at the Katz Motel",
+        "Cajun Granny Stew"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "The Shadow of Courage / Dr. Le Quack, Amnesia Specialist",
+      "source_season": 1,
+      "source_episode": 2,
+      "source_segment_titles": [
+        "The Shadow of Courage",
+        "Dr. Le Quack, Amnesia Specialist"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Courage Meets Bigfoot / Hothead",
+      "source_season": 1,
+      "source_episode": 3,
+      "source_segment_titles": [
+        "Courage Meets Bigfoot",
+        "Hothead"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "The Demon in the Mattress / Freaky Fred",
+      "source_season": 1,
+      "source_episode": 4,
+      "source_segment_titles": [
+        "The Demon in the Mattress",
+        "Freaky Fred"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Night of the Weremole / Mother's Day",
+      "source_season": 1,
+      "source_episode": 5,
+      "source_segment_titles": [
+        "Night of the Weremole",
+        "Mother's Day"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "The Duck Brothers / Shirley the Medium",
+      "source_season": 1,
+      "source_episode": 6,
+      "source_segment_titles": [
+        "The Duck Brothers",
+        "Shirley the Medium"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "King Ramses' Curse / The Clutching Foot",
+      "source_season": 1,
+      "source_episode": 7,
+      "source_segment_titles": [
+        "King Ramses' Curse",
+        "The Clutching Foot"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "The Hunchback of Nowhere / The Gods Must Be Goosey",
+      "source_season": 1,
+      "source_episode": 8,
+      "source_segment_titles": [
+        "The Hunchback of Nowhere",
+        "The Gods Must Be Goosey"
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Queen of the Black Puddle / Everyone Wants to Direct",
+      "source_season": 1,
+      "source_episode": 9,
+      "source_segment_titles": [
+        "Queen of the Black Puddle",
+        "Everyone Wants to Direct"
+      ]
+    },
+    {
+      "number": 10,
+      "title": "The Snowman Cometh / The Precious, Wonderful, Adorable, Lovable Duckling",
+      "source_season": 1,
+      "source_episode": 10,
+      "source_segment_titles": [
+        "The Snowman Cometh",
+        "The Precious, Wonderful, Adorable, Lovable Duckling"
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Heads of Beef / Klub Katz",
+      "source_season": 1,
+      "source_episode": 11,
+      "source_segment_titles": [
+        "Heads of Beef",
+        "Klub Katz"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "The Revenge of the Chicken from Outer Space / Journey to the Center of Nowhere",
+      "source_season": 1,
+      "source_episode": 12,
+      "source_segment_titles": [
+        "The Revenge of the Chicken from Outer Space",
+        "Journey to the Center of Nowhere"
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Little Muriel / The Great Fusilli",
+      "source_season": 1,
+      "source_episode": 13,
+      "source_segment_titles": [
+        "Little Muriel",
+        "The Great Fusilli"
+      ]
+    }
+  ],
+  "season": 1,
+  "segment_count": 26,
+  "artwork": {
+    "poster_url": "https://static.tvmaze.com/uploads/images/original_untouched/609/1523655.jpg",
+    "poster_source": "https://www.tvmaze.com/shows/1956/courage-the-cowardly-dog",
+    "scope": "series",
+    "note": "Poster chung của Courage the Cowardly Dog, không phải ảnh mùa hoặc poster riêng của phim ngắn."
+  },
+  "trailer_status": {
+    "status": "not_verified",
+    "note": "Không tìm thấy trailer chính thức cho mùa; không dùng video concept hoặc bản đăng lại không rõ quyền."
+  }
+}
