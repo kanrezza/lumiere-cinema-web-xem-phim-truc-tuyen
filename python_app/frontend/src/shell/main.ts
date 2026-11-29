@@ -1,7 +1,11 @@
 import { createApp } from 'vue'
 import SiteControls from './SiteControls.vue'
 import QuickviewDialog from './QuickviewDialog.vue'
+import TrailerDialog from './TrailerDialog.vue'
 import SearchSuggestions from './SearchSuggestions.vue'
+import { bindMoviePosterClicks } from './movie-clicks'
+
+bindMoviePosterClicks()
 
 for (const root of document.querySelectorAll<HTMLElement>('[data-vue-search]')) {
   const original = Array.from(root.children)
@@ -36,6 +40,18 @@ if (quickview && fallback && typeof fallback.showModal === 'function') {
     fallback.remove()
     quickview.dataset.mounted = 'true'
   } else {
+    app.unmount()
+  }
+}
+
+const trailer = document.querySelector<HTMLElement>('[data-vue-trailer-dialog-root]')
+if (trailer && typeof HTMLDialogElement !== 'undefined' && typeof HTMLDialogElement.prototype.showModal === 'function') {
+  const app = createApp(TrailerDialog)
+  try {
+    app.mount(trailer)
+    if (!trailer.querySelector('dialog')) throw new Error('Trailer dialog did not mount')
+    trailer.dataset.mounted = 'true'
+  } catch {
     app.unmount()
   }
 }

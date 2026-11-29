@@ -91,6 +91,7 @@ def catalog_results(request, context):
         (values['kind'] == 'series', 'Phim bộ'),
         (values['access'] == 'vip', 'Phim dành cho thành viên VIP'),
         (values['sort'] == 'rating', 'Phim được đánh giá cao'),
+        (values['sort'] == 'popular', 'Phim được xem nhiều nhất'),
     ]
     pagination_query = {name: value for name, value in values.items() if value}
 
@@ -161,6 +162,7 @@ def catalog(request):
     if trailer_filter:
         filtered = filtered.exclude(trailer_url='', trailer_file='') if trailer_filter == '1' else filtered.none()
     if request.GET.get('sort') == 'rating': filtered = filtered.order_by('-score', '-created_at', '-pk')
+    elif request.GET.get('sort') == 'popular': filtered = filtered.order_by('-poster_clicks', '-created_at', '-pk')
 
     shelves = []
     continue_watching = []

@@ -70,13 +70,15 @@ class CatalogExperienceTests(TestCase):
         endpoint = reverse('rate', args=[self.ready.pk])
         Rating.objects.create(movie=self.ready, user=self.other, score=5)
         before = self.client.get(movie_url)
-        self.assertContains(before, '<option value="" selected disabled>Chọn điểm</option>', html=True)
-        self.assertNotContains(before, '<option value="5" selected>5 / 5</option>', html=True)
+        self.assertContains(before, 'data-current-score=""')
+        self.assertContains(before, 'class="movie-rating-star"', count=5)
+        self.assertNotContains(before, 'class="movie-rating-star is-filled"')
 
         self.client.post(endpoint, {'score': 2})
         reloaded = self.client.get(movie_url)
-        self.assertContains(reloaded, '<option value="2" selected>2 / 5</option>', html=True)
-        self.assertContains(reloaded, '<option value="5">5 / 5</option>', html=True)
+        self.assertContains(reloaded, 'data-current-score="2"')
+        self.assertContains(reloaded, 'class="movie-rating-star is-filled"', count=2)
+        self.assertContains(reloaded, 'name="score" value="5"')
         self.assertEqual(Rating.objects.get(user=self.viewer, movie=self.ready).score, 2)
 
     def test_continue_watching_is_personal_and_only_contains_playable_unfinished_films(self):

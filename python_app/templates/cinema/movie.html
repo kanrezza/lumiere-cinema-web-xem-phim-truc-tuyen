@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% load static frontend_assets %}
 {% block title %}{{ movie.title }} · Lumière{% endblock %}
-{% block head %}{% frontend_assets 'public' %}<link rel="stylesheet" href="{% static 'public-controls.css' %}">{% endblock %}
+{% block head %}{% frontend_assets 'public' %}<link rel="stylesheet" href="{% static 'public-controls.css' %}"><link rel="stylesheet" href="{% static 'movie-discussion.css' %}?v=compact-discussion-1">{% endblock %}
 {% block content %}
 <section class="detail-hero">
 {% if movie.backdrop %}<img class="detail-backdrop" src="{{ movie.backdrop.url }}" alt="">{% elif movie.poster %}<img class="detail-backdrop" src="{{ movie.poster.url }}" alt="">{% else %}<img class="detail-backdrop" src="{% static 'imagery/' %}{{ movie.artwork }}.jpg" alt="">{% endif %}<div class="detail-shade"></div>
@@ -9,61 +9,83 @@
 <a class="btn btn-play" href="{% url 'watch' resume_episode.pk %}"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Xem tiếp{% if movie.kind == 'series' %} tập {{ resume_episode.number }}{% endif %}</a>
 <a class="btn glass" href="{% url 'watch' resume_episode.pk %}?start=1">{% if movie.kind == 'series' %}Xem lại tập {{ resume_episode.number }} từ đầu{% else %}Xem từ đầu{% endif %}</a>
 {% elif first_ready_episode %}{% if movie.is_vip and not user.is_vip and not user.is_staff %}<a class="btn btn-play" href="{% url 'plans' %}"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Xem với VIP</a>{% else %}<a class="btn btn-play" href="{% url 'watch' first_ready_episode.pk %}"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Xem phim</a>{% endif %}{% else %}<span class="btn secondary disabled">Phim đang được chuẩn bị</span>{% endif %}
-{% if movie.has_trailer %}<a class="btn {% if first_ready_episode %}glass{% endif %} trailer-detail-action" href="{% url 'trailer' movie.slug %}"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Xem trailer</a>{% endif %}
-{% if user.is_authenticated %}<form method="post" action="{% url 'save' movie.pk %}">{% csrf_token %}<button class="btn glass"><svg class="icon" aria-hidden="true"><use href="{% if saved %}#i-check{% else %}#i-plus{% endif %}"/></svg>{% if saved %}Đã lưu · Bỏ lưu{% else %}Lưu phim{% endif %}</button></form>{% else %}<a class="btn glass" href="{% url 'login' %}?next={% url 'movie' movie.slug %}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Lưu phim</a>{% endif %}</div></div></section>
-<section class="content-section detail-content"><nav class="detail-tabs" aria-label="Thông tin phim"><a href="#overview">Tổng quan</a><a href="#episodes">{% if movie.kind == 'series' %}Các tập phim{% else %}Xem phim{% endif %}</a>{% if movie.has_trailer %}<a href="{% url 'trailer' movie.slug %}">Trailer</a>{% endif %}<a href="#discussion">Bình luận</a></nav><div class="detail-overview" id="overview"><div><h2>Câu chuyện</h2><p>{{ movie.description|urlize|linebreaksbr }}</p></div><aside class="detail-facts"><dl><dt>Thể loại</dt><dd>{% for cat in movie.categories.all %}<a href="{% url 'catalog' %}?category={{ cat.slug }}">{{ cat.name }}</a>{% if not forloop.last %}, {% endif %}{% empty %}Đang cập nhật{% endfor %}</dd><dt>Năm phát hành</dt><dd>{{ movie.year }}</dd><dt>Quốc gia</dt><dd><a href="{% url 'catalog' %}?country={{ movie.country|urlencode }}">{{ movie.country }}</a></dd>{% if movie.actors.all %}<dt>Diễn viên</dt><dd>{% for actor in movie.actors.all %}<a href="{% url 'actor' actor.pk %}">{{ actor.name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</dd>{% endif %}{% if movie.is_cinema_release %}<dt>Phân loại</dt><dd>Phim chiếu rạp</dd>{% endif %}{% if movie.has_imdb_rating %}<dt>Điểm IMDb</dt><dd class="imdb-fact"><a href="{{ movie.imdb_url }}" target="_blank" rel="noopener noreferrer">{{ movie.imdb_rating|floatformat:1 }}/10 trên IMDb <span aria-hidden="true">↗</span></a><small>{% if movie.imdb_rating_checked_at %}Ghi nhận ngày {{ movie.imdb_rating_checked_at|date:'d/m/Y' }}. {% endif %}Điểm do quản trị cập nhật, có thể thay đổi trên IMDb.</small></dd>{% endif %}<dt>Quyền xem</dt><dd>{% if movie.is_vip %}Thành viên VIP{% else %}Miễn phí với tài khoản{% endif %}</dd></dl></aside></div>
-<div class="episode-section" id="episodes"><h2>{% if movie.kind == 'series' %}Các tập phim{% else %}Bắt đầu xem{% endif %}</h2>{% for ep in episodes %}{% if ep.status == 'ready' %}<a class="episode-row" href="{% if movie.is_vip and not user.is_vip and not user.is_staff %}{% url 'plans' %}{% else %}{% url 'watch' ep.pk %}{% endif %}"><span class="episode-index">{{ ep.number|stringformat:'02d' }}</span><div><strong>{{ ep.title }}</strong><small>{% if movie.is_vip %}Dành cho thành viên VIP{% else %}Có thể xem ngay{% endif %}</small></div><span class="episode-play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span></a>{% else %}<div class="episode-row muted"><span class="episode-index">{{ ep.number|stringformat:'02d' }}</span><div><strong>{{ ep.title }}</strong><small>Đang chuẩn bị</small></div></div>{% endif %}{% empty %}<p class="muted">{% if movie.has_trailer %}Bản phim đầy đủ chưa sẵn sàng. Bạn có thể <a class="inline-link" href="{% url 'trailer' movie.slug %}">xem trailer</a> trong lúc chờ cập nhật.{% else %}Phim sẽ được cập nhật khi video sẵn sàng.{% endif %}</p>{% endfor %}</div>
-<div class="discussion" id="discussion">
-  <div>
-    <h2>Cảm nhận của bạn</h2>
+{% if movie.has_trailer %}<a class="btn {% if first_ready_episode %}glass{% endif %} trailer-detail-action" href="{% url 'trailer' movie.slug %}" data-trailer-open data-trailer-endpoint="{% url 'trailer_data' movie.slug %}" data-trailer-title="{{ movie.title }}" aria-haspopup="dialog" aria-controls="movie-trailer-dialog"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Xem trailer</a>{% endif %}
+{% if user.is_authenticated %}
+<form class="movie-favorite-form" method="post" action="{% url 'save' movie.pk %}" data-movie-favorite data-movie-title="{{ movie.title }}">
+  {% csrf_token %}
+  <button class="btn favorite-button" type="submit" data-favorite-button aria-pressed="{% if saved %}true{% else %}false{% endif %}" aria-label="{% if saved %}Bỏ {{ movie.title }} khỏi{% else %}Thêm {{ movie.title }} vào{% endif %} yêu thích">
+    <svg class="favorite-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+    <span data-favorite-label>{% if saved %}Đã yêu thích{% else %}Yêu thích{% endif %}</span>
+    <svg class="favorite-check icon" aria-hidden="true"><use href="#i-check"/></svg>
+  </button>
+  <span class="favorite-feedback" data-favorite-status role="status" aria-live="polite" hidden></span>
+</form>
+{% else %}
+<a class="btn favorite-button" href="{% url 'login' %}?next={% url 'movie' movie.slug %}"><svg class="favorite-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>Yêu thích</a>
+{% endif %}</div></div></section>
+<section class="content-section detail-content"><nav class="detail-tabs" aria-label="Thông tin phim"><a href="#overview">Tổng quan</a><a href="#episodes">{% if movie.kind == 'series' %}Các tập phim{% else %}Xem phim{% endif %}</a>{% if movie.has_trailer %}<a href="{% url 'trailer' movie.slug %}" data-trailer-open data-trailer-endpoint="{% url 'trailer_data' movie.slug %}" data-trailer-title="{{ movie.title }}" aria-haspopup="dialog" aria-controls="movie-trailer-dialog">Trailer</a>{% endif %}<a href="#discussion">Bình luận</a></nav><div class="detail-overview" id="overview"><div><h2>Câu chuyện</h2><p>{{ movie.description|urlize|linebreaksbr }}</p></div><aside class="detail-facts"><dl><dt>Thể loại</dt><dd>{% for cat in movie.categories.all %}<a href="{% url 'catalog' %}?category={{ cat.slug }}">{{ cat.name }}</a>{% if not forloop.last %}, {% endif %}{% empty %}Đang cập nhật{% endfor %}</dd><dt>Năm phát hành</dt><dd>{{ movie.year }}</dd><dt>Quốc gia</dt><dd><a href="{% url 'catalog' %}?country={{ movie.country|urlencode }}">{{ movie.country }}</a></dd>{% if movie.actors.all %}<dt>Diễn viên</dt><dd>{% for actor in movie.actors.all %}<a href="{% url 'actor' actor.pk %}">{{ actor.name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</dd>{% endif %}{% if movie.is_cinema_release %}<dt>Phân loại</dt><dd>Phim chiếu rạp</dd>{% endif %}{% if movie.has_imdb_rating %}<dt>Điểm IMDb</dt><dd class="imdb-fact"><a href="{{ movie.imdb_url }}" target="_blank" rel="noopener noreferrer">{{ movie.imdb_rating|floatformat:1 }}/10 trên IMDb <span aria-hidden="true">↗</span></a><small>{% if movie.imdb_rating_checked_at %}Ghi nhận ngày {{ movie.imdb_rating_checked_at|date:'d/m/Y' }}. {% endif %}Điểm do quản trị cập nhật, có thể thay đổi trên IMDb.</small></dd>{% endif %}<dt>Quyền xem</dt><dd>{% if movie.is_vip %}Thành viên VIP{% else %}Miễn phí với tài khoản{% endif %}</dd></dl></aside></div>
+<div class="episode-section" id="episodes"><h2>{% if movie.kind == 'series' %}Các tập phim{% else %}Bắt đầu xem{% endif %}</h2>{% for ep in episodes %}{% if ep.status == 'ready' %}<a class="episode-row" href="{% if movie.is_vip and not user.is_vip and not user.is_staff %}{% url 'plans' %}{% else %}{% url 'watch' ep.pk %}{% endif %}"><span class="episode-index">{{ ep.number|stringformat:'02d' }}</span><div><strong>{{ ep.title }}</strong><small>{% if movie.is_vip %}Dành cho thành viên VIP{% else %}Có thể xem ngay{% endif %}</small></div><span class="episode-play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span></a>{% else %}<div class="episode-row muted"><span class="episode-index">{{ ep.number|stringformat:'02d' }}</span><div><strong>{{ ep.title }}</strong><small>Đang chuẩn bị</small></div></div>{% endif %}{% empty %}<p class="muted">{% if movie.has_trailer %}Bản phim đầy đủ chưa sẵn sàng. Bạn có thể <a class="inline-link" href="{% url 'trailer' movie.slug %}" data-trailer-open data-trailer-endpoint="{% url 'trailer_data' movie.slug %}" data-trailer-title="{{ movie.title }}" aria-haspopup="dialog" aria-controls="movie-trailer-dialog">xem trailer</a> trong lúc chờ cập nhật.{% else %}Phim sẽ được cập nhật khi video sẵn sàng.{% endif %}</p>{% endfor %}</div>
+<section class="discussion movie-discussion" id="discussion" aria-labelledby="movie-discussion-title">
+  <div class="movie-discussion-heading">
+    <h2 id="movie-discussion-title">Bình luận <span>{{ comment_count }}</span></h2>
     {% if user.is_authenticated %}
-    <form method="post" action="{% url 'rate' movie.pk %}" class="inline-form" data-vue-rating>
+    <form method="post" action="{% url 'rate' movie.pk %}" class="movie-rating-form" data-vue-rating data-current-score="{{ viewer_score|default_if_none:'' }}">
       {% csrf_token %}
-      <label>Đánh giá
-        <select name="score" required>
-          <option value=""{% if viewer_score is None %} selected{% endif %} disabled>Chọn điểm</option>
-          {% for points in rating_choices %}
-            <option value="{{ points }}"{% if points == viewer_score %} selected{% endif %}>{{ points }} / 5</option>
+      <div class="movie-rating-controls" data-rating-controls>
+        <span class="movie-rating-label">Đánh giá của bạn</span>
+        <div class="movie-rating-stars" role="group" aria-label="Chấm điểm phim từ 1 đến 5 sao">
+          {% for points in rating_choices reversed %}
+          <button type="submit" name="score" value="{{ points }}" class="movie-rating-star{% if viewer_score and points <= viewer_score %} is-filled{% endif %}" aria-label="Chấm {{ points }} trên 5 sao" aria-pressed="{% if points == viewer_score %}true{% else %}false{% endif %}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg>
+          </button>
           {% endfor %}
-        </select>
-      </label>
-      <button class="btn small secondary">Gửi đánh giá</button>
+        </div>
+        <span class="movie-rating-status">{% if viewer_score %}{{ viewer_score }}/5{% endif %}</span>
+      </div>
     </form>
-    <form method="post" action="{% url 'comment' movie.pk %}">
-      {% csrf_token %}
-      <textarea data-vue-count name="content" maxlength="1000" required placeholder="Chia sẻ cảm nhận về bộ phim…" aria-label="Bình luận"></textarea>
-      <button class="btn small">Gửi bình luận</button>
-    </form>
-    {% else %}
-    <p class="muted"><a class="inline-link" href="{% url 'login' %}?next={% url 'movie' movie.slug %}">Đăng nhập</a> để đánh giá và bình luận.</p>
     {% endif %}
   </div>
-  <div>
-    {% if pending_comments %}
-    <section aria-labelledby="pending-comments-title">
-      <h3 id="pending-comments-title">Bình luận của bạn đang chờ duyệt</h3>
-      <p class="muted">Bình luận sẽ hiển thị cho người xem sau khi được duyệt.</p>
-      {% for comment in pending_comments %}
-      <article class="comment">
-        <small>{{ comment.created_at|date:'d/m/Y H:i' }}</small>
+  {% if user.is_authenticated %}
+  <form method="post" action="{% url 'comment' movie.pk %}" class="movie-comment-composer">
+    {% csrf_token %}
+    <span class="discussion-avatar" aria-hidden="true"><span>{{ user.username|slice:':1'|upper }}</span>{% if user.avatar %}<img src="{{ user.avatar.url }}" alt="" width="36" height="36" loading="lazy">{% endif %}</span>
+    <div class="movie-comment-field">
+      <textarea id="movie-comment-content" data-vue-count name="content" rows="1" maxlength="1000" required placeholder="Viết bình luận…" aria-label="Bình luận"></textarea>
+      <button class="movie-comment-submit" type="submit">Gửi bình luận <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    </div>
+  </form>
+  {% else %}
+  <p class="movie-discussion-login"><a class="inline-link" href="{% url 'login' %}?next={% url 'movie' movie.slug %}">Đăng nhập</a> để đánh giá và bình luận.</p>
+  {% endif %}
+  {% if pending_comments %}
+  <section class="movie-pending-comments" aria-labelledby="pending-comments-title">
+    <h3 id="pending-comments-title">Bình luận của bạn đang chờ duyệt</h3>
+    {% for comment in pending_comments %}
+    <article class="movie-comment movie-comment-pending">
+      <span class="discussion-avatar" aria-hidden="true"><span>{{ user.username|slice:':1'|upper }}</span>{% if user.avatar %}<img src="{{ user.avatar.url }}" alt="" width="36" height="36" loading="lazy">{% endif %}</span>
+      <div class="movie-comment-body">
+        <header><strong>{{ user.username }}</strong><span class="movie-comment-pending-label">Chờ duyệt</span></header>
         <p>{{ comment.content }}</p>
-        <form method="post" action="{% url 'delete_comment' comment.pk %}">{% csrf_token %}<button class="text-button">Rút bình luận</button></form>
-      </article>
-      {% endfor %}
-    </section>
-    {% endif %}
-    <section aria-label="Bình luận công khai">
-      {% for comment in comments %}
-      <article class="comment">
-        <strong>{{ comment.user.username }}</strong><small>{{ comment.created_at|date:'d/m/Y H:i' }}</small>
+        <form method="post" action="{% url 'delete_comment' comment.pk %}">{% csrf_token %}<button class="movie-comment-remove" type="submit">Rút bình luận</button></form>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+  <div class="movie-comment-list" aria-label="Bình luận công khai">
+    {% for comment in comments %}
+    <article class="movie-comment">
+      <span class="discussion-avatar" aria-hidden="true"><span>{{ comment.user.username|slice:':1'|upper }}</span>{% if comment.user.avatar %}<img src="{{ comment.user.avatar.url }}" alt="" width="36" height="36" loading="lazy">{% endif %}</span>
+      <div class="movie-comment-body">
+        <header><strong>{{ comment.user.username }}</strong><time datetime="{{ comment.created_at|date:'c' }}" title="{{ comment.created_at|date:'d/m/Y H:i' }}">{{ comment.created_at|date:'d/m/Y' }}</time></header>
         <p>{{ comment.content }}</p>
         {% if user == comment.user or perms.cinema.delete_comment %}
-        <form method="post" action="{% url 'delete_comment' comment.pk %}">{% csrf_token %}<button class="text-button">Xóa bình luận</button></form>
+        <form method="post" action="{% url 'delete_comment' comment.pk %}">{% csrf_token %}<button class="movie-comment-remove" type="submit">Xóa bình luận</button></form>
         {% endif %}
-      </article>
-      {% empty %}<p class="muted">Chưa có bình luận công khai.</p>{% endfor %}
-    </section>
+      </div>
+    </article>
+    {% empty %}<p class="movie-comments-empty">Chưa có bình luận.</p>{% endfor %}
   </div>
-</div>
+</section>
 {% if related %}<section class="film-shelf"><div class="shelf-heading"><h2>Có thể bạn cũng thích</h2></div><div class="film-row">{% for movie in related %}{% include 'cinema/card.html' %}{% endfor %}</div></section>{% endif %}</section>
 {% endblock %}

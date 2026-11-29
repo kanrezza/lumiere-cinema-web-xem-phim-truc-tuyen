@@ -4,6 +4,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0d0e">
+  <meta name="csrf-token" content="{{ csrf_token }}">
   {% frontend_assets 'theme' %}
   <meta name="description" content="Khám phá phim, lưu những tựa phim yêu thích và tận hưởng những buổi xem chung cùng Lumière.">
   <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
@@ -13,6 +14,7 @@
   <link rel="stylesheet" href="{% static 'imdb.css' %}?v=imdb-1">
   <link rel="stylesheet" href="{% static 'player-captions.css' %}?v=flat-settings-3">
   <link rel="stylesheet" href="{% static 'trailers.css' %}?v=trailers-2">
+  <link rel="stylesheet" href="{% static 'movie-actions.css' %}?v=compact-trailer-3">
   <link rel="stylesheet" href="{% static 'discovery.css' %}?v=genre-dropdown-1">
   <link rel="stylesheet" href="{% static 'avatar.css' %}?v=profile-avatar-2">
   <link rel="stylesheet" href="{% static 'search-suggestions.css' %}?v=instant-1">
@@ -68,5 +70,6 @@
 {% include 'cinema/quickview.html' %}
 <div data-vue-shell-root hidden></div>
 <div data-vue-quickview-root></div>
+<div data-vue-trailer-dialog-root></div>
 {% block scripts %}{% endblock %}
 </body></html>

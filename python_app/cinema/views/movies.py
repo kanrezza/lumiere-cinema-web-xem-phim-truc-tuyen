@@ -1,10 +1,11 @@
 """Public film details and trailers."""
 
-from django.http import Http404
+from django.db.models import F
+from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, render
-from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_GET, require_POST
 
-from ..models import Comment, Watchlist
+from ..models import Comment, Movie, Watchlist
 from ..queries import catalog_movies
 
 
@@ -23,6 +24,7 @@ def movie_detail(request, slug):
         'movie': movie, 'episodes': episodes, 'first_ready_episode': first_ready_episode,
         'resume_episode': resume_episode,
         'comments': movie.comments.filter(moderation_status=Comment.Status.PUBLISHED).select_related('user')[:50],
+        'comment_count': movie.comments.filter(moderation_status=Comment.Status.PUBLISHED).count(),
         'pending_comments': movie.comments.filter(user=request.user, moderation_status=Comment.Status.PENDING)[:3] if request.user.is_authenticated else [],
         'score': movie.score,
         'viewer_score': viewer_score,
@@ -38,3 +40,26 @@ def movie_trailer(request, slug):
     if not movie.has_trailer:
         raise Http404('Phim chưa có trailer.')
     return render(request, 'cinema/trailer.html', {'movie': movie})
+
+
+@require_GET
+def movie_trailer_data(request, slug):
+    movie = get_object_or_404(Movie, slug=slug, published=True)
+    if not movie.has_trailer:
+        raise Http404('Phim chưa có trailer.')
+    return JsonResponse({
+        'title': movie.title,
+        'embed_url': movie.trailer_embed_url,
+        'video_url': movie.trailer_file.url if movie.trailer_file else '',
+        'poster_url': movie.backdrop.url if movie.backdrop else movie.poster.url if movie.poster else '',
+        'credit': movie.trailer_credit,
+        'external_url': movie.trailer_url if movie.trailer_embed_url else '',
+    }, headers={'Cache-Control': 'no-store'})
+
+
+@require_POST
+def movie_poster_click(request, slug):
+    changed = Movie.objects.filter(slug=slug, published=True).update(poster_clicks=F('poster_clicks') + 1)
+    if not changed:
+        raise Http404('Không tìm thấy phim.')
+    return HttpResponse(status=204, headers={'Cache-Control': 'no-store'})

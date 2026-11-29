@@ -1,0 +1,67 @@
+/* Film discussions follow a single reading column, with controls on the text baseline. */
+.detail-content .movie-discussion {
+  display: block;
+  max-width: 920px;
+  margin-top: 34px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+.movie-discussion-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 24px; }
+.movie-discussion .movie-discussion-heading h2 { display: flex; align-items: baseline; gap: 9px; margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -.4px; }
+.movie-discussion-heading h2 > span { color: var(--muted); font-size: 13px; font-weight: 400; letter-spacing: 0; }
+.movie-rating-form { margin: 0; }
+.movie-rating-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 10px; }
+.movie-rating-label { font-size: 11px; color: var(--muted); }
+.movie-rating-stars { display: flex; align-items: center; gap: 0; min-width: 0; margin: 0; padding: 0; border: 0; }
+.movie-rating-star { position: relative; display: grid; place-items: center; width: 32px; height: 36px; margin: 0; padding: 5px; border: 0; border-radius: 3px; background: none; color: var(--muted); cursor: pointer; }
+.movie-rating-star svg { display: block; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linejoin: round; }
+.movie-rating-star.is-filled { color: var(--accent); }
+.movie-rating-star.is-filled svg { fill: currentColor; }
+.movie-rating-star:hover { color: var(--accent); background: none; }
+.movie-rating-star:focus-visible, .movie-rating-star:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+.movie-rating-star input[type="radio"] { position: absolute; width: 1px; height: 1px; padding: 0; margin: 0; opacity: 0; }
+.movie-rating-stars:disabled { opacity: .6; }
+.movie-rating-stars:disabled .movie-rating-star { cursor: wait; }
+.movie-rating-status { color: var(--muted); font-size: 11px; }
+.movie-rating-status.is-error { color: var(--accent); }
+.discussion-avatar { position: relative; display: grid; place-items: center; flex: 0 0 36px; width: 36px; height: 36px; overflow: hidden; border-radius: 50%; background: var(--field); color: var(--muted); font-size: 13px; font-weight: 500; }
+.discussion-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.movie-comment-composer { display: flex; align-items: flex-start; gap: 13px; margin: 0 0 24px; }
+.movie-comment-field { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; flex: 1; min-width: 0; }
+.movie-discussion .movie-comment-field textarea { grid-column: 1 / -1; width: 100%; min-height: 42px; margin: 0 0 8px; padding: 7px 0 9px; border: 0; border-bottom: 1px solid var(--border-strong, var(--line)); border-radius: 0; background: transparent; box-shadow: none; color: var(--text); font-family: inherit; font-size: 13px; line-height: 1.7; resize: vertical; }
+.movie-discussion .movie-comment-field textarea::placeholder { color: var(--muted); }
+.movie-discussion .movie-comment-field:focus-within textarea,
+.movie-discussion .movie-comment-field textarea:not(:placeholder-shown) { min-height: 92px; }
+.movie-discussion .movie-comment-field textarea:focus { outline: none; border-color: var(--accent); box-shadow: none; }
+.movie-comment-field > span { grid-column: 1; min-width: 0; }
+.movie-comment-field .public-character-count { margin: 0; color: var(--muted); font-size: 10px; }
+.movie-comment-submit { grid-column: 2; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 34px; padding: 5px 0 5px 12px; border: 0; border-radius: 0; background: none; color: var(--accent); font-size: 12px; font-weight: 500; white-space: nowrap; }
+.movie-comment-submit svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.movie-comment-submit:hover { color: var(--accent-hover, var(--accent)); text-decoration: underline; text-underline-offset: 3px; }
+.movie-comment-submit:focus-visible, .movie-comment-remove:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.movie-discussion-login { margin: 0 0 24px; color: var(--muted); font-size: 13px; }
+.movie-pending-comments { margin: 0 0 16px; }
+.movie-discussion .movie-pending-comments h3 { margin: 0 0 4px 49px; color: var(--muted); font-size: 12px; font-weight: 500; }
+.movie-comment { display: flex; align-items: flex-start; gap: 13px; padding: 17px 0; }
+.movie-comment + .movie-comment { border-top: 1px solid var(--line); }
+.movie-comment-body { flex: 1; min-width: 0; padding-top: 1px; }
+.movie-comment-body header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.movie-comment-body strong { color: var(--text); font-size: 12px; font-weight: 600; }
+.movie-comment-body time, .movie-comment-pending-label { color: var(--muted); font-size: 10px; }
+.movie-comment-pending-label { color: var(--accent); }
+.movie-comment-body p { margin: 5px 0 0; color: var(--text); font-size: 13px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+.movie-comment-remove { margin: 7px 0 0; padding: 0; border: 0; background: none; color: var(--muted); font-size: 10px; }
+.movie-comment-remove:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.movie-comments-empty { margin: 0 0 0 49px; color: var(--muted); font-size: 12px; }
+.movie-rating-stars .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 600px) {
+  .detail-content .movie-discussion { margin-top: 25px; padding-top: 20px; }
+  .movie-discussion-heading { gap: 8px; margin-bottom: 18px; }
+  .movie-discussion .movie-discussion-heading h2 { width: 100%; font-size: 18px; }
+  .movie-rating-controls { gap: 3px 8px; }
+  .movie-rating-star { width: 36px; height: 40px; }
+  .movie-comment-composer, .movie-comment { gap: 10px; }
+  .discussion-avatar { flex-basis: 30px; width: 30px; height: 30px; font-size: 12px; }
+  .movie-comments-empty, .movie-discussion .movie-pending-comments h3 { margin-left: 40px; }
+}

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { imdbRating } from './imdb'
+import { localUrl } from '../shared/local-url'
 
 const dialog = ref<HTMLDialogElement>()
 const movie = ref<DOMStringMap>()
@@ -14,14 +15,6 @@ const meta = computed(() => {
   return [data.movieYear, data.movieKind, data.movieDuration && `${data.movieDuration} phút`].filter(Boolean).join(' · ')
 })
 const imdb = computed(() => imdbRating(movie.value?.movieImdbId, movie.value?.movieImdbRating))
-
-function localUrl(value: string | undefined) {
-  if (!value) return
-  try {
-    const url = new URL(value, location.origin)
-    if (url.origin === location.origin && (url.protocol === 'http:' || url.protocol === 'https:')) return url.href
-  } catch { /* Invalid movie metadata should never become a link. */ }
-}
 
 function reveal(root: ParentNode) {
   for (const button of root.querySelectorAll<HTMLButtonElement>('.quickview-trigger')) button.hidden = false
@@ -113,7 +106,9 @@ onUnmounted(() => {
              :hidden="movie.movieReady !== '1' || !localUrl(movie.moviePlay)">
             <svg class="icon" aria-hidden="true"><use href="#i-play" /></svg><span id="quickview-play-label">{{ movie.moviePlayLabel }}</span>
           </a>
-          <a class="quickview-trailer" id="quickview-trailer" :href="localUrl(movie.movieTrailer)" :hidden="!localUrl(movie.movieTrailer)">
+          <a class="quickview-trailer" id="quickview-trailer" :href="localUrl(movie.movieTrailer)" :hidden="!localUrl(movie.movieTrailer)"
+             data-trailer-open :data-trailer-endpoint="localUrl(movie.movieTrailerEndpoint)" :data-trailer-title="movie.movieTitle"
+             aria-haspopup="dialog" aria-controls="movie-trailer-dialog">
             <svg class="icon" aria-hidden="true"><use href="#i-play" /></svg>Xem trailer
           </a>
           <a class="quickview-details" id="quickview-details" :href="localUrl(movie.movieDetail)">

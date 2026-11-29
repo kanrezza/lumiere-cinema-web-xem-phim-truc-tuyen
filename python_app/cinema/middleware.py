@@ -74,8 +74,16 @@ class SecurityMiddleware:
     def secure_response(request, response, *, rejected=False):
         payment_url = urlsplit(settings.VNPAY_URL)
         payment_origin = f'{payment_url.scheme}://{payment_url.netloc}'
-        response['Content-Security-Policy'] = f"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; frame-src https://www.youtube-nocookie.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' {payment_origin}"
         match = getattr(request, 'resolver_match', None)
+        scripts = "'self'"
+        if (not rejected and response.status_code == 200
+                and response.get('Content-Type', '').startswith('text/html')
+                and match and not match.namespace
+                and match.url_name in {'landing', 'catalog', 'movie', 'actor', 'library'}):
+            # Only pages with trailer controls need the official player bridge.
+            # Keep the loader and widget paths explicit; auth/admin stay self-only.
+            scripts += ' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/'
+        response['Content-Security-Policy'] = f"default-src 'self'; script-src {scripts}; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; frame-src https://www.youtube-nocookie.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' {payment_origin}"
         room_microphone = match and match.url_name == 'room' and getattr(response, 'allow_room_microphone', False)
         microphone_policy = '(self)' if room_microphone else '()'
         response['Permissions-Policy'] = f'camera=(), microphone={microphone_policy}, geolocation=()'

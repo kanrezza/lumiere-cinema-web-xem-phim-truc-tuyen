@@ -5,7 +5,7 @@ import type { CatalogData } from './types'
 const props = defineProps<{ catalogPath: string; data: CatalogData }>()
 const emit = defineEmits<{ apply: [params: URLSearchParams] }>()
 function formValues(data: CatalogData) {
-  return { ...data.values, sort: data.values.sort === 'rating' ? 'rating' : '' }
+  return { ...data.values, sort: ['rating', 'popular'].includes(data.values.sort) ? data.values.sort : '' }
 }
 const values = reactive(formValues(props.data))
 watch(() => props.data, data => Object.assign(values, formValues(data)))
@@ -65,9 +65,10 @@ function apply(event: Event) {
     </label>
     <label class="catalog-filter">
       <span>Sắp xếp</span>
-      <select v-model="values.sort" name="sort">
+      <select v-model="values.sort" name="sort" title="Xem nhiều nhất: theo tổng lượt nhấp vào poster hoặc thẻ phim.">
         <option value="">Mới nhất</option>
         <option value="rating">Đánh giá cao</option>
+        <option value="popular">Xem nhiều nhất</option>
       </select>
     </label>
     <button class="btn secondary" type="submit">Áp dụng</button>

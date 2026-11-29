@@ -9,6 +9,10 @@ import type { DirectoryData } from './directory'
 import MembershipPlans from './MembershipPlans.vue'
 import MovieRating from './MovieRating.vue'
 import PasswordToggle from './PasswordToggle.vue'
+import { bindMovieFavorites } from './favorites'
+import { localUrl } from '../shared/local-url'
+
+bindMovieFavorites()
 
 function mountDirectory() {
   const root = document.querySelector<HTMLElement>('[data-vue-directory]')
@@ -87,22 +91,15 @@ function mountAvatar() {
 
 function mountMovieRating() {
   const form = document.querySelector<HTMLFormElement>('[data-vue-rating]')
-  const field = form?.querySelector<HTMLSelectElement>('[name="score"]')
-  const label = field?.closest('label')
-  const submit = form?.querySelector<HTMLButtonElement>('button')
-  if (!form || !field || !label || !submit) return
+  const controls = form?.querySelector<HTMLElement>('[data-rating-controls]')
+  const endpoint = localUrl(form?.getAttribute('action') || undefined)
+  if (!form || !controls || !endpoint) return
   const root = document.createElement('span')
   root.className = 'public-control-mount'
-  const options = [...field.options].map(option => ({
-    value: option.value,
-    label: option.label,
-    disabled: option.disabled,
-  }))
-  const app = createApp(MovieRating, { options, current: field.value })
+  const app = createApp(MovieRating, { endpoint, current: Number(form.dataset.currentScore || 0) })
   app.mount(root)
-  if (root.querySelector('select')) {
-    label.replaceWith(root)
-    submit.remove()
+  if (root.querySelector('input[name="score"]')) {
+    controls.replaceWith(root)
     form.dataset.vueRating = 'mounted'
   } else app.unmount()
 }

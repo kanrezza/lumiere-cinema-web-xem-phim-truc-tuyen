@@ -15,6 +15,8 @@ urlpatterns = [
     path('', v.landing, name='landing'), path('browse/', v.catalog, name='catalog'), path('movies/<slug:slug>/', v.movie_detail, name='movie'),
     path('search/suggestions/', search_suggestions, name='search_suggestions'),
     path('movies/<slug:slug>/trailer/', v.movie_trailer, name='trailer'),
+    path('movies/<slug:slug>/trailer-data/', v.movie_trailer_data, name='trailer_data'),
+    path('movies/<slug:slug>/poster-click/', v.movie_poster_click, name='movie_poster_click'),
     path('accounts/register/', v.register, name='register'), path('accounts/login/', auth.LoginView.as_view(redirect_authenticated_user=True, authentication_form=LoginForm, extra_context={'title':'Chào mừng trở lại', 'subtitle':'Tiếp tục câu chuyện của bạn.', 'button':'Đăng nhập'}), name='login'),
     path('accounts/password_change/', auth.PasswordChangeView.as_view(form_class=LockedPasswordChangeForm), name='password_change'),
     path('accounts/reset/<uidb64>/<token>/', auth.PasswordResetConfirmView.as_view(form_class=LockedSetPasswordForm), name='password_reset_confirm'),
