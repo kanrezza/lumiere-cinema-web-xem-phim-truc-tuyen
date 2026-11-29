@@ -4,6 +4,7 @@ from django.core.exceptions import PermissionDenied
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.utils import timezone
+from datetime import timedelta
 from urllib.parse import urlencode
 from uuid import UUID
 
@@ -34,6 +35,17 @@ def premiere_phase(premiere, now=None):
     if now < start:
         return Premiere.Status.SCHEDULED
     return Premiere.Status.ENDED if (now - start).total_seconds() >= premiere.episode.duration else Premiere.Status.LIVE
+
+
+def premiere_times(premiere):
+    """Use the same effective clock as playback, including natural completion."""
+    start = premiere.started_at or premiere.scheduled_at
+    natural_end = start + timedelta(seconds=max(0, premiere.episode.duration))
+    end = min(natural_end, premiere.ended_at) if premiere.ended_at else natural_end
+    elapsed = max(0, int((end - start).total_seconds()))
+    minutes, seconds = divmod(elapsed, 60)
+    duration = f'{minutes} phút {seconds:02d} giây' if minutes else f'{seconds} giây'
+    return {'start': start, 'end': end, 'duration': duration}
 
 
 def premiere_stream_limit(premiere, now=None):

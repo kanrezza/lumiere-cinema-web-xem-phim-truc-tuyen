@@ -98,3 +98,18 @@
 @media(max-width:760px) { .premiere-directory-heading { display:block; padding-top:20px; padding-bottom:35px; } .premiere-directory-heading > a { margin-top:24px; } .premiere-directory-legend { align-items:flex-start; font-size:11px; } .premiere-directory-legend p { max-width:170px; text-align:right; line-height:1.6; } .premiere-experience { display:block; } .premiere-chat { margin-top:25px; } .premiere-chat-log { height:300px; } .premiere-waiting { min-height:300px; } .premiere-detail-about { gap:25px; } .premiere-feedback { margin-top:16px; } }
 @media(max-width:480px) { .premiere-schedule-row { grid-template-columns:95px minmax(0,1fr); gap:16px; align-items:start; } .premiere-schedule-image { aspect-ratio:3/4; } .premiere-image-live { bottom:6px; left:5px; font-size:7px; padding:4px; } .premiere-schedule-info h2 { font-size:20px; margin-top:8px; } .premiere-schedule-info p { font-size:11px; margin-bottom:10px; } .premiere-schedule-meta { font-size:8px; gap:6px; } .premiere-schedule-info time { font-size:10px; } .premiere-schedule-info time span { display:block; margin:3px 0 0; font-size:9px; } .premiere-schedule-link { font-size:11px; margin-top:0; } .premiere-detail-heading { display:block; margin-top:26px; } .premiere-scheduled-time { text-align:left; margin-top:20px; display:flex; gap:12px; align-items:center; } .premiere-scheduled-time time { font-size:22px; margin:0; } .premiere-scheduled-time small { display:inline; margin-left:10px; font-size:10px; } .premiere-scheduled-time > span { font-size:8px; } .premiere-detail-about { grid-template-columns:1fr; } .premiere-under-screen { align-items:flex-start; gap:8px; } .premiere-under-screen p { font-size:10px; } .premiere-live-return { font-size:10px; } .premiere-host-tools { display:block; } .premiere-host-tools .actions { justify-content:flex-start; margin-top:16px; } .premiere-waiting { padding-inline:15px; } }
 @media(prefers-reduced-motion:reduce) { .premiere-schedule-image img { transition:none; } }
+
+.premiere-directory-tabs { display:flex; gap:30px; overflow:auto; border-bottom:1px solid var(--line); }
+.premiere-directory-tabs a { display:flex; align-items:center; gap:8px; padding:15px 0; border-bottom:2px solid transparent; color:var(--muted); font-size:12px; white-space:nowrap; }
+.premiere-directory-tabs a[aria-current] { color:var(--text); border-color:var(--accent); }
+.premiere-directory-tabs a span { font-size:10px; color:var(--muted); }
+.premiere-directory-tabs a:hover { color:var(--accent); }
+.premiere-directory-tabs a:focus-visible { outline:2px solid var(--accent); outline-offset:-3px; }
+.premiere-directory-tabs + .premiere-directory-legend { border-top:0; }
+.premiere-screening-times { display:grid; gap:8px; }
+.premiere-screening-times > small { color:var(--muted); font-size:11px; line-height:1.7; }
+.premiere-screening-times > small time { font-size:11px; font-weight:400; }
+.premiere-archive-summary { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:21px 0; border-block:1px solid var(--line); margin-bottom:25px; }
+.premiere-archive-summary p { margin:7px 0 0; color:var(--muted); font-size:12px; line-height:1.8; }
+.premiere-archive-summary > a { flex-shrink:0; }
+@media(max-width:600px) { .premiere-directory-tabs { gap:23px; } .premiere-directory-tabs a { font-size:11px; } .premiere-archive-summary { flex-direction:column; align-items:flex-start; } }

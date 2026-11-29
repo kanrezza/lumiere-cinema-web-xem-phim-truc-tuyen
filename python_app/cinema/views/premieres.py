@@ -6,15 +6,25 @@ from django.core.cache import cache
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
 from django.db import transaction
+from django.db.models import Case, Value, When
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, render
+from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_POST, require_http_methods
 
 from ..models import Premiere, PremiereMessage
 from ..moderation import classify_comment_v1
-from ..premieres import can_manage_premieres, can_view_premiere, premiere_phase, premiere_state
+from ..access import can_watch
+from ..premiere_history import screening_scope, with_screening_clock
+from ..premieres import can_manage_premieres, can_view_premiere, premiere_phase, premiere_state, premiere_times
+
+
+def _screening_rows():
+    return with_screening_clock(Premiere.objects.filter(
+        episode__movie__published=True, episode__status='ready',
+    ).select_related('episode__movie'))
 
 
 def _visible_screening(request, pk):
@@ -26,15 +36,30 @@ def _visible_screening(request, pk):
 
 @require_GET
 def premieres(request):
-    rows = Premiere.objects.filter(
-        episode__movie__published=True, episode__status='ready',
-    ).exclude(status=Premiere.Status.CANCELLED).select_related('episode__movie')
-    page = Paginator(rows, 18).get_page(request.GET.get('page'))
     now = timezone.now()
-    screenings = [{'premiere': screening, 'state': premiere_state(screening, request.user, now, include_messages=False)} for screening in page]
+    view = request.GET.get('view', 'active')
+    if view not in ('active', 'history', 'cancelled'):
+        view = 'active'
+    rows = _screening_rows()
+    subsets = {key: screening_scope(rows, key, now) for key in ('active', 'history', 'cancelled')}
+    counts = {key: queryset.count() for key, queryset in subsets.items()}
+    if view == 'active':
+        selected = subsets[view].alias(phase_order=Case(When(clock_start__lte=now, then=Value(0)), default=Value(1))).order_by('phase_order', 'clock_start', 'pk')
+    else:
+        selected = subsets[view].order_by('-clock_end', '-scheduled_at', '-pk')
+    page = Paginator(selected, 18).get_page(request.GET.get('page'))
+    screenings = [{'premiere': screening, 'state': premiere_state(screening, request.user, now, include_messages=False),
+                   'times': premiere_times(screening)} for screening in page]
     return render(request, 'cinema/premieres.html', {
         'premieres': page, 'screenings': screenings,
         'can_manage_premiere': can_manage_premieres(request.user),
+        'screening_view': view, 'screening_counts': counts,
+        'screening_tabs': [
+            {'key': key, 'label': label, 'count': counts[key], 'active': key == view, 'url': '?view=' + key}
+            for key, label in (('active', 'Đang chiếu & sắp tới'), ('history', 'Lịch sử công chiếu'), ('cancelled', 'Đã hủy'))
+        ],
+        'previous_page_url': f'?view={view}&page={page.previous_page_number()}' if page.has_previous() else '',
+        'next_page_url': f'?view={view}&page={page.next_page_number()}' if page.has_next() else '',
     })
 
 
@@ -48,6 +73,9 @@ def premiere(request, pk):
         'premiere': screening, 'episode': screening.episode, 'premiere_state': state,
         'can_manage_premiere': state['can_manage'], 'can_watch_premiere': state['can_watch'],
         'premiere_ticket_url': state['ticket_url'],
+        'screening_times': premiere_times(screening),
+        'screening_archive': state['status'] in (Premiere.Status.ENDED, Premiere.Status.CANCELLED),
+        'vod_url': reverse('watch', args=[screening.episode_id]) if state['status'] == Premiere.Status.ENDED and can_watch(request.user, screening.episode) else '',
     })
 
 

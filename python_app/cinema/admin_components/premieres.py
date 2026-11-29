@@ -6,8 +6,22 @@ from django.core.exceptions import ValidationError
 from django.utils import timezone
 
 from ..models import Episode, Premiere
-from ..premieres import can_manage_premieres, premiere_phase
+from ..premieres import can_manage_premieres, premiere_phase, premiere_times
+from ..premiere_history import with_screening_clock, screening_scope
 from .common import LocalizedAdminMixin
+
+
+class PremierePhaseFilter(admin.SimpleListFilter):
+    title = 'Trạng thái công chiếu'
+    parameter_name = 'phase'
+
+    def lookups(self, request, model_admin):
+        return Premiere.Status.choices
+
+    def queryset(self, request, queryset):
+        if self.value():
+            return screening_scope(with_screening_clock(queryset), self.value(), timezone.now())
+        return queryset
 
 
 class PremiereForm(forms.ModelForm):
@@ -34,12 +48,12 @@ class PremiereAdmin(LocalizedAdminMixin, admin.ModelAdmin):
     form = PremiereForm
     model_label = 'Suất công chiếu'
     model_label_plural = 'Công chiếu'
-    list_display = ['title', 'episode', 'audience', 'scheduled_at', 'current_phase']
-    list_filter = ['audience']
+    list_display = ['title', 'episode', 'audience', 'scheduled_at', 'screening_finish', 'current_phase']
+    list_filter = [PremierePhaseFilter, 'audience', ('scheduled_at', admin.DateFieldListFilter)]
     search_fields = ['title', 'episode__title', 'episode__movie__title']
     list_select_related = ['episode__movie']
-    fields = ['title', 'episode', 'audience', 'scheduled_at', 'screening_link', 'current_phase']
-    readonly_fields = ['screening_link', 'current_phase']
+    fields = ['title', 'episode', 'audience', 'scheduled_at', 'screening_start', 'screening_finish', 'screening_link', 'current_phase']
+    readonly_fields = ['screening_start', 'screening_finish', 'screening_link', 'current_phase']
     actions = None
 
     def has_module_permission(self, request):
@@ -64,6 +78,19 @@ class PremiereAdmin(LocalizedAdminMixin, admin.ModelAdmin):
         if not obj or obj._state.adding:
             return 'Chưa lên lịch'
         return Premiere.Status(premiere_phase(obj)).label
+
+    @admin.display(description='Giờ bắt đầu theo đồng hồ chiếu')
+    def screening_start(self, obj):
+        return (obj.started_at or obj.scheduled_at) if obj and not obj._state.adding else None
+
+    @admin.display(description='Kết thúc')
+    def screening_finish(self, obj):
+        if not obj or obj._state.adding:
+            return None
+        phase = premiere_phase(obj)
+        if phase == Premiere.Status.CANCELLED:
+            return obj.ended_at
+        return premiere_times(obj)['end'] if phase == Premiere.Status.ENDED else None
 
     @admin.display(description='Phòng công chiếu')
     def screening_link(self, obj):
