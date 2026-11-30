@@ -17,7 +17,7 @@ Lumière dùng Python và Django cho máy chủ, Django Templates để dựng n
 - Xem chung: tài khoản đăng nhập tạo tối đa 3 phòng hoạt động; chủ phòng miễn phí có tối đa 3 người/phòng, VIP/staff tối đa 10 người/phòng, tính cả chủ phòng; timeout hiện diện 30 giây, có nút rời phòng, phòng tồn tại 6 giờ, chủ phòng điều khiển phim, chat, loại thành viên, kết thúc phòng. Đồng bộ bằng polling 2 giây.
 - Lệnh nhập Laravel chỉ đọc source, mặc định dry-run, giữ mapping để chạy lại không nhân bản dữ liệu.
 
-Đây là nền tảng chạy được để tiếp tục phát triển. Chưa có DRM thương mại, chuyển mã nhiều chất lượng, thông báo tập mới, CDN/object storage, hoàn tiền tự động hoặc đăng ký VIP tự gia hạn. Các phim, artwork và giá gói tạo bởi `seed_demo` là minh họa; không đi kèm video thương mại.
+Đây là nền tảng chạy được để tiếp tục phát triển. Chưa có DRM thương mại, thông báo tập mới, CDN/object storage, hoàn tiền tự động hoặc đăng ký VIP tự gia hạn. Các phim, artwork và giá gói tạo bởi `seed_demo` là minh họa; không đi kèm video thương mại.
 
 ## Chạy trên máy
 
@@ -123,7 +123,7 @@ MP4 tối đa 50 MiB, thời lượng trên 0 đến 5 phút, một luồng H.26
 
 Nút trailer trên thẻ phim, cửa sổ xem nhanh và trang chi tiết mở trình phát ngay trên trang hiện tại. Chỉ khi bấm mới tải dữ liệu từ `/movies/<slug>/trailer-data/` và tạo video/iframe; đóng bằng nút X, Escape hoặc vùng nền sẽ dừng phát và trả focus về nút đã bấm. YouTube dùng `youtube-nocookie.com`; CSP chỉ cho phép nguồn iframe này. Trang `/movies/<slug>/trailer/` giữ làm đường dẫn dự phòng khi không chạy JavaScript. Cả hai luồng mở cho khách khi phim đã công khai và có nguồn hợp lệ. Nhà cung cấp có thể giới hạn nhúng/xóa video, khi đó người xem có liên kết mở YouTube. Phát được một video bên ngoài vẫn cần kiểm tra thực tế.
 
-Cửa sổ trailer giới hạn 640px, phần nguồn nằm sau nút thông tin. Khi YouTube báo lỗi nhúng hoặc không phát được, iframe được dừng và thay bằng thông báo nhỏ có liên kết mở nguồn. IFrame Player API chính thức chỉ tải sau thao tác mở trailer YouTube; iframe cố định `enablejsapi=1` và `origin` của trang hiện tại. Chỉ các trang HTML có thẻ/nút trailer được bổ sung hai đường dẫn script `https://www.youtube.com/iframe_api` và `https://www.youtube.com/s/player/` vào CSP; trang đăng nhập/quản trị, JSON và các chỉ thị CSP khác giữ nguyên giới hạn. Không dùng script nội tuyến, wildcard hoặc lấy lại video để vượt quyền nhúng của nhà phát hành.
+Cửa sổ trailer không có nền/viền trắng, giới hạn 760px; tiêu đề và nút điều khiển nổi trên nền tối, phần nguồn nằm sau nút thông tin. Khi YouTube báo lỗi nhúng hoặc không phát được, iframe được dừng và thay bằng thông báo nhỏ có liên kết mở nguồn. IFrame Player API chính thức chỉ tải sau thao tác mở trailer YouTube; iframe cố định `enablejsapi=1` và `origin` của trang hiện tại. Chỉ các trang HTML có thẻ/nút trailer được bổ sung hai đường dẫn script `https://www.youtube.com/iframe_api` và `https://www.youtube.com/s/player/` vào CSP; trang đăng nhập/quản trị, JSON và các chỉ thị CSP khác giữ nguyên giới hạn. Không dùng script nội tuyến, wildcard hoặc lấy lại video để vượt quyền nhúng của nhà phát hành.
 
 Nút **Yêu thích** dùng biểu tượng tim và đổi thành **Đã yêu thích** khi lưu, không tải lại trang. Yêu cầu gửi trạng thái mong muốn (`saved=1/0`), nên gửi lại cùng yêu cầu không đảo trạng thái ngoài ý muốn; nút bị khóa trong lúc gửi và báo lỗi để thử lại. Backend giữ kiểm tra đăng nhập, CSRF và phim công khai; biểu mẫu không có JavaScript vẫn hoạt động.
 
@@ -165,6 +165,10 @@ Worker tạo HLS nhiều mức chất lượng thực, giữ đúng tỉ lệ v�
 python manage.py process_videos --episode <id> --reencode
 ```
 
+Để thử giảm dung lượng cho nguồn H.264 1080p đã nén tốt, chạy `python manage.py compact_video --episode <id>` với tập đang `ready`. Lệnh tạo một bộ HLS **480p / 720p / 1080p** ở UUID riêng; bản 1080p và âm thanh AAC được giữ nguyên luồng, hai bản thấp hơn dùng x264 preset medium và căn keyframe theo nguồn. Bản 480p dùng CRF 21, giới hạn bitrate hình 800 kbps; bản 720p dùng CRF 20, giới hạn 1.600 kbps, cộng âm thanh. Bandwidth trong metadata được đo lại từ các đoạn thành phẩm. Chế độ thử chỉ nhận nguồn 1920×1080 progressive 8-bit, SAR 1:1, không xoay, AAC-LC mono/stereo hoặc không tiếng, với mốc thời gian phù hợp. Nguồn khác được từ chối để quản trị xử lý bằng worker thông thường.
+
+Lệnh giữ nguyên file gốc, trạng thái và bộ video đang phục vụ; lỗi sẽ dọn bộ thử vừa tạo. Kết quả in đường dẫn và lưu `compact-trial.json` trong kho riêng, chưa tự kích hoạt hoặc xóa bản cũ. Cần kiểm chứng hình/tiếng, thời lượng, phát/tua/chuyển chất lượng và quyền Thường/VIP trước khi chuyển `asset_id` của tập sang bộ mới. Dung lượng tiết kiệm tùy nguồn; bản 720p/480p vẫn là các bản mã hóa có mất dữ liệu, không có cam kết giữ nguyên từng điểm ảnh như bản 1080p sao chép luồng.
+
 Chạy `python manage.py migrate` để tạo bảng công chiếu. Mở **Studio → Công chiếu** để chọn tập đã công khai/xử lý xong (tối thiểu 13 giây để tạo bộ đệm HLS), giờ bắt đầu và đối tượng Thường/VIP. Chỉ nhân viên đang hoạt động có quyền **Tổ chức và điều khiển công chiếu** (`cinema.manage_premieres`) mới được tạo, đổi lịch, chiếu ngay, kết thúc hoặc hủy; tài khoản VIP không có quyền phát sóng. Superuser có quyền này mặc định.
 
 Trang `/premieres/` hiển thị lịch. Mỗi suất có đếm ngược, phát đồng bộ theo đồng hồ server và chat có kiểm duyệt/giới hạn tốc độ; không dùng mic hay giới hạn 3/10 ghế của phòng riêng. Nguồn phim công chiếu chỉ cấp ticket khi đang diễn ra và người xem đủ quyền. Manifest/segment được giới hạn theo phần đã chiếu; trình phát có độ trễ đệm khoảng 12 giây. Khi kết thúc tự nhiên, nguồn đang phát có thể nhận các đoạn cuối; hủy hoặc kết thúc thủ công dừng giao diện. Thao tác quản lý có phiên bản chống ghi đè và được ghi nhật ký admin.
@@ -194,6 +198,8 @@ Giới hạn 2 MiB, 10.000 câu, tối đa 16.000 ký tự/câu. Mốc kết th�
 Nút **CC / Phụ đề** luôn xuất hiện trên thanh điều khiển, kể cả tập chưa có track. Bảng phụ đề có lựa chọn ngôn ngữ/tắt, **Tạo phụ đề từ âm thanh** và **Dịch tự động**. Chọn phụ đề của mỗi người độc lập trên cả trang xem và phòng xem chung. [docs/examples/subtitles-demo.vi.srt](docs/examples/subtitles-demo.vi.srt) là file minh họa 20 giây dành cho clip màu tạo bằng `make_demo_video`, không phải bản dịch lời thoại phim.
 
 Nút ±10 giây và phím ←/→ khi focus trong trình phát cập nhật vị trí ngay, giới hạn trong thời lượng/vùng có thể tua. Thao tác liên tiếp cộng dồn; lần làm mới nguồn HLS giữ vị trí vừa chọn. Phím mũi tên không can thiệp ô nhập/chọn ngôn ngữ. Trong phòng xem chung, chỉ chủ phòng được tua và điều khiển vị trí chung; khách vẫn chọn phụ đề/âm lượng riêng.
+
+Toàn màn hình dùng kích thước viewport, bỏ giới hạn chiều cao của trang và căn giữa hình ảnh theo tỷ lệ gốc. Thanh điều khiển và phụ đề nổi trên video, kể cả trên màn hình nhỏ; không dành thêm hàng trống bên dưới. CSS dùng chung cho trang xem và trình phát trong phòng, tách khỏi chế độ **Phóng to rạp** của toàn bộ phòng. Viền đen cân đối vẫn có thể xuất hiện khi tỷ lệ màn hình khác tỷ lệ phim.
 
 Mở **Xem chung** tại `/rooms/` để tạo phòng trước khi chọn phim. Tài khoản miễn phí mở phòng tối đa 3 người, VIP/staff mở phòng tối đa 10 người, tính cả chủ phòng. Giới hạn dựa trên gói của chủ phòng; VIP của người tham gia không tăng sức chứa phòng miễn phí. Khi VIP của chủ phòng hết hạn, phòng vẫn mở với 3 chỗ: chủ phòng và hai khách đang hiện diện tham gia sớm nhất giữ chỗ; những người còn lại rời phòng và có thể vào lại khi có chỗ trống. Không gian rạp hỗ trợ giao diện sáng/tối, màn chiếu lớn và lịch chiếu có thứ tự; màn chiếu luôn giữ nền tối. Chủ phòng dùng **Thêm phim** để chuẩn bị danh sách tối đa 50 tập, kéo thả hoặc dùng nút di chuyển để sắp xếp, rồi bấm **Phát** hoặc **Phát tiếp theo**. Nguồn mới bắt đầu từ đầu và chờ chủ phòng bấm phát trong trình chiếu. Đổi phim giữ nguyên liên kết mời, thành viên, tin nhắn và kết nối thoại. Có thể tạo nhanh phòng đã chọn sẵn từ trang xem phim.
 
@@ -246,9 +252,22 @@ Model dịch nằm ở `.translation-data`, model lời thoại ở `.speech-mod
 
 ## Điểm IMDb
 
-Migration `0009_movie_imdb` thêm **Mã phim IMDb**, **Điểm IMDb** và **Ngày đối chiếu điểm IMDb** vào Movie. Nhập ID dạng `tt1254207`, điểm 1,0–10,0 và ngày kiểm tra nguồn; có thể để trống khi chưa có dữ liệu. Không nhập ngày tương lai hoặc điểm thiếu ID. Liên kết đến IMDb được tạo cố định từ ID, không nhận URL tùy ý.
+Quản trị xác nhận **Mã phim IMDb** một lần, dạng `tt1254207`, bằng tên gốc, năm và loại tác phẩm. Admin có liên kết tìm trên IMDb; sau khi lưu mã mới, phim được xếp hàng đồng bộ. Điểm, số lượt đánh giá, nguồn và ngày đối chiếu là các trường chỉ đọc. Nút **Đồng bộ IMDb** trên trang sửa phim và tác vụ cùng tên trong danh sách chỉ gửi yêu cầu nền, có CSRF và kiểm tra quyền sửa từng phim. Nếu đổi/xóa mã, điểm của mã cũ được xóa khỏi mục đó để tránh gán nhầm tác phẩm. Các phim chưa gắn mã giữ trống điểm.
 
-Điểm có nguồn được hiển thị trên card, hero, xem nhanh và trang chi tiết. Điểm IMDb dùng thang 10, tách với đánh giá Lumière thang 5; thiếu dữ liệu thì ẩn, không sinh điểm mẫu. Điểm hiện do quản trị cập nhật thủ công, không tự đồng bộ hoặc gọi API khi người dùng mở trang. Tham khảo [Ratings FAQ của IMDb](https://help.imdb.com/article/imdb/track-movies-tv/ratings-faq/G67Y87TFYYP6TWAV). Nếu tích hợp nguồn tự động cho dịch vụ thương mại, sử dụng nguồn được cấp phép phù hợp theo [hướng dẫn dữ liệu IMDb](https://help.imdb.com/article/imdb/track-movies-tv/can-i-use-your-ratings-on-my-website/GU66FTMF7DHVZBHZ).
+Worker dùng [bộ dữ liệu chính thức IMDb](https://data.imdb.com/non-commercial-datasets/) dành cho cá nhân/phi thương mại, không cần API key. Đồng bộ bật mặc định ở local `DEBUG=1`; production mặc định tắt. Chỉ bật `IMDB_SYNC_ENABLED=1` cho triển khai đáp ứng phạm vi sử dụng này; dịch vụ thương mại cần nguồn được cấp phép phù hợp theo [hướng dẫn IMDb](https://help.imdb.com/article/imdb/track-movies-tv/can-i-use-your-ratings-on-my-website/GU66FTMF7DHVZBHZ). IMDb và đánh giá Lumière là hai nguồn riêng, thang 10 và thang 5.
+
+```bash
+python manage.py migrate
+python manage.py sync_imdb_ratings --dry-run
+python manage.py sync_imdb_ratings
+python manage.py sync_imdb_ratings --watch
+```
+
+`--movie ID` giới hạn theo phim, có thể lặp lại; `--refresh-source` buộc tải lại nguồn và kiểm tra lại điểm trong ngày. `--dry-run` vẫn tải/kiểm tra cache nhưng không ghi dữ liệu phim. `./run-local.sh` tự mở worker nền nếu tính năng được bật, kiểm tra hàng đợi mỗi 60 giây (`IMDB_SYNC_INTERVAL`, tối thiểu 5 giây) và cập nhật các mã quá ngày theo múi giờ ứng dụng. Worker có khóa riêng để tránh chạy trùng và tiếp tục thử khi kết nối database tạm lỗi. Dữ liệu quá ngày được xử lý ở lần chạy worker kế tiếp nếu máy/server đã tắt. Production MySQL có mẫu service `deploy/lumiere-imdb.service.example`; tạo thư mục cache được cấp quyền ghi trước khi bật service.
+
+Cache chỉ giữ một file gzip đã kiểm tra trong `.imdb-cache/` (`IMDB_DATA_ROOT`), được bỏ qua trong Git. Chỉ tải từ URL HTTPS cố định của IMDb, tối đa 64 MiB nén / 256 MiB giải nén, có timeout và kiểm tra toàn bộ dữ liệu/checksum trước khi thay cache hoặc ghi điểm. Cache được dùng lại trong cùng ngày. Nguồn lỗi, dữ liệu hỏng hoặc thiếu điểm sẽ giữ snapshot đã có và ghi trạng thái để quản trị thử lại; worker không tự lặp yêu cầu thất bại liên tục trong ngày. Thay mã hoặc yêu cầu mới trong lúc worker chạy được kiểm tra lại trước mỗi cập nhật.
+
+Migration `0027_imdb_sync` thêm thông tin nguồn, số lượt đánh giá, phạm vi điểm và trạng thái đồng bộ; giữ điểm thủ công đã có. Chọn **Toàn bộ loạt phim** nếu dùng mã series cho một mục chia theo mùa. Phạm vi này được ghi rõ trên card, xem nhanh và trang chi tiết; bộ sưu tập nhiều phim ngắn cần đối chiếu mã riêng. Các trang công khai đọc điểm đã lưu, không gọi nguồn ngoài mỗi lần có người xem.
 
 ## VNPay
 
