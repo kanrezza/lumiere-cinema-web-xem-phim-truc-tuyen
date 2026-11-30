@@ -11,16 +11,17 @@
   <title>{% block title %}Lumière · Phim cho buổi tối của bạn{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'streaming.css' %}?v=vue-home-1">
   <link rel="stylesheet" href="{% static 'quickview.css' %}?v=trailers-2">
-  <link rel="stylesheet" href="{% static 'imdb.css' %}?v=imdb-1">
+  <link rel="stylesheet" href="{% static 'imdb.css' %}?v=imdb-sync-2">
   <link rel="stylesheet" href="{% static 'player-captions.css' %}?v=flat-settings-3">
   <link rel="stylesheet" href="{% static 'trailers.css' %}?v=trailers-2">
-  <link rel="stylesheet" href="{% static 'movie-actions.css' %}?v=compact-trailer-3">
+  <link rel="stylesheet" href="{% static 'movie-actions.css' %}?v=frameless-trailer-4">
   <link rel="stylesheet" href="{% static 'discovery.css' %}?v=genre-dropdown-1">
   <link rel="stylesheet" href="{% static 'avatar.css' %}?v=profile-avatar-2">
   <link rel="stylesheet" href="{% static 'search-suggestions.css' %}?v=instant-1">
   {% frontend_assets 'shell' %}
   {% block head %}{% endblock %}
   <link rel="stylesheet" href="{% static 'theme.css' %}?v=light-dark-2">
+  <link rel="stylesheet" href="{% static 'player-fullscreen.css' %}?v=viewport-1">
 </head>
 <body class="{% block body_class %}{% endblock %}">
 <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>

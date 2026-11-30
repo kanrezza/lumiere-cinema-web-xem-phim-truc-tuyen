@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { reactive, watch } from 'vue'
+import { computed, reactive, watch } from 'vue'
 import type { CatalogData } from './types'
 
 const props = defineProps<{ catalogPath: string; data: CatalogData }>()
@@ -8,6 +8,7 @@ function formValues(data: CatalogData) {
   return { ...data.values, sort: ['rating', 'popular'].includes(data.values.sort) ? data.values.sort : '' }
 }
 const values = reactive(formValues(props.data))
+const hasFilters = computed(() => Object.values(values).some(Boolean))
 watch(() => props.data, data => Object.assign(values, formValues(data)))
 
 function apply(event: Event) {
@@ -31,46 +32,46 @@ function apply(event: Event) {
     <label class="browse-query">
       <span class="sr-only">Tìm phim</span>
       <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
-      <input v-model="values.q" type="search" name="q" placeholder="Tìm phim hoặc diễn viên, có dấu hoặc không dấu…">
+      <input v-model="values.q" type="search" name="q" placeholder="Tìm phim, diễn viên…">
     </label>
-    <a class="reset-filter" :href="catalogPath">Xóa bộ lọc</a>
     <label class="catalog-filter">
-      <span>Thể loại</span>
+      <span class="sr-only">Thể loại</span>
       <select v-model="values.category" name="category">
-        <option value="">Tất cả thể loại</option>
+        <option value="">Thể loại</option>
         <option v-for="option in data.categories" :key="option.value" :value="option.value">{{ option.label }}</option>
       </select>
     </label>
     <label class="catalog-filter">
-      <span>Quốc gia</span>
+      <span class="sr-only">Quốc gia</span>
       <select v-model="values.country" name="country">
-        <option value="">Tất cả quốc gia</option>
+        <option value="">Quốc gia</option>
         <option v-for="option in data.countries" :key="option.value" :value="option.value">{{ option.label }}</option>
       </select>
     </label>
     <label class="catalog-filter">
-      <span>Năm phát hành</span>
+      <span class="sr-only">Năm phát hành</span>
       <select v-model="values.year" name="year">
-        <option value="">Tất cả năm</option>
+        <option value="">Năm</option>
         <option v-for="year in data.years" :key="year" :value="String(year)">{{ year }}</option>
       </select>
     </label>
     <label class="catalog-filter">
-      <span>Định dạng</span>
+      <span class="sr-only">Định dạng</span>
       <select v-model="values.kind" name="kind">
-        <option value="">Tất cả phim</option>
+        <option value="">Định dạng</option>
         <option value="movie">Phim lẻ</option>
         <option value="series">Phim bộ</option>
       </select>
     </label>
     <label class="catalog-filter">
-      <span>Sắp xếp</span>
+      <span class="sr-only">Sắp xếp</span>
       <select v-model="values.sort" name="sort" title="Xem nhiều nhất: theo tổng lượt nhấp vào poster hoặc thẻ phim.">
         <option value="">Mới nhất</option>
         <option value="rating">Đánh giá cao</option>
         <option value="popular">Xem nhiều nhất</option>
       </select>
     </label>
-    <button class="btn secondary" type="submit">Áp dụng</button>
+    <button class="catalog-apply" type="submit">Áp dụng <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></button>
+    <a v-if="hasFilters" class="reset-filter" :href="catalogPath">Xóa bộ lọc</a>
   </form>
 </template>
