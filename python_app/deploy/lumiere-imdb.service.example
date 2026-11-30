@@ -1,0 +1,29 @@
+[Unit]
+Description=Lumiere IMDb rating synchronization
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=lumiere
+Group=lumiere
+WorkingDirectory=/srv/lumiere/python_app
+EnvironmentFile=/etc/lumiere/env
+ExecStart=/srv/lumiere/python_app/.venv/bin/python manage.py sync_imdb_ratings --watch --interval 60
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/lumiere/python_app/.imdb-cache
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+# This production example uses MySQL. Enable IMDB_SYNC_ENABLED only for eligible
+# non-commercial use, create the writable cache directory before starting, and
+# permit HTTPS to datasets.imdbws.com. Do not share the isolated FFmpeg network.
+MemoryMax=256M
+TimeoutStopSec=150
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
