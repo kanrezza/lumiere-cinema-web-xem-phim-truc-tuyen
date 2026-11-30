@@ -89,7 +89,9 @@ class ImdbMetadataTests(TestCase):
         for values in ({'imdb_rating': Decimal('6.5')},
                        {'imdb_id': 'tt1254207', 'imdb_rating_checked_at': timezone.localdate()},
                        {'imdb_id': 'tt1254207', 'imdb_rating': Decimal('6.5'),
-                        'imdb_rating_checked_at': timezone.localdate() + timedelta(days=1)}):
+                        'imdb_rating_checked_at': timezone.localdate() + timedelta(days=1)},
+                       {'imdb_rating_votes': 100},
+                       {'imdb_id': 'tt1254207', 'imdb_rating_votes': 100}):
             with self.subTest(values=values):
                 with self.assertRaises(ValidationError):
                     self.movie(**values).full_clean()
@@ -170,3 +172,17 @@ class ImdbDisplayTests(TestCase):
         self.assertContains(response, self.rated.imdb_url)
         self.assertNotContains(response, 'https://www.imdb.com/title/tt12345678/')
         self.assertNotContains(response, 'Private IMDb draft')
+
+    def test_automatic_source_and_series_scope_are_explicit_on_public_pages(self):
+        Movie.objects.filter(pk=self.rated.pk).update(
+            kind='series', imdb_rating_scope='series', imdb_rating_source='dataset', imdb_rating_votes=1234,
+        )
+        movie = Movie.objects.get(pk=self.rated.pk)
+        card = self.card(movie)
+        self.assertIn('data-movie-imdb-scope="series"', card)
+        self.assertIn('Điểm IMDb của toàn bộ loạt phim', card)
+        self.assertIn('Loạt phim', card)
+        response = self.client.get(reverse('movie', args=[movie.slug]))
+        self.assertContains(response, 'Điểm IMDb của toàn bộ loạt phim')
+        self.assertContains(response, 'Đồng bộ từ bộ dữ liệu chính thức IMDb.')
+        self.assertContains(response, '1234 lượt đánh giá trên IMDb.')

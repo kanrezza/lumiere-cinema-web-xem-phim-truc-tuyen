@@ -21,7 +21,7 @@
   {% if movie.is_cinema_release or movie.has_trailer or movie.has_imdb_rating %}<div class="card-content-tags">
     {% if movie.is_cinema_release %}<span class="cinema-tag">Chiếu rạp</span>{% endif %}
     {% if movie.has_trailer %}<a class="card-trailer-link" href="{% url 'trailer' movie.slug %}" data-trailer-open data-trailer-endpoint="{% url 'trailer_data' movie.slug %}" data-trailer-title="{{ movie.title }}" aria-label="Xem trailer {{ movie.title }}" aria-haspopup="dialog" aria-controls="movie-trailer-dialog"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Xem trailer</a>{% endif %}
-    {% if movie.has_imdb_rating %}<a class="imdb-rating imdb-rating--compact" href="{{ movie.imdb_url }}" target="_blank" rel="noopener noreferrer" aria-label="Điểm IMDb {{ movie.imdb_rating|floatformat:1 }} trên 10 của {{ movie.title }} — mở nguồn IMDb"><span class="imdb-wordmark">IMDb</span><span class="imdb-score">{{ movie.imdb_rating|floatformat:1 }}<small>/10</small></span></a>{% endif %}
+    {% if movie.has_imdb_rating %}<a class="imdb-rating imdb-rating--compact" href="{{ movie.imdb_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ movie.imdb_rating_label }} {{ movie.imdb_rating|floatformat:1 }} trên 10 của {{ movie.title }} — mở nguồn IMDb"><span class="imdb-wordmark">IMDb</span><span class="imdb-score">{{ movie.imdb_rating|floatformat:1 }}<small>/10</small></span>{% if movie.imdb_rating_scope == 'series' %}<span class="imdb-scope">Loạt phim</span>{% endif %}</a>{% endif %}
   </div>{% endif %}
   <button class="quickview-trigger" type="button" aria-label="Xem nhanh {{ movie.title }}" aria-haspopup="dialog" aria-controls="movie-quickview" hidden
     data-movie-title="{{ movie.title }}"
@@ -41,6 +41,7 @@
     data-movie-trailer-endpoint="{% if movie.has_trailer %}{% url 'trailer_data' movie.slug %}{% endif %}"
     data-movie-imdb-id="{% if movie.has_imdb_rating %}{{ movie.imdb_id }}{% endif %}"
     data-movie-imdb-rating="{% if movie.has_imdb_rating %}{{ movie.imdb_rating|unlocalize }}{% endif %}"
+    data-movie-imdb-scope="{{ movie.imdb_rating_scope }}"
     data-movie-vip="{% if movie.is_vip %}1{% else %}0{% endif %}">
     <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Xem nhanh</span>
   </button>

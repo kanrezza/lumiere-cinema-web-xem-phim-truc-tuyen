@@ -5,6 +5,7 @@
 .imdb-score { font-weight: 600; font-variant-numeric: tabular-nums; }
 .imdb-score small { color: #c9c0a7; font-size: 9px; font-weight: 400; margin-left: 2px; }
 .imdb-source-arrow { opacity: .7; font-size: 11px; }
+.imdb-scope { opacity: .75; font-size: 9px; font-weight: 400; }
 .imdb-rating:hover { color: #fff5d8; border-color: #eac65c; background: #282214; }
 .imdb-rating:focus-visible { outline: 2px solid #eac65c; outline-offset: 3px; }
 .imdb-rating--compact { min-height: 24px; padding: 3px 5px; gap: 5px; font-size: 10px; }

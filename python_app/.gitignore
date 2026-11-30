@@ -3,6 +3,7 @@
 .translation-data/
 .speech-venv/
 .speech-models/
+.imdb-cache/
 .env
 __pycache__/
 *.pyc

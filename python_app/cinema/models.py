@@ -87,8 +87,14 @@ class Movie(SearchableModel):
     country = models.CharField(max_length=100, default='Việt Nam')
     kind = models.CharField(max_length=20, choices=[('movie', 'Phim lẻ'), ('series', 'Phim bộ')], default='movie')
     imdb_id = models.CharField('Mã phim IMDb', max_length=12, blank=True, validators=[RegexValidator(r'\Att[0-9]{7,10}\Z', 'Nhập mã IMDb như tt1254207, không dán URL.')], help_text='Mã title trên IMDb. Liên kết nguồn được tạo từ mã này.')
-    imdb_rating = models.DecimalField('Điểm IMDb', max_digits=3, decimal_places=1, null=True, blank=True, validators=[MinValueValidator(Decimal('1.0')), MaxValueValidator(Decimal('10.0'))], help_text='Điểm 1,0–10,0 do quản trị đối chiếu từ IMDb; để trống nếu chưa có dữ liệu.')
+    imdb_rating = models.DecimalField('Điểm IMDb', max_digits=3, decimal_places=1, null=True, blank=True, validators=[MinValueValidator(Decimal('1.0')), MaxValueValidator(Decimal('10.0'))], help_text='Điểm 1,0–10,0 từ nguồn IMDb đã đối chiếu; để trống nếu chưa có dữ liệu.')
     imdb_rating_checked_at = models.DateField('Ngày đối chiếu điểm IMDb', null=True, blank=True)
+    imdb_rating_votes = models.PositiveBigIntegerField('Lượt đánh giá trên IMDb', null=True, blank=True, editable=False)
+    imdb_rating_source = models.CharField('Nguồn điểm IMDb', max_length=16, default='manual', choices=[('manual', 'Đối chiếu thủ công'), ('dataset', 'Dữ liệu chính thức IMDb')], editable=False)
+    imdb_rating_scope = models.CharField('Phạm vi điểm IMDb', max_length=16, default='title', choices=[('title', 'Tác phẩm này'), ('series', 'Toàn bộ loạt phim')], help_text='Chọn Toàn bộ loạt phim khi gắn mã series cho một mục chia theo mùa; không gọi đó là điểm riêng của mùa.')
+    imdb_sync_requested_at = models.DateTimeField('Lần yêu cầu đồng bộ IMDb', null=True, blank=True, editable=False)
+    imdb_sync_attempted_at = models.DateTimeField('Lần thử đồng bộ IMDb', null=True, blank=True, editable=False)
+    imdb_sync_error = models.CharField('Thông báo đồng bộ IMDb', max_length=240, blank=True, editable=False)
     is_cinema_release = models.BooleanField('Phim chiếu rạp', default=False, help_text='Phân loại phim điện ảnh; không khẳng định phim hiện đang chiếu ngoài rạp.')
     trailer_url = models.URLField('Liên kết trailer YouTube', max_length=500, blank=True, validators=[validate_youtube_url], help_text='Chọn liên kết YouTube HTTPS hoặc upload MP4 bên dưới, không dùng đồng thời cả hai.')
     trailer_file = models.FileField('File trailer MP4', upload_to=trailer_path, blank=True, validators=[FileExtensionValidator(['mp4']), validate_trailer_file], help_text='Trailer công khai, tối đa 50 MB / 5 phút, MP4 H.264 và AAC. Video phim đầy đủ vẫn upload ở Tập phim và lưu riêng tư.')
@@ -110,6 +116,8 @@ class Movie(SearchableModel):
             errors.update({'trailer_url': 'Chỉ chọn một nguồn trailer: YouTube hoặc file MP4.', 'trailer_file': 'Xóa nguồn còn lại trước khi lưu.'})
         if self.imdb_rating is not None and not self.imdb_url:
             errors['imdb_id'] = 'Cần mã IMDb hợp lệ để xác định nguồn điểm.'
+        if self.imdb_rating_votes is not None and (self.imdb_rating is None or not self.imdb_url):
+            errors['imdb_rating_votes'] = 'Lượt đánh giá IMDb cần có mã phim và điểm tương ứng.'
         if self.imdb_rating_checked_at:
             if self.imdb_rating is None:
                 errors['imdb_rating_checked_at'] = 'Chỉ nhập ngày đối chiếu khi có điểm IMDb.'
@@ -121,6 +129,10 @@ class Movie(SearchableModel):
     @property
     def imdb_url(self):
         return f'https://www.imdb.com/title/{self.imdb_id}/' if isinstance(self.imdb_id, str) and re.fullmatch(r'tt[0-9]{7,10}', self.imdb_id) else ''
+
+    @property
+    def imdb_rating_label(self):
+        return 'Điểm IMDb của toàn bộ loạt phim' if self.imdb_rating_scope == 'series' else 'Điểm IMDb'
 
     @property
     def has_imdb_rating(self):

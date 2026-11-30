@@ -58,6 +58,11 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = 2 * 1024 * 1024
 DATA_UPLOAD_MAX_NUMBER_FIELDS = 200
 MAX_VIDEO_BYTES = int(os.getenv('MAX_VIDEO_BYTES', str(4 * 1024**3)))
 STREAM_TOKEN_AGE = 600
+# The public IMDb dataset is for personal/non-commercial use. Production must
+# explicitly enable it when that use fits the deployed service.
+IMDB_SYNC_ENABLED = os.getenv('IMDB_SYNC_ENABLED', '1' if DEBUG else '0') == '1'
+IMDB_DATA_ROOT = Path(os.getenv('IMDB_DATA_ROOT', str(BASE_DIR / '.imdb-cache')))
+IMDB_SYNC_INTERVAL = int(os.getenv('IMDB_SYNC_INTERVAL', '60'))
 EMAIL_BACKEND = os.getenv('EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend' if DEBUG else 'django.core.mail.backends.smtp.EmailBackend')
 EMAIL_HOST = os.getenv('EMAIL_HOST', '')
 EMAIL_PORT = int(os.getenv('EMAIL_PORT', '587'))

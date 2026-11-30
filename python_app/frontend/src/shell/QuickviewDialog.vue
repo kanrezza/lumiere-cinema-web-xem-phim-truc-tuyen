@@ -15,6 +15,7 @@ const meta = computed(() => {
   return [data.movieYear, data.movieKind, data.movieDuration && `${data.movieDuration} phút`].filter(Boolean).join(' · ')
 })
 const imdb = computed(() => imdbRating(movie.value?.movieImdbId, movie.value?.movieImdbRating))
+const imdbLabel = computed(() => movie.value?.movieImdbScope === 'series' ? 'Điểm IMDb của toàn bộ loạt phim' : 'Điểm IMDb')
 
 function reveal(root: ParentNode) {
   for (const button of root.querySelectorAll<HTMLButtonElement>('.quickview-trigger')) button.hidden = false
@@ -94,8 +95,9 @@ onUnmounted(() => {
         <div class="quickview-ratings">
           <p class="quickview-availability" id="quickview-status" :class="{ 'is-preparing': movie.movieReady !== '1' }">{{ movie.movieStatus }}</p>
           <a class="imdb-rating" id="quickview-imdb" :href="imdb?.url" :hidden="!imdb" target="_blank" rel="noopener noreferrer"
-             :aria-label="imdb ? `Điểm IMDb ${imdb.score} trên 10 — mở nguồn IMDb` : undefined">
+             :aria-label="imdb ? `${imdbLabel} ${imdb.score} trên 10 — mở nguồn IMDb` : undefined">
             <span class="imdb-wordmark">IMDb</span><span class="imdb-score"><span id="quickview-imdb-score">{{ imdb?.score }}</span><small>/10</small></span>
+            <span v-if="movie.movieImdbScope === 'series'" class="imdb-scope">Loạt phim</span>
             <span class="imdb-source-arrow" aria-hidden="true">↗</span>
           </a>
         </div>
