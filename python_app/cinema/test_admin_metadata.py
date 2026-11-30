@@ -69,11 +69,11 @@ class AdminMetadataTests(TestCase):
         self.assertEqual(self.client.get(reverse('admin:cinema_user_add')).status_code, 403)
         self.assertEqual(self.client.post(reverse('admin:cinema_user_change', args=[self.staff.pk]), {'is_superuser': 'on'}).status_code, 403)
 
-    def test_grouped_movie_form_preserves_model_validation(self):
+    def test_grouped_movie_form_rejects_invalid_source_identity(self):
         response = self.client.post(reverse('admin:cinema_movie_add'), {
             'title': 'Invalid source score', 'slug': 'invalid-source-score', 'description': 'Example',
             'kind': 'movie', 'year': '2026', 'country': 'Việt Nam', 'artwork': 'orbit',
-            'imdb_rating': '8.2', 'published': 'on',
+            'imdb_id': 'not-an-imdb-id', 'published': 'on',
         })
         self.assertEqual(response.status_code, 200)
         self.assertIn('imdb_id', response.context['adminform'].form.errors)

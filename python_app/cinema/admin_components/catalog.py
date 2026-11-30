@@ -1,5 +1,13 @@
 """Film, episode, genre and actor editing."""
-from django.contrib import admin
+from urllib.parse import urlencode
+
+from django.conf import settings
+from django.contrib import admin, messages
+from django.core.exceptions import PermissionDenied
+from django.http import Http404, HttpResponseRedirect
+from django.urls import path, reverse
+from django.utils.html import format_html
+from django.views.decorators.http import require_POST
 
 from ..search import normalize_search
 from .common import LocalizedAdminMixin, MovieCountAdminMixin, UploadValidationAdminMixin, preview_text
@@ -11,7 +19,11 @@ class MovieAdmin(UploadValidationAdminMixin, LocalizedAdminMixin, admin.ModelAdm
     model_label = 'Phim'
     model_label_plural = 'Phim'
     list_display = ('movie_title', 'release_year', 'movie_kind', 'imdb_score', 'poster_clicks', 'cinema_release', 'vip_only', 'is_published')
-    readonly_fields = ('poster_clicks',)
+    change_form_template = 'admin/cinema/movie/change_form.html'
+    readonly_fields = ('poster_clicks', 'imdb_rating', 'imdb_rating_checked_at', 'imdb_rating_votes',
+                       'imdb_rating_source', 'imdb_sync_status', 'imdb_sync_attempted_at',
+                       'imdb_sync_error', 'imdb_identity_guide')
+    actions = ('queue_selected_imdb',)
     list_filter = (ContentHealthFilter, 'is_vip', 'is_cinema_release', 'published', 'kind', 'country', 'year')
     search_fields = ('search_title', 'search_description', 'actors__search_name', 'imdb_id')
     search_help_text = 'Tìm tên phim, tên Việt trong mô tả, diễn viên hoặc mã IMDb; có thể nhập không dấu.'
@@ -31,13 +43,18 @@ class MovieAdmin(UploadValidationAdminMixin, LocalizedAdminMixin, admin.ModelAdm
         'categories': 'Gõ tên để tìm và chọn một hoặc nhiều thể loại.',
         'actors': 'Gõ tên để tìm và chọn diễn viên trong phim.',
         'published': 'Bật khi thông tin phim đã sẵn sàng để người dùng khám phá.',
+        'imdb_id': 'Xác nhận đúng tác phẩm một lần rồi lưu. Điểm và ngày đối chiếu sẽ được cập nhật tự động.',
+        'imdb_rating_scope': 'Chọn toàn bộ loạt phim khi dùng mã IMDb của series cho một mục đang chia theo mùa.',
     }
     fieldsets = (
         ('Thông tin cơ bản', {'fields': ('title', 'slug', 'description', ('kind', 'year', 'country')), 'classes': ('studio-basic',)}),
         ('Hình ảnh', {'fields': ('poster', 'backdrop', 'artwork'), 'classes': ('studio-artwork',)}),
         ('Thể loại và diễn viên', {'fields': ('categories', 'actors'), 'classes': ('studio-relations',)}),
         ('Trailer', {'fields': ('trailer_url', 'trailer_file', 'trailer_credit'), 'description': 'Chọn một nguồn trailer: liên kết YouTube hoặc file MP4.', 'classes': ('studio-trailer',)}),
-        ('Điểm IMDb', {'fields': ('imdb_id', ('imdb_rating', 'imdb_rating_checked_at')), 'classes': ('studio-imdb',)}),
+        ('Điểm IMDb', {'fields': ('imdb_identity_guide', ('imdb_id', 'imdb_rating_scope'),
+                                 ('imdb_rating', 'imdb_rating_votes', 'imdb_rating_checked_at'),
+                                 ('imdb_rating_source', 'imdb_sync_status'),
+                                 'imdb_sync_attempted_at', 'imdb_sync_error'), 'classes': ('studio-imdb',)}),
         ('Xuất bản và quyền xem', {'fields': ('published', 'is_vip', 'is_cinema_release'), 'classes': ('studio-publishing',)}),
         ('Tương tác', {'fields': ('poster_clicks',), 'description': 'Tổng số lần bấm poster/thẻ phim để mở thông tin; không phải lượt phát video.'}),
     )
@@ -45,14 +62,137 @@ class MovieAdmin(UploadValidationAdminMixin, LocalizedAdminMixin, admin.ModelAdm
     def get_search_results(self, request, queryset, search_term):
         return super().get_search_results(request, queryset, normalize_search(search_term))
 
+    def get_fieldsets(self, request, obj=None):
+        sections = []
+        for title, options in super().get_fieldsets(request, obj):
+            if title == 'Điểm IMDb':
+                hidden = set()
+                if not obj or not obj.imdb_sync_attempted_at:
+                    hidden.add('imdb_sync_attempted_at')
+                if not obj or not obj.imdb_sync_error:
+                    hidden.add('imdb_sync_error')
+                options = dict(options, fields=tuple(field for field in options['fields'] if not isinstance(field, str) or field not in hidden))
+            sections.append((title, options))
+        return sections
+
+    def get_urls(self):
+        return [path('<path:object_id>/sync-imdb/',
+                     self.admin_site.admin_view(require_POST(self.sync_imdb_view)),
+                     name='cinema_movie_sync_imdb')] + super().get_urls()
+
+    def render_change_form(self, request, context, add=False, change=False, form_url='', obj=None):
+        enabled = settings.IMDB_SYNC_ENABLED
+        context.update({
+            'imdb_sync_enabled': enabled,
+            'imdb_can_sync': bool(enabled and obj and obj.imdb_url and self.has_change_permission(request, obj)),
+            'imdb_sync_url': reverse('admin:cinema_movie_sync_imdb', args=[obj.pk]) if obj and obj.pk else '',
+        })
+        return super().render_change_form(request, context, add=add, change=change, form_url=form_url, obj=obj)
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        if db_field.name == 'imdb_rating_scope':
+            # Older forms/bookmarked POSTs predate the explicit source scope.
+            kwargs['required'] = False
+        return super().formfield_for_dbfield(db_field, request, **kwargs)
+
+    def get_form(self, request, obj=None, **kwargs):
+        base = super().get_form(request, obj, **kwargs)
+        model_admin = self
+
+        class MovieForm(base):
+            def clean_imdb_rating_scope(self):
+                fallback = self.instance.imdb_rating_scope if self.instance.pk else 'title'
+                return self.cleaned_data.get('imdb_rating_scope') or fallback
+
+            def clean(self):
+                cleaned = super().clean()
+                if 'imdb_id' in cleaned and 'imdb_id' in self.changed_data:
+                    # Model.clean runs next; clearing an ID must not be rejected
+                    # because a readonly score still belonged to the previous ID.
+                    model_admin._reset_imdb_snapshot(self.instance)
+                return cleaned
+
+        return MovieForm
+
+    @staticmethod
+    def _reset_imdb_snapshot(obj):
+        obj.imdb_rating = None
+        obj.imdb_rating_checked_at = None
+        obj.imdb_rating_votes = None
+        obj.imdb_rating_source = 'manual'
+        obj.imdb_sync_requested_at = None
+        obj.imdb_sync_attempted_at = None
+        obj.imdb_sync_error = ''
+
+    def sync_imdb_view(self, request, object_id):
+        obj = self.get_object(request, object_id)
+        if obj is None:
+            raise Http404
+        if not self.has_change_permission(request, obj):
+            raise PermissionDenied
+        if not settings.IMDB_SYNC_ENABLED:
+            self.message_user(request, 'Đồng bộ IMDb đang được tắt trong cấu hình.', messages.WARNING)
+        elif not obj.imdb_url:
+            self.message_user(request, 'Lưu mã IMDb hợp lệ trước khi đồng bộ điểm.', messages.WARNING)
+        else:
+            from ..imdb_sync import queue_imdb_sync
+            count = queue_imdb_sync(self.model.objects.filter(pk=obj.pk, imdb_id=obj.imdb_id))
+            self.message_user(request, 'Đã xếp hàng cập nhật điểm IMDb.' if count else 'Chưa xếp hàng được mục này.',
+                              messages.SUCCESS if count else messages.WARNING)
+        return HttpResponseRedirect(reverse('admin:cinema_movie_change', args=[obj.pk]))
+
+    @admin.action(description='Đồng bộ điểm IMDb', permissions=['change'])
+    def queue_selected_imdb(self, request, queryset):
+        if not settings.IMDB_SYNC_ENABLED:
+            self.message_user(request, 'Đồng bộ IMDb đang được tắt trong cấu hình.', messages.WARNING)
+            return
+        from ..imdb_sync import queue_imdb_sync
+        allowed = [obj.pk for obj in queryset.iterator() if self.has_change_permission(request, obj)]
+        count = queue_imdb_sync(queryset.filter(pk__in=allowed))
+        self.message_user(request, f'Đã xếp hàng {count} phim có mã IMDb hợp lệ.',
+                          messages.SUCCESS if count else messages.WARNING)
+
     def save_model(self, request, obj, form, change):
         if not change:
-            return super().save_model(request, obj, form, change)
-        concrete = {field.name for field in obj._meta.concrete_fields if not field.primary_key and field.name != 'poster_clicks'}
-        fields = set(form.changed_data) & concrete
-        if fields:
-            # Keep click increments that arrive while an editor saves metadata.
-            obj.save(update_fields=fields)
+            super().save_model(request, obj, form, change)
+            id_changed = bool(obj.imdb_id)
+        else:
+            current_id = self.model.objects.filter(pk=obj.pk).values_list('imdb_id', flat=True).get()
+            id_changed = 'imdb_id' in form.changed_data and current_id != obj.imdb_id
+            protected = {'poster_clicks', 'imdb_rating', 'imdb_rating_checked_at', 'imdb_rating_votes',
+                         'imdb_rating_source', 'imdb_sync_requested_at', 'imdb_sync_attempted_at', 'imdb_sync_error'}
+            concrete = {field.name for field in obj._meta.concrete_fields if not field.primary_key} - protected
+            fields = set(form.changed_data) & concrete
+            if id_changed:
+                self._reset_imdb_snapshot(obj)
+                fields.update(protected - {'poster_clicks'})
+            if fields:
+                # Keep both concurrent poster clicks and worker snapshots.
+                obj.save(update_fields=fields)
+        if id_changed and obj.imdb_url and settings.IMDB_SYNC_ENABLED:
+            from ..imdb_sync import queue_imdb_sync
+            queue_imdb_sync(self.model.objects.filter(pk=obj.pk, imdb_id=obj.imdb_id))
+
+    @admin.display(description='Đối chiếu tác phẩm')
+    def imdb_identity_guide(self, obj):
+        query = ' '.join(str(value) for value in (obj.title, obj.year) if value) if obj and obj.pk else ''
+        url = 'https://www.imdb.com/find/?' + urlencode({'q': query, 's': 'tt'})
+        return format_html('Chọn đúng tên gốc, năm và loại tác phẩm. <a href="{}" target="_blank" '
+                           'rel="noopener noreferrer">Tìm trên IMDb ↗</a>', url)
+
+    @admin.display(description='Đồng bộ')
+    def imdb_sync_status(self, obj):
+        if not obj or not obj.imdb_url:
+            return 'Chưa gắn mã IMDb'
+        if not settings.IMDB_SYNC_ENABLED:
+            return 'Đang tắt'
+        if obj.imdb_sync_requested_at and (not obj.imdb_sync_attempted_at or obj.imdb_sync_requested_at > obj.imdb_sync_attempted_at):
+            return 'Đang chờ cập nhật'
+        if obj.imdb_sync_error:
+            return 'Chưa cập nhật được · giữ điểm đã có'
+        if obj.imdb_rating_source == 'dataset' and obj.has_imdb_rating:
+            return 'Đã cập nhật từ IMDb'
+        return 'Chờ lần đồng bộ đầu tiên' if not obj.has_imdb_rating else 'Điểm nhập thủ công'
 
     @admin.display(description='Tên phim', ordering='title')
     def movie_title(self, obj): return obj.title

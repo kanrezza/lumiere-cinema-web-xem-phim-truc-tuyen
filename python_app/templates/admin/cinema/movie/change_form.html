@@ -1,0 +1,8 @@
+{% extends 'admin/change_form.html' %}{% load static %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'imdb-admin.css' %}?v=sync-1">{% endblock %}
+{% block object-tools-items %}
+  {% if original and has_change_permission %}
+  <li class="imdb-sync-tool"><form method="post" action="{{ imdb_sync_url }}">{% csrf_token %}<button type="submit"{% if not imdb_can_sync %} disabled{% endif %}>Đồng bộ IMDb</button></form></li>
+  {% endif %}
+  {{ block.super }}
+{% endblock %}

@@ -1,0 +1,8 @@
+.studio-shell .object-tools .imdb-sync-tool { margin-right: 8px; }
+.studio-shell .imdb-sync-tool form { margin: 0; padding: 0; }
+.studio-shell .imdb-sync-tool button { display: inline-flex; align-items: center; min-height: 40px; padding: 10px 16px; border: 1px solid var(--studio-accent); border-radius: 7px; background: transparent; color: var(--studio-accent); font: inherit; font-size: 11px; cursor: pointer; }
+.studio-shell .imdb-sync-tool button:hover { background: var(--studio-accent); color: var(--studio-accent-ink); }
+.studio-shell .imdb-sync-tool button:disabled { opacity: .45; cursor: not-allowed; }
+.studio-shell .imdb-sync-tool button:focus-visible { outline: 2px solid var(--studio-accent); outline-offset: 3px; }
+.studio-shell .studio-imdb .readonly { line-height: 1.65; overflow-wrap: anywhere; }
+@media (max-width: 767px) { .studio-shell .object-tools .imdb-sync-tool { margin-right: 0; } .studio-shell .imdb-sync-tool button { width: 100%; justify-content: center; } }
