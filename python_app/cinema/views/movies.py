@@ -11,7 +11,7 @@ from ..queries import catalog_movies
 
 def movie_detail(request, slug):
     movies = catalog_movies(request.user)
-    movie = get_object_or_404(movies.prefetch_related('actors'), slug=slug)
+    movie = get_object_or_404(movies.prefetch_related('actors', 'directors'), slug=slug)
     episodes = list(movie.episodes.all())
     first_ready_episode = next((episode for episode in episodes if episode.status == 'ready'), None)
     resume_episode_id = getattr(movie, 'resume_episode_id', None)
