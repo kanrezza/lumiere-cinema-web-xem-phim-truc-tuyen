@@ -1,0 +1,91 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; danh mục thông tin, chưa có video.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://en.wikipedia.org/wiki/Forrest_Gump",
+    "https://www.imdb.com/title/tt0109830/",
+    "https://www.youtube.com/watch?v=bLvqoHBptjg",
+    "https://www.themoviedb.org/movie/13?language=en-US"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin của đúng phim dài và năm phát hành, có diễn viên, đạo diễn và mã IMDb đối chiếu.",
+    "limits": "Danh mục không kèm video phim, phụ đề hay quyền xem bản đầy đủ. Khả năng nhúng trailer có thể thay đổi theo nhà phát hành hoặc khu vực."
+  },
+  "movie": {
+    "slug": "forrest-gump-1994",
+    "title": "Cuộc Đời Forrest Gump",
+    "kind": "movie",
+    "year": 1994,
+    "country": "Mỹ",
+    "description": "Forrest Gump kể lại hành trình của mình qua nhiều biến động trong lịch sử nước Mỹ. Với sự chân thành, lời dạy của mẹ và tình cảm dành cho Jenny, anh đi qua những thành công lẫn mất mát theo cách rất riêng. Tên gốc: Forrest Gump (1994)."
+  },
+  "categories": [
+    {
+      "slug": "tam-ly",
+      "name": "Tâm lý"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Tom Hanks",
+      "bio": "Diễn viên thể hiện nhân vật Forrest Gump trong Forrest Gump (1994).",
+      "role": "Forrest Gump",
+      "source": "https://en.wikipedia.org/wiki/Forrest_Gump"
+    },
+    {
+      "name": "Robin Wright",
+      "bio": "Diễn viên thể hiện nhân vật Jenny Curran trong Forrest Gump (1994).",
+      "role": "Jenny Curran",
+      "source": "https://en.wikipedia.org/wiki/Forrest_Gump"
+    },
+    {
+      "name": "Gary Sinise",
+      "bio": "Diễn viên thể hiện nhân vật Trung úy Dan Taylor trong Forrest Gump (1994).",
+      "role": "Trung úy Dan Taylor",
+      "source": "https://en.wikipedia.org/wiki/Forrest_Gump"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Robert Zemeckis",
+      "source": "https://en.wikipedia.org/wiki/Forrest_Gump"
+    }
+  ],
+  "imdb": {
+    "id": "tt0109830",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt0109830/"
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://image.tmdb.org/t/p/w500/Cw4hIUIAmSYfK9QfaUW5igp9La.jpg",
+    "poster_source": "https://www.themoviedb.org/movie/13?language=en-US",
+    "poster_note": "Poster của đúng tác phẩm và năm phát hành trên TMDb; tên phim và mã IMDb được đối chiếu với nguồn tham khảo."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=bLvqoHBptjg",
+    "source": "https://www.youtube.com/watch?v=bLvqoHBptjg",
+    "scope": "title",
+    "note": "Trailer của đúng phim trên kênh Paramount Movies.",
+    "channel": "Paramount Movies",
+    "embed_check": {
+      "method": "YouTube oEmbed",
+      "status": "available",
+      "checked_on": "2026-12-01",
+      "title": "Forrest Gump - Trailer",
+      "author": "Paramount Movies",
+      "author_url": "https://www.youtube.com/@paramountmovies"
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; danh mục thông tin, chưa có video.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://en.wikipedia.org/wiki/How_to_Train_Your_Dragon_(2010_film)",
+    "https://www.imdb.com/title/tt0892769/",
+    "https://www.themoviedb.org/movie/10191?language=en-US",
+    "https://www.youtube.com/watch?v=1huZhKwhIQc",
+    "https://www.dreamworks.com/movies/how-to-train-your-dragon"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin của đúng phim dài và năm phát hành, có diễn viên, đạo diễn và mã IMDb đối chiếu.",
+    "limits": "Danh mục không kèm video phim, phụ đề hay quyền xem bản đầy đủ. Khả năng nhúng trailer có thể thay đổi theo nhà phát hành hoặc khu vực."
+  },
+  "movie": {
+    "slug": "how-to-train-your-dragon-2010",
+    "title": "Bí Kíp Luyện Rồng",
+    "kind": "movie",
+    "year": 2010,
+    "country": "Mỹ",
+    "description": "Hiccup là một thiếu niên Viking không phù hợp với truyền thống săn rồng của ngôi làng. Tình bạn bí mật với chú rồng Toothless giúp cậu nhìn thấy một con đường khác, nhưng cũng đặt cậu trước lựa chọn giữa lòng tin và kỳ vọng của gia đình. Tên gốc: How to Train Your Dragon (2010)."
+  },
+  "categories": [
+    {
+      "slug": "phieu-luu",
+      "name": "Phiêu lưu"
+    },
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Jay Baruchel",
+      "bio": "Diễn viên thể hiện nhân vật Hiccup (lồng tiếng) trong How to Train Your Dragon (2010).",
+      "role": "Hiccup (lồng tiếng)",
+      "source": "https://en.wikipedia.org/wiki/How_to_Train_Your_Dragon_(2010_film)"
+    },
+    {
+      "name": "Gerard Butler",
+      "bio": "Diễn viên thể hiện nhân vật Stoick (lồng tiếng) trong How to Train Your Dragon (2010).",
+      "role": "Stoick (lồng tiếng)",
+      "source": "https://en.wikipedia.org/wiki/How_to_Train_Your_Dragon_(2010_film)"
+    },
+    {
+      "name": "America Ferrera",
+      "bio": "Diễn viên thể hiện nhân vật Astrid (lồng tiếng) trong How to Train Your Dragon (2010).",
+      "role": "Astrid (lồng tiếng)",
+      "source": "https://en.wikipedia.org/wiki/How_to_Train_Your_Dragon_(2010_film)"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Chris Sanders",
+      "source": "https://en.wikipedia.org/wiki/How_to_Train_Your_Dragon_(2010_film)"
+    },
+    {
+      "name": "Dean DeBlois",
+      "source": "https://en.wikipedia.org/wiki/How_to_Train_Your_Dragon_(2010_film)"
+    }
+  ],
+  "imdb": {
+    "id": "tt0892769",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt0892769/"
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://image.tmdb.org/t/p/w500/ygGmAO60t8GyqUo9xYeYxSZAR3b.jpg",
+    "poster_source": "https://www.themoviedb.org/movie/10191?language=en-US",
+    "poster_note": "Poster của đúng tác phẩm và năm phát hành trên TMDb; tên phim và mã IMDb được đối chiếu với nguồn tham khảo."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=1huZhKwhIQc",
+    "source": "https://www.youtube.com/watch?v=1huZhKwhIQc",
+    "scope": "title",
+    "note": "Trailer của đúng phim trên kênh DreamWorks Dragons.",
+    "channel": "DreamWorks Dragons",
+    "embed_check": {
+      "method": "YouTube oEmbed",
+      "status": "available",
+      "checked_on": "2026-12-01",
+      "title": "HOW TO TRAIN YOUR DRAGON - Final Theatrical Trailer",
+      "author": "DreamWorks Dragons",
+      "author_url": "https://www.youtube.com/@dreamworksdragons"
+    }
+  }
+}

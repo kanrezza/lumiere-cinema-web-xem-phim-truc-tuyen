@@ -1,0 +1,84 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Một mục phim độc lập; metadata không kèm video phát trên hệ thống.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://www.youtube.com/watch?v=YKGQxTsziDA",
+    "https://en.wikipedia.org/wiki/Home_Alone",
+    "https://www.imdb.com/title/tt0099785/"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin tổng quan, poster, video giới thiệu, diễn viên chính và mã IMDb đã đối chiếu cho đúng tác phẩm.",
+    "release_type": "feature",
+    "limits": "Không có nguồn video bản đầy đủ, không xác nhận phụ đề hoặc bản lồng tiếng tại hệ thống. Video giới thiệu có thể bị chủ sở hữu thay đổi quyền nhúng hoặc vùng xem."
+  },
+  "movie": {
+    "slug": "home-alone-1990",
+    "title": "Ở nhà một mình",
+    "kind": "movie",
+    "year": 1990,
+    "country": "Mỹ",
+    "description": "Kevin vô tình bị bỏ lại khi cả gia đình vội vã đi nghỉ Giáng sinh. Niềm vui được ở nhà một mình nhanh chóng biến thành thử thách khi hai tên trộm nhắm tới ngôi nhà, buộc cậu phải nghĩ ra đủ cách tự bảo vệ mình. Tên gốc: Home Alone (1990)."
+  },
+  "categories": [
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Macaulay Culkin",
+      "bio": "Diễn viên Mỹ, đóng Kevin McCallister trong hai phần Home Alone đầu tiên.",
+      "role": "Kevin McCallister",
+      "source": "https://en.wikipedia.org/wiki/Home_Alone"
+    },
+    {
+      "name": "Joe Pesci",
+      "bio": "Diễn viên Mỹ, đóng tên trộm Harry trong Home Alone.",
+      "role": "Harry",
+      "source": "https://en.wikipedia.org/wiki/Home_Alone"
+    },
+    {
+      "name": "Daniel Stern",
+      "bio": "Diễn viên Mỹ, đóng tên trộm Marv trong Home Alone.",
+      "role": "Marv",
+      "source": "https://en.wikipedia.org/wiki/Home_Alone"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Chris Columbus",
+      "source": "https://en.wikipedia.org/wiki/Home_Alone"
+    }
+  ],
+  "imdb": {
+    "id": "tt0099785",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt0099785/",
+    "checked_on": "2026-12-01"
+  },
+  "artwork": {
+    "poster_url": "https://upload.wikimedia.org/wikipedia/en/7/76/Home_alone_poster.jpg",
+    "poster_source": "https://en.wikipedia.org/wiki/Home_Alone",
+    "poster_note": "Ảnh quảng bá của đúng tác phẩm; nguồn ảnh và trang đối chiếu được giữ trong danh mục."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=YKGQxTsziDA",
+    "source": "https://www.youtube.com/@fathom_entertainment",
+    "scope": "title",
+    "note": "Trailer tái chiếu kỷ niệm 25 năm do Fathom và Twentieth Century Fox giới thiệu; phim gốc năm 1990.",
+    "oembed_checked_on": "2026-12-01",
+    "oembed_title": "Home Alone 25th Anniversary Encore Trailer",
+    "oembed_author": "Fathom Entertainment",
+    "oembed_available": true,
+    "kind": "trailer"
+  }
+}

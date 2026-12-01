@@ -1,0 +1,91 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; danh mục thông tin, chưa có video.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://en.wikipedia.org/wiki/Mission:_Impossible_%E2%80%93_Fallout",
+    "https://www.imdb.com/title/tt4912910/",
+    "https://www.youtube.com/watch?v=QqF3G8tO8D0",
+    "https://www.themoviedb.org/movie/353081?language=en-US"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin của đúng phim dài và năm phát hành, có diễn viên, đạo diễn và mã IMDb đối chiếu.",
+    "limits": "Danh mục không kèm video phim, phụ đề hay quyền xem bản đầy đủ. Khả năng nhúng trailer có thể thay đổi theo nhà phát hành hoặc khu vực."
+  },
+  "movie": {
+    "slug": "mission-impossible-fallout-2018",
+    "title": "Nhiệm Vụ Bất Khả Thi: Sụp Đổ",
+    "kind": "movie",
+    "year": 2018,
+    "country": "Mỹ",
+    "description": "Sau một nhiệm vụ thất bại, Ethan Hunt và đội IMF chạy đua để ngăn một kế hoạch tấn công bằng vũ khí hạt nhân. Những liên minh mong manh cùng sự giám sát của CIA khiến cuộc truy đuổi qua nhiều quốc gia càng trở nên nguy hiểm. Tên gốc: Mission: Impossible – Fallout (2018)."
+  },
+  "categories": [
+    {
+      "slug": "hanh-dong",
+      "name": "Hành động"
+    },
+    {
+      "slug": "phieu-luu",
+      "name": "Phiêu lưu"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Tom Cruise",
+      "bio": "Diễn viên thể hiện nhân vật Ethan Hunt trong Mission: Impossible – Fallout (2018).",
+      "role": "Ethan Hunt",
+      "source": "https://en.wikipedia.org/wiki/Mission:_Impossible_%E2%80%93_Fallout"
+    },
+    {
+      "name": "Henry Cavill",
+      "bio": "Diễn viên thể hiện nhân vật August Walker trong Mission: Impossible – Fallout (2018).",
+      "role": "August Walker",
+      "source": "https://en.wikipedia.org/wiki/Mission:_Impossible_%E2%80%93_Fallout"
+    },
+    {
+      "name": "Rebecca Ferguson",
+      "bio": "Diễn viên thể hiện nhân vật Ilsa Faust trong Mission: Impossible – Fallout (2018).",
+      "role": "Ilsa Faust",
+      "source": "https://en.wikipedia.org/wiki/Mission:_Impossible_%E2%80%93_Fallout"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Christopher McQuarrie",
+      "source": "https://en.wikipedia.org/wiki/Mission:_Impossible_%E2%80%93_Fallout"
+    }
+  ],
+  "imdb": {
+    "id": "tt4912910",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt4912910/"
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://image.tmdb.org/t/p/w500/AkJQpZp9WoNdj7pLYSj1L0RcMMN.jpg",
+    "poster_source": "https://www.themoviedb.org/movie/353081?language=en-US",
+    "poster_note": "Poster của đúng tác phẩm và năm phát hành trên TMDb; tên phim và mã IMDb được đối chiếu với nguồn tham khảo."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=QqF3G8tO8D0",
+    "source": "https://www.youtube.com/watch?v=QqF3G8tO8D0",
+    "scope": "title",
+    "note": "Trailer của đúng phim trên kênh Paramount Pictures International.",
+    "channel": "Paramount Pictures International",
+    "embed_check": {
+      "method": "YouTube oEmbed",
+      "status": "available",
+      "checked_on": "2026-12-01",
+      "title": "Mission Impossible - Fallout | Official Trailer | Paramount Pictures International",
+      "author": "Paramount Pictures International",
+      "author_url": "https://www.youtube.com/@paramountintl"
+    }
+  }
+}

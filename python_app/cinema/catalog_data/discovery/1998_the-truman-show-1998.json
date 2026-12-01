@@ -1,0 +1,92 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; danh mục thông tin, chưa có video.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://en.wikipedia.org/wiki/The_Truman_Show",
+    "https://www.imdb.com/title/tt0120382/",
+    "https://www.themoviedb.org/movie/37165?language=en-US",
+    "https://www.youtube.com/watch?v=loTIzXAS7v4",
+    "https://www.themoviedb.org/movie/37165-the-truman-show/videos?language=en-US"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin của đúng phim dài và năm phát hành, có diễn viên, đạo diễn và mã IMDb đối chiếu.",
+    "limits": "Danh mục không kèm video phim, phụ đề hay quyền xem bản đầy đủ. Khả năng nhúng trailer có thể thay đổi theo nhà phát hành hoặc khu vực."
+  },
+  "movie": {
+    "slug": "the-truman-show-1998",
+    "title": "Thế Giới Của Truman",
+    "kind": "movie",
+    "year": 1998,
+    "country": "Mỹ",
+    "description": "Truman Burbank có cuộc sống yên bình ở thị trấn Seahaven, cho đến khi những chi tiết kỳ lạ khiến anh bắt đầu nghi ngờ mọi điều xung quanh. Khát vọng được tự quyết đưa anh đến cuộc tìm kiếm sự thật về gia đình, công việc và thế giới của mình. Tên gốc: The Truman Show (1998)."
+  },
+  "categories": [
+    {
+      "slug": "tam-ly",
+      "name": "Tâm lý"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Jim Carrey",
+      "bio": "Diễn viên thể hiện nhân vật Truman Burbank trong The Truman Show (1998).",
+      "role": "Truman Burbank",
+      "source": "https://en.wikipedia.org/wiki/The_Truman_Show"
+    },
+    {
+      "name": "Laura Linney",
+      "bio": "Diễn viên thể hiện nhân vật Meryl Burbank trong The Truman Show (1998).",
+      "role": "Meryl Burbank",
+      "source": "https://en.wikipedia.org/wiki/The_Truman_Show"
+    },
+    {
+      "name": "Ed Harris",
+      "bio": "Diễn viên thể hiện nhân vật Christof trong The Truman Show (1998).",
+      "role": "Christof",
+      "source": "https://en.wikipedia.org/wiki/The_Truman_Show"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Peter Weir",
+      "source": "https://en.wikipedia.org/wiki/The_Truman_Show"
+    }
+  ],
+  "imdb": {
+    "id": "tt0120382",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt0120382/"
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://image.tmdb.org/t/p/w500/vuza0WqY239yBXOadKlGwJsZJFE.jpg",
+    "poster_source": "https://www.themoviedb.org/movie/37165?language=en-US",
+    "poster_note": "Poster của đúng tác phẩm và năm phát hành trên TMDb; tên phim và mã IMDb được đối chiếu với nguồn tham khảo."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=loTIzXAS7v4",
+    "source": "https://www.youtube.com/watch?v=loTIzXAS7v4",
+    "scope": "title",
+    "note": "Trailer của đúng phim trên kênh YouTube Movies.",
+    "channel": "YouTube Movies",
+    "embed_check": {
+      "method": "YouTube oEmbed",
+      "status": "available",
+      "checked_on": "2026-12-01",
+      "title": "The Truman Show - Trailer",
+      "author": "YouTube Movies",
+      "author_url": "https://www.youtube.com/channel/UChYuaMntN4MrHN5raDxRd-g"
+    }
+  }
+}

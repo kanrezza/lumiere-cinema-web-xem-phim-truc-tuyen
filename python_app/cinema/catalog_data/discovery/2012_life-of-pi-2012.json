@@ -1,0 +1,91 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; danh mục thông tin, chưa có video.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://en.wikipedia.org/wiki/Life_of_Pi_(film)",
+    "https://www.imdb.com/title/tt0454876/",
+    "https://www.youtube.com/watch?v=j9Hjrs6WQ8M",
+    "https://www.themoviedb.org/movie/87827?language=en-US"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin của đúng phim dài và năm phát hành, có diễn viên, đạo diễn và mã IMDb đối chiếu.",
+    "limits": "Danh mục không kèm video phim, phụ đề hay quyền xem bản đầy đủ. Khả năng nhúng trailer có thể thay đổi theo nhà phát hành hoặc khu vực."
+  },
+  "movie": {
+    "slug": "life-of-pi-2012",
+    "title": "Cuộc Đời Của Pi",
+    "kind": "movie",
+    "year": 2012,
+    "country": "Mỹ / Anh / Đài Loan",
+    "description": "Sau một vụ đắm tàu, cậu thiếu niên Pi lênh đênh giữa Thái Bình Dương trên chiếc xuồng cứu sinh cùng một con hổ Bengal. Cuộc hành trình thử thách bản năng sinh tồn, niềm tin và cách Pi kể lại câu chuyện đời mình. Tên gốc: Life of Pi (2012)."
+  },
+  "categories": [
+    {
+      "slug": "phieu-luu",
+      "name": "Phiêu lưu"
+    },
+    {
+      "slug": "tam-ly",
+      "name": "Tâm lý"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Suraj Sharma",
+      "bio": "Diễn viên thể hiện nhân vật Pi Patel thời niên thiếu trong Life of Pi (2012).",
+      "role": "Pi Patel thời niên thiếu",
+      "source": "https://en.wikipedia.org/wiki/Life_of_Pi_(film)"
+    },
+    {
+      "name": "Irrfan Khan",
+      "bio": "Diễn viên thể hiện nhân vật Pi Patel trưởng thành trong Life of Pi (2012).",
+      "role": "Pi Patel trưởng thành",
+      "source": "https://en.wikipedia.org/wiki/Life_of_Pi_(film)"
+    },
+    {
+      "name": "Rafe Spall",
+      "bio": "Diễn viên thể hiện nhân vật Nhà văn trong Life of Pi (2012).",
+      "role": "Nhà văn",
+      "source": "https://en.wikipedia.org/wiki/Life_of_Pi_(film)"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Ang Lee",
+      "source": "https://en.wikipedia.org/wiki/Life_of_Pi_(film)"
+    }
+  ],
+  "imdb": {
+    "id": "tt0454876",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt0454876/"
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://image.tmdb.org/t/p/w500/iLgRu4hhSr6V1uManX6ukDriiSc.jpg",
+    "poster_source": "https://www.themoviedb.org/movie/87827?language=en-US",
+    "poster_note": "Poster của đúng tác phẩm và năm phát hành trên TMDb; tên phim và mã IMDb được đối chiếu với nguồn tham khảo."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=j9Hjrs6WQ8M",
+    "source": "https://www.youtube.com/watch?v=j9Hjrs6WQ8M",
+    "scope": "title",
+    "note": "Trailer của đúng phim trên kênh 20th Century Studios India.",
+    "channel": "20th Century Studios India",
+    "embed_check": {
+      "method": "YouTube oEmbed",
+      "status": "available",
+      "checked_on": "2026-12-01",
+      "title": "Life Of Pi - Official Trailer",
+      "author": "20th Century Studios India",
+      "author_url": "https://www.youtube.com/@20thCenturyStudiosIndia"
+    }
+  }
+}

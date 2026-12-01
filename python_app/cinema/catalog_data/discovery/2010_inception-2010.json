@@ -1,0 +1,95 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; danh mục thông tin, chưa có video.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://en.wikipedia.org/wiki/Inception",
+    "https://www.imdb.com/title/tt1375666/",
+    "https://www.youtube.com/watch?v=JE9z-gy4De4",
+    "https://www.themoviedb.org/movie/27205?language=en-US"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin của đúng phim dài và năm phát hành, có diễn viên, đạo diễn và mã IMDb đối chiếu.",
+    "limits": "Danh mục không kèm video phim, phụ đề hay quyền xem bản đầy đủ. Khả năng nhúng trailer có thể thay đổi theo nhà phát hành hoặc khu vực."
+  },
+  "movie": {
+    "slug": "inception-2010",
+    "title": "Kẻ Đánh Cắp Giấc Mơ",
+    "kind": "movie",
+    "year": 2010,
+    "country": "Mỹ / Anh",
+    "description": "Dom Cobb chuyên đánh cắp bí mật bằng cách xâm nhập vào giấc mơ của người khác. Để có cơ hội trở về với các con, anh nhận nhiệm vụ cấy một ý tưởng vào tâm trí mục tiêu, trong khi ký ức của chính mình đe dọa cả đội. Tên gốc: Inception (2010)."
+  },
+  "categories": [
+    {
+      "slug": "vien-tuong",
+      "name": "Viễn tưởng"
+    },
+    {
+      "slug": "hanh-dong",
+      "name": "Hành động"
+    },
+    {
+      "slug": "tam-ly",
+      "name": "Tâm lý"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Leonardo DiCaprio",
+      "bio": "Diễn viên thể hiện nhân vật Dom Cobb trong Inception (2010).",
+      "role": "Dom Cobb",
+      "source": "https://en.wikipedia.org/wiki/Inception"
+    },
+    {
+      "name": "Joseph Gordon-Levitt",
+      "bio": "Diễn viên thể hiện nhân vật Arthur trong Inception (2010).",
+      "role": "Arthur",
+      "source": "https://en.wikipedia.org/wiki/Inception"
+    },
+    {
+      "name": "Elliot Page",
+      "bio": "Diễn viên thể hiện nhân vật Ariadne trong Inception (2010).",
+      "role": "Ariadne",
+      "source": "https://en.wikipedia.org/wiki/Inception"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Christopher Nolan",
+      "source": "https://en.wikipedia.org/wiki/Inception"
+    }
+  ],
+  "imdb": {
+    "id": "tt1375666",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt1375666/"
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://image.tmdb.org/t/p/w500/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg",
+    "poster_source": "https://www.themoviedb.org/movie/27205?language=en-US",
+    "poster_note": "Poster của đúng tác phẩm và năm phát hành trên TMDb; tên phim và mã IMDb được đối chiếu với nguồn tham khảo."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=JE9z-gy4De4",
+    "source": "https://www.youtube.com/watch?v=JE9z-gy4De4",
+    "scope": "title",
+    "note": "Trailer của đúng phim trên kênh Warner Bros. UK & Ireland.",
+    "channel": "Warner Bros. UK & Ireland",
+    "embed_check": {
+      "method": "YouTube oEmbed",
+      "status": "available",
+      "checked_on": "2026-12-01",
+      "title": "INCEPTION NEW TRAILER",
+      "author": "Warner Bros. UK & Ireland",
+      "author_url": "https://www.youtube.com/@warnerbrosuktrailers"
+    }
+  }
+}

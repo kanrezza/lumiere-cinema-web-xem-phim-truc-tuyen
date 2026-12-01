@@ -1,0 +1,92 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Một mục phim độc lập; metadata không kèm video phát trên hệ thống.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://www.youtube.com/watch?v=WR7cc5t7tv8",
+    "https://en.wikipedia.org/wiki/A_Quiet_Place_%28film%29",
+    "https://www.imdb.com/title/tt6644200/"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin tổng quan, poster, video giới thiệu, diễn viên chính và mã IMDb đã đối chiếu cho đúng tác phẩm.",
+    "release_type": "feature",
+    "limits": "Không có nguồn video bản đầy đủ, không xác nhận phụ đề hoặc bản lồng tiếng tại hệ thống. Video giới thiệu có thể bị chủ sở hữu thay đổi quyền nhúng hoặc vùng xem."
+  },
+  "movie": {
+    "slug": "a-quiet-place-2018",
+    "title": "Vùng đất câm lặng",
+    "kind": "movie",
+    "year": 2018,
+    "country": "Mỹ",
+    "description": "Gia đình Abbott phải giao tiếp bằng ký hiệu và sinh hoạt gần như không tiếng động sau khi những sinh vật săn mồi bằng âm thanh xuất hiện. Việc giữ an toàn cho các con ngày càng khó khăn khi gia đình chuẩn bị đón thêm một em bé. Tên gốc: A Quiet Place (2018)."
+  },
+  "categories": [
+    {
+      "slug": "kinh-di",
+      "name": "Kinh dị"
+    },
+    {
+      "slug": "vien-tuong",
+      "name": "Viễn tưởng"
+    },
+    {
+      "slug": "tam-ly",
+      "name": "Tâm lý"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Emily Blunt",
+      "bio": "Diễn viên Anh, đóng Evelyn Abbott trong A Quiet Place.",
+      "role": "Evelyn Abbott",
+      "source": "https://en.wikipedia.org/wiki/A_Quiet_Place_%28film%29"
+    },
+    {
+      "name": "John Krasinski",
+      "bio": "Diễn viên và đạo diễn Mỹ, đồng thời đóng Lee Abbott và đạo diễn A Quiet Place năm 2018.",
+      "role": "Lee Abbott",
+      "source": "https://en.wikipedia.org/wiki/A_Quiet_Place_%28film%29"
+    },
+    {
+      "name": "Millicent Simmonds",
+      "bio": "Diễn viên Mỹ, đóng Regan Abbott trong A Quiet Place.",
+      "role": "Regan Abbott",
+      "source": "https://en.wikipedia.org/wiki/A_Quiet_Place_%28film%29"
+    }
+  ],
+  "directors": [
+    {
+      "name": "John Krasinski",
+      "source": "https://en.wikipedia.org/wiki/A_Quiet_Place_%28film%29"
+    }
+  ],
+  "imdb": {
+    "id": "tt6644200",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt6644200/",
+    "checked_on": "2026-12-01"
+  },
+  "artwork": {
+    "poster_url": "https://upload.wikimedia.org/wikipedia/en/a/a0/A_Quiet_Place_film_poster.png",
+    "poster_source": "https://en.wikipedia.org/wiki/A_Quiet_Place_%28film%29",
+    "poster_note": "Ảnh quảng bá của đúng tác phẩm; nguồn ảnh và trang đối chiếu được giữ trong danh mục."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=WR7cc5t7tv8",
+    "source": "https://www.youtube.com/@paramountpictures",
+    "scope": "title",
+    "note": "Trailer chính thức của Paramount Pictures cho phim năm 2018.",
+    "oembed_checked_on": "2026-12-01",
+    "oembed_title": "A Quiet Place (2018) - Official Trailer - Paramount Pictures",
+    "oembed_author": "Paramount Pictures",
+    "oembed_available": true,
+    "kind": "trailer"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Một mục phim độc lập; metadata không kèm video phát trên hệ thống.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://studio.blender.org/projects/cosmos-laundromat/",
+    "https://en.wikipedia.org/wiki/Cosmos_Laundromat",
+    "https://www.imdb.com/title/tt4957236/",
+    "https://www.youtube.com/watch?v=u8Y6S6ev-Vg"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin tổng quan, poster, video giới thiệu, diễn viên chính và mã IMDb đã đối chiếu cho đúng tác phẩm.",
+    "release_type": "short",
+    "limits": "Không có nguồn video bản đầy đủ, không xác nhận phụ đề hoặc bản lồng tiếng tại hệ thống. Video giới thiệu có thể bị chủ sở hữu thay đổi quyền nhúng hoặc vùng xem."
+  },
+  "movie": {
+    "slug": "cosmos-laundromat-first-cycle-2015",
+    "title": "Cosmos Laundromat: First Cycle",
+    "kind": "movie",
+    "year": 2015,
+    "country": "Hà Lan",
+    "description": "Chú cừu Franck chán nản với cuộc sống trên một hòn đảo hoang vắng cho tới khi gặp người bán hàng bí ẩn Victor. Lời đề nghị thử một cuộc sống khác mở đầu hành trình vừa kỳ quặc vừa khó đoán. Phim ngắn hoạt hình Cosmos Laundromat: First Cycle (2015) là phần thí điểm của dự án Gooseberry."
+  },
+  "categories": [
+    {
+      "slug": "phim-ngan",
+      "name": "Phim ngắn"
+    },
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "vien-tuong",
+      "name": "Viễn tưởng"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Pierre Bokma",
+      "bio": "Diễn viên Hà Lan, lồng tiếng Franck trong Cosmos Laundromat: First Cycle.",
+      "role": "Franck",
+      "source": "https://en.wikipedia.org/wiki/Cosmos_Laundromat"
+    },
+    {
+      "name": "Reinout Scholten van Aschat",
+      "bio": "Diễn viên Hà Lan, lồng tiếng Victor trong Cosmos Laundromat: First Cycle.",
+      "role": "Victor",
+      "source": "https://en.wikipedia.org/wiki/Cosmos_Laundromat"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Mathieu Auvray",
+      "source": "https://en.wikipedia.org/wiki/Cosmos_Laundromat"
+    }
+  ],
+  "imdb": {
+    "id": "tt4957236",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt4957236/",
+    "checked_on": "2026-12-01"
+  },
+  "artwork": {
+    "poster_url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/CosmosLaundromatPoster.jpg",
+    "poster_source": "https://en.wikipedia.org/wiki/Cosmos_Laundromat",
+    "poster_note": "Poster của phim ngắn Cosmos Laundromat: First Cycle, đối chiếu đúng tác phẩm phát hành năm 2015."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=u8Y6S6ev-Vg",
+    "source": "https://www.youtube.com/@BlenderOfficial",
+    "scope": "title",
+    "kind": "trailer",
+    "note": "Trailer chính thức của Cosmos Laundromat do Blender Studio công bố. Đây là phim ngắn thí điểm First Cycle, không khẳng định dự án phim dài đã hoàn tất.",
+    "oembed_checked_on": "2026-12-01",
+    "oembed_title": "Cosmos Laundromat, Pilot: Trailer",
+    "oembed_author": "Blender",
+    "oembed_available": true
+  }
+}

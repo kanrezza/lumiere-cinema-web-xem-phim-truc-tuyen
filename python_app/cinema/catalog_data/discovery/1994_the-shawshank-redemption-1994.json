@@ -1,0 +1,87 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; danh mục thông tin, chưa có video.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://en.wikipedia.org/wiki/The_Shawshank_Redemption",
+    "https://www.imdb.com/title/tt0111161/",
+    "https://www.youtube.com/watch?v=PLl99DlL6b4",
+    "https://www.themoviedb.org/movie/278?language=en-US"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin của đúng phim dài và năm phát hành, có diễn viên, đạo diễn và mã IMDb đối chiếu.",
+    "limits": "Danh mục không kèm video phim, phụ đề hay quyền xem bản đầy đủ. Khả năng nhúng trailer có thể thay đổi theo nhà phát hành hoặc khu vực."
+  },
+  "movie": {
+    "slug": "the-shawshank-redemption-1994",
+    "title": "Nhà Tù Shawshank",
+    "kind": "movie",
+    "year": 1994,
+    "country": "Mỹ",
+    "description": "Bị kết án tù chung thân, Andy Dufresne học cách tồn tại trong nhà tù Shawshank bằng sự kiên nhẫn và hy vọng. Tình bạn với Red giúp anh gìn giữ phẩm giá trước bạo lực và những năm tháng tưởng như không có lối ra. Tên gốc: The Shawshank Redemption (1994)."
+  },
+  "categories": [
+    {
+      "slug": "tam-ly",
+      "name": "Tâm lý"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Tim Robbins",
+      "bio": "Diễn viên thể hiện nhân vật Andy Dufresne trong The Shawshank Redemption (1994).",
+      "role": "Andy Dufresne",
+      "source": "https://en.wikipedia.org/wiki/The_Shawshank_Redemption"
+    },
+    {
+      "name": "Morgan Freeman",
+      "bio": "Diễn viên thể hiện nhân vật Ellis Boyd Redding trong The Shawshank Redemption (1994).",
+      "role": "Ellis Boyd Redding",
+      "source": "https://en.wikipedia.org/wiki/The_Shawshank_Redemption"
+    },
+    {
+      "name": "Bob Gunton",
+      "bio": "Diễn viên thể hiện nhân vật Samuel Norton trong The Shawshank Redemption (1994).",
+      "role": "Samuel Norton",
+      "source": "https://en.wikipedia.org/wiki/The_Shawshank_Redemption"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Frank Darabont",
+      "source": "https://en.wikipedia.org/wiki/The_Shawshank_Redemption"
+    }
+  ],
+  "imdb": {
+    "id": "tt0111161",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt0111161/"
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://image.tmdb.org/t/p/w500/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg",
+    "poster_source": "https://www.themoviedb.org/movie/278?language=en-US",
+    "poster_note": "Poster của đúng tác phẩm và năm phát hành trên TMDb; tên phim và mã IMDb được đối chiếu với nguồn tham khảo."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=PLl99DlL6b4",
+    "source": "https://www.youtube.com/watch?v=PLl99DlL6b4",
+    "scope": "title",
+    "note": "Trailer của đúng phim trên kênh Warner Bros. Entertainment.",
+    "channel": "Warner Bros. Entertainment",
+    "embed_check": {
+      "method": "YouTube oEmbed",
+      "status": "available",
+      "checked_on": "2026-12-01",
+      "title": "The Shawshank Redemption | Official Trailer | Warner Bros. Entertainment",
+      "author": "Warner Bros. Entertainment",
+      "author_url": "https://www.youtube.com/@warnerbrosentertainment"
+    }
+  }
+}

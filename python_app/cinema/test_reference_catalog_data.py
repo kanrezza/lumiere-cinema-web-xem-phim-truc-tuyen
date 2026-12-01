@@ -1,13 +1,31 @@
 """Bundled research data must fit the real models before any import starts."""
 from django.test import SimpleTestCase
+from collections import Counter
 
 from .catalog_artwork import validate_poster_url
+from .catalog_enrichment import validate_identity
 from .catalog_preparation import MOVIE_FIELDS, catalog_paths, read_catalog
 from .models import Actor, Episode, Movie
 from .trailers import validate_youtube_url
 
 
 class ReferenceCatalogDataTests(SimpleTestCase):
+    def test_discovery_batch_covers_genres_with_reviewed_marketing_and_identity(self):
+        catalogs = [read_catalog(path) for path in catalog_paths('discovery')]
+        counts = Counter(category['slug'] for catalog in catalogs for category in catalog['categories'])
+        for slug in ('cuong-thi', 'hai-huoc', 'hanh-dong', 'hoat-hinh', 'kinh-di',
+                     'phieu-luu', 'phim-ngan', 'sieu-nhien', 'tam-ly', 'vien-tuong'):
+            with self.subTest(genre=slug):
+                self.assertGreaterEqual(counts[slug], 3)
+        for catalog in catalogs:
+            with self.subTest(title=catalog['movie']['title']):
+                validate_identity(catalog['imdb'])
+                self.assertTrue(catalog['actors'])
+                self.assertTrue(catalog['artwork']['poster_url'])
+                self.assertTrue(catalog['trailer']['url'])
+                self.assertTrue(catalog['trailer']['source'].startswith('https://'))
+                self.assertNotIn(catalog['trailer'].get('kind'), ('showreel', 'fan_trailer'))
+
     def test_all_bundled_titles_fit_models_and_use_documented_asset_sources(self):
         catalogs = [read_catalog(path) for path in catalog_paths('all')]
         self.assertTrue(catalogs)

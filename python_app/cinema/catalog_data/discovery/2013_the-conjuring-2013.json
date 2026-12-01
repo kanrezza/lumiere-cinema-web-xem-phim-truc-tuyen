@@ -1,0 +1,89 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Một mục phim độc lập; metadata không kèm video phát trên hệ thống.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://www.warnerbros.com/movies/conjuring",
+    "https://en.wikipedia.org/wiki/The_Conjuring",
+    "https://www.imdb.com/title/tt1457767/",
+    "https://www.youtube.com/watch?v=k10ETZ41q5o"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin tổng quan, poster, video giới thiệu, diễn viên chính và mã IMDb đã đối chiếu cho đúng tác phẩm.",
+    "release_type": "feature",
+    "limits": "Không có nguồn video bản đầy đủ, không xác nhận phụ đề hoặc bản lồng tiếng tại hệ thống. Video giới thiệu có thể bị chủ sở hữu thay đổi quyền nhúng hoặc vùng xem."
+  },
+  "movie": {
+    "slug": "the-conjuring-2013",
+    "title": "Ám ảnh kinh hoàng",
+    "kind": "movie",
+    "year": 2013,
+    "country": "Mỹ",
+    "description": "Gia đình Perron chuyển tới một trang trại và liên tiếp trải qua những hiện tượng đáng sợ. Hai nhà điều tra huyền bí Ed và Lorraine Warren đến tìm nguyên nhân, rồi phải đối mặt với một thế lực đang đe dọa cả gia đình. Tên gốc: The Conjuring (2013)."
+  },
+  "categories": [
+    {
+      "slug": "kinh-di",
+      "name": "Kinh dị"
+    },
+    {
+      "slug": "sieu-nhien",
+      "name": "Siêu nhiên"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Vera Farmiga",
+      "bio": "Diễn viên Mỹ, đóng Lorraine Warren trong loạt phim The Conjuring.",
+      "role": "Lorraine Warren",
+      "source": "https://en.wikipedia.org/wiki/The_Conjuring"
+    },
+    {
+      "name": "Patrick Wilson",
+      "bio": "Diễn viên Mỹ, đóng Ed Warren trong loạt phim The Conjuring.",
+      "role": "Ed Warren",
+      "source": "https://en.wikipedia.org/wiki/The_Conjuring"
+    },
+    {
+      "name": "Lili Taylor",
+      "bio": "Diễn viên Mỹ, đóng Carolyn Perron trong The Conjuring năm 2013.",
+      "role": "Carolyn Perron",
+      "source": "https://en.wikipedia.org/wiki/The_Conjuring"
+    }
+  ],
+  "directors": [
+    {
+      "name": "James Wan",
+      "source": "https://en.wikipedia.org/wiki/The_Conjuring"
+    }
+  ],
+  "imdb": {
+    "id": "tt1457767",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt1457767/",
+    "checked_on": "2026-12-01"
+  },
+  "artwork": {
+    "poster_url": "https://upload.wikimedia.org/wikipedia/en/8/8c/The_Conjuring_poster.jpg",
+    "poster_source": "https://en.wikipedia.org/wiki/The_Conjuring",
+    "poster_note": "Ảnh quảng bá của đúng tác phẩm; nguồn ảnh và trang đối chiếu được giữ trong danh mục."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=k10ETZ41q5o",
+    "source": "https://www.youtube.com/@WarnerBros",
+    "scope": "title",
+    "note": "Trailer chính thức của Warner Bros. cho phim The Conjuring năm 2013.",
+    "oembed_checked_on": "2026-12-01",
+    "oembed_title": "The Conjuring - Official Main Trailer [HD]",
+    "oembed_author": "Warner Bros.",
+    "oembed_available": true,
+    "kind": "trailer"
+  }
+}

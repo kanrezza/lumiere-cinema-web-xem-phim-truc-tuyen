@@ -1,0 +1,89 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Một mục phim độc lập; metadata không kèm video phát trên hệ thống.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://www.universalpictures.com/movies/get-out",
+    "https://en.wikipedia.org/wiki/Get_Out",
+    "https://www.imdb.com/title/tt5052448/",
+    "https://www.youtube.com/watch?v=sRfnevzM9kQ"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin tổng quan, poster, video giới thiệu, diễn viên chính và mã IMDb đã đối chiếu cho đúng tác phẩm.",
+    "release_type": "feature",
+    "limits": "Không có nguồn video bản đầy đủ, không xác nhận phụ đề hoặc bản lồng tiếng tại hệ thống. Video giới thiệu có thể bị chủ sở hữu thay đổi quyền nhúng hoặc vùng xem."
+  },
+  "movie": {
+    "slug": "get-out-2017",
+    "title": "Trốn thoát",
+    "kind": "movie",
+    "year": 2017,
+    "country": "Mỹ",
+    "description": "Chris tới thăm gia đình người bạn gái Rose và cố làm quen với bầu không khí kỳ lạ trong khu điền trang. Những dấu hiệu tưởng chừng vô hại dần hé lộ một kế hoạch khiến chuyến thăm cuối tuần trở thành cuộc tìm đường thoát thân. Tên gốc: Get Out (2017)."
+  },
+  "categories": [
+    {
+      "slug": "kinh-di",
+      "name": "Kinh dị"
+    },
+    {
+      "slug": "tam-ly",
+      "name": "Tâm lý"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Daniel Kaluuya",
+      "bio": "Diễn viên Anh, đóng Chris Washington trong Get Out.",
+      "role": "Chris Washington",
+      "source": "https://en.wikipedia.org/wiki/Get_Out"
+    },
+    {
+      "name": "Allison Williams",
+      "bio": "Diễn viên Mỹ, đóng Rose Armitage trong Get Out.",
+      "role": "Rose Armitage",
+      "source": "https://en.wikipedia.org/wiki/Get_Out"
+    },
+    {
+      "name": "Bradley Whitford",
+      "bio": "Diễn viên Mỹ, đóng Dean Armitage trong Get Out.",
+      "role": "Dean Armitage",
+      "source": "https://en.wikipedia.org/wiki/Get_Out"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Jordan Peele",
+      "source": "https://en.wikipedia.org/wiki/Get_Out"
+    }
+  ],
+  "imdb": {
+    "id": "tt5052448",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt5052448/",
+    "checked_on": "2026-12-01"
+  },
+  "artwork": {
+    "poster_url": "https://upload.wikimedia.org/wikipedia/en/a/a3/Get_Out_poster.png",
+    "poster_source": "https://en.wikipedia.org/wiki/Get_Out",
+    "poster_note": "Ảnh quảng bá của đúng tác phẩm; nguồn ảnh và trang đối chiếu được giữ trong danh mục."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=sRfnevzM9kQ",
+    "source": "https://www.youtube.com/@UniversalPictures",
+    "scope": "title",
+    "note": "Trailer chính thức của Universal Pictures.",
+    "oembed_checked_on": "2026-12-01",
+    "oembed_title": "Get Out - In Theaters This February - Official Trailer",
+    "oembed_author": "Universal Pictures",
+    "oembed_available": true,
+    "kind": "trailer"
+  }
+}

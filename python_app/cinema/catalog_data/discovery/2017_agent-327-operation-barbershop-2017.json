@@ -1,0 +1,89 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Một mục phim độc lập; metadata không kèm video phát trên hệ thống.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://studio.blender.org/films/agent-327/",
+    "https://studio.blender.org/blog/agent-327-poster-and-live-premiere/",
+    "https://www.imdb.com/title/tt6914802/",
+    "https://www.youtube.com/watch?v=mN0zPOpADL4"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin tổng quan, poster, video giới thiệu, diễn viên chính và mã IMDb đã đối chiếu cho đúng tác phẩm.",
+    "release_type": "short",
+    "limits": "Không có nguồn video bản đầy đủ, không xác nhận phụ đề hoặc bản lồng tiếng tại hệ thống. Video giới thiệu có thể bị chủ sở hữu thay đổi quyền nhúng hoặc vùng xem."
+  },
+  "movie": {
+    "slug": "agent-327-operation-barbershop-2017",
+    "title": "Agent 327: Chiến dịch tiệm cắt tóc",
+    "kind": "movie",
+    "year": 2017,
+    "country": "Hà Lan",
+    "description": "Một manh mối đưa đặc vụ 327 tới tiệm cắt tóc đáng ngờ ở Amsterdam. Anh không biết rằng tay lính đánh thuê Boris Kloris đang bám theo, và cuộc ghé thăm nhanh chóng biến thành một màn đối đầu. Tên gốc: Agent 327: Operation Barbershop (2017), phim ngắn giới thiệu dự án hoạt hình dựa trên truyện của Martin Lodewijk."
+  },
+  "categories": [
+    {
+      "slug": "phim-ngan",
+      "name": "Phim ngắn"
+    },
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    },
+    {
+      "slug": "hanh-dong",
+      "name": "Hành động"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Thom Hoffman",
+      "bio": "Diễn viên Hà Lan, lồng tiếng nhân vật pháp sư trong Sintel và Agent 327 trong Operation Barbershop.",
+      "role": "Agent 327",
+      "source": "https://studio.blender.org/blog/agent-327-poster-and-live-premiere/"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Hjalti Hjalmarsson",
+      "source": "https://www.imdb.com/title/tt6914802/"
+    },
+    {
+      "name": "Colin Levy",
+      "source": "https://www.imdb.com/title/tt6914802/"
+    }
+  ],
+  "imdb": {
+    "id": "tt6914802",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt6914802/",
+    "checked_on": "2026-12-01"
+  },
+  "artwork": {
+    "poster_url": "https://studio.blender.org/files/public/thumbnail/00/006f7d937a3540fa9dc4d2be4b73b551/006f7d937a3540fa9dc4d2be4b73b551.png",
+    "poster_source": "https://studio.blender.org/blog/agent-327-poster-and-live-premiere/",
+    "poster_note": "Ảnh quảng bá của đúng tác phẩm; nguồn ảnh và trang đối chiếu được giữ trong danh mục."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=mN0zPOpADL4",
+    "source": "https://www.youtube.com/@BlenderStudio",
+    "scope": "title",
+    "note": "Phim ngắn/teaser dài khoảng ba phút do Blender Studio phát hành, giới thiệu dự án phim dài Agent 327; không khẳng định phim dài đã được sản xuất.",
+    "oembed_checked_on": "2026-12-01",
+    "oembed_title": "Agent 327: Operation Barbershop",
+    "oembed_author": "Blender Studio",
+    "oembed_available": true,
+    "kind": "short_teaser"
+  }
+}

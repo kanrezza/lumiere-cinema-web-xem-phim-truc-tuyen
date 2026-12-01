@@ -1,0 +1,95 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; danh mục thông tin, chưa có video.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://en.wikipedia.org/wiki/The_Matrix",
+    "https://www.imdb.com/title/tt0133093/",
+    "https://www.youtube.com/watch?v=D4eJx-0g3Do",
+    "https://www.themoviedb.org/movie/603?language=en-US"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin của đúng phim dài và năm phát hành, có diễn viên, đạo diễn và mã IMDb đối chiếu.",
+    "limits": "Danh mục không kèm video phim, phụ đề hay quyền xem bản đầy đủ. Khả năng nhúng trailer có thể thay đổi theo nhà phát hành hoặc khu vực."
+  },
+  "movie": {
+    "slug": "the-matrix-1999",
+    "title": "Ma Trận",
+    "kind": "movie",
+    "year": 1999,
+    "country": "Mỹ / Úc",
+    "description": "Lập trình viên Neo phát hiện thế giới quen thuộc có thể chỉ là một thực tại do máy móc tạo ra. Theo chân Morpheus và Trinity, anh bước vào cuộc chiến để hiểu con người thật của mình và giành lại quyền tự do. Tên gốc: The Matrix (1999)."
+  },
+  "categories": [
+    {
+      "slug": "vien-tuong",
+      "name": "Viễn tưởng"
+    },
+    {
+      "slug": "hanh-dong",
+      "name": "Hành động"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Keanu Reeves",
+      "bio": "Diễn viên thể hiện nhân vật Neo trong The Matrix (1999).",
+      "role": "Neo",
+      "source": "https://en.wikipedia.org/wiki/The_Matrix"
+    },
+    {
+      "name": "Laurence Fishburne",
+      "bio": "Diễn viên thể hiện nhân vật Morpheus trong The Matrix (1999).",
+      "role": "Morpheus",
+      "source": "https://en.wikipedia.org/wiki/The_Matrix"
+    },
+    {
+      "name": "Carrie-Anne Moss",
+      "bio": "Diễn viên thể hiện nhân vật Trinity trong The Matrix (1999).",
+      "role": "Trinity",
+      "source": "https://en.wikipedia.org/wiki/The_Matrix"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Lana Wachowski",
+      "source": "https://en.wikipedia.org/wiki/The_Matrix"
+    },
+    {
+      "name": "Lilly Wachowski",
+      "source": "https://en.wikipedia.org/wiki/The_Matrix"
+    }
+  ],
+  "imdb": {
+    "id": "tt0133093",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt0133093/"
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://image.tmdb.org/t/p/w500/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg",
+    "poster_source": "https://www.themoviedb.org/movie/603?language=en-US",
+    "poster_note": "Poster của đúng tác phẩm và năm phát hành trên TMDb; tên phim và mã IMDb được đối chiếu với nguồn tham khảo."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=D4eJx-0g3Do",
+    "source": "https://www.youtube.com/watch?v=D4eJx-0g3Do",
+    "scope": "title",
+    "note": "Trailer của đúng phim trên kênh Warner Bros. Rewind.",
+    "channel": "Warner Bros. Rewind",
+    "embed_check": {
+      "method": "YouTube oEmbed",
+      "status": "available",
+      "checked_on": "2026-12-01",
+      "title": "The Matrix | Original Theatrical Trailer | World of Warner Bros.",
+      "author": "Warner Bros. Rewind",
+      "author_url": "https://www.youtube.com/@WarnerBrosRewind"
+    }
+  }
+}

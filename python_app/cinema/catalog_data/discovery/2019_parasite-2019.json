@@ -1,0 +1,91 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; danh mục thông tin, chưa có video.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://en.wikipedia.org/wiki/Parasite_(2019_film)",
+    "https://www.imdb.com/title/tt6751668/",
+    "https://www.youtube.com/watch?v=isOGD_7hNIY",
+    "https://www.themoviedb.org/movie/496243?language=en-US"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin của đúng phim dài và năm phát hành, có diễn viên, đạo diễn và mã IMDb đối chiếu.",
+    "limits": "Danh mục không kèm video phim, phụ đề hay quyền xem bản đầy đủ. Khả năng nhúng trailer có thể thay đổi theo nhà phát hành hoặc khu vực."
+  },
+  "movie": {
+    "slug": "parasite-2019",
+    "title": "Ký Sinh Trùng",
+    "kind": "movie",
+    "year": 2019,
+    "country": "Hàn Quốc",
+    "description": "Gia đình Kim sống chật vật trong căn hộ bán hầm và nhìn thấy cơ hội khi người con trai nhận việc gia sư tại nhà họ Park giàu có. Những mối quan hệ được xây dựng trên các bí mật dần làm lộ khoảng cách sâu sắc giữa hai gia đình. Tên gốc: Parasite (2019)."
+  },
+  "categories": [
+    {
+      "slug": "tam-ly",
+      "name": "Tâm lý"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Song Kang-ho",
+      "bio": "Diễn viên thể hiện nhân vật Kim Ki-taek trong Parasite (2019).",
+      "role": "Kim Ki-taek",
+      "source": "https://en.wikipedia.org/wiki/Parasite_(2019_film)"
+    },
+    {
+      "name": "Lee Sun-kyun",
+      "bio": "Diễn viên thể hiện nhân vật Park Dong-ik trong Parasite (2019).",
+      "role": "Park Dong-ik",
+      "source": "https://en.wikipedia.org/wiki/Parasite_(2019_film)"
+    },
+    {
+      "name": "Cho Yeo-jeong",
+      "bio": "Diễn viên thể hiện nhân vật Choi Yeon-gyo trong Parasite (2019).",
+      "role": "Choi Yeon-gyo",
+      "source": "https://en.wikipedia.org/wiki/Parasite_(2019_film)"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Bong Joon-ho",
+      "source": "https://en.wikipedia.org/wiki/Parasite_(2019_film)"
+    }
+  ],
+  "imdb": {
+    "id": "tt6751668",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt6751668/"
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+    "poster_source": "https://www.themoviedb.org/movie/496243?language=en-US",
+    "poster_note": "Poster của đúng tác phẩm và năm phát hành trên TMDb; tên phim và mã IMDb được đối chiếu với nguồn tham khảo."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=isOGD_7hNIY",
+    "source": "https://www.youtube.com/watch?v=isOGD_7hNIY",
+    "scope": "title",
+    "note": "Trailer của đúng phim trên kênh NEON.",
+    "channel": "NEON",
+    "embed_check": {
+      "method": "YouTube oEmbed",
+      "status": "available",
+      "checked_on": "2026-12-01",
+      "title": "PARASITE - Official Trailer – In Theaters 10.11.2019",
+      "author": "NEON",
+      "author_url": "https://www.youtube.com/@neonrated"
+    }
+  }
+}

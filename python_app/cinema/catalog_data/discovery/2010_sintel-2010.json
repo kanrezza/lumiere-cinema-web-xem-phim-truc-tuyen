@@ -1,0 +1,87 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Một mục phim độc lập; metadata không kèm video phát trên hệ thống.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://studio.blender.org/films/sintel/",
+    "https://en.wikipedia.org/wiki/Sintel",
+    "https://www.imdb.com/title/tt1727587/",
+    "https://www.youtube.com/watch?v=HOfdboHvshg"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin tổng quan, poster, video giới thiệu, diễn viên chính và mã IMDb đã đối chiếu cho đúng tác phẩm.",
+    "release_type": "short",
+    "limits": "Không có nguồn video bản đầy đủ, không xác nhận phụ đề hoặc bản lồng tiếng tại hệ thống. Video giới thiệu có thể bị chủ sở hữu thay đổi quyền nhúng hoặc vùng xem."
+  },
+  "movie": {
+    "slug": "sintel-2010",
+    "title": "Sintel",
+    "kind": "movie",
+    "year": 2010,
+    "country": "Hà Lan",
+    "description": "Cô gái lang thang Sintel cứu và chăm sóc một con rồng nhỏ bị thương. Khi người bạn bị một con rồng lớn bắt đi, cô lên đường tìm kiếm qua nhiều vùng đất và phải đối mặt với cái giá của hành trình ấy. Phim ngắn hoạt hình của Blender Foundation, phát hành năm 2010."
+  },
+  "categories": [
+    {
+      "slug": "phim-ngan",
+      "name": "Phim ngắn"
+    },
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "phieu-luu",
+      "name": "Phiêu lưu"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Halina Reijn",
+      "bio": "Diễn viên và đạo diễn Hà Lan, lồng tiếng nhân vật Sintel trong phim ngắn cùng tên.",
+      "role": "Sintel",
+      "source": "https://en.wikipedia.org/wiki/Sintel"
+    },
+    {
+      "name": "Thom Hoffman",
+      "bio": "Diễn viên Hà Lan, lồng tiếng nhân vật pháp sư trong Sintel và Agent 327 trong Operation Barbershop.",
+      "role": "Pháp sư",
+      "source": "https://en.wikipedia.org/wiki/Sintel"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Colin Levy",
+      "source": "https://en.wikipedia.org/wiki/Sintel"
+    }
+  ],
+  "imdb": {
+    "id": "tt1727587",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt1727587/",
+    "checked_on": "2026-12-01"
+  },
+  "artwork": {
+    "poster_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Sintel_poster.jpg",
+    "poster_source": "https://en.wikipedia.org/wiki/Sintel",
+    "poster_note": "Ảnh quảng bá của đúng tác phẩm; nguồn ảnh và trang đối chiếu được giữ trong danh mục."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=HOfdboHvshg",
+    "source": "https://www.youtube.com/@BlenderOfficial",
+    "scope": "title",
+    "note": "Trailer chính thức của dự án mở Sintel, do Blender Foundation phát hành. Tài sản thuộc Blender Foundation; xem thông tin giấy phép tại nguồn.",
+    "oembed_checked_on": "2026-12-01",
+    "oembed_title": "\"Sintel\" Trailer, Durian Open Movie Project",
+    "oembed_author": "Blender",
+    "oembed_available": true,
+    "kind": "trailer"
+  }
+}

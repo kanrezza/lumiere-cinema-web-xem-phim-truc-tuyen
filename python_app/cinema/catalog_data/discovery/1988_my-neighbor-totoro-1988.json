@@ -1,0 +1,93 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Một mục phim độc lập; metadata không kèm video phát trên hệ thống.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://gkids.com/films/my-neighbor-totoro/",
+    "https://en.wikipedia.org/wiki/My_Neighbor_Totoro",
+    "https://www.imdb.com/title/tt0096283/",
+    "https://www.youtube.com/watch?v=HaLISMAGdOE"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin tổng quan, poster, video giới thiệu, diễn viên chính và mã IMDb đã đối chiếu cho đúng tác phẩm.",
+    "release_type": "feature",
+    "limits": "Không có nguồn video bản đầy đủ, không xác nhận phụ đề hoặc bản lồng tiếng tại hệ thống. Video giới thiệu có thể bị chủ sở hữu thay đổi quyền nhúng hoặc vùng xem."
+  },
+  "movie": {
+    "slug": "my-neighbor-totoro-1988",
+    "title": "Hàng xóm của tôi là Totoro",
+    "kind": "movie",
+    "year": 1988,
+    "country": "Nhật Bản",
+    "description": "Hai chị em Satsuki và Mei chuyển về vùng quê để ở gần người mẹ đang điều trị tại bệnh viện. Những cuộc gặp gỡ với các sinh vật trong khu rừng cạnh nhà mở ra một mùa hè đầy khám phá và giúp hai em vượt qua nỗi lo trong gia đình. Tên gốc: My Neighbor Totoro / Tonari no Totoro (1988)."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "phieu-luu",
+      "name": "Phiêu lưu"
+    },
+    {
+      "slug": "sieu-nhien",
+      "name": "Siêu nhiên"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Noriko Hidaka",
+      "bio": "Diễn viên lồng tiếng Nhật Bản, đảm nhận vai Satsuki trong Hàng xóm của tôi là Totoro.",
+      "role": "Satsuki",
+      "source": "https://en.wikipedia.org/wiki/My_Neighbor_Totoro"
+    },
+    {
+      "name": "Chika Sakamoto",
+      "bio": "Diễn viên lồng tiếng Nhật Bản, đảm nhận vai Mei trong Hàng xóm của tôi là Totoro.",
+      "role": "Mei",
+      "source": "https://en.wikipedia.org/wiki/My_Neighbor_Totoro"
+    },
+    {
+      "name": "Hitoshi Takagi",
+      "bio": "Diễn viên Nhật Bản lồng tiếng Totoro trong bản tiếng Nhật của phim năm 1988.",
+      "role": "Totoro",
+      "source": "https://en.wikipedia.org/wiki/My_Neighbor_Totoro"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Hayao Miyazaki",
+      "source": "https://en.wikipedia.org/wiki/My_Neighbor_Totoro"
+    }
+  ],
+  "imdb": {
+    "id": "tt0096283",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt0096283/",
+    "checked_on": "2026-12-01"
+  },
+  "artwork": {
+    "poster_url": "https://upload.wikimedia.org/wikipedia/en/0/02/My_Neighbor_Totoro_-_Tonari_no_Totoro_%28Movie_Poster%29.jpg",
+    "poster_source": "https://en.wikipedia.org/wiki/My_Neighbor_Totoro",
+    "poster_note": "Ảnh quảng bá của đúng tác phẩm; nguồn ảnh và trang đối chiếu được giữ trong danh mục."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=HaLISMAGdOE",
+    "source": "https://www.youtube.com/@GKIDStv",
+    "scope": "title",
+    "note": "Trailer tiếng Anh của GKIDS; danh sách diễn viên ghi bản tiếng Nhật gốc.",
+    "oembed_checked_on": "2026-12-01",
+    "oembed_title": "MY NEIGHBOR TOTORO | Official English Trailer",
+    "oembed_author": "GKIDS Films",
+    "oembed_available": true,
+    "kind": "trailer"
+  }
+}

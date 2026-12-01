@@ -1,0 +1,92 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Một mục phim độc lập; metadata không kèm video phát trên hệ thống.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://www.youtube.com/watch?v=Kgwd8zkdIRk",
+    "https://en.wikipedia.org/wiki/Rigor_Mortis_%28film%29",
+    "https://www.imdb.com/title/tt2771800/"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin tổng quan, poster, video giới thiệu, diễn viên chính và mã IMDb đã đối chiếu cho đúng tác phẩm.",
+    "release_type": "feature",
+    "limits": "Không có nguồn video bản đầy đủ, không xác nhận phụ đề hoặc bản lồng tiếng tại hệ thống. Video giới thiệu có thể bị chủ sở hữu thay đổi quyền nhúng hoặc vùng xem."
+  },
+  "movie": {
+    "slug": "rigor-mortis-2013",
+    "title": "Cương thi",
+    "kind": "movie",
+    "year": 2013,
+    "country": "Hồng Kông",
+    "description": "Một diễn viên sa sút chuyển tới khu chung cư cũ và phát hiện nơi đây che giấu những hồn ma cùng các nghi thức nguy hiểm. Số phận của anh giao nhau với những cư dân đang tìm mọi cách níu giữ người thân đã mất. Tên gốc: Rigor Mortis (2013)."
+  },
+  "categories": [
+    {
+      "slug": "cuong-thi",
+      "name": "Cương thi"
+    },
+    {
+      "slug": "kinh-di",
+      "name": "Kinh dị"
+    },
+    {
+      "slug": "sieu-nhien",
+      "name": "Siêu nhiên"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Chin Siu-ho",
+      "bio": "Diễn viên Hồng Kông, đóng nhân vật chính trong Rigor Mortis năm 2013.",
+      "role": "Chin Siu-ho",
+      "source": "https://en.wikipedia.org/wiki/Rigor_Mortis_%28film%29"
+    },
+    {
+      "name": "Kara Hui",
+      "bio": "Diễn viên Hồng Kông, tham gia Rigor Mortis và nhiều phim võ thuật.",
+      "role": "Yeung Feng",
+      "source": "https://en.wikipedia.org/wiki/Rigor_Mortis_%28film%29"
+    },
+    {
+      "name": "Paw Hee-ching",
+      "bio": "Diễn viên Hồng Kông, đóng dì Mui trong Rigor Mortis.",
+      "role": "Dì Mui",
+      "source": "https://en.wikipedia.org/wiki/Rigor_Mortis_%28film%29"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Juno Mak",
+      "source": "https://en.wikipedia.org/wiki/Rigor_Mortis_%28film%29"
+    }
+  ],
+  "imdb": {
+    "id": "tt2771800",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt2771800/",
+    "checked_on": "2026-12-01"
+  },
+  "artwork": {
+    "poster_url": "https://upload.wikimedia.org/wikipedia/en/7/79/Rigor_Mortis_poster.jpg",
+    "poster_source": "https://en.wikipedia.org/wiki/Rigor_Mortis_%28film%29",
+    "poster_note": "Ảnh quảng bá của đúng tác phẩm; nguồn ảnh và trang đối chiếu được giữ trong danh mục."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=Kgwd8zkdIRk",
+    "source": "https://www.youtube.com/@wellgousa",
+    "scope": "title",
+    "note": "Trailer chính thức do Well Go USA Entertainment công bố.",
+    "oembed_checked_on": "2026-12-01",
+    "oembed_title": "RIGOR MORTIS Official Trailer | Directed by Juno Mak | Starring Chin Siu-ho, Kara Wai, and Nina Paw",
+    "oembed_author": "Well Go USA Entertainment",
+    "oembed_available": true,
+    "kind": "trailer"
+  }
+}

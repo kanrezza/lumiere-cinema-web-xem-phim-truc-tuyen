@@ -1,0 +1,91 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; danh mục thông tin, chưa có video.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://en.wikipedia.org/wiki/Arrival_(film)",
+    "https://www.imdb.com/title/tt2543164/",
+    "https://www.youtube.com/watch?v=tFMo3UJ4B4g",
+    "https://www.themoviedb.org/movie/329865?language=en-US"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin của đúng phim dài và năm phát hành, có diễn viên, đạo diễn và mã IMDb đối chiếu.",
+    "limits": "Danh mục không kèm video phim, phụ đề hay quyền xem bản đầy đủ. Khả năng nhúng trailer có thể thay đổi theo nhà phát hành hoặc khu vực."
+  },
+  "movie": {
+    "slug": "arrival-2016",
+    "title": "Cuộc Đổ Bộ Bí Ẩn",
+    "kind": "movie",
+    "year": 2016,
+    "country": "Mỹ",
+    "description": "Khi những phi thuyền lạ xuất hiện trên khắp Trái Đất, nhà ngôn ngữ học Louise Banks được mời giải mã thông điệp của các vị khách. Giữa sự hoài nghi và nguy cơ xung đột, cô tìm cách xây dựng sự thấu hiểu bằng ngôn ngữ. Tên gốc: Arrival (2016)."
+  },
+  "categories": [
+    {
+      "slug": "vien-tuong",
+      "name": "Viễn tưởng"
+    },
+    {
+      "slug": "tam-ly",
+      "name": "Tâm lý"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Amy Adams",
+      "bio": "Diễn viên thể hiện nhân vật Louise Banks trong Arrival (2016).",
+      "role": "Louise Banks",
+      "source": "https://en.wikipedia.org/wiki/Arrival_(film)"
+    },
+    {
+      "name": "Jeremy Renner",
+      "bio": "Diễn viên thể hiện nhân vật Ian Donnelly trong Arrival (2016).",
+      "role": "Ian Donnelly",
+      "source": "https://en.wikipedia.org/wiki/Arrival_(film)"
+    },
+    {
+      "name": "Forest Whitaker",
+      "bio": "Diễn viên thể hiện nhân vật Đại tá Weber trong Arrival (2016).",
+      "role": "Đại tá Weber",
+      "source": "https://en.wikipedia.org/wiki/Arrival_(film)"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Denis Villeneuve",
+      "source": "https://en.wikipedia.org/wiki/Arrival_(film)"
+    }
+  ],
+  "imdb": {
+    "id": "tt2543164",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt2543164/"
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://image.tmdb.org/t/p/w500/pEzNVQfdzYDzVK0XqxERIw2x2se.jpg",
+    "poster_source": "https://www.themoviedb.org/movie/329865?language=en-US",
+    "poster_note": "Poster của đúng tác phẩm và năm phát hành trên TMDb; tên phim và mã IMDb được đối chiếu với nguồn tham khảo."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=tFMo3UJ4B4g",
+    "source": "https://www.youtube.com/watch?v=tFMo3UJ4B4g",
+    "scope": "title",
+    "note": "Trailer của đúng phim trên kênh Paramount Pictures.",
+    "channel": "Paramount Pictures",
+    "embed_check": {
+      "method": "YouTube oEmbed",
+      "status": "available",
+      "checked_on": "2026-12-01",
+      "title": "Arrival Trailer (2016) - Paramount Pictures",
+      "author": "Paramount Pictures",
+      "author_url": "https://www.youtube.com/@paramountpictures"
+    }
+  }
+}

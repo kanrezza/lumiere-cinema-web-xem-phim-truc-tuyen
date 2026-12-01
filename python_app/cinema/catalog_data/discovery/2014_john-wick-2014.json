@@ -1,0 +1,87 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; danh mục thông tin, chưa có video.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://en.wikipedia.org/wiki/John_Wick_(film)",
+    "https://www.imdb.com/title/tt2911666/",
+    "https://www.youtube.com/watch?v=2AUmvWm5ZDQ",
+    "https://www.themoviedb.org/movie/245891?language=en-US"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin của đúng phim dài và năm phát hành, có diễn viên, đạo diễn và mã IMDb đối chiếu.",
+    "limits": "Danh mục không kèm video phim, phụ đề hay quyền xem bản đầy đủ. Khả năng nhúng trailer có thể thay đổi theo nhà phát hành hoặc khu vực."
+  },
+  "movie": {
+    "slug": "john-wick-2014",
+    "title": "Sát Thủ John Wick",
+    "kind": "movie",
+    "year": 2014,
+    "country": "Mỹ",
+    "description": "John Wick đã rời bỏ thế giới sát thủ để sống lặng lẽ sau mất mát của gia đình. Một vụ đột nhập tàn nhẫn kéo anh trở lại New York ngầm, nơi những đối thủ cũ hiểu rõ cái giá của việc đánh thức quá khứ. Tên gốc: John Wick (2014)."
+  },
+  "categories": [
+    {
+      "slug": "hanh-dong",
+      "name": "Hành động"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Keanu Reeves",
+      "bio": "Diễn viên thể hiện nhân vật John Wick trong John Wick (2014).",
+      "role": "John Wick",
+      "source": "https://en.wikipedia.org/wiki/John_Wick_(film)"
+    },
+    {
+      "name": "Michael Nyqvist",
+      "bio": "Diễn viên thể hiện nhân vật Viggo Tarasov trong John Wick (2014).",
+      "role": "Viggo Tarasov",
+      "source": "https://en.wikipedia.org/wiki/John_Wick_(film)"
+    },
+    {
+      "name": "Willem Dafoe",
+      "bio": "Diễn viên thể hiện nhân vật Marcus trong John Wick (2014).",
+      "role": "Marcus",
+      "source": "https://en.wikipedia.org/wiki/John_Wick_(film)"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Chad Stahelski",
+      "source": "https://en.wikipedia.org/wiki/John_Wick_(film)"
+    }
+  ],
+  "imdb": {
+    "id": "tt2911666",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt2911666/"
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://image.tmdb.org/t/p/w500/wXqWR7dHncNRbxoEGybEy7QTe9h.jpg",
+    "poster_source": "https://www.themoviedb.org/movie/245891?language=en-US",
+    "poster_note": "Poster của đúng tác phẩm và năm phát hành trên TMDb; tên phim và mã IMDb được đối chiếu với nguồn tham khảo."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=2AUmvWm5ZDQ",
+    "source": "https://www.youtube.com/watch?v=2AUmvWm5ZDQ",
+    "scope": "title",
+    "note": "Trailer của đúng phim trên kênh Lionsgate Movies.",
+    "channel": "Lionsgate Movies",
+    "embed_check": {
+      "method": "YouTube oEmbed",
+      "status": "available",
+      "checked_on": "2026-12-01",
+      "title": "John Wick (2014) - Official Trailer - Keanu Reeves",
+      "author": "Lionsgate Movies",
+      "author_url": "https://www.youtube.com/@LionsgateMovies"
+    }
+  }
+}

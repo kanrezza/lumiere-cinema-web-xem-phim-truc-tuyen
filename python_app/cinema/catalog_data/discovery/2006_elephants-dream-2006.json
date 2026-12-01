@@ -1,0 +1,88 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Một mục phim độc lập; metadata không kèm video phát trên hệ thống.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://studio.blender.org/films/elephants-dream/",
+    "https://en.wikipedia.org/wiki/Elephants_Dream",
+    "https://www.imdb.com/title/tt0807840/",
+    "https://www.youtube.com/watch?v=9hadPkDuTrE",
+    "https://www.imdb.com/title/tt0807840/fullcredits/"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin tổng quan, poster, video giới thiệu, diễn viên chính và mã IMDb đã đối chiếu cho đúng tác phẩm.",
+    "release_type": "short",
+    "limits": "Không có nguồn video bản đầy đủ, không xác nhận phụ đề hoặc bản lồng tiếng tại hệ thống. Video giới thiệu có thể bị chủ sở hữu thay đổi quyền nhúng hoặc vùng xem."
+  },
+  "movie": {
+    "slug": "elephants-dream-2006",
+    "title": "Elephants Dream",
+    "kind": "movie",
+    "year": 2006,
+    "country": "Hà Lan",
+    "description": "Proog dẫn Emo đi qua một thế giới máy móc kỳ dị và luôn cố chỉ cho cậu cách vận hành của nó. Sự bất đồng giữa hai người dần biến chuyến đi thành cuộc đối đầu về trí tưởng tượng, quyền kiểm soát và thực tại. Phim ngắn hoạt hình mở của Blender Foundation, phát hành năm 2006."
+  },
+  "categories": [
+    {
+      "slug": "phim-ngan",
+      "name": "Phim ngắn"
+    },
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "vien-tuong",
+      "name": "Viễn tưởng"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Cas Jansen",
+      "bio": "Diễn viên Hà Lan, lồng tiếng Emo trong Elephants Dream.",
+      "role": "Emo",
+      "source": "https://en.wikipedia.org/wiki/Elephants_Dream"
+    },
+    {
+      "name": "Tygo Gernandt",
+      "bio": "Diễn viên Hà Lan, lồng tiếng Proog trong Elephants Dream.",
+      "role": "Proog",
+      "source": "https://en.wikipedia.org/wiki/Elephants_Dream"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Bassam Kurdali",
+      "source": "https://en.wikipedia.org/wiki/Elephants_Dream"
+    }
+  ],
+  "imdb": {
+    "id": "tt0807840",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt0807840/",
+    "checked_on": "2026-12-01"
+  },
+  "artwork": {
+    "poster_url": "https://image.tmdb.org/t/p/w500/9zROtU9TkpZQrOuEaMAp68FOWLK.jpg",
+    "poster_source": "https://www.themoviedb.org/movie/9761-elephants-dream?language=en-US",
+    "poster_note": "Poster đúng phim ngắn Elephants Dream (2006), đối chiếu mã IMDb tt0807840 trên TMDb."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=9hadPkDuTrE",
+    "source": "https://www.youtube.com/@BlenderOfficial",
+    "scope": "title",
+    "note": "Teaser thử nghiệm làm năm 2005, được kênh Blender chính thức đăng lại; phim hoàn chỉnh ra mắt năm 2006.",
+    "oembed_checked_on": "2026-12-01",
+    "oembed_title": "Elephants Dream, 2005 teaser",
+    "oembed_author": "Blender",
+    "oembed_available": true,
+    "kind": "trailer"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Một mục phim độc lập; metadata không kèm video phát trên hệ thống.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://www.youtube.com/watch?v=GekkoBitLvM",
+    "https://en.wikipedia.org/wiki/The_Others_%282001_film%29",
+    "https://www.imdb.com/title/tt0230600/"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin tổng quan, poster, video giới thiệu, diễn viên chính và mã IMDb đã đối chiếu cho đúng tác phẩm.",
+    "release_type": "feature",
+    "limits": "Không có nguồn video bản đầy đủ, không xác nhận phụ đề hoặc bản lồng tiếng tại hệ thống. Video giới thiệu có thể bị chủ sở hữu thay đổi quyền nhúng hoặc vùng xem."
+  },
+  "movie": {
+    "slug": "the-others-2001",
+    "title": "Những người khác",
+    "kind": "movie",
+    "year": 2001,
+    "country": "Tây Ban Nha / Mỹ / Pháp",
+    "description": "Grace sống cùng hai đứa con nhạy cảm với ánh sáng trong một dinh thự biệt lập sau chiến tranh. Khi ba người giúp việc mới xuất hiện, những tiếng động và dấu vết lạ khiến cô tin rằng ngôi nhà còn có những người ở khác. Tên gốc: The Others (2001)."
+  },
+  "categories": [
+    {
+      "slug": "kinh-di",
+      "name": "Kinh dị"
+    },
+    {
+      "slug": "sieu-nhien",
+      "name": "Siêu nhiên"
+    },
+    {
+      "slug": "tam-ly",
+      "name": "Tâm lý"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Nicole Kidman",
+      "bio": "Diễn viên Australia, đóng Grace Stewart trong The Others.",
+      "role": "Grace Stewart",
+      "source": "https://en.wikipedia.org/wiki/The_Others_%282001_film%29"
+    },
+    {
+      "name": "Fionnula Flanagan",
+      "bio": "Diễn viên Ireland, đóng bà Mills trong The Others.",
+      "role": "Bà Bertha Mills",
+      "source": "https://en.wikipedia.org/wiki/The_Others_%282001_film%29"
+    },
+    {
+      "name": "Christopher Eccleston",
+      "bio": "Diễn viên Anh, đóng Charles Stewart trong The Others.",
+      "role": "Charles Stewart",
+      "source": "https://en.wikipedia.org/wiki/The_Others_%282001_film%29"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Alejandro Amenábar",
+      "source": "https://en.wikipedia.org/wiki/The_Others_%282001_film%29"
+    }
+  ],
+  "imdb": {
+    "id": "tt0230600",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt0230600/",
+    "checked_on": "2026-12-01"
+  },
+  "artwork": {
+    "poster_url": "https://upload.wikimedia.org/wikipedia/en/4/4c/TheOthers.jpg",
+    "poster_source": "https://en.wikipedia.org/wiki/The_Others_%282001_film%29",
+    "poster_note": "Ảnh quảng bá của đúng tác phẩm; nguồn ảnh và trang đối chiếu được giữ trong danh mục."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=GekkoBitLvM",
+    "source": "https://www.youtube.com/@studiocanalinternational",
+    "scope": "title",
+    "note": "Trailer bản phục chế 4K do STUDIOCANAL công bố; tác phẩm gốc phát hành năm 2001.",
+    "oembed_checked_on": "2026-12-01",
+    "oembed_title": "THE OTHERS | Official 4K Restoration Trailer | STUDIOCANAL",
+    "oembed_author": "STUDIOCANAL",
+    "oembed_available": true,
+    "kind": "trailer"
+  }
+}

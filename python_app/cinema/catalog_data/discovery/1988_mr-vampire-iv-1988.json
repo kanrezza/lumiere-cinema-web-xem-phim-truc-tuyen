@@ -1,0 +1,96 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Một mục phim độc lập; metadata không kèm video phát trên hệ thống.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://www.youtube.com/watch?v=Jb1xqjfuet8",
+    "https://en.wikipedia.org/wiki/Mr._Vampire_IV",
+    "https://www.imdb.com/title/tt0099881/"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin tổng quan, poster, video giới thiệu, diễn viên chính và mã IMDb đã đối chiếu cho đúng tác phẩm.",
+    "release_type": "feature",
+    "limits": "Không có nguồn video bản đầy đủ, không xác nhận phụ đề hoặc bản lồng tiếng tại hệ thống. Video giới thiệu có thể bị chủ sở hữu thay đổi quyền nhúng hoặc vùng xem."
+  },
+  "movie": {
+    "slug": "mr-vampire-iv-1988",
+    "title": "Cương thi thúc thúc",
+    "kind": "movie",
+    "year": 1988,
+    "country": "Hồng Kông",
+    "description": "Một đạo sĩ và một nhà sư thường xuyên bất hòa vì tính cách và lối sống trái ngược. Khi một cương thi thoát khỏi đoàn áp giải và gieo tai họa, hai người buộc phải gác mâu thuẫn để cùng bảo vệ những người quanh mình. Tên gốc: Mr. Vampire IV / Geung si suk suk (1988)."
+  },
+  "categories": [
+    {
+      "slug": "cuong-thi",
+      "name": "Cương thi"
+    },
+    {
+      "slug": "kinh-di",
+      "name": "Kinh dị"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    },
+    {
+      "slug": "sieu-nhien",
+      "name": "Siêu nhiên"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Anthony Chan",
+      "bio": "Diễn viên Hồng Kông, đóng đạo sĩ Tứ Mục trong Mr. Vampire IV.",
+      "role": "Đạo sĩ Tứ Mục",
+      "source": "https://en.wikipedia.org/wiki/Mr._Vampire_IV"
+    },
+    {
+      "name": "Wu Ma",
+      "bio": "Diễn viên và đạo diễn Hồng Kông, đóng nhà sư trong Mr. Vampire IV.",
+      "role": "Sư phụ Yat-yau",
+      "source": "https://en.wikipedia.org/wiki/Mr._Vampire_IV"
+    },
+    {
+      "name": "Chin Ka-lok",
+      "bio": "Diễn viên và chỉ đạo hành động Hồng Kông, tham gia Mr. Vampire IV.",
+      "role": "Ka-lok",
+      "source": "https://en.wikipedia.org/wiki/Mr._Vampire_IV"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Ricky Lau",
+      "source": "https://en.wikipedia.org/wiki/Mr._Vampire_IV"
+    }
+  ],
+  "imdb": {
+    "id": "tt0099881",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt0099881/",
+    "checked_on": "2026-12-01"
+  },
+  "artwork": {
+    "poster_url": "https://upload.wikimedia.org/wikipedia/en/2/26/Mr._Vampire_IV.jpg",
+    "poster_source": "https://en.wikipedia.org/wiki/Mr._Vampire_IV",
+    "poster_note": "Ảnh quảng bá của đúng tác phẩm; nguồn ảnh và trang đối chiếu được giữ trong danh mục."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=Jb1xqjfuet8",
+    "source": "https://www.youtube.com/@Eurekaentertainment",
+    "scope": "title",
+    "note": "Trailer Hồng Kông gốc có phụ đề do nhà phát hành Eureka Entertainment công bố. Phim này không có Lâm Chánh Anh tham gia.",
+    "oembed_checked_on": "2026-12-01",
+    "oembed_title": "MR VAMPIRE IV Original Hong Kong Trailer (Subtitled)",
+    "oembed_author": "Eurekaentertainment",
+    "oembed_available": true,
+    "kind": "trailer"
+  }
+}

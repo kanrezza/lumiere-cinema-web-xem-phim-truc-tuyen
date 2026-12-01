@@ -1,0 +1,91 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; danh mục thông tin, chưa có video.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://en.wikipedia.org/wiki/Jurassic_Park_(film)",
+    "https://www.imdb.com/title/tt0107290/",
+    "https://www.youtube.com/watch?v=mmn7ovP-i4k",
+    "https://www.themoviedb.org/movie/329?language=en-US"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin của đúng phim dài và năm phát hành, có diễn viên, đạo diễn và mã IMDb đối chiếu.",
+    "limits": "Danh mục không kèm video phim, phụ đề hay quyền xem bản đầy đủ. Khả năng nhúng trailer có thể thay đổi theo nhà phát hành hoặc khu vực."
+  },
+  "movie": {
+    "slug": "jurassic-park-1993",
+    "title": "Công Viên Kỷ Jura",
+    "kind": "movie",
+    "year": 1993,
+    "country": "Mỹ",
+    "description": "Một nhóm chuyên gia được mời đánh giá công viên nơi khủng long được tái tạo bằng công nghệ di truyền. Khi hệ thống an ninh gặp sự cố, chuyến tham quan trên hòn đảo biệt lập trở thành cuộc chiến sinh tồn. Tên gốc: Jurassic Park (1993)."
+  },
+  "categories": [
+    {
+      "slug": "phieu-luu",
+      "name": "Phiêu lưu"
+    },
+    {
+      "slug": "vien-tuong",
+      "name": "Viễn tưởng"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Sam Neill",
+      "bio": "Diễn viên thể hiện nhân vật Alan Grant trong Jurassic Park (1993).",
+      "role": "Alan Grant",
+      "source": "https://en.wikipedia.org/wiki/Jurassic_Park_(film)"
+    },
+    {
+      "name": "Laura Dern",
+      "bio": "Diễn viên thể hiện nhân vật Ellie Sattler trong Jurassic Park (1993).",
+      "role": "Ellie Sattler",
+      "source": "https://en.wikipedia.org/wiki/Jurassic_Park_(film)"
+    },
+    {
+      "name": "Jeff Goldblum",
+      "bio": "Diễn viên thể hiện nhân vật Ian Malcolm trong Jurassic Park (1993).",
+      "role": "Ian Malcolm",
+      "source": "https://en.wikipedia.org/wiki/Jurassic_Park_(film)"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Steven Spielberg",
+      "source": "https://en.wikipedia.org/wiki/Jurassic_Park_(film)"
+    }
+  ],
+  "imdb": {
+    "id": "tt0107290",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt0107290/"
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://image.tmdb.org/t/p/w500/oU7Oq2kFAAlGqbU4VoAE36g4hoI.jpg",
+    "poster_source": "https://www.themoviedb.org/movie/329?language=en-US",
+    "poster_note": "Poster của đúng tác phẩm và năm phát hành trên TMDb; tên phim và mã IMDb được đối chiếu với nguồn tham khảo."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=mmn7ovP-i4k",
+    "source": "https://www.youtube.com/watch?v=mmn7ovP-i4k",
+    "scope": "title",
+    "note": "Trailer của đúng phim trên kênh Universal Pictures At Home.",
+    "channel": "Universal Pictures At Home",
+    "embed_check": {
+      "method": "YouTube oEmbed",
+      "status": "available",
+      "checked_on": "2026-12-01",
+      "title": "Jurassic Park - Trailer",
+      "author": "Universal Pictures At Home",
+      "author_url": "https://www.youtube.com/@UniPicsAtHome"
+    }
+  }
+}

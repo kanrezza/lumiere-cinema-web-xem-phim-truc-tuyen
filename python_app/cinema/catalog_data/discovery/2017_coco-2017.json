@@ -1,0 +1,98 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Một mục phim độc lập; metadata không kèm video phát trên hệ thống.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://www.pixar.com/coco",
+    "https://en.wikipedia.org/wiki/Coco_%282017_film%29",
+    "https://www.imdb.com/title/tt2380307/",
+    "https://www.youtube.com/watch?v=xlnPHQ3TLX8"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin tổng quan, poster, video giới thiệu, diễn viên chính và mã IMDb đã đối chiếu cho đúng tác phẩm.",
+    "release_type": "feature",
+    "limits": "Không có nguồn video bản đầy đủ, không xác nhận phụ đề hoặc bản lồng tiếng tại hệ thống. Video giới thiệu có thể bị chủ sở hữu thay đổi quyền nhúng hoặc vùng xem."
+  },
+  "movie": {
+    "slug": "coco-2017",
+    "title": "Coco: Hội ngộ diệu kỳ",
+    "kind": "movie",
+    "year": 2017,
+    "country": "Mỹ",
+    "description": "Miguel đam mê âm nhạc nhưng bị gia đình ngăn cấm. Trong dịp Día de Muertos, cậu lạc vào thế giới người đã khuất và cùng Héctor lần theo câu chuyện bị giấu kín của gia đình. Tên gốc: Coco (2017)."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "phieu-luu",
+      "name": "Phiêu lưu"
+    },
+    {
+      "slug": "sieu-nhien",
+      "name": "Siêu nhiên"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Anthony Gonzalez",
+      "bio": "Diễn viên và ca sĩ Mỹ, lồng tiếng Miguel trong Coco.",
+      "role": "Miguel",
+      "source": "https://en.wikipedia.org/wiki/Coco_%282017_film%29"
+    },
+    {
+      "name": "Gael García Bernal",
+      "bio": "Diễn viên Mexico, lồng tiếng Héctor trong Coco.",
+      "role": "Héctor",
+      "source": "https://en.wikipedia.org/wiki/Coco_%282017_film%29"
+    },
+    {
+      "name": "Benjamin Bratt",
+      "bio": "Diễn viên Mỹ, lồng tiếng Ernesto de la Cruz trong Coco.",
+      "role": "Ernesto de la Cruz",
+      "source": "https://en.wikipedia.org/wiki/Coco_%282017_film%29"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Lee Unkrich",
+      "source": "https://en.wikipedia.org/wiki/Coco_%282017_film%29"
+    },
+    {
+      "name": "Adrian Molina",
+      "source": "https://en.wikipedia.org/wiki/Coco_%282017_film%29",
+      "role": "co-director"
+    }
+  ],
+  "imdb": {
+    "id": "tt2380307",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt2380307/",
+    "checked_on": "2026-12-01"
+  },
+  "artwork": {
+    "poster_url": "https://upload.wikimedia.org/wikipedia/en/9/98/Coco_%282017_film%29_poster.jpg",
+    "poster_source": "https://en.wikipedia.org/wiki/Coco_%282017_film%29",
+    "poster_note": "Ảnh quảng bá của đúng tác phẩm; nguồn ảnh và trang đối chiếu được giữ trong danh mục."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=xlnPHQ3TLX8",
+    "source": "https://www.youtube.com/@pixar",
+    "scope": "title",
+    "note": "Trailer chính thức của Pixar. Lee Unkrich là đạo diễn, Adrian Molina là đồng đạo diễn.",
+    "oembed_checked_on": "2026-12-01",
+    "oembed_title": "Coco - Official US Trailer",
+    "oembed_author": "Pixar",
+    "oembed_available": true,
+    "kind": "trailer"
+  }
+}

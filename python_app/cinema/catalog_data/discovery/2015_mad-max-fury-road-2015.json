@@ -1,0 +1,95 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; danh mục thông tin, chưa có video.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://en.wikipedia.org/wiki/Mad_Max:_Fury_Road",
+    "https://www.imdb.com/title/tt1392190/",
+    "https://www.youtube.com/watch?v=hEJnMQG9ev8",
+    "https://www.themoviedb.org/movie/76341?language=en-US"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin của đúng phim dài và năm phát hành, có diễn viên, đạo diễn và mã IMDb đối chiếu.",
+    "limits": "Danh mục không kèm video phim, phụ đề hay quyền xem bản đầy đủ. Khả năng nhúng trailer có thể thay đổi theo nhà phát hành hoặc khu vực."
+  },
+  "movie": {
+    "slug": "mad-max-fury-road-2015",
+    "title": "Max Điên: Con Đường Tử Thần",
+    "kind": "movie",
+    "year": 2015,
+    "country": "Úc / Mỹ",
+    "description": "Trong vùng hoang mạc hậu tận thế, Max bị cuốn vào cuộc đào thoát của Furiosa và những người phụ nữ đang tìm kiếm tự do. Một cuộc truy đuổi khốc liệt xuyên sa mạc biến những kẻ xa lạ thành đồng minh bất đắc dĩ. Tên gốc: Mad Max: Fury Road (2015)."
+  },
+  "categories": [
+    {
+      "slug": "hanh-dong",
+      "name": "Hành động"
+    },
+    {
+      "slug": "phieu-luu",
+      "name": "Phiêu lưu"
+    },
+    {
+      "slug": "vien-tuong",
+      "name": "Viễn tưởng"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Tom Hardy",
+      "bio": "Diễn viên thể hiện nhân vật Max Rockatansky trong Mad Max: Fury Road (2015).",
+      "role": "Max Rockatansky",
+      "source": "https://en.wikipedia.org/wiki/Mad_Max:_Fury_Road"
+    },
+    {
+      "name": "Charlize Theron",
+      "bio": "Diễn viên thể hiện nhân vật Imperator Furiosa trong Mad Max: Fury Road (2015).",
+      "role": "Imperator Furiosa",
+      "source": "https://en.wikipedia.org/wiki/Mad_Max:_Fury_Road"
+    },
+    {
+      "name": "Nicholas Hoult",
+      "bio": "Diễn viên thể hiện nhân vật Nux trong Mad Max: Fury Road (2015).",
+      "role": "Nux",
+      "source": "https://en.wikipedia.org/wiki/Mad_Max:_Fury_Road"
+    }
+  ],
+  "directors": [
+    {
+      "name": "George Miller",
+      "source": "https://en.wikipedia.org/wiki/Mad_Max:_Fury_Road"
+    }
+  ],
+  "imdb": {
+    "id": "tt1392190",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt1392190/"
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://image.tmdb.org/t/p/w500/ulcAi4dKpAjHwYGS08vNyx9H6I9.jpg",
+    "poster_source": "https://www.themoviedb.org/movie/76341?language=en-US",
+    "poster_note": "Poster của đúng tác phẩm và năm phát hành trên TMDb; tên phim và mã IMDb được đối chiếu với nguồn tham khảo."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=hEJnMQG9ev8",
+    "source": "https://www.youtube.com/watch?v=hEJnMQG9ev8",
+    "scope": "title",
+    "note": "Trailer của đúng phim trên kênh Warner Bros..",
+    "channel": "Warner Bros.",
+    "embed_check": {
+      "method": "YouTube oEmbed",
+      "status": "available",
+      "checked_on": "2026-12-01",
+      "title": "Mad Max: Fury Road - Official Main Trailer [HD]",
+      "author": "Warner Bros.",
+      "author_url": "https://www.youtube.com/@WarnerBros"
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Phim dài độc lập; danh mục thông tin, chưa có video.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+    "https://www.imdb.com/title/tt0120737/",
+    "https://www.themoviedb.org/movie/120?language=en-US",
+    "https://www.youtube.com/watch?v=UFNK8qznrPc"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin của đúng phim dài và năm phát hành, có diễn viên, đạo diễn và mã IMDb đối chiếu.",
+    "limits": "Danh mục không kèm video phim, phụ đề hay quyền xem bản đầy đủ. Khả năng nhúng trailer có thể thay đổi theo nhà phát hành hoặc khu vực."
+  },
+  "movie": {
+    "slug": "the-fellowship-of-the-ring-2001",
+    "title": "Chúa Tể Những Chiếc Nhẫn: Hiệp Hội Nhẫn",
+    "kind": "movie",
+    "year": 2001,
+    "country": "New Zealand / Mỹ",
+    "description": "Người Hobbit Frodo nhận trách nhiệm mang Chiếc Nhẫn quyền lực ra khỏi quê nhà để ngăn nó rơi vào tay Sauron. Cùng những người bạn và các đồng minh đến từ nhiều dân tộc, cậu khởi đầu hành trình nguy hiểm xuyên Trung Địa. Tên gốc: The Lord of the Rings: The Fellowship of the Ring (2001)."
+  },
+  "categories": [
+    {
+      "slug": "phieu-luu",
+      "name": "Phiêu lưu"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Elijah Wood",
+      "bio": "Diễn viên thể hiện nhân vật Frodo Baggins trong The Lord of the Rings: The Fellowship of the Ring (2001).",
+      "role": "Frodo Baggins",
+      "source": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring"
+    },
+    {
+      "name": "Ian McKellen",
+      "bio": "Diễn viên thể hiện nhân vật Gandalf trong The Lord of the Rings: The Fellowship of the Ring (2001).",
+      "role": "Gandalf",
+      "source": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring"
+    },
+    {
+      "name": "Viggo Mortensen",
+      "bio": "Diễn viên thể hiện nhân vật Aragorn trong The Lord of the Rings: The Fellowship of the Ring (2001).",
+      "role": "Aragorn",
+      "source": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Peter Jackson",
+      "source": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring"
+    }
+  ],
+  "imdb": {
+    "id": "tt0120737",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt0120737/"
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "artwork": {
+    "poster_url": "https://image.tmdb.org/t/p/w500/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg",
+    "poster_source": "https://www.themoviedb.org/movie/120?language=en-US",
+    "poster_note": "Poster của đúng tác phẩm và năm phát hành trên TMDb; tên phim và mã IMDb được đối chiếu với nguồn tham khảo."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=UFNK8qznrPc",
+    "source": "https://www.youtube.com/watch?v=UFNK8qznrPc",
+    "scope": "title",
+    "note": "Trailer của đúng phim trên kênh Warner Bros. ME.",
+    "channel": "Warner Bros. ME",
+    "embed_check": {
+      "method": "YouTube oEmbed",
+      "status": "available",
+      "checked_on": "2026-12-01",
+      "title": "The Lord of the Rings: The Fellowship of the Ring – Theatrical Trailer",
+      "author": "Warner Bros. ME",
+      "author_url": "https://www.youtube.com/@WarnerBrosME"
+    }
+  }
+}

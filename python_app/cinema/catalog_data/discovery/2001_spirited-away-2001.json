@@ -1,0 +1,93 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Một mục phim độc lập; metadata không kèm video phát trên hệ thống.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://gkids.com/films/spirited-away/",
+    "https://en.wikipedia.org/wiki/Spirited_Away",
+    "https://www.imdb.com/title/tt0245429/",
+    "https://www.youtube.com/watch?v=fDUFP7EeXLE"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin tổng quan, poster, video giới thiệu, diễn viên chính và mã IMDb đã đối chiếu cho đúng tác phẩm.",
+    "release_type": "feature",
+    "limits": "Không có nguồn video bản đầy đủ, không xác nhận phụ đề hoặc bản lồng tiếng tại hệ thống. Video giới thiệu có thể bị chủ sở hữu thay đổi quyền nhúng hoặc vùng xem."
+  },
+  "movie": {
+    "slug": "spirited-away-2001",
+    "title": "Vùng đất linh hồn",
+    "kind": "movie",
+    "year": 2001,
+    "country": "Nhật Bản",
+    "description": "Trên đường chuyển nhà, Chihiro bước vào một thị trấn kỳ lạ và chứng kiến cha mẹ biến thành lợn. Cô bé phải làm việc tại nhà tắm của các linh hồn, tìm đồng minh và học cách tự bảo vệ mình để đưa gia đình trở về. Tên gốc: Spirited Away / Sen to Chihiro no Kamikakushi (2001)."
+  },
+  "categories": [
+    {
+      "slug": "hoat-hinh",
+      "name": "Hoạt hình"
+    },
+    {
+      "slug": "phieu-luu",
+      "name": "Phiêu lưu"
+    },
+    {
+      "slug": "sieu-nhien",
+      "name": "Siêu nhiên"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Rumi Hiiragi",
+      "bio": "Diễn viên Nhật Bản lồng tiếng Chihiro trong Vùng đất linh hồn.",
+      "role": "Chihiro",
+      "source": "https://en.wikipedia.org/wiki/Spirited_Away"
+    },
+    {
+      "name": "Miyu Irino",
+      "bio": "Diễn viên lồng tiếng Nhật Bản, đảm nhận vai Haku trong Vùng đất linh hồn.",
+      "role": "Haku",
+      "source": "https://en.wikipedia.org/wiki/Spirited_Away"
+    },
+    {
+      "name": "Mari Natsuki",
+      "bio": "Diễn viên và ca sĩ Nhật Bản, lồng tiếng Yubaba và Zeniba trong Vùng đất linh hồn.",
+      "role": "Yubaba / Zeniba",
+      "source": "https://en.wikipedia.org/wiki/Spirited_Away"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Hayao Miyazaki",
+      "source": "https://en.wikipedia.org/wiki/Spirited_Away"
+    }
+  ],
+  "imdb": {
+    "id": "tt0245429",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt0245429/",
+    "checked_on": "2026-12-01"
+  },
+  "artwork": {
+    "poster_url": "https://upload.wikimedia.org/wikipedia/en/d/db/Spirited_Away_Japanese_poster.png",
+    "poster_source": "https://en.wikipedia.org/wiki/Spirited_Away",
+    "poster_note": "Ảnh quảng bá của đúng tác phẩm; nguồn ảnh và trang đối chiếu được giữ trong danh mục."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=fDUFP7EeXLE",
+    "source": "https://www.youtube.com/@GKIDStv",
+    "scope": "title",
+    "note": "Trailer tiếng Anh do GKIDS phát hành; danh sách diễn viên ghi bản tiếng Nhật gốc.",
+    "oembed_checked_on": "2026-12-01",
+    "oembed_title": "SPIRITED AWAY | Official English Trailer",
+    "oembed_author": "GKIDS Films",
+    "oembed_available": true,
+    "kind": "trailer"
+  }
+}

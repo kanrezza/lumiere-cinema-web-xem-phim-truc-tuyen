@@ -1,0 +1,100 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Một mục phim độc lập; metadata không kèm video phát trên hệ thống.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://www.youtube.com/watch?v=qr1664xzx7E",
+    "https://en.wikipedia.org/wiki/Vampire_Cleanup_Department",
+    "https://www.imdb.com/title/tt6270524/"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin tổng quan, poster, video giới thiệu, diễn viên chính và mã IMDb đã đối chiếu cho đúng tác phẩm.",
+    "release_type": "feature",
+    "limits": "Không có nguồn video bản đầy đủ, không xác nhận phụ đề hoặc bản lồng tiếng tại hệ thống. Video giới thiệu có thể bị chủ sở hữu thay đổi quyền nhúng hoặc vùng xem."
+  },
+  "movie": {
+    "slug": "vampire-cleanup-department-2017",
+    "title": "Biệt đội săn cương thi",
+    "kind": "movie",
+    "year": 2017,
+    "country": "Hồng Kông",
+    "description": "Sau một lần chạm trán cương thi, Tim được tuyển vào đơn vị bí mật hoạt động dưới vỏ bọc đội vệ sinh đô thị. Trong lúc học nghề cùng những thợ săn kỳ cựu, anh lại nảy sinh tình cảm với một nữ cương thi và làm đảo lộn quy tắc của cả đội. Tên gốc: Vampire Cleanup Department (2017)."
+  },
+  "categories": [
+    {
+      "slug": "cuong-thi",
+      "name": "Cương thi"
+    },
+    {
+      "slug": "kinh-di",
+      "name": "Kinh dị"
+    },
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    },
+    {
+      "slug": "sieu-nhien",
+      "name": "Siêu nhiên"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Babyjohn Choi",
+      "bio": "Diễn viên Hồng Kông, đóng Tim Cheung trong Vampire Cleanup Department.",
+      "role": "Tim Cheung",
+      "source": "https://en.wikipedia.org/wiki/Vampire_Cleanup_Department"
+    },
+    {
+      "name": "Lin Min-chen",
+      "bio": "Diễn viên và ca sĩ Malaysia, đóng Summer trong Vampire Cleanup Department.",
+      "role": "Summer",
+      "source": "https://en.wikipedia.org/wiki/Vampire_Cleanup_Department"
+    },
+    {
+      "name": "Chin Siu-ho",
+      "bio": "Diễn viên Hồng Kông, đóng người hướng dẫn Chau trong Vampire Cleanup Department.",
+      "role": "Chau",
+      "source": "https://en.wikipedia.org/wiki/Vampire_Cleanup_Department"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Yan Pak-wing",
+      "source": "https://en.wikipedia.org/wiki/Vampire_Cleanup_Department"
+    },
+    {
+      "name": "Chiu Sin-hang",
+      "source": "https://en.wikipedia.org/wiki/Vampire_Cleanup_Department"
+    }
+  ],
+  "imdb": {
+    "id": "tt6270524",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt6270524/",
+    "checked_on": "2026-12-01"
+  },
+  "artwork": {
+    "poster_url": "https://image.tmdb.org/t/p/w500/tzTPLgWx7SVtgTYPMR9ScysudSu.jpg",
+    "poster_source": "https://www.themoviedb.org/movie/446830-vampire-cleanup-department?language=en-US",
+    "poster_note": "Poster đúng phim Vampire Cleanup Department (2017), đối chiếu mã IMDb tt6270524 trên TMDb."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=qr1664xzx7E",
+    "source": "https://www.youtube.com/@BayViewEntertainment",
+    "scope": "title",
+    "note": "Trailer chính thức do nhà phát hành BayView Entertainment công bố cho phim năm 2017.",
+    "oembed_checked_on": "2026-12-01",
+    "oembed_title": "Vampire Cleanup Department | Official Trailer | BayView Entertainment",
+    "oembed_author": "BayView Entertainment",
+    "oembed_available": true,
+    "kind": "trailer"
+  }
+}

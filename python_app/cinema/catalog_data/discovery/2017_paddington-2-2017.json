@@ -1,0 +1,89 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Một mục phim độc lập; metadata không kèm video phát trên hệ thống.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://www.warnerbros.com/movies/paddington-2",
+    "https://en.wikipedia.org/wiki/Paddington_2",
+    "https://www.imdb.com/title/tt4468740/",
+    "https://www.youtube.com/watch?v=sw7RElt-SvE"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin tổng quan, poster, video giới thiệu, diễn viên chính và mã IMDb đã đối chiếu cho đúng tác phẩm.",
+    "release_type": "feature",
+    "limits": "Không có nguồn video bản đầy đủ, không xác nhận phụ đề hoặc bản lồng tiếng tại hệ thống. Video giới thiệu có thể bị chủ sở hữu thay đổi quyền nhúng hoặc vùng xem."
+  },
+  "movie": {
+    "slug": "paddington-2-2017",
+    "title": "Gấu Paddington 2",
+    "kind": "movie",
+    "year": 2017,
+    "country": "Anh / Pháp / Luxembourg",
+    "description": "Paddington làm nhiều công việc nhỏ để mua một cuốn sách nổi tặng dì Lucy. Khi món quà bị đánh cắp và chính chú gấu bị buộc tội, gia đình Brown phải tìm thủ phạm thật trong khi Paddington kết bạn ở nơi không ngờ tới. Tên gốc: Paddington 2 (2017)."
+  },
+  "categories": [
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    },
+    {
+      "slug": "phieu-luu",
+      "name": "Phiêu lưu"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Ben Whishaw",
+      "bio": "Diễn viên Anh, lồng tiếng chú gấu Paddington trong loạt phim điện ảnh.",
+      "role": "Paddington",
+      "source": "https://en.wikipedia.org/wiki/Paddington_2"
+    },
+    {
+      "name": "Hugh Grant",
+      "bio": "Diễn viên Anh, đóng Phoenix Buchanan trong Paddington 2.",
+      "role": "Phoenix Buchanan",
+      "source": "https://en.wikipedia.org/wiki/Paddington_2"
+    },
+    {
+      "name": "Sally Hawkins",
+      "bio": "Diễn viên Anh, đóng Mary Brown trong các phim Paddington đầu tiên.",
+      "role": "Mary Brown",
+      "source": "https://en.wikipedia.org/wiki/Paddington_2"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Paul King",
+      "source": "https://en.wikipedia.org/wiki/Paddington_2"
+    }
+  ],
+  "imdb": {
+    "id": "tt4468740",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt4468740/",
+    "checked_on": "2026-12-01"
+  },
+  "artwork": {
+    "poster_url": "https://irs.www.warnerbros.com/keyart-jpeg/movies/media/browser/paddington2_keyart_whv.jpg",
+    "poster_source": "https://www.warnerbros.com/movies/paddington-2",
+    "poster_note": "Ảnh quảng bá của đúng tác phẩm; nguồn ảnh và trang đối chiếu được giữ trong danh mục."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=sw7RElt-SvE",
+    "source": "https://www.youtube.com/@WarnerBros",
+    "scope": "title",
+    "note": "Trailer phát hành tại Mỹ của Warner Bros.; phim ra mắt lần đầu năm 2017.",
+    "oembed_checked_on": "2026-12-01",
+    "oembed_title": "PADDINGTON 2 - Full US Trailer",
+    "oembed_author": "Warner Bros.",
+    "oembed_available": true,
+    "kind": "trailer"
+  }
+}

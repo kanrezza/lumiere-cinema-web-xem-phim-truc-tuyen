@@ -1,0 +1,93 @@
+{
+  "episode_count": 1,
+  "numbering_note": "Một mục phim độc lập; metadata không kèm video phát trên hệ thống.",
+  "reference_checked_on": "2026-12-01",
+  "references": [
+    "https://www.searchlightpictures.com/thegrandbudapesthotel",
+    "https://en.wikipedia.org/wiki/The_Grand_Budapest_Hotel",
+    "https://www.imdb.com/title/tt2278388/",
+    "https://www.youtube.com/watch?v=1Fg5iWmQjwk"
+  ],
+  "completeness": {
+    "status": "complete_metadata",
+    "coverage": "Thông tin tổng quan, poster, video giới thiệu, diễn viên chính và mã IMDb đã đối chiếu cho đúng tác phẩm.",
+    "release_type": "feature",
+    "limits": "Không có nguồn video bản đầy đủ, không xác nhận phụ đề hoặc bản lồng tiếng tại hệ thống. Video giới thiệu có thể bị chủ sở hữu thay đổi quyền nhúng hoặc vùng xem."
+  },
+  "movie": {
+    "slug": "the-grand-budapest-hotel-2014",
+    "title": "Khách sạn đế vương",
+    "kind": "movie",
+    "year": 2014,
+    "country": "Mỹ / Đức",
+    "description": "Người quản gia Gustave H và cậu nhân viên sảnh Zero bị cuốn vào một vụ tranh chấp thừa kế sau cái chết của một vị khách giàu có. Một bức tranh quý, cuộc truy đuổi và tình bạn của họ đan xen giữa những biến động ở châu Âu hư cấu. Tên gốc: The Grand Budapest Hotel (2014)."
+  },
+  "categories": [
+    {
+      "slug": "hai-huoc",
+      "name": "Hài hước"
+    },
+    {
+      "slug": "phieu-luu",
+      "name": "Phiêu lưu"
+    },
+    {
+      "slug": "tam-ly",
+      "name": "Tâm lý"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Phim đầy đủ"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Ralph Fiennes",
+      "bio": "Diễn viên Anh, đóng Gustave H trong The Grand Budapest Hotel.",
+      "role": "Gustave H",
+      "source": "https://en.wikipedia.org/wiki/The_Grand_Budapest_Hotel"
+    },
+    {
+      "name": "Tony Revolori",
+      "bio": "Diễn viên Mỹ, đóng Zero Moustafa thời trẻ trong The Grand Budapest Hotel.",
+      "role": "Zero Moustafa",
+      "source": "https://en.wikipedia.org/wiki/The_Grand_Budapest_Hotel"
+    },
+    {
+      "name": "Saoirse Ronan",
+      "bio": "Diễn viên Ireland, đóng Agatha trong The Grand Budapest Hotel.",
+      "role": "Agatha",
+      "source": "https://en.wikipedia.org/wiki/The_Grand_Budapest_Hotel"
+    }
+  ],
+  "directors": [
+    {
+      "name": "Wes Anderson",
+      "source": "https://en.wikipedia.org/wiki/The_Grand_Budapest_Hotel"
+    }
+  ],
+  "imdb": {
+    "id": "tt2278388",
+    "scope": "title",
+    "source": "https://www.imdb.com/title/tt2278388/",
+    "checked_on": "2026-12-01"
+  },
+  "artwork": {
+    "poster_url": "https://upload.wikimedia.org/wikipedia/en/1/1c/The_Grand_Budapest_Hotel.png",
+    "poster_source": "https://en.wikipedia.org/wiki/The_Grand_Budapest_Hotel",
+    "poster_note": "Ảnh quảng bá của đúng tác phẩm; nguồn ảnh và trang đối chiếu được giữ trong danh mục."
+  },
+  "trailer": {
+    "url": "https://www.youtube.com/watch?v=1Fg5iWmQjwk",
+    "source": "https://www.youtube.com/@searchlightpictures",
+    "scope": "title",
+    "note": "Trailer chính thức của Searchlight Pictures.",
+    "oembed_checked_on": "2026-12-01",
+    "oembed_title": "THE GRAND BUDAPEST HOTEL - Official Wolrdwide Trailer HD",
+    "oembed_author": "SearchlightPictures",
+    "oembed_available": true,
+    "kind": "trailer"
+  }
+}
