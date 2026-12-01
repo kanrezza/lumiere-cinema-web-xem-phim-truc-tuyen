@@ -5,7 +5,7 @@ entry point used by Django's admin autodiscovery.
 """
 from django.contrib import admin
 
-from .admin_components.catalog import ActorAdmin, CategoryAdmin, EpisodeAdmin, MovieAdmin
+from .admin_components.catalog import ActorAdmin, CategoryAdmin, DirectorAdmin, EpisodeAdmin, MovieAdmin
 from .admin_components.common import LocalizedAdminMixin
 from .admin_components.community import CommentAdmin, CommunityAdmin, RatingAdmin, RoomAdmin
 from .admin_components.filters import (
@@ -16,12 +16,12 @@ from .admin_components.membership import CustomUserAdmin, OrderAdmin, PlanAdmin
 from .admin_components.reports import ReportAdmin
 from .admin_components.premieres import PremiereAdmin, PremiereMessageAdmin
 from .admin_components.subtitles import SubtitleAdmin, SubtitleAdminForm
-from .models import Actor, Category, Comment, Episode, Movie, Order, Plan, Premiere, PremiereMessage, Rating, Report, Room, Subtitle, User
+from .models import Actor, Category, Comment, Director, Episode, Movie, Order, Plan, Premiere, PremiereMessage, Rating, Report, Room, Subtitle, User
 
 __all__ = [
     'ActorAdmin', 'CategoryAdmin', 'CommentAdmin', 'CommentDateFilter', 'CommunityAdmin',
     'CommunityMovieFilter', 'CommunityRatingFilter', 'CommunityRoomMovieFilter',
-    'CustomUserAdmin', 'EpisodeAdmin', 'LocalizedAdminMixin', 'ModerationReasonFilter',
+    'CustomUserAdmin', 'DirectorAdmin', 'EpisodeAdmin', 'LocalizedAdminMixin', 'ModerationReasonFilter',
     'MovieAdmin', 'OrderAdmin', 'PlanAdmin', 'RatingAdmin', 'ReportAdmin', 'RoomAdmin',
     'SubtitleAdmin', 'SubtitleAdminForm',
 ]
@@ -34,6 +34,7 @@ for model, model_admin in (
     (Order, OrderAdmin),
     (Category, CategoryAdmin),
     (Actor, ActorAdmin),
+    (Director, DirectorAdmin),
     (Comment, CommentAdmin),
     (Rating, RatingAdmin),
     (Report, ReportAdmin),

@@ -12,6 +12,7 @@ MODEL_LABELS = {
     'subtitle': ('phụ đề', 'Phụ đề'),
     'category': ('thể loại', 'Thể loại'),
     'actor': ('diễn viên', 'Diễn viên'),
+    'director': ('đạo diễn', 'Đạo diễn'),
     'user': ('người dùng', 'Người dùng'),
     'plan': ('gói VIP', 'Gói VIP'),
     'order': ('giao dịch', 'Giao dịch'),
@@ -31,6 +32,7 @@ NAVIGATION = (
         ('cinema', 'subtitle', 'captions'),
         ('cinema', 'category', 'genres'),
         ('cinema', 'actor', 'actors'),
+        ('cinema', 'director', 'actors'),
     )),
     ('Thành viên & doanh thu', (
         ('cinema', 'user', 'users'),

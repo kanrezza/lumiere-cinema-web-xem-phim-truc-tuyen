@@ -25,14 +25,14 @@ class MovieAdmin(UploadValidationAdminMixin, LocalizedAdminMixin, admin.ModelAdm
                        'imdb_sync_error', 'imdb_identity_guide')
     actions = ('queue_selected_imdb',)
     list_filter = (ContentHealthFilter, 'is_vip', 'is_cinema_release', 'published', 'kind', 'country', 'year')
-    search_fields = ('search_title', 'search_description', 'actors__search_name', 'imdb_id')
-    search_help_text = 'Tìm tên phim, tên Việt trong mô tả, diễn viên hoặc mã IMDb; có thể nhập không dấu.'
+    search_fields = ('search_title', 'search_description', 'actors__search_name', 'directors__search_name', 'imdb_id')
+    search_help_text = 'Tìm tên phim, tên Việt trong mô tả, diễn viên, đạo diễn hoặc mã IMDb; có thể nhập không dấu.'
     prepopulated_fields = {'slug': ('title',)}
-    autocomplete_fields = ('categories', 'actors')
+    autocomplete_fields = ('categories', 'actors', 'directors')
     field_labels = {
         'title': 'Tên phim', 'slug': 'Đường dẫn', 'description': 'Giới thiệu phim',
         'poster': 'Ảnh bìa', 'backdrop': 'Ảnh nền', 'artwork': 'Ảnh minh họa dự phòng',
-        'categories': 'Thể loại', 'actors': 'Diễn viên', 'year': 'Năm phát hành',
+        'categories': 'Thể loại', 'actors': 'Diễn viên', 'directors': 'Đạo diễn', 'year': 'Năm phát hành',
         'country': 'Quốc gia', 'kind': 'Loại phim', 'is_vip': 'Dành cho thành viên VIP',
         'published': 'Hiển thị trong thư viện',
     }
@@ -42,6 +42,7 @@ class MovieAdmin(UploadValidationAdminMixin, LocalizedAdminMixin, admin.ModelAdm
         'artwork': 'Giữ mặc định nếu đã có ảnh bìa và ảnh nền.',
         'categories': 'Gõ tên để tìm và chọn một hoặc nhiều thể loại.',
         'actors': 'Gõ tên để tìm và chọn diễn viên trong phim.',
+        'directors': 'Gõ tên để tìm và chọn một hoặc nhiều đạo diễn của phim.',
         'published': 'Bật khi thông tin phim đã sẵn sàng để người dùng khám phá.',
         'imdb_id': 'Xác nhận đúng tác phẩm một lần rồi lưu. Điểm và ngày đối chiếu sẽ được cập nhật tự động.',
         'imdb_rating_scope': 'Chọn toàn bộ loạt phim khi dùng mã IMDb của series cho một mục đang chia theo mùa.',
@@ -49,7 +50,7 @@ class MovieAdmin(UploadValidationAdminMixin, LocalizedAdminMixin, admin.ModelAdm
     fieldsets = (
         ('Thông tin cơ bản', {'fields': ('title', 'slug', 'description', ('kind', 'year', 'country')), 'classes': ('studio-basic',)}),
         ('Hình ảnh', {'fields': ('poster', 'backdrop', 'artwork'), 'classes': ('studio-artwork',)}),
-        ('Thể loại và diễn viên', {'fields': ('categories', 'actors'), 'classes': ('studio-relations',)}),
+        ('Thể loại và diễn viên', {'fields': ('categories', 'actors', 'directors'), 'classes': ('studio-relations',)}),
         ('Trailer', {'fields': ('trailer_url', 'trailer_file', 'trailer_credit'), 'description': 'Chọn một nguồn trailer: liên kết YouTube hoặc file MP4.', 'classes': ('studio-trailer',)}),
         ('Điểm IMDb', {'fields': ('imdb_identity_guide', ('imdb_id', 'imdb_rating_scope'),
                                  ('imdb_rating', 'imdb_rating_votes', 'imdb_rating_checked_at'),
@@ -322,3 +323,17 @@ class ActorAdmin(MovieCountAdminMixin, LocalizedAdminMixin, admin.ModelAdmin):
 
     @admin.display(description='Tiểu sử')
     def biography(self, obj): return preview_text(obj.bio, 120)
+
+
+class DirectorAdmin(ActorAdmin):
+    model_label = 'Đạo diễn'
+    model_label_plural = 'Đạo diễn'
+    field_labels = {'name': 'Tên đạo diễn', 'bio': 'Tiểu sử'}
+    search_fields = ('search_name',)
+    ordering = ('name', 'pk')
+
+    def get_search_results(self, request, queryset, search_term):
+        return super().get_search_results(request, queryset, normalize_search(search_term))
+
+    @admin.display(description='Đạo diễn', ordering='name')
+    def display_name(self, obj): return obj.name
