@@ -250,6 +250,25 @@ Helper dùng lại dịch vụ khỏe đã chạy ở cổng 5001/5002, khởi �
 
 Model dịch nằm ở `.translation-data`, model lời thoại ở `.speech-models`; hai venv và các model không đưa vào Git. Lần tải model đầu cần Internet; khi đã cài, hai dịch vụ local xử lý văn bản/audio trên máy và không gửi nội dung phim ra dịch vụ ngoài. Service lời thoại chỉ chấp nhận file trong kho riêng tư, tối đa 3 giờ; bảo đảm file gốc vẫn còn. Đây là helper phát triển local, giữ các cổng loopback; triển khai dài hạn cần process manager, giới hạn tài nguyên và giám sát worker.
 
+### Bổ sung phim khám phá và diễn viên
+
+Danh mục `cinema/catalog_data/discovery/` bổ sung phim theo thể loại, gồm mô tả tiếng Việt, diễn viên chính, poster đúng tác phẩm, trailer từ studio/nhà phát hành và mã IMDb đã đối chiếu. Mỗi manifest giữ các liên kết nguồn và ngày kiểm tra; đạo diễn được gắn vào phim và hiển thị trong phần Tổng quan. Các phim mới chỉ có mục **Chờ video**, không kèm bản phim đầy đủ.
+
+```bash
+# Kiểm tra manifest, chưa ghi database hoặc tải hình ảnh.
+python manage.py enrich_catalog --dry-run --map-existing-imdb
+# Bổ sung metadata, ảnh/trailer, hiển thị mục sẵn sàng và cập nhật điểm.
+python manage.py enrich_catalog --with-artwork --publish --map-existing-imdb --sync-imdb
+# Chỉ bổ sung mã IMDb đã xác minh cho danh mục tham chiếu cũ.
+python manage.py enrich_catalog --only-imdb --sync-imdb
+```
+
+Lệnh chạy lại giữ nguyên mô tả, ảnh, nguồn video, trạng thái xử lý và quyền VIP đã có; chỉ thêm quan hệ thể loại/diễn viên/đạo diễn và phần hình ảnh/trailer còn thiếu. Chỉ công khai mục có mô tả và ảnh tồn tại trên kho lưu trữ. Lỗi ảnh giữ phim ở bản nháp để thử lại; các mục đã hoàn tất không bị nhân bản. Sao lưu database trước khi nhập trên môi trường đang dùng.
+
+Đạo diễn có mục quản lý riêng trong **Studio → Thư viện → Đạo diễn**, với quyền xem/thêm/sửa/xóa tách biệt. Form phim hỗ trợ tìm và gắn nhiều đạo diễn; bộ nhập dùng chung luồng bổ sung hồ sơ với diễn viên, giữ các liên kết và tiểu sử đã được biên tập. Chạy `migrate` để áp dụng `0028_director_metadata` trước khi nhập dữ liệu.
+
+`imdb_mappings.json` chứa các ánh xạ đã kiểm chứng riêng cho danh mục cũ. Bộ nhập so khớp đường dẫn, tên, năm và loại tác phẩm với snapshot đã xác minh, rồi chỉ điền mã còn trống. Điểm dùng cho cả series được ghi rõ; hai tuyển tập nhiều phim ngắn không bị gán điểm của một phim hoặc một series khác. Các phim demo hư cấu không có mã IMDb. Trailer có thể thay đổi quyền nhúng/vùng xem từ phía nhà phát hành; nút mở nguồn chính thức vẫn được giữ.
+
 ## Điểm IMDb
 
 Quản trị xác nhận **Mã phim IMDb** một lần, dạng `tt1254207`, bằng tên gốc, năm và loại tác phẩm. Admin có liên kết tìm trên IMDb; sau khi lưu mã mới, phim được xếp hàng đồng bộ. Điểm, số lượt đánh giá, nguồn và ngày đối chiếu là các trường chỉ đọc. Nút **Đồng bộ IMDb** trên trang sửa phim và tác vụ cùng tên trong danh sách chỉ gửi yêu cầu nền, có CSRF và kiểm tra quyền sửa từng phim. Nếu đổi/xóa mã, điểm của mã cũ được xóa khỏi mục đó để tránh gán nhầm tác phẩm. Các phim chưa gắn mã giữ trống điểm.
