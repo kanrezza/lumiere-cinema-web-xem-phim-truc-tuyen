@@ -1,0 +1,1334 @@
+{
+  "reference_checked_on": "2026-12-01",
+  "mappings": [
+    {
+      "slug": "courage-chicken-from-outer-space-pilot",
+      "catalog_title": "The Chicken from Outer Space (Courage — Tập thử nghiệm)",
+      "catalog_year": 1996,
+      "imdb_id": "tt0112661",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0112661/",
+      "title": "The Chicken from Outer Space",
+      "year": 1996,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0112661.json",
+      "title_type": "short",
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "courage-the-cowardly-dog-season-1",
+      "catalog_title": "Courage the Cowardly Dog (Chú chó nhút nhát) — Mùa 1",
+      "catalog_year": 1999,
+      "imdb_id": "tt0220880",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt0220880/",
+      "title": "Courage the Cowardly Dog",
+      "year": 1999,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0220880.json",
+      "title_type": "tvSeries",
+      "supporting_sources": [
+        "https://api.tvmaze.com/shows/1956"
+      ],
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "courage-the-cowardly-dog-season-2",
+      "catalog_title": "Courage the Cowardly Dog (Chú chó nhút nhát) — Mùa 2",
+      "catalog_year": 2000,
+      "imdb_id": "tt0220880",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt0220880/",
+      "title": "Courage the Cowardly Dog",
+      "year": 1999,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0220880.json",
+      "title_type": "tvSeries",
+      "supporting_sources": [
+        "https://api.tvmaze.com/shows/1956"
+      ],
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "courage-the-cowardly-dog-season-3",
+      "catalog_title": "Courage the Cowardly Dog (Chú chó nhút nhát) — Mùa 3",
+      "catalog_year": 2002,
+      "imdb_id": "tt0220880",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt0220880/",
+      "title": "Courage the Cowardly Dog",
+      "year": 1999,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0220880.json",
+      "title_type": "tvSeries",
+      "supporting_sources": [
+        "https://api.tvmaze.com/shows/1956"
+      ],
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "courage-the-cowardly-dog-season-4",
+      "catalog_title": "Courage the Cowardly Dog (Chú chó nhút nhát) — Mùa 4",
+      "catalog_year": 2002,
+      "imdb_id": "tt0220880",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt0220880/",
+      "title": "Courage the Cowardly Dog",
+      "year": 1999,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0220880.json",
+      "title_type": "tvSeries",
+      "supporting_sources": [
+        "https://api.tvmaze.com/shows/1956"
+      ],
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "courage-the-cowardly-dog-the-fog-of-courage",
+      "catalog_title": "The Fog of Courage",
+      "catalog_year": 2014,
+      "imdb_id": "tt3278662",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt3278662/",
+      "title": "The Fog of Courage",
+      "year": 2014,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt3278662.json",
+      "title_type": "short",
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-an-eternal-combat",
+      "catalog_title": "An Eternal Combat",
+      "catalog_year": 1991,
+      "imdb_id": "tt0088267",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0088267/",
+      "title": "An Eternal Combat",
+      "year": 1991,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0088267.json",
+      "title_type": "movie",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q10939245"
+      ],
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-banana-spirit",
+      "catalog_title": "Banana Spirit",
+      "catalog_year": 1992,
+      "imdb_id": "tt0277053",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0277053/",
+      "title": "Banana Spirit",
+      "year": 1992,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0277053.json",
+      "title_type": "movie",
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-crazy-safari",
+      "catalog_title": "Crazy Safari",
+      "catalog_year": 1991,
+      "imdb_id": "tt0101864",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0101864/",
+      "title": "Crazy Safari",
+      "year": 1991,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0101864.json",
+      "title_type": "movie",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q2508868"
+      ],
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-encounters-of-the-spooky-kind",
+      "catalog_title": "Encounters of the Spooky Kind",
+      "catalog_year": 1980,
+      "imdb_id": "tt0080827",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0080827/",
+      "title": "Encounter of the Spooky Kind",
+      "year": 1980,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0080827.json",
+      "title_type": "movie",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q4385357"
+      ],
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-encounters-of-the-spooky-kind-ii",
+      "catalog_title": "Encounters of the Spooky Kind II",
+      "catalog_year": 1990,
+      "imdb_id": "tt0080828",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0080828/",
+      "title": "Encounter of the Spooky Kind II",
+      "year": 1989,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0080828.json",
+      "title_type": "movie",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q5375593"
+      ],
+      "note": "IMDb release year differs from the catalog year; the exact title and identity were verified. The catalog year is preserved.",
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-exorcist-master",
+      "catalog_title": "Exorcist Master",
+      "catalog_year": 1993,
+      "imdb_id": "tt0106841",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0106841/",
+      "title": "Exorcist Master",
+      "year": 1992,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0106841.json",
+      "title_type": "movie",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q17002630"
+      ],
+      "note": "IMDb release year differs from the catalog year; the exact title and identity were verified. The catalog year is preserved.",
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-forced-nightmare",
+      "catalog_title": "Forced Nightmare",
+      "catalog_year": 1992,
+      "imdb_id": "tt0104456",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0104456/",
+      "title": "Forced Nightmare",
+      "year": 1992,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0104456.json",
+      "title_type": "movie",
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-hocus-pocus-1984",
+      "catalog_title": "Hocus Pocus",
+      "catalog_year": 1984,
+      "imdb_id": "tt0087993",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0087993/",
+      "title": "Hocus Pocus",
+      "year": 1984,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0087993.json",
+      "title_type": "movie",
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-legend-of-wong-tai-sin",
+      "catalog_title": "Legend of Wong Tai Sin",
+      "catalog_year": 1992,
+      "imdb_id": "tt0121891",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0121891/",
+      "title": "Huang Daxian",
+      "year": 1992,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0121891.json",
+      "title_type": "movie",
+      "note": "IMDb uses the title Huang Daxian (1992), with Ching-Ying Lam; distinct from the 1986 TVB series The Legend of Wong Tai Sin.",
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-mad-mad-ghost",
+      "catalog_title": "Mad Mad Ghost",
+      "catalog_year": 1992,
+      "imdb_id": "tt0104460",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0104460/",
+      "title": "Mad Mad Ghost",
+      "year": 1992,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0104460.json",
+      "title_type": "movie",
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-magic-cop",
+      "catalog_title": "Magic Cop",
+      "catalog_year": 1990,
+      "imdb_id": "tt0098150",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0098150/",
+      "title": "Magic Cop",
+      "year": 1990,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0098150.json",
+      "title_type": "movie",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q6730679"
+      ],
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-midnight-conjure",
+      "catalog_title": "Midnight Conjure",
+      "catalog_year": 1991,
+      "imdb_id": "tt1971582",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt1971582/",
+      "title": "Midnight Conjure",
+      "year": 1991,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt1971582.json",
+      "title_type": "movie",
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-money-maker",
+      "catalog_title": "Money Maker",
+      "catalog_year": 1991,
+      "imdb_id": "tt0103309",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0103309/",
+      "title": "Money Maker",
+      "year": 1991,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0103309.json",
+      "title_type": "movie",
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-mr-vampire",
+      "catalog_title": "Mr. Vampire",
+      "catalog_year": 1985,
+      "imdb_id": "tt0089371",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0089371/",
+      "title": "Mr. Vampire",
+      "year": 1985,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0089371.json",
+      "title_type": "movie",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q1185829"
+      ],
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-mr-vampire-1992",
+      "catalog_title": "Mr. Vampire 1992",
+      "catalog_year": 1992,
+      "imdb_id": "tt0105857",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0105857/",
+      "title": "Mr. Vampire 1992",
+      "year": 1992,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0105857.json",
+      "title_type": "movie",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q11081099"
+      ],
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-mr-vampire-ii",
+      "catalog_title": "Mr. Vampire II",
+      "catalog_year": 1986,
+      "imdb_id": "tt0091293",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0091293/",
+      "title": "Mr. Vampire II",
+      "year": 1986,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0091293.json",
+      "title_type": "movie",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q5936343"
+      ],
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-mr-vampire-iii",
+      "catalog_title": "Mr. Vampire III",
+      "catalog_year": 1987,
+      "imdb_id": "tt0093422",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0093422/",
+      "title": "Mr. Vampire Part 3",
+      "year": 1987,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0093422.json",
+      "title_type": "movie",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q5227015"
+      ],
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-painted-skin",
+      "catalog_title": "Painted Skin",
+      "catalog_year": 1992,
+      "imdb_id": "tt0104455",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0104455/",
+      "title": "Painted Skin",
+      "year": 1992,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0104455.json",
+      "title_type": "movie",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q3889032"
+      ],
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-prince-of-the-sun",
+      "catalog_title": "Prince of the Sun",
+      "catalog_year": 1990,
+      "imdb_id": "tt0100410",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0100410/",
+      "title": "Prince of the Sun",
+      "year": 1990,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0100410.json",
+      "title_type": "movie",
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-shy-spirit",
+      "catalog_title": "Shy Spirit",
+      "catalog_year": 1991,
+      "imdb_id": "tt0121621",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0121621/",
+      "title": "Shy Spirit",
+      "year": 1988,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0121621.json",
+      "title_type": "movie",
+      "note": "IMDb lists 1988 while this catalog and Hong Kong sources list 1991. Same Xiu xiu gui film, director Yan-Chien Chuang, Eric Tsang, Collin Chou and Ching-Ying Lam; catalog year is deliberately preserved.",
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-skin-striperess",
+      "catalog_title": "Skin Striperess",
+      "catalog_year": 1992,
+      "imdb_id": "tt0102916",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0102916/",
+      "title": "Skin Striperess",
+      "year": 1992,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0102916.json",
+      "title_type": "movie",
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-the-chinese-ghostbuster",
+      "catalog_title": "The Chinese Ghostbuster",
+      "catalog_year": 1994,
+      "imdb_id": "tt0111837",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0111837/",
+      "title": "The Chinese Ghostbuster",
+      "year": 1994,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0111837.json",
+      "title_type": "movie",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q15919144"
+      ],
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-the-dead-and-the-deadly",
+      "catalog_title": "The Dead and the Deadly",
+      "catalog_year": 1982,
+      "imdb_id": "tt0084587",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0084587/",
+      "title": "The Dead and the Deadly",
+      "year": 1982,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0084587.json",
+      "title_type": "movie",
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-the-gambling-ghost",
+      "catalog_title": "The Gambling Ghost",
+      "catalog_year": 1991,
+      "imdb_id": "tt0102055",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0102055/",
+      "title": "The Gambling Ghost",
+      "year": 1991,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0102055.json",
+      "title_type": "movie",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q7735684"
+      ],
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-the-musical-vampire",
+      "catalog_title": "The Musical Vampire",
+      "catalog_year": 1992,
+      "imdb_id": "tt0121906",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0121906/",
+      "title": "The Musical Vampire",
+      "year": 1992,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0121906.json",
+      "title_type": "movie",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q16923918"
+      ],
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-the-spiritual-trinity",
+      "catalog_title": "The Spiritual Trinity",
+      "catalog_year": 1991,
+      "imdb_id": "tt0102772",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0102772/",
+      "title": "Spiritual Trinity",
+      "year": 1991,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0102772.json",
+      "title_type": "movie",
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-the-tantana",
+      "catalog_title": "The Tantana",
+      "catalog_year": 1991,
+      "imdb_id": "tt0099124",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0099124/",
+      "title": "The Tantana",
+      "year": 1991,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0099124.json",
+      "title_type": "movie",
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-the-ultimate-vampire",
+      "catalog_title": "The Ultimate Vampire",
+      "catalog_year": 1991,
+      "imdb_id": "tt0093309",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0093309/",
+      "title": "The Ultimate Vampire",
+      "year": 1991,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0093309.json",
+      "title_type": "movie",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q16923925"
+      ],
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-those-merry-souls",
+      "catalog_title": "Those Merry Souls",
+      "catalog_year": 1985,
+      "imdb_id": "tt0090013",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0090013/",
+      "title": "Those Merry Souls",
+      "year": 1985,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0090013.json",
+      "title_type": "movie",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q7796835"
+      ],
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-vampire-expert-1",
+      "catalog_title": "Vampire Expert — Cương Thi Đạo Trưởng I",
+      "catalog_year": 1995,
+      "imdb_id": "tt11859168",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt11859168/",
+      "title": "Vampire Expert",
+      "year": 1995,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt11859168.json",
+      "title_type": "tvSeries",
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "lam-ching-ying-vampire-expert-2",
+      "catalog_title": "Vampire Expert II — Cương Thi Đạo Trưởng II",
+      "catalog_year": 1996,
+      "imdb_id": "tt11859234",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt11859234/",
+      "title": "Vampire Expert II",
+      "year": 1996,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt11859234.json",
+      "title_type": "tvSeries",
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "lam-ching-ying-vampire-vs-vampire",
+      "catalog_title": "Vampire vs Vampire",
+      "catalog_year": 1989,
+      "imdb_id": "tt0098690",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0098690/",
+      "title": "Vampire vs. Vampire",
+      "year": 1989,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0098690.json",
+      "title_type": "movie",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q7913011"
+      ],
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "lam-ching-ying-wizards-curse",
+      "catalog_title": "Wizard's Curse",
+      "catalog_year": 1992,
+      "imdb_id": "tt0105868",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0105868/",
+      "title": "Wizard's Curse",
+      "year": 1992,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0105868.json",
+      "title_type": "movie",
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "phineas-and-ferb-season-1",
+      "catalog_title": "Phineas and Ferb — Mùa 1",
+      "catalog_year": 2007,
+      "imdb_id": "tt0852863",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt0852863/",
+      "title": "Phineas and Ferb",
+      "year": 2007,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0852863.json",
+      "title_type": "tvSeries",
+      "supporting_sources": [
+        "https://api.tvmaze.com/shows/672"
+      ],
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "phineas-and-ferb-season-2",
+      "catalog_title": "Phineas and Ferb — Mùa 2",
+      "catalog_year": 2009,
+      "imdb_id": "tt0852863",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt0852863/",
+      "title": "Phineas and Ferb",
+      "year": 2007,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0852863.json",
+      "title_type": "tvSeries",
+      "supporting_sources": [
+        "https://api.tvmaze.com/shows/672"
+      ],
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "phineas-and-ferb-season-3",
+      "catalog_title": "Phineas and Ferb — Mùa 3",
+      "catalog_year": 2011,
+      "imdb_id": "tt0852863",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt0852863/",
+      "title": "Phineas and Ferb",
+      "year": 2007,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0852863.json",
+      "title_type": "tvSeries",
+      "supporting_sources": [
+        "https://api.tvmaze.com/shows/672"
+      ],
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "phineas-and-ferb-season-4",
+      "catalog_title": "Phineas and Ferb — Mùa 4",
+      "catalog_year": 2012,
+      "imdb_id": "tt0852863",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt0852863/",
+      "title": "Phineas and Ferb",
+      "year": 2007,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0852863.json",
+      "title_type": "tvSeries",
+      "supporting_sources": [
+        "https://api.tvmaze.com/shows/672"
+      ],
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "phineas-and-ferb-season-5",
+      "catalog_title": "Phineas and Ferb — Mùa 5",
+      "catalog_year": 2025,
+      "imdb_id": "tt0852863",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt0852863/",
+      "title": "Phineas and Ferb",
+      "year": 2007,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0852863.json",
+      "title_type": "tvSeries",
+      "supporting_sources": [
+        "https://api.tvmaze.com/shows/672"
+      ],
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "phineas-and-ferb-season-6",
+      "catalog_title": "Phineas and Ferb — Mùa 6",
+      "catalog_year": 2026,
+      "imdb_id": "tt0852863",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt0852863/",
+      "title": "Phineas and Ferb",
+      "year": 2007,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0852863.json",
+      "title_type": "tvSeries",
+      "supporting_sources": [
+        "https://api.tvmaze.com/shows/672"
+      ],
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "phineas-ferb-across-the-2nd-dimension",
+      "catalog_title": "Phineas and Ferb the Movie: Across the 2nd Dimension",
+      "catalog_year": 2011,
+      "imdb_id": "tt1825918",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt1825918/",
+      "title": "Phineas and Ferb the Movie: Across the 2nd Dimension",
+      "year": 2011,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt1825918.json",
+      "title_type": "tvMovie",
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "phineas-ferb-candace-against-the-universe",
+      "catalog_title": "Phineas and Ferb the Movie: Candace Against the Universe",
+      "catalog_year": 2020,
+      "imdb_id": "tt1817232",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt1817232/",
+      "title": "Phineas and Ferb the Movie: Candace Against the Universe",
+      "year": 2020,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt1817232.json",
+      "title_type": "movie",
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "straight-outta-nowhere-scooby-doo-courage",
+      "catalog_title": "Straight Outta Nowhere: Scooby-Doo! Meets Courage the Cowardly Dog",
+      "catalog_year": 2021,
+      "imdb_id": "tt14903892",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt14903892/",
+      "title": "Straight Outta Nowhere: Scooby-Doo! Meets Courage the Cowardly Dog",
+      "year": 2021,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt14903892.json",
+      "title_type": "video",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q107337950"
+      ],
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "tom-and-jerry-2021",
+      "catalog_title": "Tom & Jerry",
+      "catalog_year": 2021,
+      "imdb_id": "tt1361336",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt1361336/",
+      "title": "Tom & Jerry",
+      "year": 2021,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt1361336.json",
+      "title_type": "movie",
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "tom-and-jerry-a-nutcracker-tale",
+      "catalog_title": "Tom and Jerry: A Nutcracker Tale",
+      "catalog_year": 2007,
+      "imdb_id": "tt1114698",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt1114698/",
+      "title": "Tom and Jerry: A Nutcracker Tale",
+      "year": 2007,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt1114698.json",
+      "title_type": "video",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q3282900"
+      ],
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "tom-and-jerry-and-the-wizard-of-oz",
+      "catalog_title": "Tom and Jerry and the Wizard of Oz",
+      "catalog_year": 2011,
+      "imdb_id": "tt2027255",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt2027255/",
+      "title": "Tom and Jerry & The Wizard of Oz",
+      "year": 2011,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt2027255.json",
+      "title_type": "video",
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "tom-and-jerry-back-to-oz",
+      "catalog_title": "Tom and Jerry: Back to Oz",
+      "catalog_year": 2016,
+      "imdb_id": "tt5737408",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt5737408/",
+      "title": "Tom and Jerry: Back to Oz",
+      "year": 2016,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt5737408.json",
+      "title_type": "video",
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "tom-and-jerry-blast-off-to-mars",
+      "catalog_title": "Tom và Jerry: Bay đến Sao Hỏa",
+      "catalog_year": 2005,
+      "imdb_id": "tt0433696",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0433696/",
+      "title": "Tom and Jerry Blast Off to Mars!",
+      "year": 2005,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0433696.json",
+      "title_type": "video",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q3269250"
+      ],
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "tom-and-jerry-comedy-show-1980",
+      "catalog_title": "The Tom and Jerry Comedy Show",
+      "catalog_year": 1980,
+      "imdb_id": "tt0282315",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt0282315/",
+      "title": "The Tom and Jerry Comedy Show",
+      "year": 1980,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0282315.json",
+      "title_type": "tvSeries",
+      "supporting_sources": [
+        "https://api.tvmaze.com/shows/18964"
+      ],
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "tom-and-jerry-cowboy-up",
+      "catalog_title": "Tom and Jerry: Cowboy Up!",
+      "catalog_year": 2022,
+      "imdb_id": "tt15831226",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt15831226/",
+      "title": "Tom and Jerry: Cowboy Up!",
+      "year": 2021,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt15831226.json",
+      "title_type": "movie",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q109409675"
+      ],
+      "note": "IMDb release year differs from the catalog year; the exact title and identity were verified. The catalog year is preserved.",
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "tom-and-jerry-forbidden-compass",
+      "catalog_title": "Tom and Jerry: Forbidden Compass",
+      "catalog_year": 2025,
+      "imdb_id": "tt37185884",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt37185884/",
+      "title": "Tom and Jerry: Forbidden Compass",
+      "year": 2025,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt37185884.json",
+      "title_type": "movie",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q135432802"
+      ],
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "tom-and-jerry-giant-adventure",
+      "catalog_title": "Tom and Jerry's Giant Adventure",
+      "catalog_year": 2013,
+      "imdb_id": "tt3108584",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt3108584/",
+      "title": "Tom and Jerry's Giant Adventure",
+      "year": 2013,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt3108584.json",
+      "title_type": "video",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q15884400"
+      ],
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "tom-and-jerry-gokko",
+      "catalog_title": "Tom and Jerry Gokko (とむとじぇりーごっこ)",
+      "catalog_year": 2022,
+      "imdb_id": "tt23749170",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt23749170/",
+      "title": "Tom and Jerry Gokko",
+      "year": 2022,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt23749170.json",
+      "title_type": "tvSeries",
+      "supporting_sources": [
+        "https://api.tvmaze.com/shows/65489"
+      ],
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "tom-and-jerry-in-new-york-season-1",
+      "catalog_title": "Tom and Jerry in New York — Mùa 1",
+      "catalog_year": 2021,
+      "imdb_id": "tt14833766",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt14833766/",
+      "title": "Tom and Jerry in New York",
+      "year": 2021,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt14833766.json",
+      "title_type": "tvSeries",
+      "supporting_sources": [
+        "https://api.tvmaze.com/shows/55833"
+      ],
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "tom-and-jerry-in-new-york-season-2",
+      "catalog_title": "Tom and Jerry in New York — Mùa 2",
+      "catalog_year": 2021,
+      "imdb_id": "tt14833766",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt14833766/",
+      "title": "Tom and Jerry in New York",
+      "year": 2021,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt14833766.json",
+      "title_type": "tvSeries",
+      "supporting_sources": [
+        "https://api.tvmaze.com/shows/55833"
+      ],
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "tom-and-jerry-kids-season-1",
+      "catalog_title": "Tom & Jerry Kids — Mùa 1",
+      "catalog_year": 1990,
+      "imdb_id": "tt0198254",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt0198254/",
+      "title": "Tom & Jerry Kids Show",
+      "year": 1990,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0198254.json",
+      "title_type": "tvSeries",
+      "supporting_sources": [
+        "https://api.tvmaze.com/shows/4584"
+      ],
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "tom-and-jerry-kids-season-2",
+      "catalog_title": "Tom & Jerry Kids — Mùa 2",
+      "catalog_year": 1991,
+      "imdb_id": "tt0198254",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt0198254/",
+      "title": "Tom & Jerry Kids Show",
+      "year": 1990,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0198254.json",
+      "title_type": "tvSeries",
+      "supporting_sources": [
+        "https://api.tvmaze.com/shows/4584"
+      ],
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "tom-and-jerry-kids-season-3",
+      "catalog_title": "Tom & Jerry Kids — Mùa 3",
+      "catalog_year": 1992,
+      "imdb_id": "tt0198254",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt0198254/",
+      "title": "Tom & Jerry Kids Show",
+      "year": 1990,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0198254.json",
+      "title_type": "tvSeries",
+      "supporting_sources": [
+        "https://api.tvmaze.com/shows/4584"
+      ],
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "tom-and-jerry-kids-season-4",
+      "catalog_title": "Tom & Jerry Kids — Mùa 4",
+      "catalog_year": 1993,
+      "imdb_id": "tt0198254",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt0198254/",
+      "title": "Tom & Jerry Kids Show",
+      "year": 1990,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0198254.json",
+      "title_type": "tvSeries",
+      "supporting_sources": [
+        "https://api.tvmaze.com/shows/4584"
+      ],
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "tom-and-jerry-meet-sherlock-holmes",
+      "catalog_title": "Tom and Jerry Meet Sherlock Holmes",
+      "catalog_year": 2010,
+      "imdb_id": "tt1722638",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt1722638/",
+      "title": "Tom and Jerry Meet Sherlock Holmes",
+      "year": 2010,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt1722638.json",
+      "title_type": "video",
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "tom-and-jerry-robin-hood-and-his-merry-mouse",
+      "catalog_title": "Tom and Jerry: Robin Hood and His Merry Mouse",
+      "catalog_year": 2012,
+      "imdb_id": "tt2423422",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt2423422/",
+      "title": "Tom and Jerry: Robin Hood and His Merry Mouse",
+      "year": 2012,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt2423422.json",
+      "title_type": "video",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q9359111"
+      ],
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "tom-and-jerry-shiver-me-whiskers",
+      "catalog_title": "Tom and Jerry: Shiver Me Whiskers",
+      "catalog_year": 2006,
+      "imdb_id": "tt0808508",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0808508/",
+      "title": "Tom and Jerry in Shiver Me Whiskers",
+      "year": 2006,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0808508.json",
+      "title_type": "video",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q7818155"
+      ],
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "tom-and-jerry-show-1975",
+      "catalog_title": "The Tom & Jerry Show (1975)",
+      "catalog_year": 1975,
+      "imdb_id": "tt0130417",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt0130417/",
+      "title": "The New Tom & Jerry Show",
+      "year": 1975,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0130417.json",
+      "title_type": "tvSeries",
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "tom-and-jerry-show-2014-season-1",
+      "catalog_title": "The Tom and Jerry Show (2014) — Mùa 1",
+      "catalog_year": 2014,
+      "imdb_id": "tt3559124",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt3559124/",
+      "title": "The Tom and Jerry Show",
+      "year": 2011,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt3559124.json",
+      "title_type": "tvSeries",
+      "supporting_sources": [
+        "https://api.tvmaze.com/shows/4296"
+      ],
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "tom-and-jerry-show-2014-season-2",
+      "catalog_title": "The Tom and Jerry Show (2014) — Mùa 2",
+      "catalog_year": 2016,
+      "imdb_id": "tt3559124",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt3559124/",
+      "title": "The Tom and Jerry Show",
+      "year": 2011,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt3559124.json",
+      "title_type": "tvSeries",
+      "supporting_sources": [
+        "https://api.tvmaze.com/shows/4296"
+      ],
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "tom-and-jerry-show-2014-season-3",
+      "catalog_title": "The Tom and Jerry Show (2014) — Mùa 3",
+      "catalog_year": 2019,
+      "imdb_id": "tt3559124",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt3559124/",
+      "title": "The Tom and Jerry Show",
+      "year": 2011,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt3559124.json",
+      "title_type": "tvSeries",
+      "supporting_sources": [
+        "https://api.tvmaze.com/shows/4296"
+      ],
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "tom-and-jerry-show-2014-season-4",
+      "catalog_title": "The Tom and Jerry Show (2014) — Mùa 4",
+      "catalog_year": 2021,
+      "imdb_id": "tt3559124",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt3559124/",
+      "title": "The Tom and Jerry Show",
+      "year": 2011,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt3559124.json",
+      "title_type": "tvSeries",
+      "supporting_sources": [
+        "https://api.tvmaze.com/shows/4296"
+      ],
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "tom-and-jerry-show-2014-season-5",
+      "catalog_title": "The Tom and Jerry Show (2014) — Mùa 5",
+      "catalog_year": 2021,
+      "imdb_id": "tt3559124",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt3559124/",
+      "title": "The Tom and Jerry Show",
+      "year": 2011,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt3559124.json",
+      "title_type": "tvSeries",
+      "supporting_sources": [
+        "https://api.tvmaze.com/shows/4296"
+      ],
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "tom-and-jerry-singapore-2023",
+      "catalog_title": "Tom and Jerry Singapore",
+      "catalog_year": 2023,
+      "imdb_id": "tt28500997",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt28500997/",
+      "title": "Tom and Jerry",
+      "year": 2023,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt28500997.json",
+      "title_type": "tvSeries",
+      "supporting_sources": [
+        "https://api.tvmaze.com/shows/72278"
+      ],
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "tom-and-jerry-snowmans-land",
+      "catalog_title": "Tom and Jerry: Snowman's Land",
+      "catalog_year": 2022,
+      "imdb_id": "tt21958986",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt21958986/",
+      "title": "Tom and Jerry: Snowman's Land",
+      "year": 2022,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt21958986.json",
+      "title_type": "movie",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q113993313"
+      ],
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "tom-and-jerry-special-shorts-2021",
+      "catalog_title": "Tom and Jerry Special Shorts",
+      "catalog_year": 2021,
+      "imdb_id": "tt14095452",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt14095452/",
+      "title": "Tom and Jerry Special Shorts",
+      "year": 2021,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt14095452.json",
+      "title_type": "tvMiniSeries",
+      "supporting_sources": [
+        "https://api.tvmaze.com/shows/53694"
+      ],
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "tom-and-jerry-spy-quest",
+      "catalog_title": "Tom and Jerry: Spy Quest",
+      "catalog_year": 2015,
+      "imdb_id": "tt4692656",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt4692656/",
+      "title": "Tom and Jerry: Spy Quest",
+      "year": 2015,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt4692656.json",
+      "title_type": "video",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q19839019"
+      ],
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "tom-and-jerry-tales-season-1",
+      "catalog_title": "Tom and Jerry Tales — Mùa 1",
+      "catalog_year": 2006,
+      "imdb_id": "tt0780438",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt0780438/",
+      "title": "Tom and Jerry Tales",
+      "year": 2006,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0780438.json",
+      "title_type": "tvSeries",
+      "supporting_sources": [
+        "https://api.tvmaze.com/shows/7358"
+      ],
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "tom-and-jerry-tales-season-2",
+      "catalog_title": "Tom and Jerry Tales — Mùa 2",
+      "catalog_year": 2007,
+      "imdb_id": "tt0780438",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt0780438/",
+      "title": "Tom and Jerry Tales",
+      "year": 2006,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0780438.json",
+      "title_type": "tvSeries",
+      "supporting_sources": [
+        "https://api.tvmaze.com/shows/7358"
+      ],
+      "note": "Rating is for the complete IMDb series, not an individual season.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "tom-and-jerry-the-fast-and-the-furry",
+      "catalog_title": "Tom and Jerry: The Fast and the Furry",
+      "catalog_year": 2005,
+      "imdb_id": "tt0487176",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0487176/",
+      "title": "Tom and Jerry: The Fast and the Furry",
+      "year": 2005,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0487176.json",
+      "title_type": "video",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q632699"
+      ],
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "tom-and-jerry-the-lost-dragon",
+      "catalog_title": "Tom and Jerry: The Lost Dragon",
+      "catalog_year": 2014,
+      "imdb_id": "tt4006794",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt4006794/",
+      "title": "Tom and Jerry: The Lost Dragon",
+      "year": 2014,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt4006794.json",
+      "title_type": "video",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q18112281"
+      ],
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "tom-and-jerry-the-magic-ring",
+      "catalog_title": "Tom and Jerry: The Magic Ring",
+      "catalog_year": 2002,
+      "imdb_id": "tt0303151",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0303151/",
+      "title": "Tom and Jerry: The Magic Ring",
+      "year": 2001,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0303151.json",
+      "title_type": "video",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q638883"
+      ],
+      "note": "IMDb release year differs from the catalog year; the exact title and identity were verified. The catalog year is preserved.",
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "tom-and-jerry-the-movie",
+      "catalog_title": "Tom and Jerry: The Movie",
+      "catalog_year": 1992,
+      "imdb_id": "tt0105616",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt0105616/",
+      "title": "Tom and Jerry: The Movie",
+      "year": 1992,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt0105616.json",
+      "title_type": "movie",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q1090697"
+      ],
+      "catalog_kind": "movie"
+    },
+    {
+      "slug": "tom-and-jerry-time-2025",
+      "catalog_title": "Tom and Jerry Time",
+      "catalog_year": 2025,
+      "imdb_id": "tt15433402",
+      "scope": "series",
+      "source": "https://www.imdb.com/title/tt15433402/",
+      "title": "Tom and Jerry Time",
+      "year": 2023,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt15433402.json",
+      "title_type": "tvSeries",
+      "note": "IMDb currently dates this series to 2023; the catalog entry follows the 2025 release of the Cartoonito shorts. Exact series title and studio identity were cross-checked; catalog year is preserved.",
+      "catalog_kind": "series"
+    },
+    {
+      "slug": "tom-and-jerry-willy-wonka-chocolate-factory",
+      "catalog_title": "Tom and Jerry: Willy Wonka and the Chocolate Factory",
+      "catalog_year": 2017,
+      "imdb_id": "tt6803390",
+      "scope": "title",
+      "source": "https://www.imdb.com/title/tt6803390/",
+      "title": "Tom and Jerry: Willy Wonka and the Chocolate Factory",
+      "year": 2017,
+      "verified_with": "https://v3.sg.media-imdb.com/suggestion/x/tt6803390.json",
+      "title_type": "video",
+      "supporting_sources": [
+        "https://www.wikidata.org/wiki/Q29512703"
+      ],
+      "catalog_kind": "movie"
+    }
+  ],
+  "unmapped": [
+    {
+      "slug": "tom-and-jerry-classic-shorts",
+      "reason": "This catalog entry combines many distinct theatrical shorts (1940–1967), not one IMDb title. A series/compilation rating would misrepresent the individual films."
+    },
+    {
+      "slug": "tom-and-jerry-later-shorts-and-specials",
+      "reason": "This catalog entry combines distinct shorts and specials (2001–2014), including The Mansion Cat and The Karate Guard. No single-title IMDb rating applies to the group."
+    }
+  ]
+}
