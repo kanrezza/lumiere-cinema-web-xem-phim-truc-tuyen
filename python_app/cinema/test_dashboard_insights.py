@@ -102,15 +102,31 @@ class DashboardInsightsTests(TestCase):
         self.assertEqual(report['new_users'], 1)
         self.assertEqual(report['expiring_vips'], 1)
 
-    def test_both_admin_entry_points_accept_the_period_filter(self):
+    def test_both_admin_entry_points_accept_period_and_show_revenue_empty_state(self):
         self.client.force_login(self.admin)
         for name in ('studio', 'admin:index'):
             with self.subTest(name=name):
                 response = self.client.get(reverse(name), {'period': '7'})
                 self.assertEqual(response.status_code, 200)
                 self.assertEqual(response.context['insights']['days'], 7)
-                self.assertContains(response, 'Theo dõi để vận hành tốt hơn.')
+                self.assertEqual(response.context['insights']['paid_count'], 0)
+                self.assertContains(response, 'Hoạt động trong kỳ')
+                self.assertContains(response, 'Chưa có doanh thu trong kỳ này.')
+                self.assertNotContains(response, 'viewBox="0 0 720 154"')
+                self.assertContains(response, 'Doanh thu và giao dịch từng ngày')
+
+    def test_paid_orders_show_revenue_chart_on_both_admin_entry_points(self):
+        self.order(59000, timezone.now())
+        self.client.force_login(self.admin)
+        for name in ('studio', 'admin:index'):
+            with self.subTest(name=name):
+                response = self.client.get(reverse(name), {'period': '7'})
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.context['insights']['revenue'], 59000)
+                self.assertEqual(response.context['insights']['paid_count'], 1)
                 self.assertContains(response, 'viewBox="0 0 720 154"')
+                self.assertNotContains(response, 'Chưa có doanh thu trong kỳ này.')
+                self.assertContains(response, 'Doanh thu và giao dịch từng ngày')
 
     def test_health_links_lead_to_matching_admin_filters(self):
         waiting = Movie.objects.create(title='Đang chuẩn bị', slug='health-waiting', description='D', published=True)
