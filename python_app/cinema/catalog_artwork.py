@@ -25,6 +25,7 @@ ARTWORK_HOSTS = {
     'image11.m1905.cn',
     'cdn.shopify.com',
     'metadata-static.plex.tv',
+    'studio.blender.org',
 }
 
 

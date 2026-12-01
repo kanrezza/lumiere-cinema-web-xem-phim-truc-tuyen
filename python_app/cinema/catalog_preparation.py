@@ -15,6 +15,7 @@ CATALOG_GROUPS = {
     'phineas-ferb': 'phineas_and_ferb',
     'courage': 'courage_the_cowardly_dog',
     'lam-ching-ying': 'lam_ching_ying',
+    'discovery': 'discovery',
 }
 
 
