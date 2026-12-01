@@ -74,6 +74,19 @@ class Actor(SearchableModel):
     search_sources = {'search_name': 'name'}
     def __str__(self): return self.name
 
+class Director(SearchableModel):
+    name = models.CharField(max_length=150)
+    bio = models.TextField(blank=True)
+    search_name = models.CharField(max_length=450, blank=True, editable=False, db_index=True)
+    search_sources = {'search_name': 'name'}
+
+    class Meta:
+        ordering = ['name', 'pk']
+        verbose_name = 'đạo diễn'
+        verbose_name_plural = 'đạo diễn'
+
+    def __str__(self): return self.name
+
 class Movie(SearchableModel):
     title = models.CharField(max_length=200)
     slug = models.SlugField(unique=True)
@@ -83,6 +96,7 @@ class Movie(SearchableModel):
     artwork = models.CharField(max_length=40, default='orbit', help_text='Tên artwork minh họa trong static/art/')
     categories = models.ManyToManyField(Category, blank=True)
     actors = models.ManyToManyField(Actor, blank=True)
+    directors = models.ManyToManyField(Director, blank=True)
     year = models.PositiveIntegerField(default=2026)
     country = models.CharField(max_length=100, default='Việt Nam')
     kind = models.CharField(max_length=20, choices=[('movie', 'Phim lẻ'), ('series', 'Phim bộ')], default='movie')
