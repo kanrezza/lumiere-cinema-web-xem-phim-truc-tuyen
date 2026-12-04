@@ -62,6 +62,23 @@ Trailer buttons on film cards, quick previews and film details open a player ove
 
 The catalog's **Xem nhiều nhất** sort ranks films by recorded poster/card clicks into film details. These are aggregate click counts, starting from migration `0026`; they are not unique viewers or video plays. Reloads and direct page visits do not add clicks. The sort works with the existing filters and pagination, and Studio displays the counter as read-only.
 
+Actor and director directories share searchable profiles, local portrait images, two-paragraph Vietnamese biographies, source links and image attribution. Director credits link from film details to their filmography. Staff can upload or replace a portrait and edit the biography in Studio.
+
+Film details and playback share portrait credits with links to person profiles. Only explicitly verified original voice casts use the voice-actor label; animation genres alone do not change it. Movie playback remains in the hero, while series retain their episode selector.
+
+To attach the reviewed Mars film credits to an existing catalog, run `python manage.py enrich_catalog --group tom-jerry --slug tom-and-jerry-blast-off-to-mars`. The `--group` and repeatable `--slug` options also support targeted metadata imports with `--dry-run`.
+
+After the matching catalog entries and people have been imported, apply the reviewed profile data with:
+
+```bash
+python manage.py enrich_people --dry-run
+python manage.py enrich_people --with-photos
+```
+
+The importer matches existing names and roles, preserves manually edited biographies and uploaded portraits, and can be rerun to retry missing images. Source downloads are limited to reviewed HTTPS hosts and converted to small WebP portraits. Video files are not involved in this import.
+
+Additional reviewed genres (family, music, fantasy, mystery, crime, thriller, martial arts, spy, drama and survival) can be attached to existing matching films with `python manage.py enrich_genres --dry-run`, then `python manage.py enrich_genres`. The source-backed mapping lives in `cinema/catalog_data/genre_enrichment.json`. The command adds labels without removing editor-selected genres, renaming categories, creating placeholder films or changing video files. Missing or renamed film identities are skipped for review; reruns add no duplicates.
+
 ## Checks
 
 ```bash
