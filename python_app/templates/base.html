@@ -9,18 +9,18 @@
   <meta name="description" content="Khám phá phim, lưu những tựa phim yêu thích và tận hưởng những buổi xem chung cùng Lumière.">
   <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
   <title>{% block title %}Lumière · Phim cho buổi tối của bạn{% endblock %}</title>
-  <link rel="stylesheet" href="{% static 'streaming.css' %}?v=vue-home-1">
+  <link rel="stylesheet" href="{% static 'streaming.css' %}?v=open-layout-20261204">
   <link rel="stylesheet" href="{% static 'quickview.css' %}?v=trailers-2">
-  <link rel="stylesheet" href="{% static 'imdb.css' %}?v=imdb-sync-2">
+  <link rel="stylesheet" href="{% static 'imdb.css' %}?v=open-layout-20261204">
   <link rel="stylesheet" href="{% static 'player-captions.css' %}?v=flat-settings-3">
   <link rel="stylesheet" href="{% static 'trailers.css' %}?v=trailers-2">
-  <link rel="stylesheet" href="{% static 'movie-actions.css' %}?v=frameless-trailer-4">
-  <link rel="stylesheet" href="{% static 'discovery.css' %}?v=genre-dropdown-1">
+  <link rel="stylesheet" href="{% static 'movie-actions.css' %}?v=favorite-clean-5">
+  <link rel="stylesheet" href="{% static 'discovery.css' %}?v=open-layout-20261204">
   <link rel="stylesheet" href="{% static 'avatar.css' %}?v=profile-avatar-2">
   <link rel="stylesheet" href="{% static 'search-suggestions.css' %}?v=instant-1">
   {% frontend_assets 'shell' %}
   {% block head %}{% endblock %}
-  <link rel="stylesheet" href="{% static 'theme.css' %}?v=light-dark-2">
+  <link rel="stylesheet" href="{% static 'theme.css' %}?v=open-layout-20261204">
   <link rel="stylesheet" href="{% static 'player-fullscreen.css' %}?v=viewport-1">
 </head>
 <body class="{% block body_class %}{% endblock %}">
@@ -41,13 +41,12 @@
   <div class="header-inner">
     {% block brand %}<a class="brand" href="{% if user.is_authenticated %}{% url 'catalog' %}{% else %}{% url 'landing' %}{% endif %}" aria-label="Lumière — Trang chủ"><span class="brand-mark" aria-hidden="true">l<span>›</span></span>lumière<span class="brand-period">.</span></a>{% endblock %}
     {% block navigation %}<nav class="main-nav" aria-label="Điều hướng chính">
-      <a href="{% url 'catalog' %}" {% if request.path == '/browse/' and not request.GET.kind and not request.GET.category and not request.GET.country and not request.GET.actor %}aria-current="page"{% endif %}>Khám phá</a>
       <a href="{% url 'premieres' %}" {% if request.resolver_match.url_name == 'premieres' or request.resolver_match.url_name == 'premiere' %}aria-current="page"{% endif %}>Công chiếu</a>
       <a href="/browse/?kind=movie" {% if request.GET.kind == 'movie' and not request.GET.category and not request.GET.country and not request.GET.actor %}aria-current="page"{% endif %}>Phim lẻ</a>
       <a href="/browse/?kind=series" {% if request.GET.kind == 'series' and not request.GET.category and not request.GET.country and not request.GET.actor %}aria-current="page"{% endif %}>Phim bộ</a>
       {% include 'cinema/genre_trigger.html' %}
       {% include 'cinema/country_trigger.html' %}
-      <a href="{% url 'actors' %}" {% if request.resolver_match.url_name == 'actors' or request.resolver_match.url_name == 'actor' or request.GET.actor %}aria-current="page"{% endif %}>Diễn viên</a>
+      <a href="{% url 'actors' %}" {% if request.resolver_match.url_name == 'actors' or request.resolver_match.url_name == 'actor' or request.resolver_match.url_name == 'directors' or request.resolver_match.url_name == 'director' or request.GET.actor %}aria-current="page"{% endif %}>Diễn viên</a>
       <a href="{% url 'rooms' %}" {% if request.resolver_match.url_name == 'rooms' or request.resolver_match.url_name == 'room' %}aria-current="page"{% endif %}>Xem chung</a>
       <a href="{% url 'library' %}" {% if request.path == '/library/' %}aria-current="page"{% endif %}>Tủ phim</a>
     </nav>{% endblock %}
@@ -67,7 +66,7 @@
   {% if messages %}<div class="messages" role="status">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}
   {% block content %}{% endblock %}
 </main>
-{% block footer %}<footer class="site-footer"><div class="footer-inner"><div><a class="brand" href="/">lumière<span class="brand-period">.</span></a><p>Một bộ phim hay, một buổi tối đáng nhớ.</p></div><div class="footer-links"><a href="/browse/">Khám phá</a><a href="{% url 'rooms' %}">Xem chung</a><a href="{% url 'premieres' %}">Công chiếu</a><a href="{% url 'actors' %}">Diễn viên</a><a href="{% url 'plans' %}">Thành viên VIP</a><a href="{% url 'privacy_policy' %}">Quyền riêng tư</a><button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false"><span data-motion-label>Tắt hiệu ứng</span></button></div><small>© 2026 Lumière</small></div></footer>{% endblock %}
+{% block footer %}<footer class="site-footer"><div class="footer-inner"><div><a class="brand" href="/">lumière<span class="brand-period">.</span></a><p>Một bộ phim hay, một buổi tối đáng nhớ.</p></div><div class="footer-links"><a href="/browse/">Khám phá</a><a href="{% url 'rooms' %}">Xem chung</a><a href="{% url 'premieres' %}">Công chiếu</a><a href="{% url 'actors' %}">Diễn viên</a><a href="{% url 'directors' %}">Đạo diễn</a><a href="{% url 'plans' %}">Thành viên VIP</a><a href="{% url 'privacy_policy' %}">Quyền riêng tư</a><button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false"><span data-motion-label>Tắt hiệu ứng</span></button></div><small>© 2026 Lumière</small></div></footer>{% endblock %}
 {% include 'cinema/quickview.html' %}
 <div data-vue-shell-root hidden></div>
 <div data-vue-quickview-root></div>

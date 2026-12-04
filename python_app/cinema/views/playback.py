@@ -17,6 +17,7 @@ from django.views.decorators.http import require_GET, require_POST
 
 from ..access import require_watch
 from ..models import Episode, History, Report
+from ..movie_credits import credit_groups
 from ..rooms.access import host_capacity
 from ..video_quality import (LEGACY_SEGMENT, RENDITION_PLAYLIST, RENDITION_SEGMENT,
                              asset_renditions, master_playlist, max_quality, media_segments, permitted_renditions)
@@ -25,7 +26,9 @@ from ..premieres import require_premiere_playback, premiere_phase, premiere_stre
 
 @login_required
 def watch(request, pk):
-    episode = get_object_or_404(Episode.objects.select_related('movie'), pk=pk)
+    episode = get_object_or_404(Episode.objects.select_related('movie').prefetch_related(
+        'movie__actors', 'movie__directors', 'movie__categories',
+    ), pk=pk)
     require_watch(request.user, episode)
     history = History.objects.filter(user=request.user, episode=episode).first()
     restarting = request.GET.get('start') == '1'
@@ -37,6 +40,7 @@ def watch(request, pk):
         'start_over_url': reverse('watch', args=[episode.pk]) + '?start=1' if position > 0 else '',
         'episodes': episodes, 'next_episode': next_episode,
         'duration_minutes': math.ceil(max(0, episode.duration) / 60),
+        'movie_credits': credit_groups(episode.movie),
     })
 
 

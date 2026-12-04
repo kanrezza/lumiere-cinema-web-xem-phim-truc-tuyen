@@ -21,11 +21,10 @@
 .detail-hero .actions .favorite-button:disabled { opacity: .75; cursor: wait; }
 .favorite-heart { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
 .favorite-button[aria-pressed="true"] .favorite-heart { fill: currentColor; }
-.favorite-button .favorite-check { display: none; width: 14px; height: 14px; }
-.favorite-button[aria-pressed="true"] .favorite-check { display: block; }
 .favorite-feedback { position: absolute; top: calc(100% + 8px); left: 0; width: max-content; max-width: min(290px, calc(100vw - 40px)); color: #edc4ae; font-size: 11px; line-height: 1.5; }
+.movie-favorite-form:not([data-favorite-error]) .favorite-feedback { width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .movie-favorite-form[data-favorite-error] .favorite-feedback { color: #ffb5a8; }
-.detail-hero .actions:has(.favorite-feedback:not([hidden])) { margin-bottom: 30px; }
+.detail-hero .actions:has(.movie-favorite-form[data-favorite-error] .favorite-feedback:not([hidden])) { margin-bottom: 30px; }
 
 body.trailer-dialog-open { overflow: hidden; }
 .trailer-dialog {

@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% load static frontend_assets %}
 {% block title %}Đang xem {{ episode.movie.title }} · Lumière{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'watch-room.css' %}?v=vue-viewing-1">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'watch-room.css' %}?v=open-layout-20261204"><link rel="stylesheet" href="{% static 'movie-people.css' %}?v=credits-20261204-2">{% endblock %}
 
 {% block content %}
 <section class="content-section watch-page">
@@ -13,7 +13,7 @@
 
   <div class="watch-info">
     <div>
-      <h1>{{ episode.movie.title }}</h1>
+      <h1><a href="{% url 'movie' episode.movie.slug %}">{{ episode.movie.title }}<span class="watch-title-arrow" aria-hidden="true">↗</span></a></h1>
       <p>{% if episode.movie.kind == 'series' %}Tập {{ episode.number }} · {% endif %}{{ episode.title }} · {{ episode.movie.year }} · {{ duration_minutes }} phút</p>
     </div>
     <div class="actions watch-actions">
@@ -27,6 +27,7 @@
     <div>
       <h2>Về bộ phim</h2>
       <p class="muted">{{ episode.movie.description|urlize|linebreaksbr }}</p>
+      {% include 'cinema/movie_people.html' with compact=True %}
       {% if episodes|length > 1 %}
       <div class="watch-episode-heading">
         <h2>Chọn tập</h2>

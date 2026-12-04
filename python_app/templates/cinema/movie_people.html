@@ -1,0 +1,22 @@
+{% if movie_credits %}
+<section class="movie-people{% if compact %} movie-people-compact{% endif %}" id="people" aria-labelledby="movie-people-title">
+  <h2 id="movie-people-title">Đoàn phim</h2>
+  <div class="movie-people-groups">
+    {% for group in movie_credits %}
+    <div class="movie-people-group">
+      <h3>{{ group.title }}{% if group.note %}<span>{{ group.note }}</span>{% endif %}</h3>
+      <ul class="movie-people-list">
+        {% for person in group.people %}
+        <li>
+          <a class="movie-person" href="{% url group.route person.pk %}">
+            {% if person.photo %}<img src="{{ person.photo.url }}" alt="" width="64" height="80" loading="lazy">{% else %}<span class="movie-person-initial" aria-hidden="true">{{ person.name|slice:':1'|upper }}</span>{% endif %}
+            <span class="movie-person-name">{{ person.name }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

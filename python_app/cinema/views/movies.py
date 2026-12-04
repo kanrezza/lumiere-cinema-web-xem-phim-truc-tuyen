@@ -6,6 +6,7 @@ from django.shortcuts import get_object_or_404, render
 from django.views.decorators.http import require_GET, require_POST
 
 from ..models import Comment, Movie, Watchlist
+from ..movie_credits import credit_groups
 from ..queries import catalog_movies
 
 
@@ -23,6 +24,7 @@ def movie_detail(request, slug):
     return render(request, 'cinema/movie.html', {
         'movie': movie, 'episodes': episodes, 'first_ready_episode': first_ready_episode,
         'resume_episode': resume_episode,
+        'movie_credits': credit_groups(movie),
         'comments': movie.comments.filter(moderation_status=Comment.Status.PUBLISHED).select_related('user')[:50],
         'comment_count': movie.comments.filter(moderation_status=Comment.Status.PUBLISHED).count(),
         'pending_comments': movie.comments.filter(user=request.user, moderation_status=Comment.Status.PENDING)[:3] if request.user.is_authenticated else [],

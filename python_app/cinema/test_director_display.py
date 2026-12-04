@@ -14,7 +14,7 @@ class DirectorDisplayTests(TestCase):
         other = Director.objects.create(name='<script>credit</script>')
         movie.directors.add(first, other)
         response = self.client.get(reverse('movie', args=[movie.slug]))
-        self.assertContains(response, '<dt>Đạo diễn</dt>', html=True)
+        self.assertContains(response, '<h3>Đạo diễn</h3>', html=True)
         self.assertContains(response, first.name)
         self.assertContains(response, escape(other.name))
         self.assertNotContains(response, other.name)
@@ -22,7 +22,7 @@ class DirectorDisplayTests(TestCase):
     def test_uncredited_films_do_not_show_empty_director_rows_and_drafts_stay_private(self):
         public = Movie.objects.create(title='No credits', slug='no-credits', description='D', published=True)
         response = self.client.get(reverse('movie', args=[public.slug]))
-        self.assertNotContains(response, '<dt>Đạo diễn</dt>')
+        self.assertNotContains(response, '<h3>Đạo diễn</h3>')
         draft = Movie.objects.create(title='Private credits', slug='private-credits', description='D')
         draft.directors.add(Director.objects.create(name='Draft-only director'))
         response = self.client.get(reverse('movie', args=[draft.slug]))
