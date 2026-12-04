@@ -50,7 +50,7 @@ class MovieAdmin(UploadValidationAdminMixin, LocalizedAdminMixin, admin.ModelAdm
     fieldsets = (
         ('Thông tin cơ bản', {'fields': ('title', 'slug', 'description', ('kind', 'year', 'country')), 'classes': ('studio-basic',)}),
         ('Hình ảnh', {'fields': ('poster', 'backdrop', 'artwork'), 'classes': ('studio-artwork',)}),
-        ('Thể loại và diễn viên', {'fields': ('categories', 'actors', 'directors'), 'classes': ('studio-relations',)}),
+        ('Thể loại và diễn viên', {'fields': ('categories', 'actors', 'original_voice_cast', 'directors'), 'classes': ('studio-relations',)}),
         ('Trailer', {'fields': ('trailer_url', 'trailer_file', 'trailer_credit'), 'description': 'Chọn một nguồn trailer: liên kết YouTube hoặc file MP4.', 'classes': ('studio-trailer',)}),
         ('Điểm IMDb', {'fields': ('imdb_identity_guide', ('imdb_id', 'imdb_rating_scope'),
                                  ('imdb_rating', 'imdb_rating_votes', 'imdb_rating_checked_at'),
@@ -314,9 +314,26 @@ class CategoryAdmin(MovieCountAdminMixin, LocalizedAdminMixin, admin.ModelAdmin)
 class ActorAdmin(MovieCountAdminMixin, LocalizedAdminMixin, admin.ModelAdmin):
     model_label = 'Diễn viên'
     model_label_plural = 'Diễn viên'
-    list_display = ('display_name', 'movie_count', 'biography')
+    list_display = ('photo_preview', 'display_name', 'movie_count', 'biography')
+    list_display_links = ('display_name',)
     search_fields = ('name',)
-    field_labels = {'name': 'Tên diễn viên', 'bio': 'Tiểu sử'}
+    readonly_fields = ('photo_preview',)
+    field_labels = {
+        'name': 'Tên diễn viên', 'bio': 'Tiểu sử', 'bio_source': 'Nguồn tiểu sử',
+        'photo': 'Ảnh chân dung', 'photo_source': 'Nguồn ảnh', 'photo_credit': 'Tác giả và giấy phép ảnh',
+    }
+    field_help = {'photo_credit': 'Ghi tác giả, giấy phép và thông tin ghi công của ảnh nguồn.'}
+    fieldsets = (
+        ('Thông tin', {'fields': ('name', 'bio', 'bio_source')}),
+        ('Ảnh chân dung', {'fields': ('photo', 'photo_preview', 'photo_source', 'photo_credit')}),
+    )
+
+    @admin.display(description='Ảnh')
+    def photo_preview(self, obj):
+        if not obj or not obj.photo:
+            return '—'
+        return format_html('<img src="{}" alt="{}" width="56" height="70" style="object-fit:cover;border-radius:4px">',
+                           obj.photo.url, obj.name)
 
     @admin.display(description='Diễn viên', ordering='name')
     def display_name(self, obj): return obj.name
@@ -328,7 +345,7 @@ class ActorAdmin(MovieCountAdminMixin, LocalizedAdminMixin, admin.ModelAdmin):
 class DirectorAdmin(ActorAdmin):
     model_label = 'Đạo diễn'
     model_label_plural = 'Đạo diễn'
-    field_labels = {'name': 'Tên đạo diễn', 'bio': 'Tiểu sử'}
+    field_labels = {**ActorAdmin.field_labels, 'name': 'Tên đạo diễn'}
     search_fields = ('search_name',)
     ordering = ('name', 'pk')
 

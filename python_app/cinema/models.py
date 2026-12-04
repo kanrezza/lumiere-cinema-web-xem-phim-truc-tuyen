@@ -70,6 +70,10 @@ class SearchableModel(models.Model):
 class Actor(SearchableModel):
     name = models.CharField(max_length=150)
     bio = models.TextField(blank=True)
+    bio_source = models.URLField(max_length=1000, blank=True)
+    photo = models.ImageField(upload_to='people/', blank=True)
+    photo_source = models.URLField(max_length=1000, blank=True)
+    photo_credit = models.TextField(blank=True)
     search_name = models.CharField(max_length=450, blank=True, editable=False, db_index=True)
     search_sources = {'search_name': 'name'}
     def __str__(self): return self.name
@@ -77,6 +81,10 @@ class Actor(SearchableModel):
 class Director(SearchableModel):
     name = models.CharField(max_length=150)
     bio = models.TextField(blank=True)
+    bio_source = models.URLField(max_length=1000, blank=True)
+    photo = models.ImageField(upload_to='people/', blank=True)
+    photo_source = models.URLField(max_length=1000, blank=True)
+    photo_credit = models.TextField(blank=True)
     search_name = models.CharField(max_length=450, blank=True, editable=False, db_index=True)
     search_sources = {'search_name': 'name'}
 
@@ -97,6 +105,7 @@ class Movie(SearchableModel):
     categories = models.ManyToManyField(Category, blank=True)
     actors = models.ManyToManyField(Actor, blank=True)
     directors = models.ManyToManyField(Director, blank=True)
+    original_voice_cast = models.BooleanField('Danh sách lồng tiếng bản gốc', default=False, help_text='Chỉ bật khi danh sách diễn viên đã được đối chiếu là dàn lồng tiếng của bản gốc.')
     year = models.PositiveIntegerField(default=2026)
     country = models.CharField(max_length=100, default='Việt Nam')
     kind = models.CharField(max_length=20, choices=[('movie', 'Phim lẻ'), ('series', 'Phim bộ')], default='movie')
