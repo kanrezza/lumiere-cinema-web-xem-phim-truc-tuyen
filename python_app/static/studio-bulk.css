@@ -1,4 +1,4 @@
-.studio-bulk-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 18px; padding: 17px 20px; border-bottom: 1px solid var(--studio-line); }
+.studio-bulk-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 18px; padding: 17px 0; border-bottom: 1px solid var(--studio-line); }
 .studio-bulk-selection { display: flex; align-items: center; gap: 9px; color: var(--studio-muted); font-size: 13px; }
 .studio-bulk-selection strong { color: var(--studio-text); font-weight: 650; }
 .studio-bulk-check { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -18,7 +18,7 @@ html[data-theme="dark"] .studio-bulk-actions .studio-bulk-delete { color: #f4a08
 .studio-bulk-across { width: 100%; border-top: 1px solid var(--studio-line); padding-top: 11px; }
 .studio-bulk-across button { border: 0; padding: 0; min-height: 25px; background: transparent; color: var(--studio-accent); }
 @media (max-width: 700px) {
-  .studio-bulk-actions { padding: 15px; align-items: stretch; }
+  .studio-bulk-actions { padding: 15px 0; align-items: stretch; }
   .studio-bulk-selection, .studio-bulk-buttons { width: 100%; }
   .studio-bulk-more { flex: 1; min-width: 0; }
   .studio-bulk-more select { flex: 1; min-width: 0; width: 0; }

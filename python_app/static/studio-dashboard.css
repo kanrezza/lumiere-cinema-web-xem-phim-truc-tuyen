@@ -58,7 +58,7 @@
 .studio-dashboard .sd-queue-clear { display:flex; align-items:center; gap:8px; color:var(--studio-muted); font-size:11px; }
 .studio-dashboard .sd-queue-clear svg { width:15px; height:15px; fill:none; stroke:var(--studio-success); stroke-width:1.7; }
 /* The library is the main working table. */
-.studio-dashboard .sd-library-panel { padding:22px 22px 0; border:1px solid var(--studio-line); border-radius:9px; background:var(--studio-surface); }
+.studio-dashboard .sd-library-panel { padding:23px 0 0; border:0; border-top:1px solid var(--studio-line); border-radius:0; background:transparent; }
 .studio-dashboard .sd-ready-link { display:inline-block; margin-top:4px; color:var(--studio-muted); font-size:11px; }
 .studio-dashboard .sd-table-scroll { position:relative; width:100%; overflow-x:auto; }
 .studio-dashboard .sd-video-table { border-collapse:collapse; width:100%; margin:0; background:transparent; }
@@ -172,7 +172,7 @@
   .studio-dashboard .sd-metric-bottom { font-size:10px; }
   .studio-dashboard .sd-panel-heading { align-items:flex-start; gap:12px; }
   .studio-dashboard .sd-panel-heading .sd-text-link { font-size:11px; }
-  .studio-dashboard .sd-library-panel { padding:17px 15px 0; }
+  .studio-dashboard .sd-library-panel { padding:20px 0 0; }
   .studio-dashboard .sd-video-table { min-width:490px; }
   .studio-dashboard .sd-video-name small { max-width:220px; }
   .studio-dashboard .sd-work-video { grid-template-columns:minmax(0,1fr) auto; }

@@ -1,6 +1,6 @@
 @font-face { font-family: 'Manrope'; src: url('fonts/manrope.ttf') format('truetype'); font-style: normal; font-weight: 200 800; font-display: swap; }
-body.studio-shell.studio-login-page { --font-family-primary: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; --auth-surface: #111316; --auth-input: #181b1f; --auth-line: #ffffff16; --auth-text: #f3f0eb; --auth-muted: #989da5; --auth-accent: #f4a079; --auth-error: #e9a59d; --auth-error-bg: #c45c4510; background: var(--auth-surface); color: var(--auth-text); font-family: var(--font-family-primary); font-size: 15px; }
-html[data-theme=light] body.studio-login-page { --auth-surface: #fcfcfc; --auth-input: #f7f8fa; --auth-line: #e1e4e8; --auth-text: #20252b; --auth-muted: #7b818a; --auth-accent: #bf5b37; --auth-error: #a84237; --auth-error-bg: #fff4f1; }
+body.studio-shell.studio-login-page { --font-family-primary: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; --auth-surface: var(--studio-bg); --auth-input: var(--studio-raised); --auth-line: var(--studio-line); --auth-text: var(--studio-text); --auth-muted: var(--studio-muted); --auth-accent: var(--studio-accent); --auth-error: #e9a59d; --auth-error-bg: #c45c4510; background: var(--auth-surface); color: var(--auth-text); font-family: var(--font-family-primary); font-size: 15px; }
+html[data-theme=light] body.studio-login-page { --auth-surface: var(--studio-bg); --auth-input: var(--studio-raised); --auth-line: var(--studio-line); --auth-text: var(--studio-text); --auth-muted: var(--studio-muted); --auth-accent: var(--studio-accent); --auth-error: #a84237; --auth-error-bg: #fff4f1; }
 .studio-shell.studio-login-page #container { width: 100%; min-width: 0; min-height: 100svh; margin: 0; border: 0; border-radius: 0; box-shadow: none; overflow: visible; background: var(--auth-surface); }
 .studio-shell.studio-login-page #main.main { margin: 0; width: 100%; }
 .studio-shell.studio-login-page .main > .content, .studio-shell.studio-login-page #content { margin: 0; padding: 0; width: 100%; min-width: 0; background: transparent; }
@@ -37,7 +37,7 @@ html[data-theme=light] body.studio-login-page { --auth-surface: #fcfcfc; --auth-
 .studio-shell.studio-login-page #content-main { float: none; width: 100%; }
 .studio-shell.studio-login-page #login-form .form-row { margin: 0 0 24px; padding: 0; overflow: visible; }
 .studio-shell.studio-login-page #login-form .form-row label { display: block; float: none; width: auto; padding: 0; color: var(--auth-text); margin: 0 0 10px; font-size: 13px; font-weight: 500; }
-.studio-shell.studio-login-page #login-form input:not([type=hidden]):not([type=submit]) { box-sizing: border-box; width: 100%; height: 53px; padding: 14px 16px; color: var(--auth-text); background: var(--auth-input); border: 1px solid var(--auth-line); border-radius: 10px; font-size: 15px; line-height: 1.4; outline: none; transition: border-color .15s, box-shadow .15s; }
+.studio-shell.studio-login-page #login-form input:not([type=hidden]):not([type=submit]) { box-sizing: border-box; width: 100%; height: 53px; padding: 14px 16px; color: var(--auth-text); background: var(--auth-input); border: 1px solid var(--auth-line); border-radius: 5px; font-size: 15px; line-height: 1.4; outline: none; transition: border-color .15s, box-shadow .15s; }
 .studio-shell.studio-login-page #login-form input:focus { border-color: #db9877; box-shadow: 0 0 0 3px #e5a07e12; }
 .studio-shell.studio-login-page #login-form input[aria-invalid=true] { border-color: #ca7969; }
 .studio-auth-password-label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
@@ -50,8 +50,8 @@ html[data-theme=light] body.studio-login-page { --auth-surface: #fcfcfc; --auth-
 .studio-login-page .studio-password-toggle:hover { color: var(--auth-text); background: #89818d0b; }
 .studio-password-toggle svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
 .studio-shell.studio-login-page .submit-row { margin: 31px 0 0; padding: 0; background: transparent; border: 0; box-shadow: none; text-align: left; }
-.studio-shell.studio-login-page .studio-auth-submit { display: flex; align-items: center; justify-content: center; gap: 13px; width: 100%; min-height: 53px; padding: 15px; border: 1px solid transparent; border-radius: 10px; color: #29180f; background: #f4a079; font-family: var(--font-family-primary); font-size: 14px; font-weight: 650; cursor: pointer; box-shadow: 0 4px 10px #d87b5010; transition: background .15s, transform .15s; }
-.studio-shell.studio-login-page .studio-auth-submit:hover { background: #ffb38b; transform: translateY(-1px); }
+.studio-shell.studio-login-page .studio-auth-submit { display: flex; align-items: center; justify-content: center; gap: 13px; width: 100%; min-height: 53px; padding: 15px; border: 1px solid transparent; border-radius: 5px; color: var(--studio-accent-ink); background: var(--auth-accent); font-family: var(--font-family-primary); font-size: 14px; font-weight: 650; cursor: pointer; box-shadow: none; transition: background .15s, transform .15s; }
+.studio-shell.studio-login-page .studio-auth-submit:hover { filter: brightness(1.07); transform: translateY(-1px); }
 .studio-auth-submit svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .studio-auth-permission-note { display: flex; align-items: start; justify-content: center; gap: 7px; color: var(--auth-muted); font-size: 11px; line-height: 1.65; text-align: center; margin: 24px 0 0; }
 .studio-auth-permission-note svg { width: 14px; height: 14px; flex: 0 0 14px; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -61,7 +61,7 @@ html[data-theme=light] body.studio-login-page { --auth-surface: #fcfcfc; --auth-
 .studio-auth-error > svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
 .studio-auth-error strong { font-size: 12px; font-weight: 650; }
 .studio-auth-error p { font-size: 12px; line-height: 1.7; margin: 5px 0 0; color: inherit; }
-.studio-auth-account-note { font-size: 12px; line-height: 1.7; color: var(--auth-muted); background: var(--auth-input); border-radius: 8px; padding: 12px 14px; margin-bottom: 22px; overflow-wrap: anywhere; }
+.studio-auth-account-note { font-size: 12px; line-height: 1.7; color: var(--auth-muted); background: transparent; border-left: 2px solid var(--auth-line); border-radius: 0; padding: 4px 0 4px 14px; margin-bottom: 22px; overflow-wrap: anywhere; }
 .studio-login-page #login-form .errorlist { background: none; border: 0; color: var(--auth-error); padding: 0; margin: 7px 0 0; font-size: 12px; list-style: none; }
 .studio-login-page #login-form .errorlist li { background: transparent; padding: 0; }
 @keyframes studio-auth-arrive { from { opacity: .3; transform: scale(1.025); } to { opacity: 1; transform: scale(1); } }

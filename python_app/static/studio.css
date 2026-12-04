@@ -44,8 +44,8 @@ html[data-theme="light"] {
 .studio-shell a:focus-visible, .studio-shell button:focus-visible, .studio-shell summary:focus-visible { outline: 2px solid var(--studio-accent); outline-offset: 4px; }
 .studio-icon { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 .studio-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
-.studio-icon-button { display: inline-grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--studio-line); border-radius: 9px; background: var(--studio-surface); color: var(--studio-text); padding: 0; cursor: pointer; }
-.studio-shell #header { position: relative; display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 16px; width: auto; min-height: 76px; padding: 0 32px; margin-left: var(--studio-sidebar-width); border-bottom: 1px solid var(--studio-line); background: var(--studio-surface); color: var(--studio-text); }
+.studio-icon-button { display: inline-grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--studio-line); border-radius: 50%; background: transparent; color: var(--studio-text); padding: 0; cursor: pointer; }
+.studio-shell #header { position: relative; display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 16px; width: auto; min-height: 76px; padding: 0 32px; margin-left: var(--studio-sidebar-width); border-bottom: 1px solid var(--studio-line); background: var(--studio-bg); color: var(--studio-text); }
 .studio-workspace { display: flex; align-items: center; gap: 10px; color: var(--studio-muted); font-size: 11px; }
 .studio-workspace strong { color: var(--studio-text); font-weight: 500; }
 .studio-workspace-divider { margin: 0 5px; color: var(--studio-muted); opacity: .5; }
@@ -81,7 +81,7 @@ html[data-theme="light"] .theme-icon-moon { display: block; }
 .studio-sidebar nav { padding: 4px 15px 20px; overflow-y: auto; flex: 1; scrollbar-width: thin; scrollbar-color: var(--studio-line) transparent; }
 .studio-nav-section { margin-bottom: 25px; }
 .studio-nav-section > p { padding: 0 13px; margin: 0 0 10px; color: var(--studio-muted); font-size: 9px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
-.studio-sidebar .studio-nav-item { display: flex; align-items: center; gap: 11px; padding: 10px 13px; min-height: 40px; border-radius: 7px; color: var(--studio-muted); font-size: 12px; margin: 2px 0; }
+.studio-sidebar .studio-nav-item { display: flex; align-items: center; gap: 11px; padding: 10px 13px; min-height: 40px; border-radius: 3px; color: var(--studio-muted); font-size: 12px; margin: 2px 0; }
 .studio-nav-item:hover { color: var(--studio-text); background: var(--studio-raised); }
 .studio-sidebar .studio-nav-item.is-active { background: var(--studio-accent-soft); color: var(--studio-accent); font-weight: 600; }
 .studio-nav-item .studio-icon { width: 17px; height: 17px; }
@@ -118,35 +118,37 @@ html[data-theme="light"] .theme-icon-moon { display: block; }
 .studio-shell .object-tools a:hover { background: var(--studio-accent); filter: brightness(1.06); }
 .studio-shell #changelist { gap: 20px; background: transparent; border: 0; margin-bottom: 0; }
 .studio-shell #changelist.filtered { min-height: 0; }
-.studio-shell .changelist-form-container { border: 1px solid var(--studio-line); border-radius: 12px; background: var(--studio-surface); overflow: hidden; min-width: 0; box-shadow: var(--studio-shadow); }
-.studio-shell #toolbar { margin: 0; padding: 18px 20px; background: var(--studio-surface); border: 0; border-bottom: 1px solid var(--studio-line); }
+.studio-shell .changelist-form-container { width:100%; max-width:100%; border: 0; border-radius: 0; background: transparent; overflow: hidden; min-width: 0; box-shadow: none; }
+.studio-shell #changelist-form { min-width:0; max-width:100%; }
+.studio-shell #changelist-form .results { position:relative; min-width:0; max-width:100%; overflow-x:auto; }
+.studio-shell #toolbar { margin: 0; padding: 0 0 20px; background: transparent; border: 0; border-bottom: 1px solid var(--studio-line); }
 .studio-shell #changelist-search > div:first-child { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
 .studio-shell #changelist-search label { display: flex; align-items: center; }
 .studio-shell #changelist-search #searchbar { width: 260px; flex: 1; max-width: 400px; height: 39px; padding: 9px 12px; margin: 0; background: var(--studio-raised); border: 1px solid var(--studio-line); border-radius: 6px; font-size: 12px; }
 .studio-shell #toolbar form input[type="submit"], .studio-shell #changelist .actions .button, .studio-shell .studio-clear-search { height: 38px; border: 1px solid var(--studio-line); border-radius: 6px; background: var(--studio-surface); color: var(--studio-text); box-shadow: none; padding: 8px 13px; cursor: pointer; }
-.studio-shell #changelist .actions { width: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 12px 20px; border-bottom: 1px solid var(--studio-line); background: var(--studio-surface); }
+.studio-shell #changelist .actions { width: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 14px 0; border-bottom: 1px solid var(--studio-line); background: transparent; }
 .studio-shell #changelist .actions label { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; }
 .studio-shell #changelist .actions select { height: 36px; padding: 5px 30px 5px 10px; margin: 0; border-radius: 5px; background: var(--studio-raised); border-color: var(--studio-line); font-size: 11px; max-width: 260px; }
 .studio-shell #changelist .actions span { font-size: 10px; color: var(--studio-muted); }
 .studio-shell table { border-collapse: collapse; }
-.studio-shell table thead th { background: var(--studio-raised); color: var(--studio-muted); border: 0; border-bottom: 1px solid var(--studio-line); font-weight: 500; font-size: 10px; letter-spacing: .2px; }
+.studio-shell table thead th { background: transparent; color: var(--studio-muted); border: 0; border-bottom: 1px solid var(--studio-line); font-weight: 500; font-size: 10px; letter-spacing: .2px; }
 .studio-shell #changelist table thead th .text a, .studio-shell #changelist table thead th .text span { padding: 14px 16px; color: var(--studio-muted); }
 .studio-shell #changelist table tbody :is(td,th) { padding: 17px 16px; font-size: 12px; border-bottom: 1px solid var(--studio-line); background: transparent; vertical-align: middle; }
-.studio-shell #changelist table tbody tr { background: var(--studio-surface); }
+.studio-shell #changelist table tbody tr { background: transparent; }
 .studio-shell #changelist table tbody tr:hover { background: var(--studio-raised); }
 .studio-shell #changelist table tbody tr.selected { background: var(--studio-accent-soft); }
 .studio-shell #changelist table tbody th a { color: var(--studio-text); font-weight: 500; }
 .studio-shell #changelist table tbody th a:hover { color: var(--studio-accent); }
 .studio-shell #changelist table :is(td,th).action-checkbox { padding-left: 19px; width: 40px; }
 .studio-shell input[type="checkbox"], .studio-shell input[type="radio"] { accent-color: var(--studio-accent); width: 15px; height: 15px; cursor: pointer; vertical-align: middle; }
-.studio-shell #changelist-filter { flex-basis: 190px; margin: 0; background: var(--studio-surface); border: 1px solid var(--studio-line); border-radius: 12px; padding: 8px 0; }
+.studio-shell #changelist-filter { flex-basis: 190px; margin: 0; background: transparent; border: 0; border-left: 1px solid var(--studio-line); border-radius: 0; padding: 0 0 8px 12px; }
 .studio-shell #changelist-filter h2 { padding: 13px 18px; margin: 0 0 10px; background: transparent; border-bottom: 1px solid var(--studio-line); color: var(--studio-text); text-transform: none; font-size: 12px; font-weight: 600; letter-spacing: 0; }
 .studio-shell #changelist-filter :is(h3,details summary) { padding: 0 18px; margin-top: 14px; font-size: 11px; }
 .studio-shell #changelist-filter ul { padding: 0 18px 13px; }
 .studio-shell #changelist-filter li { font-size: 11px; line-height: 2; }
 .studio-shell #changelist-filter li.selected { border: 0; margin: 0; padding: 0; }
 .studio-shell #changelist-filter li.selected a { color: var(--studio-accent); font-weight: 600; }
-.studio-shell #changelist .paginator { padding: 17px 20px; margin: 0; border: 0; background: var(--studio-surface); font-size: 11px; }
+.studio-shell #changelist .paginator { padding: 18px 0; margin: 0; border: 0; background: transparent; font-size: 11px; }
 .studio-shell .paginator a { padding: 6px 10px; background: var(--studio-raised); border-radius: 5px; color: var(--studio-text); }
 .studio-shell .paginator .this-page { padding: 6px 10px; border-radius: 5px; background: var(--studio-accent-soft); color: var(--studio-accent); }
 .studio-empty-state { padding: 65px 24px; text-align: center; }
@@ -155,11 +157,12 @@ html[data-theme="light"] .theme-icon-moon { display: block; }
 .studio-empty-state p { font-size: 12px; color: var(--studio-muted); margin: 0 auto 18px; max-width: 330px; }
 .studio-community-heading .studio-community-selected { margin-top: 12px; }
 .studio-community-selected strong { color: var(--studio-text); margin-left: 4px; }
-.studio-community-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 138px), 1fr)); gap: 10px; padding: 16px 20px; border-bottom: 1px solid var(--studio-line); }
-.studio-community-metric { display: grid; align-content: start; gap: 5px; padding: 12px 14px; border: 1px solid var(--studio-line); border-radius: 8px; background: var(--studio-raised); color: var(--studio-text); }
+.studio-community-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 138px), 1fr)); gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--studio-line); }
+.studio-community-metric { display: grid; align-content: start; gap: 6px; padding: 5px 0 9px; border: 0; border-radius: 0; background: transparent; color: var(--studio-text); }
 .studio-community-metric span { font-size: 12px; color: var(--studio-muted); }
 .studio-community-metric strong { font-size: 23px; line-height: 1.15; font-variant-numeric: tabular-nums; }
-a.studio-community-metric:is(:hover, [aria-current]) { border-color: var(--studio-accent); background: var(--studio-accent-soft); }
+a.studio-community-metric:is(:hover, [aria-current]) { color: var(--studio-accent); }
+a.studio-community-metric:is(:hover, [aria-current]) span { color: inherit; }
 .studio-community-metric[aria-current] strong { color: var(--studio-accent); }
 .studio-shell .studio-community-empty { padding-block: 35px; }
 .studio-shell .studio-community-empty h2 { background: transparent; color: var(--studio-text); text-align: center; }
@@ -174,14 +177,14 @@ a.studio-community-metric:is(:hover, [aria-current]) { border-color: var(--studi
 .studio-community-score { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .studio-community-filter > ul { max-height: 230px; overflow: auto; overscroll-behavior: contain; }
 @media (max-width: 600px) {
-  .studio-community-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px; gap: 8px; }
-  .studio-community-metric { padding: 10px; }
+  .studio-community-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 15px 0; gap: 16px; }
+  .studio-community-metric { padding: 6px 0; }
 }
 /* Editor forms: grouped sections, readable labels and searchable relations. */
-.studio-shell fieldset.module { background: var(--studio-surface); border: 1px solid var(--studio-line); border-radius: 12px; margin: 0 0 22px; padding: 0 8px 6px; overflow: hidden; }
-.studio-shell fieldset .fieldset-heading, .studio-shell fieldset.module > h2, .studio-shell :not(.inline-related).collapse summary { padding: 20px 18px; margin: 0 -8px 4px; background: transparent; color: var(--studio-text); border: 0; border-bottom: 1px solid var(--studio-line); font-size: 14px; font-weight: 600; }
-.studio-shell fieldset .description { padding: 8px 18px; font-size: 11px; color: var(--studio-muted); }
-.studio-shell .form-row { padding: 17px 18px; border-bottom: 1px solid var(--studio-line); overflow: visible; font-size: 12px; }
+.studio-shell fieldset.module { background: transparent; border: 0; border-top: 1px solid var(--studio-line); border-radius: 0; margin: 0 0 34px; padding: 0 0 6px; overflow: hidden; }
+.studio-shell fieldset .fieldset-heading, .studio-shell fieldset.module > h2, .studio-shell :not(.inline-related).collapse summary { padding: 22px 0 12px; margin: 0 0 4px; background: transparent; color: var(--studio-text); border: 0; font-size: 15px; font-weight: 600; }
+.studio-shell fieldset .description { padding: 0 0 12px; font-size: 11px; color: var(--studio-muted); }
+.studio-shell .form-row { padding: 16px 0; border-bottom: 0; overflow: visible; font-size: 12px; }
 .studio-shell .form-row:last-child { border-bottom: 0; }
 .studio-shell .form-row .flex-container:not(.form-multiline):not(.checkbox-row) { display: block; }
 .studio-shell .form-row .flex-container.form-multiline { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 22px; }
@@ -198,7 +201,7 @@ a.studio-community-metric:is(:hover, [aria-current]) { border-color: var(--studi
 .studio-shell .form-row .readonly { padding: 9px 0; font-size: 12px; overflow-wrap: anywhere; }
 .studio-shell .form-row input[type=file] { display: block; width: min(100%,680px); max-width: 100%; padding: 10px; border: 1px dashed var(--studio-line); background: var(--studio-raised); border-radius: 7px; color: var(--studio-muted); font-size: 11px; }
 .studio-shell input[type=file]::file-selector-button { border: 1px solid var(--studio-line); padding: 7px 12px; margin-right: 12px; border-radius: 5px; color: var(--studio-text); background: var(--studio-surface); cursor: pointer; }
-.studio-shell .submit-row { display: flex; gap: 10px; align-items: center; position: sticky; bottom: 0; z-index: 5; margin-top: 25px; padding: 16px 20px; border: 1px solid var(--studio-line); border-radius: 10px; background: var(--studio-surface); box-shadow: 0 -8px 25px #00000008; }
+.studio-shell .submit-row { display: flex; gap: 10px; align-items: center; position: sticky; bottom: 0; z-index: 5; margin-top: 25px; padding: 18px 0; border: 0; border-top: 1px solid var(--studio-line); border-radius: 0; background: var(--studio-bg); box-shadow: none; }
 .studio-shell .button, .studio-shell input[type=submit], .studio-shell .submit-row a { min-height: 40px; padding: 11px 16px; border: 1px solid var(--studio-line); border-radius: 6px; background: var(--studio-raised); color: var(--studio-text); text-transform: none; font-size: 12px; line-height: 1.4; height: auto; box-shadow: none; }
 .studio-shell input[type=submit].default, .studio-shell .submit-row input[name=_save] { background: var(--studio-accent); border-color: var(--studio-accent); color: var(--studio-accent-ink); font-weight: 600; }
 .studio-shell .submit-row a.deletelink, .studio-shell .delete-confirmation input[type=submit] { background: transparent; color: var(--studio-danger); border-color: var(--studio-line); }
@@ -242,7 +245,7 @@ a.studio-community-metric:is(:hover, [aria-current]) { border-color: var(--studi
   :root { --studio-sidebar-width: 216px; }
   .studio-shell #header, .studio-shell .main > .content { padding-left: 24px; padding-right: 24px; }
   .studio-shell #changelist { flex-wrap: wrap; }
-  .studio-shell #changelist-filter { flex-basis: 100%; order: -1; display: flex; align-items: flex-start; flex-wrap: wrap; padding: 8px 5px; }
+  .studio-shell #changelist-filter { flex-basis: 100%; order: -1; display: flex; align-items: flex-start; flex-wrap: wrap; padding: 10px 0 16px; border-left: 0; border-bottom: 1px solid var(--studio-line); }
   .studio-shell #changelist-filter h2 { border: 0; margin: 0; padding: 10px 14px; }
   .studio-shell #changelist-filter details { min-width: 140px; }
   .studio-shell #changelist-filter ul { border: 0; }
@@ -277,14 +280,14 @@ a.studio-community-metric:is(:hover, [aria-current]) { border-color: var(--studi
   .studio-page-heading p { font-size: 11px; }
   .studio-shell .object-tools { justify-content: flex-start; margin: -8px 0 20px; }
   .studio-shell .object-tools a { width: 100%; }
-  .studio-shell .form-row { padding: 16px 12px; }
+  .studio-shell .form-row { padding: 14px 0; }
   .studio-shell .form-row .flex-container.form-multiline { grid-template-columns: 1fr; gap: 18px; }
-  .studio-shell fieldset .fieldset-heading, .studio-shell fieldset.module > h2 { padding: 17px 12px; }
+  .studio-shell fieldset .fieldset-heading, .studio-shell fieldset.module > h2 { padding: 20px 0 10px; }
   .studio-shell #changelist-search #searchbar { min-width: 0; width: 100%; }
-  .studio-shell #toolbar, .studio-shell #changelist .actions { padding: 13px; }
+  .studio-shell #toolbar, .studio-shell #changelist .actions { padding: 13px 0; }
   .studio-shell #changelist .actions label { display: grid; width: 100%; gap: 6px; }
   .studio-shell #changelist .actions select { width: 100%; max-width: none; }
-  .studio-shell .submit-row { padding: 12px; gap: 8px; }
+  .studio-shell .submit-row { padding: 14px 0; gap: 8px; flex-wrap: wrap; }
   .studio-shell .submit-row input { flex: 1 1 100%; text-align: center; }
   .studio-shell .submit-row a.deletelink { margin-left: 0; }
   .studio-shell #footer { padding: 22px 16px; font-size: 9px; }

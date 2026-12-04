@@ -7,10 +7,10 @@
 {% endblock %}
 {% block responsive %}
   {{ block.super }}
-  <link rel="stylesheet" href="{% static 'studio.css' %}?v=studio-vue-1">
-  <link rel="stylesheet" href="{% static 'studio-dashboard.css' %}?v=overview-2">
-  <link rel="stylesheet" href="{% static 'studio-insights.css' %}?v=overview-2">
-  <link rel="stylesheet" href="{% static 'studio-bulk.css' %}?v=bulk-direct-1">
+  <link rel="stylesheet" href="{% static 'studio.css' %}?v=open-layout-20261204">
+  <link rel="stylesheet" href="{% static 'studio-dashboard.css' %}?v=open-layout-20261204">
+  <link rel="stylesheet" href="{% static 'studio-insights.css' %}?v=open-layout-20261204">
+  <link rel="stylesheet" href="{% static 'studio-bulk.css' %}?v=open-layout-20261204">
   {% frontend_assets 'studio' %}
 {% endblock %}
 {% block bodyclass %}{{ block.super }} studio-shell{% endblock %}
