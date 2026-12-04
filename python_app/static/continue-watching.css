@@ -35,26 +35,3 @@
   align-items: center;
   gap: 14px;
 }
-
-.library-history {
-  padding-block: 18px;
-  border-top: 1px solid var(--line);
-}
-
-.library-history summary {
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.library-history ul {
-  display: grid;
-  gap: 12px;
-  margin-top: 16px;
-  padding-left: 18px;
-}
-
-.library-history-meta {
-  margin-inline-start: 6px;
-  color: var(--muted);
-  font-size: 13px;
-}

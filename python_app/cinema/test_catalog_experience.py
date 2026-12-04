@@ -128,10 +128,11 @@ class CatalogExperienceTests(TestCase):
 
         library = self.client.get(reverse('library'))
         self.assertEqual(library.context['continue_watching'], [])
-        self.assertEqual([item.position for item in library.context['history']], [120, 90])
-        self.assertEqual(library.context['history'][0].updated_at, second_history.updated_at)
-        self.assertEqual(library.context['history'][1].updated_at, first_history.updated_at)
-        self.assertContains(library, 'Lịch sử xem')
+        retained = list(History.objects.filter(user=self.viewer).order_by('-updated_at', '-pk'))
+        self.assertEqual([item.position for item in retained], [120, 90])
+        self.assertEqual(retained[0].updated_at, second_history.updated_at)
+        self.assertEqual(retained[1].updated_at, first_history.updated_at)
+        self.assertNotContains(library, 'Lịch sử xem')
         other_history.refresh_from_db()
         self.assertFalse(other_history.hidden_from_continue)
 
@@ -166,7 +167,7 @@ class CatalogExperienceTests(TestCase):
         history.refresh_from_db()
         self.assertEqual(history.position, 149)
 
-    def test_detail_and_library_provide_real_watch_targets_and_bounded_progress(self):
+    def test_detail_and_library_provide_real_watch_targets_and_completion_state(self):
         response = self.client.get(reverse('movie', args=[self.ready.slug]))
         self.assertEqual(response.context['first_ready_episode'].pk, self.episode.pk)
         self.assertEqual(response.context['movie'].ready_episode_id, self.episode.pk)
@@ -175,8 +176,8 @@ class CatalogExperienceTests(TestCase):
         History.objects.create(user=self.viewer, episode=self.episode, position=597)
         response = self.client.get(reverse('library'))
         self.assertEqual(response.context['movies'][0].ready_episode_id, self.episode.pk)
-        self.assertEqual(response.context['history'][0].progress_percent, 100)
-        self.assertEqual(response.context['history'][0].remaining_minutes, 0)
+        self.assertEqual(response.context['movies'][0].library_state, 'completed')
+        self.assertEqual(response.context['movies'][0].library_completed_count, 1)
 
     def test_vip_shelf_browse_link_filters_to_vip_movies(self):
         self.unready.is_vip = True

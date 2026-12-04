@@ -15,7 +15,7 @@ from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from ..models import Episode, History, User, Watchlist
-from ..queries import catalog_movies, continue_cards, history_cards, public_history
+from ..queries import catalog_movies, continue_cards
 from ..search import filter_movie_search
 
 
@@ -109,7 +109,6 @@ def library(request):
         'library_previous': _library_url(filters, page=page.previous_page_number()) if page.has_previous() else '',
         'library_next': _library_url(filters, page=page.next_page_number()) if page.has_next() else '',
         'continue_watching': continue_cards(request.user, 30),
-        'history': history_cards(public_history(request.user).select_related('episode__movie')[:30]),
     })
 
 
