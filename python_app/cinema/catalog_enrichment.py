@@ -24,6 +24,8 @@ def validate_identity(identity):
 
 
 def validate_enrichment(catalog):
+    if 'original_voice_cast' in catalog and type(catalog['original_voice_cast']) is not bool:
+        raise CommandError('Phân loại lồng tiếng bản gốc cần là giá trị đúng hoặc sai.')
     try:
         Movie(**{field: catalog['movie'][field] for field in MOVIE_FIELDS}).full_clean(
             validate_unique=False, validate_constraints=False)
@@ -68,6 +70,11 @@ def enrich_catalog(catalog):
     for entry in catalog['categories']:
         category, _ = Category.objects.get_or_create(slug=entry['slug'], defaults={'name': entry['name']})
         movie.categories.add(category)
+    # Only classify a previously uncredited cast. An editor may intentionally
+    # use the neutral label for mixed live-action/voice credits on a later run.
+    if catalog.get('original_voice_cast') and catalog.get('actors') and not movie.actors.exists():
+        Movie.objects.filter(pk=movie.pk).update(original_voice_cast=True)
+        movie.original_voice_cast = True
     people_added = {}
     for key, model in (('actors', Actor), ('directors', Director)):
         people_added[key] = 0

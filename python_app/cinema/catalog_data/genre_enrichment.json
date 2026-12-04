@@ -1,0 +1,558 @@
+{
+  "reference_checked_on": "2026-12-04",
+  "classification_note": "Phân loại biên tập để khám phá thư viện, dựa trên nội dung và mô tả của nguồn phát hành/tác phẩm đã đối chiếu. Chỉ bổ sung liên kết khi slug, tên, năm và định dạng khớp; không bỏ thể loại quản trị viên đã gắn và không tạo phim mới.",
+  "categories": [
+    {
+      "slug": "gia-dinh",
+      "name": "Gia đình"
+    },
+    {
+      "slug": "am-nhac",
+      "name": "Âm nhạc"
+    },
+    {
+      "slug": "ky-ao",
+      "name": "Kỳ ảo"
+    },
+    {
+      "slug": "bi-an",
+      "name": "Bí ẩn"
+    },
+    {
+      "slug": "hinh-su",
+      "name": "Hình sự"
+    },
+    {
+      "slug": "giat-gan",
+      "name": "Giật gân"
+    },
+    {
+      "slug": "vo-thuat",
+      "name": "Võ thuật"
+    },
+    {
+      "slug": "diep-vien",
+      "name": "Điệp viên"
+    },
+    {
+      "slug": "chinh-kich",
+      "name": "Chính kịch"
+    },
+    {
+      "slug": "sinh-ton",
+      "name": "Sinh tồn"
+    }
+  ],
+  "movies": [
+    {
+      "slug": "paddington-2-2017",
+      "title": "Gấu Paddington 2",
+      "year": 2017,
+      "kind": "movie",
+      "categories": [
+        "gia-dinh"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=sw7RElt-SvE"
+      ]
+    },
+    {
+      "slug": "coco-2017",
+      "title": "Coco: Hội ngộ diệu kỳ",
+      "year": 2017,
+      "kind": "movie",
+      "categories": [
+        "gia-dinh",
+        "am-nhac",
+        "ky-ao"
+      ],
+      "sources": [
+        "https://movies.disney.com/coco"
+      ]
+    },
+    {
+      "slug": "my-neighbor-totoro-1988",
+      "title": "Hàng xóm của tôi là Totoro",
+      "year": 1988,
+      "kind": "movie",
+      "categories": [
+        "gia-dinh",
+        "ky-ao"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=HaLISMAGdOE"
+      ]
+    },
+    {
+      "slug": "home-alone-1990",
+      "title": "Ở nhà một mình",
+      "year": 1990,
+      "kind": "movie",
+      "categories": [
+        "gia-dinh"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=YKGQxTsziDA"
+      ]
+    },
+    {
+      "slug": "how-to-train-your-dragon-2010",
+      "title": "Bí Kíp Luyện Rồng",
+      "year": 2010,
+      "kind": "movie",
+      "categories": [
+        "gia-dinh",
+        "ky-ao"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=1huZhKwhIQc"
+      ]
+    },
+    {
+      "slug": "spirited-away-2001",
+      "title": "Vùng đất linh hồn",
+      "year": 2001,
+      "kind": "movie",
+      "categories": [
+        "gia-dinh",
+        "ky-ao"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=fDUFP7EeXLE"
+      ]
+    },
+    {
+      "slug": "tom-and-jerry-blast-off-to-mars",
+      "title": "Tom và Jerry: Bay đến Sao Hỏa",
+      "year": 2005,
+      "kind": "movie",
+      "categories": [
+        "gia-dinh"
+      ],
+      "sources": [
+        "https://auth-web.moviesanywhere.com/movie/tom-and-jerry-blast-off-to-mars-2005"
+      ]
+    },
+    {
+      "slug": "tom-and-jerry-the-movie",
+      "title": "Tom and Jerry: The Movie",
+      "year": 1992,
+      "kind": "movie",
+      "categories": [
+        "am-nhac"
+      ],
+      "sources": [
+        "https://catalog.afi.com/Film/59686-TOM-AND-JERRY----THE-MOVIE"
+      ]
+    },
+    {
+      "slug": "tom-and-jerry-willy-wonka-chocolate-factory",
+      "title": "Tom and Jerry: Willy Wonka and the Chocolate Factory",
+      "year": 2017,
+      "kind": "movie",
+      "categories": [
+        "am-nhac"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=OdAVwckh_EE"
+      ]
+    },
+    {
+      "slug": "tom-and-jerry-a-nutcracker-tale",
+      "title": "Tom and Jerry: A Nutcracker Tale",
+      "year": 2007,
+      "kind": "movie",
+      "categories": [
+        "am-nhac"
+      ],
+      "sources": [
+        "https://tv.apple.com/us/movie/tom-and-jerry-a-nutcracker-tale/umc.cmc.qkxyxaeuk30yn6ydexkcikyo"
+      ]
+    },
+    {
+      "slug": "phineas-ferb-across-the-2nd-dimension",
+      "title": "Phineas and Ferb the Movie: Across the 2nd Dimension",
+      "year": 2011,
+      "kind": "movie",
+      "categories": [
+        "am-nhac",
+        "diep-vien"
+      ],
+      "sources": [
+        "https://movies.disney.com/phineas-and-ferb-the-movie-across-the-2nd-dimension"
+      ]
+    },
+    {
+      "slug": "phineas-ferb-candace-against-the-universe",
+      "title": "Phineas and Ferb the Movie: Candace Against the Universe",
+      "year": 2020,
+      "kind": "movie",
+      "categories": [
+        "am-nhac"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=jcqziqIcJ_g"
+      ]
+    },
+    {
+      "slug": "the-fellowship-of-the-ring-2001",
+      "title": "Chúa Tể Những Chiếc Nhẫn: Hiệp Hội Nhẫn",
+      "year": 2001,
+      "kind": "movie",
+      "categories": [
+        "ky-ao"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=UFNK8qznrPc"
+      ]
+    },
+    {
+      "slug": "sintel-2010",
+      "title": "Sintel",
+      "year": 2010,
+      "kind": "movie",
+      "categories": [
+        "ky-ao"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=HOfdboHvshg"
+      ]
+    },
+    {
+      "slug": "tom-and-jerry-and-the-wizard-of-oz",
+      "title": "Tom and Jerry and the Wizard of Oz",
+      "year": 2011,
+      "kind": "movie",
+      "categories": [
+        "ky-ao"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=WKeXZpoxxM4"
+      ]
+    },
+    {
+      "slug": "tom-and-jerry-the-lost-dragon",
+      "title": "Tom and Jerry: The Lost Dragon",
+      "year": 2014,
+      "kind": "movie",
+      "categories": [
+        "ky-ao"
+      ],
+      "sources": [
+        "https://moviesanywhere.com/movie/tom-and-jerry-the-lost-dragon"
+      ]
+    },
+    {
+      "slug": "arrival-2016",
+      "title": "Cuộc Đổ Bộ Bí Ẩn",
+      "year": 2016,
+      "kind": "movie",
+      "categories": [
+        "bi-an",
+        "chinh-kich"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=tFMo3UJ4B4g"
+      ]
+    },
+    {
+      "slug": "the-others-2001",
+      "title": "Những người khác",
+      "year": 2001,
+      "kind": "movie",
+      "categories": [
+        "bi-an",
+        "giat-gan"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=GekkoBitLvM"
+      ]
+    },
+    {
+      "slug": "get-out-2017",
+      "title": "Trốn thoát",
+      "year": 2017,
+      "kind": "movie",
+      "categories": [
+        "bi-an",
+        "giat-gan"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=sRfnevzM9kQ"
+      ]
+    },
+    {
+      "slug": "inception-2010",
+      "title": "Kẻ Đánh Cắp Giấc Mơ",
+      "year": 2010,
+      "kind": "movie",
+      "categories": [
+        "bi-an",
+        "giat-gan"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=JE9z-gy4De4"
+      ]
+    },
+    {
+      "slug": "tom-and-jerry-meet-sherlock-holmes",
+      "title": "Tom and Jerry Meet Sherlock Holmes",
+      "year": 2010,
+      "kind": "movie",
+      "categories": [
+        "bi-an"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=hQpCiXZofWE"
+      ]
+    },
+    {
+      "slug": "straight-outta-nowhere-scooby-doo-courage",
+      "title": "Straight Outta Nowhere: Scooby-Doo! Meets Courage the Cowardly Dog",
+      "year": 2021,
+      "kind": "movie",
+      "categories": [
+        "bi-an"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=2vnTvMK3vVc"
+      ]
+    },
+    {
+      "slug": "the-dark-knight-2008",
+      "title": "Kỵ Sĩ Bóng Đêm",
+      "year": 2008,
+      "kind": "movie",
+      "categories": [
+        "hinh-su",
+        "giat-gan"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=kmJLuwP3MbY"
+      ]
+    },
+    {
+      "slug": "john-wick-2014",
+      "title": "Sát Thủ John Wick",
+      "year": 2014,
+      "kind": "movie",
+      "categories": [
+        "hinh-su",
+        "vo-thuat"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=2AUmvWm5ZDQ"
+      ]
+    },
+    {
+      "slug": "parasite-2019",
+      "title": "Ký Sinh Trùng",
+      "year": 2019,
+      "kind": "movie",
+      "categories": [
+        "hinh-su",
+        "giat-gan",
+        "chinh-kich"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=isOGD_7hNIY"
+      ]
+    },
+    {
+      "slug": "the-grand-budapest-hotel-2014",
+      "title": "Khách sạn đế vương",
+      "year": 2014,
+      "kind": "movie",
+      "categories": [
+        "hinh-su"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=1Fg5iWmQjwk"
+      ]
+    },
+    {
+      "slug": "a-quiet-place-2018",
+      "title": "Vùng đất câm lặng",
+      "year": 2018,
+      "kind": "movie",
+      "categories": [
+        "giat-gan",
+        "sinh-ton"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=WR7cc5t7tv8"
+      ]
+    },
+    {
+      "slug": "mission-impossible-fallout-2018",
+      "title": "Nhiệm Vụ Bất Khả Thi: Sụp Đổ",
+      "year": 2018,
+      "kind": "movie",
+      "categories": [
+        "giat-gan",
+        "diep-vien"
+      ],
+      "sources": [
+        "https://www.paramount.com/movies/mission-impossible-fallout"
+      ]
+    },
+    {
+      "slug": "jurassic-park-1993",
+      "title": "Công Viên Kỷ Jura",
+      "year": 1993,
+      "kind": "movie",
+      "categories": [
+        "giat-gan",
+        "sinh-ton"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=mmn7ovP-i4k"
+      ]
+    },
+    {
+      "slug": "the-matrix-1999",
+      "title": "Ma Trận",
+      "year": 1999,
+      "kind": "movie",
+      "categories": [
+        "vo-thuat"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=D4eJx-0g3Do"
+      ]
+    },
+    {
+      "slug": "lam-ching-ying-mr-vampire",
+      "title": "Mr. Vampire",
+      "year": 1985,
+      "kind": "movie",
+      "categories": [
+        "vo-thuat"
+      ],
+      "sources": [
+        "https://eurekavideo.co.uk/movie/mr-vampire/"
+      ]
+    },
+    {
+      "slug": "lam-ching-ying-magic-cop",
+      "title": "Magic Cop",
+      "year": 1990,
+      "kind": "movie",
+      "categories": [
+        "vo-thuat"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=tOfT3XE9FMk"
+      ]
+    },
+    {
+      "slug": "lam-ching-ying-encounters-of-the-spooky-kind",
+      "title": "Encounters of the Spooky Kind",
+      "year": 1980,
+      "kind": "movie",
+      "categories": [
+        "vo-thuat"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=dpDhXY31aDs"
+      ]
+    },
+    {
+      "slug": "agent-327-operation-barbershop-2017",
+      "title": "Agent 327: Chiến dịch tiệm cắt tóc",
+      "year": 2017,
+      "kind": "movie",
+      "categories": [
+        "diep-vien"
+      ],
+      "sources": [
+        "https://studio.blender.org/projects/agent-327/pages/about/"
+      ]
+    },
+    {
+      "slug": "tom-and-jerry-spy-quest",
+      "title": "Tom and Jerry: Spy Quest",
+      "year": 2015,
+      "kind": "movie",
+      "categories": [
+        "diep-vien"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=JSkEG5hTcts"
+      ]
+    },
+    {
+      "slug": "the-shawshank-redemption-1994",
+      "title": "Nhà Tù Shawshank",
+      "year": 1994,
+      "kind": "movie",
+      "categories": [
+        "chinh-kich"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=PLl99DlL6b4"
+      ]
+    },
+    {
+      "slug": "forrest-gump-1994",
+      "title": "Cuộc Đời Forrest Gump",
+      "year": 1994,
+      "kind": "movie",
+      "categories": [
+        "chinh-kich"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=bLvqoHBptjg"
+      ]
+    },
+    {
+      "slug": "life-of-pi-2012",
+      "title": "Cuộc Đời Của Pi",
+      "year": 2012,
+      "kind": "movie",
+      "categories": [
+        "chinh-kich",
+        "sinh-ton"
+      ],
+      "sources": [
+        "https://www.20thcenturystudios.com/movies/life-of-pi"
+      ]
+    },
+    {
+      "slug": "the-truman-show-1998",
+      "title": "Thế Giới Của Truman",
+      "year": 1998,
+      "kind": "movie",
+      "categories": [
+        "chinh-kich"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=loTIzXAS7v4"
+      ]
+    },
+    {
+      "slug": "interstellar-2014",
+      "title": "Hố Đen Tử Thần",
+      "year": 2014,
+      "kind": "movie",
+      "categories": [
+        "chinh-kich"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=zSWdZVtXT7E"
+      ]
+    },
+    {
+      "slug": "mad-max-fury-road-2015",
+      "title": "Max Điên: Con Đường Tử Thần",
+      "year": 2015,
+      "kind": "movie",
+      "categories": [
+        "sinh-ton"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=hEJnMQG9ev8"
+      ]
+    }
+  ]
+}

@@ -75,6 +75,22 @@ class CatalogEnrichmentTests(TestCase):
         imported.refresh_from_db()
         self.assertEqual(imported.bio, 'Edited director biography')
 
+    def test_original_voice_label_is_explicit_and_preserves_later_editor_choice(self):
+        self.row['original_voice_cast'] = True
+        movie = enrich_catalog(self.row)['movie']
+        movie.refresh_from_db()
+        self.assertTrue(movie.original_voice_cast)
+        movie.original_voice_cast = False
+        movie.save(update_fields=['original_voice_cast'])
+        enrich_catalog(self.row)
+        movie.refresh_from_db()
+        self.assertFalse(movie.original_voice_cast)
+
+    def test_slug_selection_refuses_unknown_titles_before_writing(self):
+        with self.assertRaises(CommandError):
+            call_command('enrich_catalog', group='tom-jerry', slug=['missing-title'], stdout=io.StringIO())
+        self.assertFalse(Movie.objects.exists())
+
     def test_invalid_director_rejected_before_any_film_is_created(self):
         row = copy.deepcopy(self.row)
         row['directors'] = [{'name': 'D' * 151}]

@@ -43,5 +43,59 @@
     "poster_url": "https://upload.wikimedia.org/wikipedia/en/6/60/Tom_and_Jerry_Blast_Off_to_Mars_cover.jpg",
     "poster_source": "https://en.wikipedia.org/wiki/Tom_and_Jerry%3A_Blast_Off_to_Mars",
     "poster_note": "Poster của đúng phim được đối chiếu từ ảnh đại diện bài phim; chưa xác minh ấn bản lồng tiếng."
-  }
+  },
+  "directors": [
+    {
+      "name": "Bill Kopp"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Jeff Bennett",
+      "role": "Dr. Gluckman / Martian Guard #1 / President"
+    },
+    {
+      "name": "Corey Burton",
+      "role": "Martian Scientist / Court Attendant / Eyes at Gate"
+    },
+    {
+      "name": "Kathryn Fiore",
+      "role": "Peep / Press Girl"
+    },
+    {
+      "name": "Brad Garrett",
+      "role": "Commander Bristle / Martian Guard #3"
+    },
+    {
+      "name": "Jess Harnell",
+      "role": "Major Buzz Blister / Martian General / Worker #3"
+    },
+    {
+      "name": "Tom Kenny",
+      "role": "Grob / Gardener #1 / Martian Guard #2"
+    },
+    {
+      "name": "Bill Kopp",
+      "role": "Tom / Press Guy #1"
+    },
+    {
+      "name": "Rob Paulsen",
+      "role": "Computer / Worker #1 / Worker #2"
+    },
+    {
+      "name": "Frank Welker",
+      "role": "Spike"
+    },
+    {
+      "name": "Billy West",
+      "role": "Major Biff Buzzard / King Thingg / Gardener #2"
+    }
+  ],
+  "original_voice_cast": true,
+  "credit_sources": [
+    "https://www.warnerbros.it/scheda-film/genere-animazione/tom-jerry-rotta-su-marte/",
+    "https://www.imdb.com/title/tt0433696/fullcredits/",
+    "https://tv.apple.com/us/movie/tom-and-jerry-blast-off-to-mars/umc.cmc.35wfyqsmxmtb3qo3ejijaawoo"
+  ],
+  "credit_language": "Bản gốc tiếng Anh"
 }

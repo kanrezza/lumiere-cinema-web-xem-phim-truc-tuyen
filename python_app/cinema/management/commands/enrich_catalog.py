@@ -9,7 +9,7 @@ from django.core.management.base import BaseCommand, CommandError
 
 from cinema.catalog_artwork import import_marketing
 from cinema.catalog_enrichment import attach_imdb, enrich_catalog, publish_if_ready, validate_enrichment
-from cinema.catalog_preparation import CATALOG_ROOT, catalog_paths, read_catalog
+from cinema.catalog_preparation import CATALOG_GROUPS, CATALOG_ROOT, catalog_paths, read_catalog
 from cinema.models import Movie
 
 
@@ -17,6 +17,8 @@ class Command(BaseCommand):
     help = 'Bổ sung phim/diễn viên/đạo diễn và mã IMDb đã đối chiếu; giữ nguyên video, metadata đã chỉnh và quyền VIP.'
 
     def add_arguments(self, parser):
+        parser.add_argument('--group', choices=tuple(CATALOG_GROUPS), default='discovery')
+        parser.add_argument('--slug', action='append', help='Chỉ bổ sung đường dẫn phim này trong nhóm đã chọn; có thể dùng nhiều lần.')
         parser.add_argument('--with-artwork', action='store_true')
         parser.add_argument('--publish', action='store_true', help='Chỉ hiển thị mục đã có mô tả và ảnh hợp lệ.')
         parser.add_argument('--map-existing-imdb', action='store_true')
@@ -25,7 +27,12 @@ class Command(BaseCommand):
         parser.add_argument('--dry-run', action='store_true')
 
     def handle(self, *args, **options):
-        catalogs = [] if options['only_imdb'] else [read_catalog(path) for path in catalog_paths('discovery')]
+        catalogs = [] if options['only_imdb'] else [read_catalog(path) for path in catalog_paths(options['group'])]
+        if options['slug']:
+            selected = set(options['slug'])
+            catalogs = [row for row in catalogs if row['movie']['slug'] in selected]
+            if selected != {row['movie']['slug'] for row in catalogs}:
+                raise CommandError('Có đường dẫn phim không nằm trong nhóm danh mục đã chọn.')
         if not catalogs and not options['only_imdb']:
             raise CommandError('Danh mục khám phá đang trống.')
         slugs = [row['movie']['slug'] for row in catalogs]
