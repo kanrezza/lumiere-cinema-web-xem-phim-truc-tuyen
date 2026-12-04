@@ -7,9 +7,10 @@ from django.db.models import Count, Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
+from django.utils.text import Truncator
 from django.views.decorators.vary import vary_on_headers
 
-from ..models import Actor
+from ..models import Actor, Director
 from ..queries import catalog_movies, public_categories, public_country_groups
 from ..search import filter_actor_search, normalize_search
 
@@ -64,29 +65,56 @@ def categories(request):
     return discovery_index(request, 'categories')
 
 
-@vary_on_headers('X-Lumiere-Directory')
-def actors(request):
-    query = request.GET.get('q', '').strip()[:150]
-    people = Actor.objects.annotate(
+PERSON_DIRECTORIES = {
+    'actors': {'model': Actor, 'detail': 'actor', 'label': 'diễn viên',
+               'title': 'Diễn viên', 'role': 'DIỄN VIÊN', 'relation': 'actors',
+               'description': 'Những gương mặt, giọng nói và câu chuyện phía sau vai diễn.'},
+    'directors': {'model': Director, 'detail': 'director', 'label': 'đạo diễn',
+                  'title': 'Đạo diễn', 'role': 'ĐẠO DIỄN', 'relation': 'directors',
+                  'description': 'Khám phá những người tạo nên thế giới và ngôn ngữ của mỗi bộ phim.'},
+}
+
+
+def published_people(model):
+    return model.objects.annotate(
         film_count=Count('movie', filter=Q(movie__published=True), distinct=True),
-    ).filter(film_count__gt=0).order_by('name', 'pk')
-    if query: people = filter_actor_search(people, query)
+    ).filter(film_count__gt=0)
+
+
+def people_directory(request, kind):
+    config = PERSON_DIRECTORIES[kind]
+    query = request.GET.get('q', '').strip()[:150]
+    people = published_people(config['model']).order_by('name', 'pk')
+    if query:
+        people = filter_actor_search(people, query)
     page = Paginator(people, 24).get_page(request.GET.get('page'))
-    context = {'actors': page, 'q': query, 'total_count': page.paginator.count}
+    admin_url = reverse(f"admin:cinema_{config['detail']}_add") if request.user.has_perm(f"cinema.add_{config['detail']}") else None
+    tabs = [{'label': row['title'], 'href': reverse(key), 'active': key == kind}
+            for key, row in PERSON_DIRECTORIES.items()]
+    context = {'actors': page, 'people': page, 'q': query, 'total_count': page.paginator.count,
+               'person_label': config['label'], 'people_title': config['title'],
+               'people_description': config['description'], 'person_detail_route': config['detail'],
+               'people_url': reverse(kind), 'people_tabs': tabs, 'add_person_url': admin_url}
     return directory_response(request, 'cinema/actors.html', context, {
-        'kind': 'actors',
-        'title': 'Diễn viên',
+        'kind': kind,
+        'title': config['title'],
+        'personLabel': config['label'],
         'eyebrow': 'KHÁM PHÁ LUMIÈRE',
-        'description': 'Tìm diễn viên và khám phá những bộ phim họ tham gia.',
+        'description': config['description'],
         'items': [
-            {'name': actor.name, 'count': actor.film_count, 'href': reverse('actor', args=[actor.pk])}
-            for actor in page
+            {'name': person.name, 'count': person.film_count,
+             'href': reverse(config['detail'], args=[person.pk]),
+             'photo': person.photo.url if person.photo else None,
+             'bio': Truncator(person.bio).words(24)}
+            for person in page
         ],
         'query': query,
         'count': page.paginator.count,
-        'url': reverse('actors'),
+        'url': reverse(kind),
+        'tabs': tabs,
         'catalogUrl': reverse('catalog'),
-        'addActorUrl': reverse('admin:cinema_actor_add') if request.user.has_perm('cinema.add_actor') else None,
+        'addPersonUrl': admin_url,
+        'addActorUrl': admin_url if kind == 'actors' else None,
         'pagination': {
             'page': page.number,
             'pages': page.paginator.num_pages,
@@ -96,8 +124,30 @@ def actors(request):
     })
 
 
+@vary_on_headers('X-Lumiere-Directory')
+def actors(request):
+    return people_directory(request, 'actors')
+
+
+@vary_on_headers('X-Lumiere-Directory')
+def directors(request):
+    return people_directory(request, 'directors')
+
+
+def person_detail(request, pk, kind):
+    config = PERSON_DIRECTORIES[kind]
+    person = get_object_or_404(published_people(config['model']), pk=pk)
+    return render(request, 'cinema/actor.html', {
+        'actor': person, 'person': person, 'person_label': config['label'],
+        'person_role': config['role'], 'people_url': reverse(kind),
+        'filmography_title': 'Phim đạo diễn' if kind == 'directors' else 'Phim tham gia',
+        'movies': catalog_movies(request.user).filter(**{config['relation']: person}),
+    })
+
+
 def actor_detail(request, pk):
-    actor = get_object_or_404(Actor.objects.annotate(
-        film_count=Count('movie', filter=Q(movie__published=True), distinct=True),
-    ).filter(film_count__gt=0), pk=pk)
-    return render(request, 'cinema/actor.html', {'actor': actor, 'movies': catalog_movies(request.user).filter(actors=actor)})
+    return person_detail(request, pk, 'actors')
+
+
+def director_detail(request, pk):
+    return person_detail(request, pk, 'directors')

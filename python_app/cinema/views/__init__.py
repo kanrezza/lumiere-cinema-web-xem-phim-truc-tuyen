@@ -11,7 +11,7 @@ from .accounts import profile, profile_avatar, register
 from .catalog import catalog, landing
 from .community import comment, delete_comment, rate, watchlist_toggle
 from .dashboard import studio
-from .discovery import actor_detail, actors, categories, countries
+from .discovery import actor_detail, actors, categories, countries, director_detail, directors
 from .library import clear_history, hide_continue, library, remove_saved
 from .membership import checkout, ipn, payment_return, plans
 from .movies import movie_detail, movie_poster_click, movie_trailer, movie_trailer_data
@@ -24,7 +24,7 @@ from .rooms import create_room, leave_room, room, room_player, rooms
 
 __all__ = [
     'accessible_room', 'actor_detail', 'actors', 'can_watch', 'catalog', 'catalog_movies',
-    'categories', 'checkout', 'clear_history', 'comment', 'countries', 'create_room',
+    'director_detail', 'directors', 'categories', 'checkout', 'clear_history', 'comment', 'countries', 'create_room',
     'delete_comment', 'hide_continue', 'ipn', 'join_room', 'landing', 'leave_room',
     'library', 'remove_saved', 'movie_detail', 'movie_poster_click', 'movie_trailer', 'movie_trailer_data', 'payment_return', 'plans', 'profile',
     'profile_avatar', 'progress', 'public_country_groups', 'rate', 'register',

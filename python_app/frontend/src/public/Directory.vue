@@ -7,13 +7,16 @@ const result = shallowRef(props.initial)
 const query = ref(props.initial.query)
 const busy = ref(false)
 const heading = ref<HTMLElement>()
-const isActors = props.initial.kind === 'actors'
+const isPeople = props.initial.kind === 'actors' || props.initial.kind === 'directors'
+const personLabel = props.initial.personLabel || (props.initial.kind === 'directors' ? 'đạo diễn' : 'diễn viên')
+const failedPhotos = ref(new Set<string>())
+function photoFailed(photo?: string | null) { if (photo) failedPhotos.value.add(photo) }
 const isCountries = props.initial.kind === 'countries'
 const itemLabel = isCountries ? 'quốc gia' : 'thể loại'
 const countLabel = computed(() => {
   const { count, query } = result.value
   if (busy.value) return 'Đang tìm kiếm…'
-  if (isActors) return `${count} diễn viên`
+  if (isPeople) return `${count} ${personLabel}`
   return `${count} ${itemLabel}${query ? ` phù hợp với “${query}”` : ' trong thư viện'}`
 })
 let pending: AbortController | undefined
@@ -88,14 +91,17 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section class="content-section" :class="isActors ? 'actors-directory' : 'discovery-directory'">
-    <div :class="isActors ? 'actors-heading' : 'discovery-heading'">
+  <section class="content-section" :class="isPeople ? 'actors-directory' : 'discovery-directory'">
+    <nav v-if="isPeople && result.tabs" class="people-tabs" aria-label="Khám phá người làm phim">
+      <a v-for="tab in result.tabs" :key="tab.href" :href="tab.href" :aria-current="tab.active ? 'page' : undefined">{{ tab.label }}</a>
+    </nav>
+    <div :class="isPeople ? 'actors-heading' : 'discovery-heading'">
       <div>
         <p class="eyebrow">{{ result.eyebrow }}</p>
         <h1 ref="heading" tabindex="-1">{{ result.title }}</h1>
         <p class="muted">{{ result.description }}</p>
       </div>
-      <span v-if="isActors" class="actors-count" role="status">{{ countLabel }}</span>
+      <span v-if="isPeople" class="actors-count" role="status">{{ countLabel }}</span>
       <form v-else class="discovery-search" method="get" :action="result.url" role="search" @submit.prevent="search">
         <label class="sr-only" for="discovery-query">Tìm {{ itemLabel }}</label>
         <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
@@ -103,31 +109,31 @@ onUnmounted(() => {
         <button class="btn small secondary" type="submit">Tìm</button>
       </form>
     </div>
-    <form v-if="isActors" class="actors-search" method="get" :action="result.url" role="search" @submit.prevent="search">
+    <form v-if="isPeople" class="actors-search" method="get" :action="result.url" role="search" @submit.prevent="search">
       <label class="actors-search-field">
-        <span class="sr-only">Tìm diễn viên</span>
+        <span class="sr-only">Tìm {{ personLabel }}</span>
         <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
-        <input v-model="query" type="search" name="q" maxlength="150" placeholder="Tìm tên diễn viên…" autocomplete="off">
+        <input v-model="query" type="search" name="q" maxlength="150" :placeholder="`Tìm tên ${personLabel}…`" autocomplete="off">
       </label>
       <button class="btn" type="submit">Tìm kiếm</button>
       <a v-if="result.query" class="actors-reset" :href="result.url" @click="follow($event, result.url)">Xóa tìm kiếm</a>
     </form>
     <p v-else class="discovery-count" role="status">{{ countLabel }}</p>
-    <div :class="isActors ? 'actors-grid' : 'discovery-grid'" :aria-busy="busy">
-      <template v-if="isActors">
+    <div :class="isPeople ? 'actors-grid' : 'discovery-grid'" :aria-busy="busy">
+      <template v-if="isPeople">
         <a v-for="person in result.items" :key="person.href" class="actor-card" :href="person.href">
-          <span class="actor-card-avatar" aria-hidden="true">{{ person.name.slice(0, 1).toUpperCase() }}</span>
-          <div class="actor-card-copy"><h2>{{ person.name }}</h2><p>{{ person.count }} phim trong thư viện</p></div>
+          <span class="actor-card-avatar" aria-hidden="true">{{ person.name.slice(0, 1).toUpperCase() }}<img v-if="person.photo && !failedPhotos.has(person.photo)" :src="person.photo" alt="" width="72" height="72" loading="lazy" decoding="async" @error="photoFailed(person.photo)"></span>
+          <div class="actor-card-copy"><h2>{{ person.name }}</h2><p>{{ person.count }} phim trong thư viện</p><p v-if="person.bio" class="actor-card-bio">{{ person.bio }}</p></div>
           <svg class="icon actor-card-arrow" aria-hidden="true"><use href="#i-arrow" /></svg>
         </a>
         <div v-if="!result.items.length" class="actors-empty">
           <span class="actors-empty-icon" aria-hidden="true"><svg class="icon"><use href="#i-users" /></svg></span>
-          <h2>{{ result.query ? 'Không tìm thấy diễn viên phù hợp' : 'Thông tin diễn viên đang được cập nhật' }}</h2>
+          <h2>{{ result.query ? `Không tìm thấy ${personLabel} phù hợp` : `Thông tin ${personLabel} đang được cập nhật` }}</h2>
           <p>{{ result.query ? 'Thử tìm bằng tên khác hoặc xóa từ khóa để xem danh sách.' : 'Bạn vẫn có thể khám phá các bộ phim đang có trong thư viện Lumière.' }}</p>
           <div class="actions">
-            <a v-if="result.query" class="btn" :href="result.url" @click="follow($event, result.url)">Xem tất cả diễn viên</a>
+            <a v-if="result.query" class="btn" :href="result.url" @click="follow($event, result.url)">Xem tất cả {{ personLabel }}</a>
             <a v-else class="btn" :href="result.catalogUrl">Khám phá phim</a>
-            <a v-if="result.addActorUrl" class="btn secondary" :href="result.addActorUrl">Thêm diễn viên</a>
+            <a v-if="result.addPersonUrl || result.addActorUrl" class="btn secondary" :href="result.addPersonUrl || result.addActorUrl || undefined">Thêm {{ personLabel }}</a>
           </div>
         </div>
       </template>
@@ -144,7 +150,7 @@ onUnmounted(() => {
         </div>
       </template>
     </div>
-    <nav v-if="result.pagination && result.pagination.pages > 1" class="pagination" aria-label="Phân trang diễn viên">
+    <nav v-if="result.pagination && result.pagination.pages > 1" class="pagination" :aria-label="`Phân trang ${personLabel}`">
       <a v-if="result.pagination.previous" class="btn secondary" :href="result.pagination.previous"
          @click="follow($event, result.pagination.previous, true)">Trang trước</a>
       <span>{{ result.pagination.page }} / {{ result.pagination.pages }}</span>
