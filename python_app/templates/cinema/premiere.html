@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% load static frontend_assets %}
 {% block title %}{{ premiere.title }} · Công chiếu Lumière{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'watch-room.css' %}?v=vue-viewing-1"><link rel="stylesheet" href="{% static 'premieres.css' %}?v=premiere-history-1">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'watch-room.css' %}?v=open-layout-20261204"><link rel="stylesheet" href="{% static 'premieres.css' %}?v=open-layout-20261204">{% endblock %}
 {% block content %}
 <section class="content-section premiere-page">
   <a class="premiere-back" href="{% url 'premieres' %}{% if screening_archive %}?view={% if premiere_state.status == 'cancelled' %}cancelled{% else %}history{% endif %}{% endif %}">← {% if screening_archive %}Lịch sử công chiếu{% else %}Lịch công chiếu{% endif %}</a>

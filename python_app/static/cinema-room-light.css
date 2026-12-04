@@ -141,9 +141,10 @@ body.room-cinema-page .room-sidebar {
   display: block;
   margin-top: 20px;
   padding-top: 0;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--panel);
+  border: 0;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
   box-shadow: none;
 }
 body.room-cinema-page .room-sidebar > .room-panel {
@@ -161,5 +162,5 @@ body.room-cinema-page .room-sidebar .room-voice-bar {
 }
 body.room-cinema-page .room-sidebar #chat-form { border-top: 0; }
 @media (max-width: 850px) {
-  body.room-cinema-page .room-sidebar { margin-top: 0; }
+  body.room-cinema-page .room-sidebar { margin-top: 0; border-left: 0; border-top: 1px solid var(--line); }
 }

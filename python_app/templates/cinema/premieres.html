@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% load static %}
 {% block title %}{% if screening_view == 'history' %}Lịch sử công chiếu{% elif screening_view == 'cancelled' %}Suất chiếu đã hủy{% else %}Lịch công chiếu{% endif %} · Lumière{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'premieres.css' %}?v=premiere-history-1">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'premieres.css' %}?v=open-layout-20261204">{% endblock %}
 {% block content %}
 <section class="content-section premiere-directory">
   <header class="premiere-directory-heading"><div><span class="premiere-eyebrow">LUMIÈRE PREMIERE</span><h1>{% if screening_view == 'history' %}Những buổi chiếu<br>đã qua.{% elif screening_view == 'cancelled' %}Các cuộc hẹn<br>đã hủy.{% else %}Một bộ phim.<br>Một cuộc hẹn.{% endif %}</h1><p>{% if screening_view == 'history' %}Lịch sử các suất công chiếu của Lumière, cùng thời gian bắt đầu và kết thúc thực tế.{% elif screening_view == 'cancelled' %}Các suất chiếu đã hủy được giữ riêng để bạn dễ theo dõi thay đổi.{% else %}Cùng đón tập mới, cùng trò chuyện trong những suất chiếu do Lumière tổ chức.{% endif %}</p></div>{% if can_manage_premiere %}<a class="btn secondary small" href="{% url 'admin:cinema_premiere_changelist' %}">Quản lý công chiếu ↗</a>{% endif %}</header>

@@ -101,12 +101,12 @@ html[data-theme="light"] .errorlist { color: #ae3029; }
 html[data-theme="light"] .messages,
 html[data-theme="light"] .notice { background: #fff3e9; border-color: #d9b19c; color: #75412e; }
 html[data-theme="light"] .form-panel {
-  background: var(--panel);
-  border-color: var(--line);
-  box-shadow: var(--shadow-soft);
+  background: none;
+  border: 0;
+  box-shadow: none;
 }
-html[data-theme="light"] .auth-layout { background: radial-gradient(ellipse at 60% 0, #edbaa52b, transparent 62%); }
-html[data-theme="light"] .empty { border-color: var(--border-strong); background: #ffffff70; }
+html[data-theme="light"] .auth-layout { background: none; }
+html[data-theme="light"] .empty { border: 0; background: none; }
 html[data-theme="light"] .empty-icon { stroke: var(--muted); }
 
 /* Catalog and library: images and image badges keep their original contrast. */
@@ -126,9 +126,9 @@ html[data-theme="light"] .discovery-bar>span { color: var(--text); }
 html[data-theme="light"] .discovery-bar a { color: var(--muted); }
 html[data-theme="light"] .discovery-bar a:hover,
 html[data-theme="light"] .discovery-bar a.selected,
-html[data-theme="light"] .discovery-bar .discovery-vip { color: var(--accent); background: var(--accent-soft); border-color: #bf452947; }
+html[data-theme="light"] .discovery-bar .discovery-vip { color: var(--accent); background: none; border-bottom-color: var(--accent); }
 html[data-theme="light"] .discovery-active-filters>span { color: #9c3922; background: #fff0e8; border-color: #e1bcaa; }
-html[data-theme="light"] .together-banner { background: linear-gradient(120deg, #ffede3, #ffffff 76%); border-color: #e4cfc2; }
+html[data-theme="light"] .together-banner { background: none; border-top-color: var(--line); }
 html[data-theme="light"] .together-banner p { color: var(--muted); }
 html[data-theme="light"] .poster-shelf .shelf-heading p.shelf-availability-note { color: #7d5d4d; }
 
@@ -171,7 +171,7 @@ html[data-theme="light"] .detail-tabs a:first-child { color: var(--text); }
 html[data-theme="light"] .detail-facts dt { color: var(--muted); }
 html[data-theme="light"] .detail-facts a,
 html[data-theme="light"] .watch-topline .watch-quality { color: var(--accent); }
-html[data-theme="light"] .episode-row { background: var(--panel); border-color: var(--line); }
+html[data-theme="light"] .episode-row { background: none; border-bottom-color: var(--line); }
 html[data-theme="light"] .episode-row:hover { background: var(--field); }
 html[data-theme="light"] .episode-row small,
 html[data-theme="light"] .episode-index { color: var(--muted); }
@@ -199,14 +199,14 @@ html[data-theme="light"] .quickview-status-message { color: #705242; background:
 /* Membership, account settings, and small illustrations in Welcome. */
 html[data-theme="light"] .settings-badge { color: #9c3b24; background: var(--accent-soft); border-color: #dcaa93; }
 html[data-theme="light"] .settings-avatar { color: var(--accent-ink); }
-html[data-theme="light"] .membership-current { color: #87452f; border-color: #dfb4a0; background: #fff0e7; }
-html[data-theme="light"] .membership-checkout { box-shadow: var(--shadow-soft); }
-html[data-theme="light"] .membership-option:has(input:checked) { background: #fff0e8; }
+html[data-theme="light"] .membership-current { color: #87452f; border-color: var(--line); background: none; }
+html[data-theme="light"] .membership-checkout { box-shadow: none; }
+html[data-theme="light"] .membership-option:has(input:checked) { background: none; }
 html[data-theme="light"] .membership-total,
 html[data-theme="light"] .membership-terms { border-top-color: var(--line); }
-html[data-theme="light"] .account-membership { border-color: #dfb9a5; background: linear-gradient(115deg, #fff0e6, #ffffff 75%); }
+html[data-theme="light"] .account-membership { border-color: var(--line); background: none; }
 html[data-theme="light"] .actor-initial { color: #8a422c; background: #f6e2d6; }
-html[data-theme="light"] .landing-plan.featured-plan { background: #fff7f1; border-color: #dfb39e; }
+html[data-theme="light"] .landing-plan.featured-plan { background: none; border-color: var(--line); }
 html[data-theme="light"] .experience-tabs button>span { color: var(--muted); }
 html[data-theme="light"] .preview-film-title { color: #f5f2eb; }
 html[data-theme="light"] .sync-note { color: #f5f2eb; border-color: #ffffff29; }

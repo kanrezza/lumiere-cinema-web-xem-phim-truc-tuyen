@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% load static %}
 {% block title %}Phòng xem chung · Lumière{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'watch-room.css' %}?v=rooms-2">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'watch-room.css' %}?v=open-layout-20261204">{% endblock %}
 {% block content %}
 <section class="content-section rooms-page" aria-labelledby="rooms-title">
   <header class="rooms-heading"><div><h1 id="rooms-title">Phòng xem chung</h1><p>Tạo phòng, mời bạn bè rồi chọn phim cho buổi tối của bạn.</p></div>{% if can_create_room %}<a class="btn small" href="#create-room">Tạo phòng</a>{% endif %}</header>

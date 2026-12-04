@@ -1,6 +1,6 @@
 /* Live chat remains one surface; messages flow like a shared conversation. */
 body.room-cinema-page .room-sidebar > .room-chat {
-  --chat-surface: var(--panel);
+  --chat-surface: var(--bg);
   --chat-name: var(--muted);
   --chat-hover: var(--field);
   overflow: hidden;

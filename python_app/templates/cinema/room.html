@@ -4,7 +4,7 @@
 {% block navigation %}<span class="cinema-header-label">Phòng chiếu riêng</span>{% endblock %}
 {% block header_search %}<a class="cinema-return" href="{% url 'rooms' %}">Các phòng của bạn</a>{% endblock %}
 {% block footer %}{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'watch-room.css' %}?v=cinema-playlist-3"><link rel="stylesheet" href="{% static 'cinema-room.css' %}?v=site-palette-3"><link rel="stylesheet" href="{% static 'cinema-controls.css' %}?v=admission-layout-2"><link rel="stylesheet" href="{% static 'cinema-room-light.css' %}?v=site-theme-2"><link rel="stylesheet" href="{% static 'cinema-chat.css' %}?v=site-chat-2"><link rel="stylesheet" href="{% static 'cinema-seats-controls.css' %}?v=theme-arch-3"><link rel="stylesheet" href="{% static 'cinema-admission.css' %}?v=concierge-1">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'watch-room.css' %}?v=open-layout-20261204"><link rel="stylesheet" href="{% static 'cinema-room.css' %}?v=site-palette-3"><link rel="stylesheet" href="{% static 'cinema-controls.css' %}?v=admission-layout-2"><link rel="stylesheet" href="{% static 'cinema-room-light.css' %}?v=open-layout-20261204"><link rel="stylesheet" href="{% static 'cinema-chat.css' %}?v=open-layout-20261204"><link rel="stylesheet" href="{% static 'cinema-seats-controls.css' %}?v=theme-arch-3"><link rel="stylesheet" href="{% static 'cinema-admission.css' %}?v=open-layout-20261204">{% endblock %}
 {% block content %}
 <section class="content-section room-page watch-room" id="room"
   data-state="{% url 'room_state' room.pk %}" data-host="{{ is_host|yesno:'true,false' }}" data-capacity="{{ room_capacity|unlocalize }}"
