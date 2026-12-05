@@ -1,4 +1,5 @@
 """Shared presentation and form behavior for Lumière model admins."""
+from django.utils.translation import gettext, gettext_lazy
 from django import forms
 from django.contrib import admin
 from django.db.models import BooleanField, Count
@@ -56,7 +57,7 @@ class LocalizedAdminMixin:
         actions = super().get_actions(request)
         if 'delete_selected' in actions:
             callback, name, _ = actions['delete_selected']
-            actions['delete_selected'] = (callback, name, 'Xóa các bản ghi đã chọn')
+            actions['delete_selected'] = (callback, name, gettext('Xóa các bản ghi đã chọn'))
         return actions
 
     def changelist_view(self, request, extra_context=None):
@@ -65,12 +66,12 @@ class LocalizedAdminMixin:
         return super().changelist_view(request, extra_context=context)
 
     def add_view(self, request, form_url='', extra_context=None):
-        context = {'title': f'Thêm {self.model_label.lower()}'}
+        context = {'title': gettext('Thêm %(value)s') % {'value': self.model_label.lower()}}
         context.update(extra_context or {})
         return super().add_view(request, form_url=form_url, extra_context=context)
 
     def change_view(self, request, object_id, form_url='', extra_context=None):
-        context = {'title': f'Chỉnh sửa {self.model_label.lower()}'}
+        context = {'title': gettext('Chỉnh sửa %(value)s') % {'value': self.model_label.lower()}}
         context.update(extra_context or {})
         return super().change_view(request, object_id, form_url=form_url, extra_context=context)
 
@@ -99,6 +100,6 @@ class MovieCountAdminMixin:
     def get_queryset(self, request):
         return super().get_queryset(request).annotate(_movie_count=Count('movie', distinct=True))
 
-    @admin.display(description='Số phim', ordering='_movie_count')
+    @admin.display(description=gettext_lazy('Số phim'), ordering='_movie_count')
     def movie_count(self, obj):
         return obj._movie_count

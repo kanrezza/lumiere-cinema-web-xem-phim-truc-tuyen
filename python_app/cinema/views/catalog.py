@@ -1,5 +1,6 @@
 """Welcome page and searchable movie catalog endpoints."""
 
+from django.utils.translation import gettext
 import re
 from urllib.parse import urlencode
 
@@ -14,6 +15,7 @@ from ..models import Actor, Category, Movie, Plan
 from ..queries import catalog_movies, continue_cards, public_categories, public_country_groups
 from ..search import filter_movie_search
 from ..recommendations import recommendation_shelf
+from ..language_preferences import taxonomy_label
 
 
 def catalog_content_links(request):
@@ -35,9 +37,9 @@ def catalog_content_links(request):
                 query[key] = value
         return {'label': label, 'active': active,
                 'href': reverse('catalog') + ('?' + urlencode(query) if query else '?sort=newest')}
-    return [link('Tất cả'), link('Đã có phim', 'availability', 'ready'),
-            link('Chưa có bản xem', 'availability', 'upcoming'),
-            link('Phim chiếu rạp', 'release', 'cinema'), link('Có trailer', 'trailer', '1')]
+    return [link(gettext('Tất cả')), link(gettext('Đã có phim'), 'availability', 'ready'),
+            link(gettext('Chưa có bản xem'), 'availability', 'upcoming'),
+            link(gettext('Phim chiếu rạp'), 'release', 'cinema'), link(gettext('Có trailer'), 'trailer', '1')]
 
 
 def landing(request):
@@ -75,23 +77,23 @@ def catalog_results(request, context):
     }
     active_filters = [
         (label, value) for label, value in (
-            ('Thể loại', genre.name if genre else ''),
-            ('Quốc gia', values['country']),
-            ('Diễn viên', actor.name if actor else ''),
-            ('Năm', values['year']),
+            (gettext('Thể loại'), taxonomy_label(genre.name) if genre else ''),
+            (gettext('Quốc gia'), taxonomy_label(values['country'])),
+            (gettext('Diễn viên'), actor.name if actor else ''),
+            (gettext('Năm'), values['year']),
         ) if value
     ]
     titles = [
-        (values['q'], f'Kết quả cho “{values["q"]}”'),
-        (actor, f'Phim có {actor.name}' if actor else ''),
-        (values['country'], f'Phim {values["country"]}'),
-        (genre, f'Phim {genre.name}' if genre else ''),
-        (values['year'], f'Phim năm {values["year"]}'),
-        (values['kind'] == 'movie', 'Phim lẻ'),
-        (values['kind'] == 'series', 'Phim bộ'),
-        (values['access'] == 'vip', 'Phim dành cho thành viên VIP'),
-        (values['sort'] == 'rating', 'Phim được đánh giá cao'),
-        (values['sort'] == 'popular', 'Phim được xem nhiều nhất'),
+        (values['q'], gettext('Kết quả cho “%(q)s”') % {'q': values['q']}),
+        (actor, gettext('Phim có %(name)s') % {'name': actor.name} if actor else ''),
+        (values['country'], gettext('Phim %(country)s') % {'country': taxonomy_label(values['country'])}),
+        (genre, gettext('Phim %(genre)s') % {'genre': taxonomy_label(genre.name)} if genre else ''),
+        (values['year'], gettext('Phim năm %(year)s') % {'year': values['year']}),
+        (values['kind'] == 'movie', gettext('Phim lẻ')),
+        (values['kind'] == 'series', gettext('Phim bộ')),
+        (values['access'] == 'vip', gettext('Phim dành cho thành viên VIP')),
+        (values['sort'] == 'rating', gettext('Phim được đánh giá cao')),
+        (values['sort'] == 'popular', gettext('Phim được xem nhiều nhất')),
     ]
     pagination_query = {name: value for name, value in values.items() if value}
 
@@ -99,12 +101,12 @@ def catalog_results(request, context):
         return '?' + urlencode({**pagination_query, 'page': number})
 
     return {
-        'title': next((title for matches, title in titles if matches), 'Khám phá phim'),
+        'title': next((title for matches, title in titles if matches), gettext('Khám phá phim')),
         'count': page.paginator.count,
         'contentLinks': context['content_links'],
         'values': values,
-        'categories': [{'value': item.slug, 'label': item.name} for item in context['categories']],
-        'countries': [{'value': item['name'], 'label': item['name']} for item in context['countries']],
+        'categories': [{'value': item.slug, 'label': taxonomy_label(item.name)} for item in context['categories']],
+        'countries': [{'value': item['name'], 'label': taxonomy_label(item['name'])} for item in context['countries']],
         'years': context['years'],
         'activeFilters': [f'{label}: {value}' for label, value in active_filters],
         'pagination': {
@@ -172,22 +174,22 @@ def catalog(request):
         personal = recommendation_shelf(request.user)
         if personal:
             shelves.append(personal)
-        shelves.append({'title': 'Mới trên Lumière', 'subtitle': 'Những câu chuyện mới trong thư viện.', 'movies': list(movies[:12]), 'href': reverse('catalog') + '?sort=newest'})
+        shelves.append({'title': gettext('Mới trên Lumière'), 'subtitle': gettext('Những câu chuyện mới trong thư viện.'), 'movies': list(movies[:12]), 'href': reverse('catalog') + '?sort=newest'})
         vip_movies = list(movies.filter(is_vip=True)[:12])
         if vip_movies:
             preparing = not any(film.ready_episode_id for film in vip_movies)
-            subtitle = 'Những bộ phim VIP đang được chuẩn bị.' if preparing else 'Mở thêm những bộ phim dành riêng cho bạn.'
-            shelves.append({'title': 'Dành cho thành viên VIP', 'subtitle': subtitle, 'preparing': preparing, 'movies': vip_movies, 'href': reverse('catalog') + '?access=vip'})
+            subtitle = gettext('Những bộ phim VIP đang được chuẩn bị.') if preparing else gettext('Mở thêm những bộ phim dành riêng cho bạn.')
+            shelves.append({'title': gettext('Dành cho thành viên VIP'), 'subtitle': subtitle, 'preparing': preparing, 'movies': vip_movies, 'href': reverse('catalog') + '?access=vip'})
         for genre in categories:
             if genre.published_count < 2:
                 continue
             selections = list(movies.filter(categories=genre)[:12])
             if not selections:
                 continue
-            shelves.append({'title': genre.name, 'subtitle': '', 'movies': selections, 'href': reverse('catalog') + '?' + urlencode({'category': genre.slug})})
+            shelves.append({'title': taxonomy_label(genre.name), 'subtitle': '', 'movies': selections, 'href': reverse('catalog') + '?' + urlencode({'category': genre.slug})})
             if len(shelves) >= 4:
                 break
-        continue_watching = continue_cards(request.user, 12)
+        continue_watching = continue_cards(request.user)
     context = {
         'page': Paginator(filtered.distinct(), 12).get_page(request.GET.get('page')),
         'featured': featured_movies[0] if featured_movies else None,

@@ -1,5 +1,6 @@
 """Room lifetime, membership, presence and admission policies."""
 
+from django.utils.translation import gettext
 from datetime import timedelta
 
 from django.contrib.auth.hashers import make_password
@@ -71,7 +72,7 @@ def room_is_full(room, user):
 
 
 def room_full_message(room):
-    return f'Phòng đã đủ {room_capacity(room)} người, tính cả chủ phòng.'
+    return gettext('Phòng đã đủ %(value)s người, tính cả chủ phòng.') % {'value': room_capacity(room)}
 
 
 def can_host_room(user):
@@ -84,7 +85,7 @@ def create_watch_room(request, episode, form):
     with transaction.atomic():
         host = User.objects.select_for_update().get(pk=request.user.pk)
         if not can_host_room(host):
-            raise PermissionDenied('Tài khoản không còn hoạt động.')
+            raise PermissionDenied(gettext('Tài khoản không còn hoạt động.'))
         if episode:
             require_watch(host, episode)
         if Room.objects.filter(host=host, closed=False, created_at__gt=timezone.now() - ROOM_LIFETIME).count() >= MAX_ACTIVE_ROOMS:
@@ -92,7 +93,7 @@ def create_watch_room(request, episode, form):
         name = request.POST.get('name', '').strip()[:100]
         room = Room.objects.create(
             host=host, episode=episode,
-            name=name or (episode.movie.title[:100] if episode else 'Phòng xem của ' + host.username[:80]),
+            name=name or (episode.movie.title[:100] if episode else gettext('Phòng xem của ') + host.username[:80]),
             password_hash=password_hash, requires_approval=form.cleaned_data['requires_approval'],
         )
         Membership.objects.create(room=room, user=host)
@@ -109,7 +110,7 @@ def accessible_room(request, pk, lock=False):
         qs = qs.select_related('episode__movie', 'host')
     room = get_object_or_404(qs, pk=pk, closed=False, created_at__gt=timezone.now() - ROOM_LIFETIME)
     if not can_host_room(room.host):
-        raise PermissionDenied('Chủ phòng hiện không thể sử dụng phòng xem.')
+        raise PermissionDenied(gettext('Chủ phòng hiện không thể sử dụng phòng xem.'))
     if lock:
         enforce_room_capacity(room)
     return room

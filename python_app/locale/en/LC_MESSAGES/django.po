@@ -1,0 +1,5513 @@
+# English interface translations for Lumière.
+# Includes dynamic UI taxonomy and shared client labels.
+msgid ""
+msgstr "Project-Id-Version: Lumière\nPO-Revision-Date: 2026-12-05 17:30+0700\nLast-Translator: Lumière\nLanguage-Team: English\nLanguage: en\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid " (dịch tự động)"
+msgstr " (auto-translated)"
+
+msgid " Có thể để trống khi tập đang chờ video."
+msgstr " May be left blank while the episode is waiting for video."
+
+msgid " ngày · "
+msgstr " days · "
+
+msgid " phù hợp với “{p0}”"
+msgstr " matching “{p0}”"
+
+msgid " trong thư viện"
+msgstr " in the library"
+
+#, python-format
+msgid "%(action_label)s %(count)s bình luận."
+msgstr "%(action_label)s %(count)s comments."
+
+#, python-format
+msgid "%(connection)s với “%(title)s” %(context)s."
+msgstr "%(connection)s with “%(title)s” %(context)s."
+
+#, python-format
+msgid "%(minutes)s phút %(seconds)s giây"
+msgstr "%(minutes)s min %(seconds)s sec"
+
+#, python-format
+msgid "%(seconds)s giây"
+msgstr "%(seconds)s seconds"
+
+msgid "(tùy chọn)"
+msgstr "(optional)"
+
+msgid "* Chất lượng phụ thuộc vào nguồn phim đã xử lý và đường truyền. Video nguồn thấp hơn sẽ giữ chất lượng thực tế. Số người trong phòng tính cả chủ phòng; chất lượng và quyền xem phim tính theo từng người. Suất công chiếu do quản trị viên được cấp quyền tổ chức."
+msgstr "* Quality depends on the processed source and your connection. Lower-resolution sources retain their actual quality. Room capacity includes the host; video quality and viewing access depend on each viewer's account. Premieres are hosted by authorized administrators."
+
+msgid ". Gói của bạn hỗ trợ đến"
+msgstr ". Your plan supports up to"
+
+msgid ". Hãy dùng tài khoản có quyền quản trị để vào Studio."
+msgstr ". Sign in with an administrator account to open Studio."
+
+msgid ". Thời gian mua thêm sẽ được cộng tiếp."
+msgstr ". Additional membership time is added to the end."
+
+msgid "/ Bảo mật WAF"
+msgstr "/ WAF security"
+
+msgid "/10 trên IMDb"
+msgstr "/10 on IMDb"
+
+msgid "01 / PLAY"
+msgstr "01 / PLAY"
+
+msgid "01 / THƯ VIỆN ĐIỆN ẢNH"
+msgstr "01 / FILM LIBRARY"
+
+msgid "02 / TOGETHER"
+msgstr "02 / TOGETHER"
+
+msgid "02 / TRẢI NGHIỆM LUMIÈRE"
+msgstr "02 / THE LUMIÈRE EXPERIENCE"
+
+msgid "03 / THÀNH VIÊN"
+msgstr "03 / MEMBERSHIP"
+
+msgid "03 / THÀNH VIÊN CỦA BẠN"
+msgstr "03 / YOUR MEMBERSHIP"
+
+msgid "03 / YOUR SPACE"
+msgstr "03 / YOUR SPACE"
+
+msgid "10 người"
+msgstr "10 people"
+
+msgid "1080p · 1440p (2K)*"
+msgstr "1080p · 1440p (2K)*"
+
+msgid "3 người"
+msgstr "3 people"
+
+msgid "4 ký tự trở lên"
+msgstr "At least 4 characters"
+
+msgid "720p"
+msgstr "720p"
+
+msgid "<a href=\"{}\">Mở trang công chiếu và điều khiển →</a>"
+msgstr "<a href=\"{}\">Open premiere page and controls →</a>"
+
+msgid "<b>VIP</b><span> của bạn</span>"
+msgstr "<span>Your </span><b>VIP</b>"
+
+msgid "A"
+msgstr "A"
+
+msgid "Anh"
+msgstr "UK"
+
+msgid "Anh / Pháp / Luxembourg"
+msgstr "UK / France / Luxembourg"
+
+msgid "BUỔI CHIẾU CỦA BẠN SẮP BẮT ĐẦU"
+msgstr "YOUR SCREENING IS ABOUT TO BEGIN"
+
+msgid "BUỔI CHIẾU ĐÃ BẮT ĐẦU"
+msgstr "THE SCREENING HAS STARTED"
+
+msgid "BUỔI CHIẾU ĐÃ KẾT THÚC"
+msgstr "THE SCREENING HAS ENDED"
+
+msgid "BUỔI HẸN ĐANG ĐẾN GẦN"
+msgstr "THE SCREENING IS COMING SOON"
+
+msgid "BUỔI TỐI CỦA CHÚNG TA"
+msgstr "OUR EVENING TOGETHER"
+
+msgid "Bao gồm danh mục đang chuẩn bị. Phụ đề không tính chữ đã gắn sẵn trong video."
+msgstr "Includes titles being prepared. Subtitle counts exclude text embedded in the video."
+
+msgid "Biểu tượng cảm xúc"
+msgstr "Emoji"
+
+msgid "Biểu đồ sẽ xuất hiện khi có giao dịch đã thanh toán."
+msgstr "The chart will appear once payments have been confirmed."
+
+msgid "Botswana"
+msgstr "Botswana"
+
+msgid "Buổi chiếu của"
+msgstr "Hosted by"
+
+msgid "Buổi chiếu dành cho VIP."
+msgstr "This screening is for VIP members."
+
+msgid "Buổi chiếu này không còn diễn ra theo lịch đã hẹn."
+msgstr "This screening is no longer taking place at the scheduled time."
+
+msgid "Buổi chiếu sẽ tự chuyển vào đây khi hết thời lượng hoặc được quản trị viên kết thúc."
+msgstr "Screenings move here when their running time ends or an administrator ends them."
+
+msgid "Buổi chiếu đang"
+msgstr "The screening is"
+
+msgid "Buổi chiếu đã hủy"
+msgstr "Screening canceled"
+
+msgid "Buổi chiếu đã hủy."
+msgstr "The screening was cancelled."
+
+msgid "Buổi chiếu đã kết thúc"
+msgstr "Screening ended"
+
+msgid "Buổi chiếu đã kết thúc."
+msgstr "The screening has ended."
+
+msgid "Buổi công chiếu đang diễn ra."
+msgstr "The premiere is live."
+
+msgid "Buổi xem cùng bạn bè"
+msgstr "A screening with friends"
+
+msgid "Báo lỗi"
+msgstr "Report a problem"
+
+msgid "Báo lỗi chưa xử lý"
+msgstr "Open reports"
+
+msgid "Báo lỗi video"
+msgstr "Report a video problem"
+
+msgid "Báo lỗi được gửi từ người xem."
+msgstr "Reports submitted by viewers."
+
+msgid "Bình luận"
+msgstr "Comments"
+
+msgid "Bình luận công khai"
+msgstr "Public comments"
+
+msgid "Bình luận của bạn đang chờ duyệt"
+msgstr "Your comments awaiting review"
+
+msgid "Bình luận gần đây"
+msgstr "Recent comments"
+
+msgid "Bình luận mới sẽ xuất hiện tại đây. Nội dung được gắn cờ sẽ vào mục Chờ duyệt."
+msgstr "New comments appear here. Flagged content goes to Pending review."
+
+msgid "Bình luận đã được gửi và đang chờ duyệt."
+msgstr "Your comment has been submitted and is awaiting review."
+
+msgid "Bình luận, đánh giá phim"
+msgstr "Film comments and ratings"
+
+msgid "Bí ẩn"
+msgstr "Mystery"
+
+msgid "Bạn bè có cần VIP để xem chung không?"
+msgstr "Do friends need VIP to watch together?"
+
+msgid "Bạn chưa có quyền xem hoặc video chưa sẵn sàng."
+msgstr "You do not have access, or the video is not ready yet."
+
+msgid "Bạn chưa có quyền xem, phiên phát đã hết hạn hoặc phòng đã đóng."
+msgstr "You do not have access, the playback session has expired, or the room has closed."
+
+msgid "Bạn chưa được cấp quyền tổ chức công chiếu."
+msgstr "You do not have permission to host premieres."
+
+msgid "Bạn có thể mua gói năm ngay khi đang dùng gói tháng. Gói mới sẽ bắt đầu sau khi toàn bộ thời gian VIP đã mua kết thúc."
+msgstr "You can buy the annual plan while your monthly plan is active. The new plan begins after all previously purchased VIP time ends."
+
+msgid "Bạn có thể sửa hồ sơ, xóa ảnh đại diện và xóa lịch sử xem. Khi yêu cầu đóng tài khoản được xử lý, Lumière vô hiệu hóa đăng nhập, thay thông tin nhận diện hồ sơ, xóa hoạt động cá nhân và phòng do bạn tạo. Các tham chiếu giao dịch và bản ghi xử lý yêu cầu được giữ để đối soát. Bản sao lưu hết hạn theo lịch lưu giữ của đơn vị vận hành."
+msgstr "You can edit your profile, remove your avatar and clear your viewing history. When an account-closure request is processed, Lumière disables sign-in, replaces identifying profile information, and removes personal activity and rooms you created. Payment references and request-processing records are retained for reconciliation. Backups expire according to the operator's retention schedule."
+
+msgid "Bạn có thể tiếp tục trò chuyện trong phòng và xem khi có quyền truy cập bộ phim."
+msgstr "You can keep chatting in the room and watch once you have access to the film."
+
+msgid "Bạn có thể đề xuất một phim cho chủ phòng."
+msgstr "You can suggest a film to the host."
+
+msgid "Bạn cần tài khoản đang hoạt động để tạo phòng hoặc tham gia cùng bạn bè."
+msgstr "You need an active account to create a room or join friends."
+
+msgid "Bạn muốn xem gì?"
+msgstr "What would you like to watch?"
+
+msgid "Bạn quyết định ai được ngồi cùng."
+msgstr "You decide who can join you."
+
+msgid "Bạn sẽ chuyển sang VNPay để hoàn tất thanh toán."
+msgstr "You will continue to VNPay to complete payment."
+
+msgid "Bạn tiếp tục dùng gói hiện tại. Gói chờ sẽ tự bắt đầu đúng thời điểm ghi trên, không cần mua lại hay bấm kích hoạt."
+msgstr "Your current plan stays active. The queued plan starts at the time shown above, with no further purchase or activation needed."
+
+msgid "Bạn vẫn có thể khám phá các bộ phim đang có trong thư viện Lumière."
+msgstr "You can still explore the films available in the Lumière library."
+
+msgid "Bạn đang có 3 bản dịch chờ xử lý. Hãy đợi hoàn tất."
+msgstr "You already have 3 translations pending. Please wait for them to finish."
+
+msgid "Bạn đang dùng VIP đến"
+msgstr "Your VIP is active until"
+
+msgid "Bạn đang gửi quá nhanh. Vui lòng đợi 2 giây."
+msgstr "You are sending too quickly. Please wait 2 seconds."
+
+msgid "Bạn đang nghe. Bật mic cần trình duyệt hỗ trợ và kết nối HTTPS."
+msgstr "You are listening. Using your mic requires a supported browser and HTTPS."
+
+msgid "Bạn đang đăng nhập bằng"
+msgstr "You are signed in as"
+
+msgid "Bạn điều khiển buổi chiếu"
+msgstr "You control the screening"
+
+msgid "Bạn đã bị loại khỏi phòng."
+msgstr "You have been removed from the room."
+
+msgid "Bạn đã có 3 phòng đang hoạt động."
+msgstr "You already have 3 active rooms."
+
+msgid "Bạn đã thử quá nhiều lần. Hãy đợi một phút."
+msgstr "Too many attempts. Please wait a minute."
+
+msgid "Bạn đã vào rạp"
+msgstr "You have entered the cinema"
+
+msgid "Bạn đã yêu cầu quá nhiều bản dịch. Vui lòng thử lại sau."
+msgstr "You have requested too many translations. Please try again later."
+
+msgid "Bạn đã yêu cầu tạo nhiều phụ đề. Hãy thử lại sau."
+msgstr "You have requested too many subtitles. Please try again later."
+
+msgid "Bạn đã yêu cầu đặt lại mật khẩu Lumière.\nMở liên kết sau để đặt mật khẩu mới:"
+msgstr "You requested a Lumière password reset.\nOpen this link to choose a new password:"
+
+msgid "Bản dịch chưa sẵn sàng."
+msgstr "The translation is not ready yet."
+
+msgid "Bản dịch trả về không khớp ngôn ngữ đã chọn."
+msgstr "The translated subtitles do not match the selected language."
+
+msgid "Bản gốc"
+msgstr "Original version"
+
+msgid "Bản phim đầy đủ chưa sẵn sàng."
+msgstr "The full film is not ready yet."
+
+msgid "Bản phim đầy đủ chưa sẵn sàng. Bạn có thể"
+msgstr "The full film is not ready yet. You can"
+
+msgid "Bản phim đầy đủ đang được chuẩn bị."
+msgstr "The full film is being prepared."
+
+msgid "Bảo mật"
+msgstr "Security"
+
+msgid "Bảo mật WAF"
+msgstr "WAF security"
+
+msgid "Bấm avatar của bạn để bật hoặc tắt mic"
+msgstr "Click your avatar to turn your mic on or off"
+
+msgid "Bấm nút phát trên video để bắt đầu."
+msgstr "Press play on the video to start."
+
+msgid "Bấm để duyệt"
+msgstr "Click to review"
+
+msgid "Bấm “Lưu ảnh” để áp dụng thay đổi ở cả hai vị trí."
+msgstr "Select “Save avatar” to update both locations."
+
+msgid "Bật"
+msgstr "Unmute"
+
+msgid "Bật JavaScript để xem phim đồng bộ và trò chuyện trực tiếp."
+msgstr "Enable JavaScript for synchronized playback and live chat."
+
+msgid "Bật hiệu ứng"
+msgstr "Enable effects"
+
+msgid "Bật khi thông tin phim đã sẵn sàng để người dùng khám phá."
+msgstr "Enable when the film information is ready for viewers to discover."
+
+msgid "Bật mic"
+msgstr "Unmute"
+
+msgid "Bật phim thôi! 🍿"
+msgstr "Let's watch! 🍿"
+
+msgid "Bật tiếng"
+msgstr "Unmute"
+
+msgid "Bật âm thanh phòng"
+msgstr "Play room audio"
+
+msgid "Bắt đầu"
+msgstr "Start"
+
+msgid "Bắt đầu khám phá"
+msgstr "Start exploring"
+
+msgid "Bắt đầu miễn phí. Nâng cấp khi bạn muốn"
+msgstr "Start free. Upgrade when you want"
+
+msgid "Bắt đầu ngay"
+msgstr "Get started"
+
+msgid "Bắt đầu thực tế"
+msgstr "Actual start"
+
+msgid "Bắt đầu xem"
+msgstr "Start watching"
+
+msgid "Bắt đầu xem chung"
+msgstr "Start watching together"
+
+msgid "Bỏ"
+msgstr "Remove"
+
+msgid "Bỏ chọn"
+msgstr "Deselect"
+
+msgid "Bỏ lại những"
+msgstr "Leave behind the"
+
+msgid "Bỏ lọc theo nguồn"
+msgstr "Clear source filter"
+
+msgid "Bỏ lựa chọn"
+msgstr "Clear selection"
+
+msgid "Bỏ {p0} khỏi danh sách"
+msgstr "Remove {p0} from the playlist"
+
+msgid "Bộ lọc đang áp dụng"
+msgstr "Active filters"
+
+msgid "CC"
+msgstr "CC"
+
+msgid "CHO NHỮNG BUỔI CHIẾU DÀI LÂU"
+msgstr "FOR MANY MORE MOVIE NIGHTS"
+
+msgid "CHUYỆN PHIM, CỦA BẠN."
+msgstr "YOUR FILM STORIES."
+
+msgid "CHÀO MỪNG ĐẾN LUMIÈRE"
+msgstr "WELCOME TO LUMIÈRE"
+
+msgid "Chat, mic và playlist"
+msgstr "Chat, voice and playlists"
+
+msgid "Chi tiết phim"
+msgstr "Film details"
+
+msgid "Chia sẻ khoảnh khắc này…"
+msgstr "Share this moment…"
+
+msgid "Chiếu ngay"
+msgstr "Start screening"
+
+msgid "Chiếu rạp"
+msgstr "Cinema release"
+
+msgid "Cho phép bật mic"
+msgstr "Allow microphone"
+
+msgid "Cho vào"
+msgstr "Let in"
+
+msgid "Chuyển sang giao diện sáng"
+msgstr "Switch to light mode"
+
+msgid "Chuyển sang giao diện tối"
+msgstr "Switch to dark mode"
+
+msgid "Chuyện phim, của bạn."
+msgstr "Your film stories."
+
+msgid "Chuỗi hành vi đã ghi"
+msgstr "Recorded behavior chains"
+
+msgid "Chuỗi truy vấn khác thường"
+msgstr "Unusual query string"
+
+msgid "Chào mừng trở lại"
+msgstr "Welcome back"
+
+msgid "Chào mừng đến Lumière · Phim hay, xem cùng nhau"
+msgstr "Welcome to Lumière · Great films, shared together"
+
+msgid "Chân dung"
+msgstr "Portrait"
+
+msgid "Chính kịch"
+msgstr "Drama"
+
+msgid "Chính sách quyền riêng tư"
+msgstr "Privacy policy"
+
+msgid "Chúc bạn xem vui"
+msgstr "Enjoy the film"
+
+msgid "Chưa bật được mic. Hãy kiểm tra thiết bị và thử lại."
+msgstr "Could not enable the mic. Check your device and try again."
+
+msgid "Chưa chấm điểm"
+msgstr "Not rated yet"
+
+msgid "Chưa chọn phim"
+msgstr "No film selected"
+
+msgid "Chưa có"
+msgstr "No"
+
+msgid "Chưa có ai đang chờ"
+msgstr "No one is waiting"
+
+msgid "Chưa có buổi công chiếu đã kết thúc."
+msgstr "No completed premieres yet."
+
+msgid "Chưa có bình luận nào trên trang chi tiết phim."
+msgstr "No comments on film detail pages yet."
+
+msgid "Chưa có bình luận."
+msgstr "No comments yet."
+
+msgid "Chưa có bản phát phù hợp với gói của bạn. Vui lòng báo quản trị viên xử lý lại video."
+msgstr "No video version is available for your plan. Please ask an administrator to reprocess the video."
+
+msgid "Chưa có bản xem"
+msgstr "Not available to watch"
+
+msgid "Chưa có doanh thu trong kỳ này."
+msgstr "No revenue in this period."
+
+msgid "Chưa có giao dịch"
+msgstr "No transactions yet"
+
+msgid "Chưa có lượt chấm điểm nào từ người xem."
+msgstr "No viewer ratings yet."
+
+msgid "Chưa có mục quản lý được cấp quyền"
+msgstr "No management areas available"
+
+msgid "Chưa có phim phù hợp"
+msgstr "No matching films"
+
+msgid "Chưa có phim phù hợp với tìm kiếm này."
+msgstr "No films match this search."
+
+msgid "Chưa có phim đã lưu"
+msgstr "No saved films yet"
+
+msgid "Chưa có phim được công bố"
+msgstr "No announced films yet"
+
+msgid "Chưa có phòng đang hoạt động"
+msgstr "No active rooms"
+
+msgid "Chưa có phụ đề gốc"
+msgstr "No original subtitles"
+
+msgid "Chưa có suất chiếu bị hủy."
+msgstr "No cancelled screenings."
+
+msgid "Chưa có tập phim sẵn sàng phát trong thư viện của bạn."
+msgstr "There are no episodes ready to play in your library."
+
+msgid "Chưa có video nào"
+msgstr "No videos yet"
+
+msgid "Chưa có yêu cầu ở trạng thái này"
+msgstr "No requests with this status"
+
+msgid "Chưa cập nhật được mic của thành viên."
+msgstr "Could not update this member’s microphone."
+
+msgid "Chưa cập nhật được · giữ điểm đã có"
+msgstr "Update unavailable · previous rating kept"
+
+msgid "Chưa ghi nhận sự kiện WAF"
+msgstr "No WAF events recorded"
+
+msgid "Chưa gắn mã IMDb"
+msgstr "No IMDb ID assigned"
+
+msgid "Chưa kết nối âm thanh. Bấm avatar của bạn để thử lại."
+msgstr "Audio is disconnected. Click your avatar to try again."
+
+msgid "Chưa kết nối được âm thanh. Bấm avatar của bạn để thử lại."
+msgstr "Could not connect to audio. Click your avatar to try again."
+
+msgid "Chưa lên lịch"
+msgstr "Not scheduled"
+
+msgid "Chưa lưu được. Chọn lại để thử."
+msgstr "Could not save. Select again to retry."
+
+msgid "Chưa tham gia thoại"
+msgstr "Not in voice chat"
+
+msgid "Chưa thể chọn phim. Kiểm tra quyền xem và thử lại."
+msgstr "Could not select the film. Check your access and try again."
+
+msgid "Chưa thể cập nhật danh sách."
+msgstr "Could not update the playlist."
+
+msgid "Chưa thể cập nhật. Vui lòng thử lại."
+msgstr "Could not update. Please try again."
+
+msgid "Chưa thể lấy nguồn phát. Hãy thử lại."
+msgstr "Could not load the video. Please try again."
+
+msgid "Chưa thể mở trailer. Bạn có thể thử liên kết YouTube bên dưới."
+msgstr "Could not open the trailer. Try the YouTube link below."
+
+msgid "Chưa thể phát phim này"
+msgstr "This film cannot be played yet"
+
+msgid "Chưa thể phát trailer tại đây. Bạn có thể mở trên YouTube."
+msgstr "The trailer cannot play here. You can watch it on YouTube."
+
+msgid "Chưa thể phát trailer. Hãy tải lại trang để thử lại."
+msgstr "Could not play the trailer. Reload the page to try again."
+
+msgid "Chưa thể phát video. Bạn có thể thử lại từ trang trailer."
+msgstr "Could not play the video. Try again from the trailer page."
+
+msgid "Chưa thể phát. Hãy thử lại khi video tải xong."
+msgstr "Could not play. Try again once the video has loaded."
+
+msgid "Chưa thể thoát toàn màn hình. Nhấn Esc hoặc thử Thu nhỏ rạp lần nữa."
+msgstr "Could not leave fullscreen. Press Esc or try Exit theater again."
+
+msgid "Chưa thể thực hiện thao tác này."
+msgstr "This action could not be completed."
+
+msgid "Chưa thể tua ở vị trí này. Hãy đợi video tải xong rồi thử lại."
+msgstr "Cannot seek here yet. Wait for the video to load and try again."
+
+msgid "Chưa thể tải danh sách phim. Kiểm tra kết nối rồi thử lại."
+msgstr "Could not load the playlist. Check your connection and try again."
+
+msgid "Chưa thể tải phim trong phòng."
+msgstr "Could not load the film in this room."
+
+msgid "Chưa thể xử lý phụ đề."
+msgstr "Could not process subtitles."
+
+msgid "Chưa thể xử lý phụ đề. Kiểm tra quyền xem và thử lại."
+msgstr "Could not process subtitles. Check your access and try again."
+
+msgid "Chưa thể đăng nhập"
+msgstr "Unable to sign in"
+
+msgid "Chưa tìm thấy kết quả"
+msgstr "No results found"
+
+msgid "Chưa tìm thấy lời thoại để tạo phụ đề."
+msgstr "No dialogue was found to create subtitles."
+
+msgid "Chưa tìm thấy mic trên thiết bị."
+msgstr "No microphone was found on this device."
+
+msgid "Chưa tìm thấy phim hoặc diễn viên phù hợp."
+msgstr "No matching films or actors found."
+
+msgid "Chưa tải được gợi ý. Bạn vẫn có thể nhấn Enter để tìm kiếm."
+msgstr "Suggestions could not load. You can still press Enter to search."
+
+msgid "Chưa tải được trailer. Bạn có thể thử từ trang trailer."
+msgstr "Could not load the trailer. Try the trailer page."
+
+msgid "Chưa tải được trình phát. Bạn có thể mở trailer trên YouTube."
+msgstr "Could not load the player. You can open the trailer on YouTube."
+
+msgid "Chưa vào thoại"
+msgstr "Not in voice chat"
+
+msgid "Chưa xem"
+msgstr "Unwatched"
+
+msgid "Chưa xếp hàng được mục này."
+msgstr "This item could not be queued."
+
+msgid "Chưa đặt mật khẩu"
+msgstr "No password set"
+
+msgid "Chấm"
+msgstr "Rate"
+
+msgid "Chấm {p0} trên 5 sao"
+msgstr "Rate {p0} out of 5 stars"
+
+msgid "Chấm điểm phim từ 1 đến 5 sao"
+msgstr "Rate this film from 1 to 5 stars"
+
+msgid "Chất lượng"
+msgstr "Quality"
+
+msgid "Chất lượng tối đa 1080p / 1440p (2K) khi nguồn phim hỗ trợ."
+msgstr "Up to 1080p / 1440p (2K) when supported by the film source."
+
+msgid "Chất lượng video này cần gói VIP còn hiệu lực."
+msgstr "This video quality requires an active VIP membership."
+
+msgid "Chất lượng video tối đa"
+msgstr "Maximum video quality"
+
+msgid "Chặn yêu cầu khớp quy tắc bảo mật."
+msgstr "Block requests matching security rules."
+
+msgid "Chế độ WAF"
+msgstr "WAF mode"
+
+msgid "Chỉ bạn có thể chỉnh sửa thông tin này."
+msgstr "Only you can edit this information."
+
+msgid "Chỉ bạn được duyệt"
+msgstr "Only you approve requests"
+
+msgid "Chỉ bật khi danh sách diễn viên đã được đối chiếu là dàn lồng tiếng của bản gốc."
+msgstr "Enable only when the cast has been verified as the original voice cast."
+
+msgid "Chỉ chọn một file phụ đề mỗi lần."
+msgstr "Choose only one subtitle file at a time."
+
+msgid "Chỉ chọn một file trailer mỗi lần."
+msgstr "Choose only one trailer file at a time."
+
+msgid "Chỉ chọn một nguồn trailer: YouTube hoặc file MP4."
+msgstr "Choose one trailer source: YouTube or an MP4 file."
+
+msgid "Chỉ chọn một ảnh đại diện mỗi lần."
+msgstr "Choose only one avatar image at a time."
+
+msgid "Chỉ có thể tải ảnh đại diện cho tài khoản đang đăng nhập."
+msgstr "You can upload an avatar only for the signed-in account."
+
+msgid "Chỉ dành cho tài khoản được cấp quyền quản trị."
+msgstr "For authorized administrator accounts only."
+
+msgid "Chỉ giám sát"
+msgstr "Monitor only"
+
+msgid "Chỉ nhân viên có quyền quản lý phim mới được upload trailer tại trang quản trị phim."
+msgstr "Only staff with film-management permission can upload trailers in the film editor."
+
+msgid "Chỉ nhân viên có quyền quản lý phụ đề mới được upload tại trang quản trị phụ đề."
+msgstr "Only staff with subtitle-management permission can upload subtitles in the subtitle editor."
+
+msgid "Chỉ nhập ngày đối chiếu khi có điểm IMDb."
+msgstr "Enter a verification date only when an IMDb rating is available."
+
+msgid "Chỉ tính giao dịch đã thanh toán."
+msgstr "Only confirmed payments are counted."
+
+msgid "Chỉnh sửa"
+msgstr "Edit"
+
+#, python-format
+msgid "Chỉnh sửa %(value)s"
+msgstr "Edit %(value)s"
+
+msgid "Chọn"
+msgstr "Select"
+
+msgid "Chọn MP4, MKV, MOV hoặc WebM. Video được lưu riêng tư và xử lý trước khi phát."
+msgstr "Choose MP4, MKV, MOV or WebM. Videos are stored privately and processed before playback."
+
+msgid "Chọn Toàn bộ loạt phim khi gắn mã series cho một mục chia theo mùa; không gọi đó là điểm riêng của mùa."
+msgstr "Choose Entire series when assigning a series ID to a season entry; this is not a rating for that individual season."
+
+msgid "Chọn bộ phim hợp với tâm trạng hôm nay."
+msgstr "Choose a film for your mood today."
+
+msgid "Chọn các mục để thao tác"
+msgstr "Select items to act on"
+
+msgid "Chọn cách bạn"
+msgstr "Choose how you"
+
+msgid "Chọn cách tận hưởng của bạn."
+msgstr "Choose your viewing experience."
+
+msgid "Chọn file SRT hoặc VTT cho phụ đề mới."
+msgstr "Choose an SRT or VTT file for the new subtitle track."
+
+msgid "Chọn file phụ đề .srt hoặc .vtt mã hóa UTF-8."
+msgstr "Choose a UTF-8 .srt or .vtt subtitle file."
+
+msgid "Chọn gói của bạn"
+msgstr "Choose your plan"
+
+msgid "Chọn liên kết YouTube HTTPS hoặc upload MP4 bên dưới, không dùng đồng thời cả hai."
+msgstr "Use an HTTPS YouTube link or upload an MP4 below, but not both."
+
+msgid "Chọn một bộ phim"
+msgstr "Choose a film"
+
+msgid "Chọn một nguồn trailer: liên kết YouTube hoặc file MP4."
+msgstr "Choose one trailer source: a YouTube link or an MP4 file."
+
+msgid "Chọn một phim để bắt đầu buổi xem cùng nhau."
+msgstr "Choose a film to start watching together."
+
+msgid "Chọn ngôn ngữ hiển thị cho Lumière."
+msgstr "Choose the language used across Lumière."
+
+msgid "Chọn ngôn ngữ khác với phụ đề gốc."
+msgstr "Choose a language different from the original subtitles."
+
+msgid "Chọn ngôn ngữ lời thoại hợp lệ."
+msgstr "Choose a valid spoken language."
+
+msgid "Chọn phim cho phòng · Lumière"
+msgstr "Choose a room film · Lumière"
+
+msgid "Chọn phim nổi bật"
+msgstr "Choose a featured film"
+
+msgid "Chọn phim trước khi bắt đầu phát."
+msgstr "Choose a film before starting playback."
+
+msgid "Chọn phim để bỏ khỏi tủ"
+msgstr "Select films to remove from your library"
+
+msgid "Chọn quốc gia"
+msgstr "Choose a country"
+
+msgid "Chọn thể loại"
+msgstr "Choose a genre"
+
+msgid "Chọn thể loại phù hợp với tâm trạng và tìm bộ phim tiếp theo của bạn."
+msgstr "Choose a genre for your mood and find your next film."
+
+msgid "Chọn thời gian gia hạn"
+msgstr "Choose a renewal period"
+
+msgid "Chọn thời gian trong tương lai. Bạn có thể bấm bắt đầu ngay sau khi lưu."
+msgstr "Choose a future time. You can start immediately after saving."
+
+msgid "Chọn toàn bộ loạt phim khi dùng mã IMDb của series cho một mục đang chia theo mùa."
+msgstr "Choose Entire series when using a series IMDb ID for an entry organized by season."
+
+msgid "Chọn trailer MP4 mã hóa H.264; đổi đuôi file không chuyển đổi được video."
+msgstr "Choose an H.264-encoded MP4 trailer; renaming a file does not convert its video."
+
+msgid "Chọn trang này"
+msgstr "Select this page"
+
+msgid "Chọn tập"
+msgstr "Choose an episode"
+
+msgid "Chọn tập phim đã công khai, xử lý xong và dài ít nhất 13 giây để có đủ bộ đệm công chiếu."
+msgstr "Choose a published, processed episode at least 13 seconds long to provide the premiere buffer."
+
+msgid "Chọn từ 1 đến 100 phim hợp lệ để bỏ khỏi tủ."
+msgstr "Select 1 to 100 valid films to remove from your library."
+
+msgid "Chọn Đang hiển thị để duyệt, hoặc Đã ẩn để gỡ khỏi trang phim."
+msgstr "Choose Visible to review comments, or Hidden to remove them from the film page."
+
+msgid "Chọn điểm từ 1 đến 5 sao."
+msgstr "Choose a rating from 1 to 5 stars."
+
+msgid "Chọn đúng tên gốc, năm và loại tác phẩm. <a href=\"{}\" target=\"_blank\" rel=\"noopener noreferrer\">Tìm trên IMDb ↗</a>"
+msgstr "Confirm the original title, year and type. <a href=\"{}\" target=\"_blank\" rel=\"noopener noreferrer\">Search IMDb ↗</a>"
+
+msgid "Chọn ảnh JPG, PNG hoặc WebP."
+msgstr "Choose a JPG, PNG or WebP image."
+
+msgid "Chọn ảnh mới"
+msgstr "Choose a new image"
+
+msgid "Chọn ảnh mới hoặc xóa ảnh hiện tại, không chọn cả hai cùng lúc."
+msgstr "Choose a new image or remove the current one, but not both."
+
+msgid "Chọn ảnh mới hoặc đánh dấu xóa ảnh hiện tại."
+msgstr "Choose a new image or select the option to remove the current image."
+
+msgid "Chỗ ngồi của thành viên"
+msgstr "Member seats"
+
+msgid "Chờ bộ phim đầu tiên"
+msgstr "Waiting for the first film"
+
+msgid "Chờ chủ phòng"
+msgstr "Awaiting host"
+
+msgid "Chờ chủ phòng duyệt"
+msgstr "Awaiting host approval"
+
+msgid "Chờ duyệt"
+msgstr "Awaiting approval"
+
+msgid "Chờ kích hoạt · Đã thanh toán"
+msgstr "Queued · Paid"
+
+msgid "Chờ lần đồng bộ đầu tiên"
+msgstr "Awaiting the first sync"
+
+msgid "Chờ thanh toán"
+msgstr "Awaiting payment"
+
+msgid "Chờ video"
+msgstr "Awaiting video"
+
+msgid "Chờ xử lý"
+msgstr "Pending"
+
+msgid "Chủ kênh chỉ cho phép xem trailer này trên YouTube."
+msgstr "The channel owner only allows this trailer on YouTube."
+
+msgid "Chủ phòng"
+msgstr "Host"
+
+msgid "Chủ phòng hiện không thể sử dụng phòng xem."
+msgstr "The host cannot currently use this screening room."
+
+msgid "Chủ phòng sẽ duyệt trước khi phim được thêm vào lịch chiếu."
+msgstr "The host reviews films before they are added to the playlist."
+
+msgid "Chủ phòng đang chọn phim. Bạn có thể trò chuyện trong lúc chờ."
+msgstr "The host is choosing a film. You can chat while you wait."
+
+msgid "Chủ phòng đang tắt mic của bạn."
+msgstr "The host has muted your microphone."
+
+msgid "Chủ phòng đã chọn phim khác. Vui lòng chọn lại."
+msgstr "The host selected another film. Please select again."
+
+msgid "Chủ phòng đã duyệt. Bạn có thể vào phòng."
+msgstr "The host approved your request. You can enter the room."
+
+msgid "Chủ phòng đã khóa mic"
+msgstr "The host disabled your mic"
+
+msgid "Chủ phòng đã khóa mic của bạn"
+msgstr "The host disabled your mic"
+
+msgid "Chủ phòng đã tắt mic"
+msgstr "The host muted this microphone"
+
+msgid "Chủ phòng đã tắt mic của bạn. Bạn vẫn nghe được mọi người."
+msgstr "The host muted you. You can still hear everyone."
+
+msgid "Chủ phòng đã từ chối yêu cầu vào phòng của bạn."
+msgstr "The host declined your request to join."
+
+msgid "Chửi bới, tục tĩu"
+msgstr "Abuse or profanity"
+
+msgid "Cuối tuần xem phim"
+msgstr "Weekend movie night"
+
+msgid "Cuộc hẹn mới đang được chuẩn bị."
+msgstr "A new screening is being prepared."
+
+msgid "Cuộn"
+msgstr "Scroll"
+
+msgid "CÓ THỂ BẠN MUỐN BIẾT"
+msgstr "YOU MIGHT WANT TO KNOW"
+
+msgid "CÙNG NHAU XEM PHIM"
+msgstr "WATCH TOGETHER"
+
+msgid "CÙNG XEM THEO GIỜ CHIẾU"
+msgstr "WATCH AT SHOWTIME"
+
+msgid "Cài đặt chất lượng và phụ đề"
+msgstr "Quality and subtitle settings"
+
+msgid "Cài đặt phát"
+msgstr "Playback settings"
+
+msgid "Cài đặt phòng vừa thay đổi. Bản chỉnh sửa của bạn vẫn được giữ."
+msgstr "Room settings have changed. Your edits have been kept."
+
+msgid "Cài đặt phòng đã thay đổi. Kiểm tra lại rồi bấm lưu."
+msgstr "The room settings have changed. Review them and save again."
+
+msgid "Cài đặt tài khoản"
+msgstr "Account settings"
+
+msgid "Các buổi đã hủy"
+msgstr "Cancelled screenings"
+
+msgid "Các buổi đã kết thúc"
+msgstr "Past screenings"
+
+msgid "Các cuộc hẹn"
+msgstr "Screenings"
+
+msgid "Các giao dịch mua gói thành viên của bạn."
+msgstr "Your membership purchases."
+
+msgid "Các gói VIP của bạn"
+msgstr "Your VIP plans"
+
+msgid "Các gói có cùng quyền lợi VIP"
+msgstr "All plans include the same VIP benefits"
+
+msgid "Các gói thành viên đang được cập nhật."
+msgstr "Membership plans are being updated."
+
+msgid "Các mục còn thiếu trước khi sẵn sàng phát."
+msgstr "Items still needed before playback is ready."
+
+msgid "Các mục sẽ xuất hiện khi có phim được xuất bản."
+msgstr "Entries appear once films have been published."
+
+msgid "Các phim đã chọn không còn trong tủ phim của bạn."
+msgstr "The selected films are no longer in your library."
+
+msgid "Các phòng của bạn"
+msgstr "Your rooms"
+
+msgid "Các suất chiếu đã hủy được giữ riêng để bạn dễ theo dõi thay đổi."
+msgstr "Cancelled screenings are kept separately so you can track changes."
+
+msgid "Các trang lịch công chiếu"
+msgstr "Premiere schedule pages"
+
+msgid "Các tập phim"
+msgstr "Episodes"
+
+msgid "Các tựa phim của"
+msgstr "Films featuring"
+
+msgid "Câu chuyện"
+msgstr "Story"
+
+msgid "Câu chuyện tiếp theo"
+msgstr "The next story"
+
+msgid "Còn"
+msgstr "Remaining"
+
+msgid "Có"
+msgstr "Yes"
+
+msgid "Có diễn viên chung"
+msgstr "Shared cast"
+
+msgid "Có mật khẩu"
+msgstr "Password protected"
+
+msgid "Có phim miễn phí"
+msgstr "Free films available"
+
+msgid "Có thể bạn cũng thích"
+msgstr "You may also like"
+
+msgid "Có thể tiếp tục phim đang xem dở không?"
+msgstr "Can I continue where I left off?"
+
+msgid "Có thể xem"
+msgstr "Available to watch"
+
+msgid "Có thể xem ngay"
+msgstr "Watch now"
+
+msgid "Có thể xem phim miễn phí không?"
+msgstr "Can I watch films for free?"
+
+msgid "Có trailer"
+msgstr "Has trailer"
+
+msgid "Có. Bạn có thể khám phá danh sách phim trước khi đăng ký. Để phát phim miễn phí, lưu phim và giữ tiến độ xem, hãy đăng nhập tài khoản."
+msgstr "Yes. You can explore the library before registering. Sign in to watch free films, save favorites and keep your progress."
+
+msgid "Có. Khi đăng nhập, tiến độ phát phim được lưu vào tài khoản. Bạn có thể mở mục Xem tiếp hoặc tủ phim để quay lại đúng vị trí."
+msgstr "Yes. Your playback progress is saved to your account when signed in. Open Continue watching or your library to return to the same position."
+
+msgid "Có. Nếu bạn đang dùng VIP Tháng và mua thêm VIP Năm, gói năm sẽ được ghi nhận là “Chờ kích hoạt” sau khi thanh toán thành công. Gói năm tự bắt đầu khi gói tháng và các kỳ đã mua trước đó kết thúc. Bạn không mất thời gian còn lại và không cần thanh toán lần nữa."
+msgstr "Yes. If you have Monthly VIP and buy Annual VIP, the annual plan is marked “Queued” after payment is confirmed. It starts when your monthly plan and any previously purchased periods end. You keep all remaining time and do not need to pay again."
+
+msgid "Công chiếu"
+msgstr "Premieres"
+
+#, python-format
+msgid "Công chiếu: %(action)s"
+msgstr "Premiere: %(action)s"
+
+msgid "Công kích, quấy rối"
+msgstr "Harassment or personal attacks"
+
+msgid "Cùng một bộ phim. Cùng một khoảnh khắc."
+msgstr "The same film. The same moment."
+
+msgid "Cùng một khoảnh khắc"
+msgstr "A shared moment"
+
+msgid "Cùng một tập phim. Cùng một khoảnh khắc."
+msgstr "The same episode. The same moment."
+
+msgid "Cùng nhau xem phim"
+msgstr "Watch films together"
+
+msgid "Cùng quốc gia"
+msgstr "Same country"
+
+msgid "Cùng thể loại"
+msgstr "Same genre"
+
+msgid "Cùng xem, cùng chia sẻ"
+msgstr "Watch together, share together"
+
+msgid "Cùng xem, cùng trò chuyện."
+msgstr "Watch and chat together."
+
+msgid "Cùng đón giờ chiếu."
+msgstr "Count down to showtime."
+
+msgid "Cùng đón tập mới, cùng trò chuyện trong những suất chiếu do Lumière tổ chức."
+msgstr "Watch new episodes and chat at screenings hosted by Lumière."
+
+msgid "Cương thi"
+msgstr "Jiangshi"
+
+msgid "Cảnh báo"
+msgstr "Warning"
+
+msgid "Cảnh báo & yêu cầu bị chặn"
+msgstr "Alerts and blocked requests"
+
+msgid "Cảnh báo đã ghi"
+msgstr "Recorded alerts"
+
+msgid "Cảnh báo ưu tiên cao"
+msgstr "High-priority alerts"
+
+msgid "Cảnh trong"
+msgstr "Scene from"
+
+msgid "Cần mã IMDb hợp lệ để xác định nguồn điểm."
+msgstr "A valid IMDb ID is required to identify the rating source."
+
+msgid "Cần phụ đề gốc trước khi dịch."
+msgstr "Original subtitles are required before translation."
+
+msgid "Cập nhật"
+msgstr "Update"
+
+msgid "Cập nhật thông tin và quản lý trải nghiệm xem phim."
+msgstr "Update your details and manage your viewing experience."
+
+msgid "Cụm từ được phát hiện"
+msgstr "Detected phrase"
+
+msgid "Cửa vào rạp"
+msgstr "Cinema entrance"
+
+msgid "DIỄN VIÊN"
+msgstr "ACTORS"
+
+msgid "Danh mục"
+msgstr "Catalog"
+
+msgid "Danh sách công chiếu"
+msgstr "Premiere list"
+
+msgid "Danh sách lồng tiếng bản gốc"
+msgstr "Original voice cast"
+
+msgid "Danh sách phim chưa sẵn sàng."
+msgstr "The playlist is not ready yet."
+
+msgid "Danh sách phát không hợp lệ."
+msgstr "Invalid playlist."
+
+msgid "Danh sách phát thiếu đoạn video."
+msgstr "The playlist is missing video segments."
+
+msgid "Danh sách quốc gia"
+msgstr "Country list"
+
+msgid "Danh sách thể loại"
+msgstr "Genre list"
+
+msgid "Danh sách xem"
+msgstr "Watchlist"
+
+msgid "Danh sách yêu cầu"
+msgstr "Request list"
+
+msgid "Danh sách đang trống."
+msgstr "The playlist is empty."
+
+msgid "Danh sách đã thay đổi. Kiểm tra lại rồi thử tiếp."
+msgstr "The playlist has changed. Review it and try again."
+
+msgid "Danh sách đã thay đổi. Kiểm tra lại trước khi thao tác."
+msgstr "The playlist has changed. Check it before continuing."
+
+msgid "Danh sách đã đủ 50 tập phim."
+msgstr "The playlist already contains 50 episodes."
+
+msgid "Diễn viên"
+msgstr "Actors"
+
+msgid "Diễn viên lồng tiếng"
+msgstr "Voice cast"
+
+msgid "Doanh thu"
+msgstr "Revenue"
+
+msgid "Doanh thu theo ngày"
+msgstr "Daily revenue"
+
+msgid "Doanh thu toàn thời gian"
+msgstr "All-time revenue"
+
+msgid "Doanh thu trong kỳ"
+msgstr "Revenue this period"
+
+msgid "Doanh thu từng ngày trong"
+msgstr "Daily revenue for"
+
+msgid "Doanh thu và giao dịch từng ngày"
+msgstr "Daily revenue and transactions"
+
+msgid "Duyệt bởi"
+msgstr "Reviewed by"
+
+msgid "Duyệt khách trước khi vào"
+msgstr "Approve guests before entry"
+
+msgid "Duyệt người vào phòng"
+msgstr "Approve people joining the room"
+
+msgid "Duyệt và hiển thị bình luận đã chọn"
+msgstr "Approve and publish selected comments"
+
+msgid "Duyệt {p0}"
+msgstr "Approve {p0}"
+
+msgid "Dành cho VIP"
+msgstr "VIP only"
+
+msgid "Dành cho bạn"
+msgstr "For you"
+
+msgid "Dành cho thành viên VIP"
+msgstr "For VIP members"
+
+msgid "Dùng MP4 với một luồng H.264 và âm thanh AAC (nếu có)."
+msgstr "Use an MP4 with one H.264 video stream and AAC audio, if present."
+
+msgid "Dùng liên kết YouTube HTTPS hợp lệ (youtube.com hoặc youtu.be), không dán mã iframe."
+msgstr "Use a valid HTTPS YouTube link (youtube.com or youtu.be), not iframe code."
+
+msgid "Dùng mã ngôn ngữ như vi, en, en-US hoặc zh-Hant."
+msgstr "Use a language code such as vi, en, en-US or zh-Hant."
+
+msgid "Dùng mật khẩu riêng để bảo vệ tài khoản."
+msgstr "Use a unique password to protect your account."
+
+msgid "Dùng tên đăng nhập hoặc email của bạn."
+msgstr "Use your username or email address."
+
+msgid "Dưới"
+msgstr "Below"
+
+msgid "Dịch sang"
+msgstr "Translate to"
+
+msgid "Dịch từ phụ đề gốc. Bản dịch có thể có sai sót."
+msgstr "Translated from the original subtitles. Translations may contain errors."
+
+msgid "Dịch tự động"
+msgstr "Translate automatically"
+
+msgid "Dịch vụ email gửi liên kết đặt lại mật khẩu. Dịch vụ nhận dạng lời thoại và dịch phụ đề tùy cấu hình xử lý âm thanh phim hoặc văn bản phụ đề tương ứng."
+msgstr "The email service sends password-reset links. Speech recognition and subtitle translation services process film audio or subtitle text according to their configuration."
+
+msgid "Dữ liệu chính thức IMDb"
+msgstr "Official IMDb dataset"
+
+msgid "Dữ liệu cá nhân"
+msgstr "Personal data"
+
+msgid "Dữ liệu cá nhân · Lumière"
+msgstr "Personal data · Lumière"
+
+msgid "Dữ liệu trong Lumière"
+msgstr "Your data in Lumière"
+
+msgid "Email hoặc tên đăng nhập"
+msgstr "Email or username"
+
+msgid "Email đã được sử dụng."
+msgstr "This email address is already in use."
+
+msgid "Email đăng nhập"
+msgstr "Sign-in email"
+
+msgid "English"
+msgstr "English"
+
+msgid "File VTT cần bắt đầu bằng WEBVTT và một dòng trống."
+msgstr "A VTT file must start with WEBVTT followed by a blank line."
+
+msgid "File không có kích thước video hợp lệ."
+msgstr "The file does not have valid video dimensions."
+
+msgid "File phim gốc"
+msgstr "Original video file"
+
+msgid "File phụ đề"
+msgstr "Subtitle file"
+
+msgid "File ảnh không hợp lệ hoặc bị hỏng. Chọn ảnh JPG, PNG hoặc WebP khác."
+msgstr "The image is invalid or damaged. Choose another JPG, PNG or WebP image."
+
+msgid "GET"
+msgstr "GET"
+
+msgid "GIỜ CÔNG CHIẾU"
+msgstr "PREMIERE TIME"
+
+msgid "Ghi cảnh báo. Giới hạn tần suất hiện có vẫn hoạt động."
+msgstr "Record alerts. Existing rate limits remain active."
+
+msgid "Ghi nhận ngày"
+msgstr "Recorded on"
+
+msgid "Ghi tác giả, giấy phép và thông tin ghi công của ảnh nguồn."
+msgstr "Provide the author, license and attribution for the original image."
+
+msgid "Ghi tác giả, nguồn và giấy phép sử dụng trailer nếu cần; chỉ nhập văn bản hoặc liên kết, không nhập HTML."
+msgstr "Credit the trailer's creator, source and license as needed; use plain text or links, not HTML."
+
+msgid "Ghế trong rạp"
+msgstr "Theater seats"
+
+msgid "Ghế trống {p0}"
+msgstr "Empty seat {p0}"
+
+msgid "Ghế {p0}, {p1}, {p2}, {p3}"
+msgstr "Seat {p0}, {p1}, {p2}, {p3}"
+
+msgid "Gia hạn VIP"
+msgstr "Renew VIP"
+
+msgid "Gia hạn VIP theo nhu cầu của bạn."
+msgstr "Renew VIP to suit your needs."
+
+msgid "Gia hạn gói"
+msgstr "Renew a plan"
+
+msgid "Gia đình"
+msgstr "Family"
+
+msgid "Giao dịch"
+msgstr "Transactions"
+
+msgid "Giao dịch gần đây"
+msgstr "Recent transactions"
+
+msgid "Giá"
+msgstr "Price"
+
+msgid "Giá & thời hạn"
+msgstr "Price and duration"
+
+msgid "Giá (VNĐ)"
+msgstr "Price (VND)"
+
+msgid "Giám sát"
+msgstr "Monitor"
+
+msgid "Giảm tốc do hành vi bất thường"
+msgstr "Rate limited for unusual activity"
+
+msgid "Giật gân"
+msgstr "Thriller"
+
+msgid "Giới thiệu"
+msgstr "About"
+
+msgid "Giới thiệu ngắn"
+msgstr "Short bio"
+
+msgid "Giới thiệu phim"
+msgstr "Film synopsis"
+
+msgid "Giờ bắt đầu theo đồng hồ chiếu"
+msgstr "Start time on the screening clock"
+
+msgid "Giờ công chiếu"
+msgstr "Premiere time"
+
+msgid "Giờ công chiếu mới phải ở tương lai."
+msgstr "The new premiere time must be in the future."
+
+msgid "Giữ cuộc trò chuyện thân thiện. Nội dung được kiểm duyệt."
+msgstr "Keep the conversation friendly. Messages are moderated."
+
+msgid "Giữ lại"
+msgstr "Keep member"
+
+msgid "Giữ lại cảm xúc."
+msgstr "Keep the feeling."
+
+msgid "Giữ mặc định nếu đã có ảnh bìa và ảnh nền."
+msgstr "Keep the default if a poster and backdrop are already set."
+
+msgid "Gói VIP"
+msgstr "VIP plans"
+
+msgid "Gói VIP có những gì?"
+msgstr "What does VIP include?"
+
+msgid "Gói VIP có tự động gia hạn không?"
+msgstr "Does VIP renew automatically?"
+
+msgid "Gói còn hiệu lực"
+msgstr "Active plan"
+
+msgid "Gói của bạn hỗ trợ đến"
+msgstr "Your plan supports up to"
+
+msgid "Gói hiện tại"
+msgstr "Current plan"
+
+msgid "Gói mới tiếp nối thời gian VIP hiện tại"
+msgstr "The new plan follows your current VIP period"
+
+msgid "Gói thành viên"
+msgstr "Membership"
+
+msgid "Gói thành viên không hợp lệ."
+msgstr "Invalid membership plan."
+
+msgid "Gói đã mua tự tiếp nối sau khi kỳ hiện tại kết thúc."
+msgstr "Purchased plans begin automatically when the current period ends."
+
+msgid "Gõ tên để tìm và chọn diễn viên trong phim."
+msgstr "Type a name to find and select actors in the film."
+
+msgid "Gõ tên để tìm và chọn một hoặc nhiều thể loại."
+msgstr "Type to find and select one or more genres."
+
+msgid "Gõ tên để tìm và chọn một hoặc nhiều đạo diễn của phim."
+msgstr "Type a name to find and select one or more directors."
+
+msgid "Gặp vấn đề khi xem? Báo lỗi video"
+msgstr "Having trouble watching? Report a video issue"
+
+msgid "Gỡ mật khẩu hiện tại"
+msgstr "Remove the current password"
+
+msgid "Gợi ý cho buổi chiếu"
+msgstr "Ideas for your screening"
+
+msgid "Gợi ý phim"
+msgstr "Film suggestions"
+
+msgid "Gợi ý phim cho phòng"
+msgstr "Suggest a film for the room"
+
+msgid "Gợi ý tìm kiếm"
+msgstr "Search suggestions"
+
+msgid "Gợi ý từ những phim bạn đã lưu, xem hoặc đánh giá cao."
+msgstr "Suggestions based on films you have saved, watched or rated highly."
+
+msgid "Gửi báo lỗi"
+msgstr "Send report"
+
+msgid "Gửi bình luận"
+msgstr "Post comment"
+
+msgid "Gửi hoặc kiểm tra yêu cầu xử lý dữ liệu."
+msgstr "Submit or check a data request."
+
+msgid "Gửi lúc"
+msgstr "Sent at"
+
+msgid "Gửi lời chào đầu tiên cho cả phòng."
+msgstr "Say the first hello to the room."
+
+msgid "Gửi lời chào đến mọi người trong buổi chiếu."
+msgstr "Say hello to everyone at the screening."
+
+msgid "Gửi tin nhắn"
+msgstr "Send message"
+
+msgid "Gửi yêu cầu"
+msgstr "Submit request"
+
+msgid "Gửi yêu cầu vào phòng"
+msgstr "Request to join"
+
+msgid "HEAD"
+msgstr "HEAD"
+
+msgid "Hiển thị lịch sử sự kiện đã ghi."
+msgstr "Show recorded event history."
+
+msgid "Hiển thị trong thư viện"
+msgstr "Show in the library"
+
+msgid "Hiện mật khẩu"
+msgstr "Show password"
+
+msgid "Hiệu lực đến"
+msgstr "Active until"
+
+msgid "Hoàn thiện thư viện"
+msgstr "Complete the library"
+
+msgid "Hoạt hình"
+msgstr "Animation"
+
+msgid "Hoạt động cộng đồng"
+msgstr "Community activity"
+
+msgid "Hoạt động trong kỳ"
+msgstr "Activity this period"
+
+msgid "Hà Lan"
+msgstr "Netherlands"
+
+msgid "Hài hước"
+msgstr "Comedy"
+
+msgid "Hàn Quốc"
+msgstr "South Korea"
+
+msgid "Hành động"
+msgstr "Action"
+
+msgid "Hãy chọn ngôn ngữ khác với phụ đề gốc."
+msgstr "Choose a language different from the original subtitles."
+
+msgid "Hãy cấp quyền dùng mic trong trình duyệt."
+msgstr "Allow microphone access in your browser."
+
+msgid "Hãy đợi 30 giây trước khi thử dịch lại."
+msgstr "Please wait 30 seconds before requesting another translation."
+
+msgid "Hãy đợi một lúc trước khi tạo lại phụ đề."
+msgstr "Please wait before generating subtitles again."
+
+msgid "Hình sự"
+msgstr "Crime"
+
+msgid "Hình ảnh"
+msgstr "Images"
+
+msgid "Hóa đơn sẽ xuất hiện ở đây khi bạn mua gói qua VNPay."
+msgstr "Invoices appear here when you purchase a plan through VNPay."
+
+msgid "Hẹn bạn ở buổi chiếu tiếp theo."
+msgstr "See you at the next screening."
+
+msgid "Hẹn nhau một giờ, chọn chung một phim."
+msgstr "Pick a time and a film together."
+
+msgid "Họ"
+msgstr "Last name"
+
+msgid "Hồ sơ & tiểu sử"
+msgstr "Profiles and biographies"
+
+msgid "Hồ sơ cá nhân"
+msgstr "Profile"
+
+msgid "Hồng Kông"
+msgstr "Hong Kong"
+
+msgid "Hồng Kông, Botswana"
+msgstr "Hong Kong, Botswana"
+
+msgid "Hủy lịch"
+msgstr "Cancel schedule"
+
+msgid "Hủy tự phát"
+msgstr "Cancel autoplay"
+
+msgid "Hủy yêu cầu"
+msgstr "Cancel request"
+
+msgid "IMDb"
+msgstr "IMDb"
+
+msgid "JPG, PNG hoặc WebP · Tối đa 5 MB. Ảnh sẽ được cắt vuông ở giữa."
+msgstr "JPG, PNG or WebP · Up to 5 MB. Images are cropped to a centered square."
+
+msgid "KHÁM PHÁ LUMIÈRE"
+msgstr "DISCOVER LUMIÈRE"
+
+msgid "KHÁM PHÁ THEO QUỐC GIA"
+msgstr "EXPLORE BY COUNTRY"
+
+msgid "KHÁM PHÁ THEO THỂ LOẠI"
+msgstr "EXPLORE BY GENRE"
+
+msgid "KHÔNG GIAN CỦA BẠN"
+msgstr "YOUR SPACE"
+
+msgid "KHÔNG GIAN QUẢN TRỊ"
+msgstr "ADMINISTRATION"
+
+msgid "Khi bạn bè gửi yêu cầu, họ sẽ xuất hiện tại đây."
+msgstr "Friends appear here when they request to join."
+
+msgid "Khi có đơn mua gói VIP, bạn có thể theo dõi trạng thái tại đây."
+msgstr "Track VIP purchase status here."
+
+msgid "Khi giới hạn tạm được bật, nguồn có nhiều tín hiệu rủi ro có thể nhận"
+msgstr "When temporary limits are enabled, sources with multiple risk signals may receive"
+
+msgid "Khi người xem chấm sao trên trang phim, điểm và tên phim sẽ xuất hiện tại đây."
+msgstr "When viewers rate a film, its title and rating appear here."
+
+msgid "Khi được mở quyền nói, người xem tự bật lại mic."
+msgstr "When speaking is allowed again, viewers turn on their own microphones."
+
+msgid "Kho video"
+msgstr "Video library"
+
+msgid "Kho ảnh chưa phản hồi. Thử lại sau khi kiểm tra kho tệp."
+msgstr "Image storage is not responding. Check the storage service and try again later."
+
+msgid "Khoảng cách cứ để Lumière lo."
+msgstr "Leave the distance to Lumière."
+
+msgid "Khoảng thời gian báo cáo"
+msgstr "Reporting period"
+
+msgid "Khu vực"
+msgstr "Area"
+
+msgid "Khu vực có hoạt động bất thường"
+msgstr "Area with unusual activity"
+
+msgid "Khác"
+msgstr "Other"
+
+msgid "Khách hàng"
+msgstr "Customer"
+
+msgid "Khám phá"
+msgstr "Discover"
+
+msgid "Khám phá VIP"
+msgstr "Explore VIP"
+
+msgid "Khám phá gói VIP"
+msgstr "Explore VIP plans"
+
+msgid "Khám phá người làm phim"
+msgstr "Discover filmmakers"
+
+msgid "Khám phá những người tạo nên thế giới và ngôn ngữ của mỗi bộ phim."
+msgstr "Discover the people who shape each film's world and visual language."
+
+msgid "Khám phá phim"
+msgstr "Explore films"
+
+msgid "Khám phá phim VIP"
+msgstr "Explore VIP films"
+
+msgid "Khám phá phim trong lúc chờ ↗"
+msgstr "Explore films while you wait ↗"
+
+msgid "Khám phá phim, lưu những tựa phim yêu thích và tận hưởng những buổi xem chung cùng Lumière."
+msgstr "Discover films, save your favorites and enjoy shared screenings with Lumière."
+
+msgid "Khám phá phim, lưu những tựa yêu thích và cùng bạn bè tận hưởng một buổi chiếu riêng. Tất cả trong cùng một Lumière."
+msgstr "Discover films, save your favorites and share a private screening with friends. All in one Lumière."
+
+msgid "Khám phá theo quốc gia"
+msgstr "Explore by country"
+
+msgid "Khám phá theo thể loại"
+msgstr "Explore by genre"
+
+msgid "Khám phá thêm những phim dành riêng cho thành viên."
+msgstr "Discover more films reserved for members."
+
+msgid "Khám phá thư viện"
+msgstr "Explore the library"
+
+msgid "Khám phá thư viện phim"
+msgstr "Explore the film library"
+
+msgid "Khám phá trải nghiệm"
+msgstr "Explore the experience"
+
+msgid "Khám phá tất cả"
+msgstr "Explore all"
+
+msgid "Không có báo lỗi đang chờ"
+msgstr "No reports awaiting review"
+
+msgid "Không có cụm từ được gắn cờ."
+msgstr "No phrases are flagged."
+
+msgid "Không có lỗi"
+msgstr "No errors"
+
+msgid "Không có sự kiện khớp bộ lọc"
+msgstr "No events match these filters"
+
+msgid "Không có video lỗi hoặc đang chờ xử lý."
+msgstr "No failed or queued videos."
+
+msgid "Không gian quản trị"
+msgstr "Administration"
+
+msgid "Không hỗ trợ STYLE hoặc REGION; dùng phụ đề văn bản thuần."
+msgstr "STYLE and REGION are not supported; use plain-text subtitles."
+
+msgid "Không hỗ trợ metadata hoặc tham chiếu ngoài trong header VTT."
+msgstr "Metadata and external references are not supported in VTT headers."
+
+msgid "Không kết nối được máy chủ. Hãy thử lại."
+msgstr "Cannot connect to the server. Please try again."
+
+msgid "Không kết nối được với phòng thoại."
+msgstr "Could not connect to voice chat."
+
+msgid "Không thành công"
+msgstr "Unsuccessful"
+
+msgid "Không thể chuyển phim."
+msgstr "Could not switch films."
+
+msgid "Không thể chọn phim."
+msgstr "Could not select the film."
+
+msgid "Không thể cập nhật buổi chiếu."
+msgstr "Could not update the screening."
+
+msgid "Không thể cập nhật phòng."
+msgstr "Could not update the room."
+
+msgid "Không thể cập nhật phòng. Hãy thử lại."
+msgstr "Could not update the room. Please try again."
+
+msgid "Không thể gửi yêu cầu."
+msgstr "Could not send the request."
+
+msgid "Không thể kết nối phòng."
+msgstr "Could not connect to the room."
+
+msgid "Không thể mở mục duyệt thành viên. Hãy tải lại trang rồi thử lại."
+msgstr "Could not open admission controls. Reload the page and try again."
+
+msgid "Không thể mở toàn màn hình trong trình duyệt này."
+msgstr "Cannot open fullscreen in this browser."
+
+msgid "Không thể phát video. Nguồn phát có thể đã hết hạn hoặc phiên đang được dùng ở thiết bị khác."
+msgstr "Cannot play the video. The source may have expired or your session may be in use on another device."
+
+msgid "Không thể thực hiện thao tác ở trạng thái hiện tại."
+msgstr "This action is not available in the current state."
+
+msgid "Không thể tìm phim."
+msgstr "Could not find films."
+
+msgid "Không thể tải danh sách phim."
+msgstr "Could not load the playlist."
+
+msgid "Không thể xem trước ảnh này. Vui lòng chọn ảnh JPG, PNG hoặc WebP hợp lệ."
+msgstr "Cannot preview this image. Choose a valid JPG, PNG or WebP image."
+
+msgid "Không tìm thấy"
+msgstr "Not found"
+
+msgid "Không tìm thấy kết quả"
+msgstr "No results found"
+
+msgid "Không tìm thấy phim."
+msgstr "Film not found."
+
+msgid "Không tìm thấy trang"
+msgstr "Page not found"
+
+msgid "Không tìm thấy {p0} phù hợp"
+msgstr "No matching {p0} found"
+
+msgid "Không tải được danh sách phim."
+msgstr "Could not load the playlist."
+
+msgid "Không tải được phụ đề đã chọn. Bạn có thể tắt hoặc chọn ngôn ngữ khác."
+msgstr "The selected subtitles could not load. Turn them off or choose another language."
+
+msgid "Không tự động gia hạn ·"
+msgstr "No automatic renewal ·"
+
+msgid "Không xử lý được phụ đề. Bạn có thể thử lại."
+msgstr "Could not process subtitles. You can try again."
+
+msgid "Không đọc được danh sách phim. Hãy thử lại."
+msgstr "Could not read the playlist. Please try again."
+
+msgid "Không đọc được phản hồi. Hãy thử lại sau."
+msgstr "Could not read the response. Please try again later."
+
+msgid "Không đọc được phản hồi. Kiểm tra kết nối và quyền truy cập rồi thử lại."
+msgstr "Could not read the response. Check your connection and access, then try again."
+
+msgid "Không đọc được phụ đề. Hãy lưu file bằng UTF-8."
+msgstr "The subtitles could not be read. Save the file as UTF-8."
+
+msgid "Không đọc được trailer MP4 hoặc việc kiểm tra đã hết thời gian. Chọn file H.264 khác."
+msgstr "The MP4 trailer could not be read or its check timed out. Choose another H.264 file."
+
+msgid "Không đọc được ảnh. Vui lòng chọn lại tệp khác."
+msgstr "Could not read the image. Choose another file."
+
+msgid "Không. Bạn thanh toán một lần cho thời hạn đã chọn. Khi hết hạn, bạn có thể mua gói mới."
+msgstr "No. You pay once for your chosen period. You can buy a new plan when it expires."
+
+msgid "Kinh dị"
+msgstr "Horror"
+
+msgid "Kiểm tra email của bạn"
+msgstr "Check your email"
+
+msgid "Kiểm tra lại"
+msgstr "Check again"
+
+msgid "Kiểm tra lại thông tin bên dưới rồi thử lại."
+msgstr "Check the details below and try again."
+
+msgid "Kích thước video không được hỗ trợ."
+msgstr "The video dimensions are not supported."
+
+#, python-format
+msgid "Kết quả cho “%(q)s”"
+msgstr "Results for “%(q)s”"
+
+msgid "Kết thúc"
+msgstr "End"
+
+msgid "Kết thúc buổi chiếu"
+msgstr "End screening"
+
+msgid "Kết thúc phòng"
+msgstr "End room"
+
+msgid "Kết thúc phòng cho tất cả thành viên?"
+msgstr "End the room for everyone?"
+
+msgid "Kết thúc thực tế"
+msgstr "Actual end"
+
+msgid "Kệ “Dành cho bạn” sử dụng phim đã lưu, lịch sử xem đang hiển thị và đánh giá cao của chính bạn để gợi ý các phim có thể loại, diễn viên hoặc quốc gia liên quan. Việc này được xử lý trong Lumière, không gửi lịch sử sang dịch vụ gợi ý bên ngoài. Bạn có thể bỏ phim đã lưu, ẩn phim khỏi Xem tiếp hoặc xóa lịch sử để điều chỉnh các dữ liệu này."
+msgstr "The “For you” shelf uses your saved films, visible viewing history and high ratings to suggest related genres, actors or countries. Recommendations are processed within Lumière; your history is not sent to an external recommendation service. You can remove saved films, hide films from Continue watching or clear your history to adjust these signals."
+
+msgid "Kỳ VIP:"
+msgstr "VIP period:"
+
+msgid "Kỳ sử dụng VIP"
+msgstr "VIP membership period"
+
+msgid "Kỳ sử dụng dự kiến"
+msgstr "Expected membership period"
+
+msgid "Kỳ trước chưa có doanh thu"
+msgstr "No revenue in the previous period"
+
+msgid "Kỳ ảo"
+msgstr "Fantasy"
+
+msgid "L"
+msgstr "L"
+
+msgid "L."
+msgstr "L."
+
+msgid "LUMIÈRE ORIGINAL EXPERIENCE"
+msgstr "LUMIÈRE ORIGINAL EXPERIENCE"
+
+msgid "LUMIÈRE PREMIERE"
+msgstr "LUMIÈRE PREMIERE"
+
+msgid "LUMIÈRE STUDIO"
+msgstr "LUMIÈRE STUDIO"
+
+msgid "LUMIÈRE · #"
+msgstr "LUMIÈRE · #"
+
+msgid "LUMIÈRE · LỐI VÀO RẠP"
+msgstr "LUMIÈRE · CINEMA ENTRANCE"
+
+msgid "Liên hệ"
+msgstr "Contact"
+
+msgid "Liên hệ quản trị viên hệ thống để được cấp quyền với nội dung cần quản lý."
+msgstr "Contact the system administrator for access to the content you need to manage."
+
+msgid "Liên hệ về dữ liệu hoặc báo sự cố tại"
+msgstr "For data questions or incident reports, contact"
+
+msgid "Liên kết mời "
+msgstr "Invitation link "
+
+msgid "Liên kết trailer YouTube"
+msgstr "YouTube trailer link"
+
+msgid "Loại khỏi phòng"
+msgstr "Remove from room"
+
+msgid "Loại phim"
+msgstr "Film type"
+
+msgid "Loại {p0} khỏi phòng"
+msgstr "Remove {p0} from the room"
+
+msgid "Loại {p0} khỏi phòng?"
+msgstr "Remove {p0} from the room?"
+
+msgid "Loạt phim"
+msgstr "Series"
+
+msgid "Lumière Studio — Tổng quan"
+msgstr "Lumière Studio — Overview"
+
+msgid "Lumière VIP hiện tại"
+msgstr "Your current Lumière VIP"
+
+msgid "Lumière VIP ↗"
+msgstr "Lumière VIP ↗"
+
+msgid "Lumière catalog could not start"
+msgstr "Lumière catalog could not start"
+
+msgid "Lumière public controls could not start"
+msgstr "Lumière public controls could not start"
+
+msgid "Lumière · Phim cho buổi tối của bạn"
+msgstr "Lumière · Films for your evening"
+
+msgid "Lumière — Trang chủ"
+msgstr "Lumière — Home"
+
+msgid "Lumière — về trang xem phim"
+msgstr "Lumière — back to films"
+
+msgid "Luxembourg"
+msgstr "Luxembourg"
+
+msgid "Luôn ở trong tầm tay."
+msgstr "Always within reach."
+
+msgid "Lùi 10 giây"
+msgstr "Back 10 seconds"
+
+msgid "Lý do"
+msgstr "Reason"
+
+msgid "Lý do gắn cờ"
+msgstr "Flag reason"
+
+msgid "Lưu lịch trước khi mở buổi công chiếu."
+msgstr "Save the schedule before opening the premiere."
+
+msgid "Lưu mã IMDb hợp lệ trước khi đồng bộ điểm."
+msgstr "Save a valid IMDb ID before syncing its rating."
+
+msgid "Lưu ngôn ngữ"
+msgstr "Save language"
+
+msgid "Lưu những tựa phim khiến bạn tò mò vào tủ phim. Tài khoản của bạn giữ cả danh sách yêu thích lẫn tiến độ đang xem."
+msgstr "Save films that catch your eye to your library. Your account keeps your favorites and viewing progress together."
+
+msgid "Lưu nội dung WebVTT bằng đuôi .vtt."
+msgstr "Save normalized WebVTT content with a .vtt extension."
+
+msgid "Lưu phim và tiến độ xem"
+msgstr "Save films and progress"
+
+msgid "Lưu phim và tiếp tục từ vị trí đã dừng"
+msgstr "Save films and pick up where you left off"
+
+msgid "Lưu phim và xem tiếp"
+msgstr "Save films and continue watching"
+
+msgid "Lưu phim, xem tiếp và tham gia phòng xem chung."
+msgstr "Save films, continue watching and join shared rooms."
+
+msgid "Lưu thay đổi"
+msgstr "Save changes"
+
+msgid "Lưu ảnh"
+msgstr "Save avatar"
+
+msgid "Lượt bấm poster"
+msgstr "Poster clicks"
+
+msgid "Lượt chặn đã ghi"
+msgstr "Recorded blocks"
+
+msgid "Lượt đánh giá"
+msgstr "Ratings"
+
+msgid "Lượt đánh giá IMDb cần có mã phim và điểm tương ứng."
+msgstr "IMDb vote counts require an IMDb ID and rating."
+
+msgid "Lượt đánh giá trên IMDb"
+msgstr "IMDb votes"
+
+msgid "Lần thanh toán này đã gắn với một gói khác. Vui lòng chọn lại gói."
+msgstr "This checkout is already linked to another plan. Please select your plan again."
+
+msgid "Lần thanh toán này đã kết thúc. Vui lòng chọn lại gói nếu bạn muốn thanh toán tiếp."
+msgstr "This checkout has ended. Select a plan again to make another payment."
+
+msgid "Lần thử đồng bộ IMDb"
+msgstr "Last IMDb sync attempt"
+
+msgid "Lần yêu cầu đồng bộ IMDb"
+msgstr "IMDb sync requested"
+
+msgid "Lần đăng nhập thất bại"
+msgstr "Failed sign-in attempt"
+
+msgid "Lịch chiếu trong phòng"
+msgstr "Room playlist"
+
+msgid "Lịch công chiếu"
+msgstr "Premiere schedule"
+
+msgid "Lịch công chiếu sẽ xuất hiện tại đây khi Lumière lên lịch."
+msgstr "The premiere schedule appears here when Lumière announces screenings."
+
+msgid "Lịch sử các suất công chiếu của Lumière, cùng thời gian bắt đầu và kết thúc thực tế."
+msgstr "Past Lumière premieres, with their actual start and end times."
+
+msgid "Lịch sử công chiếu"
+msgstr "Past premieres"
+
+msgid "Lịch sử dụng các gói VIP"
+msgstr "VIP plan timeline"
+
+msgid "Lịch sử thanh toán"
+msgstr "Payment history"
+
+msgid "Lịch sử yêu cầu"
+msgstr "Request history"
+
+msgid "Lịch thay đổi sẽ được ghi nhận ở đây."
+msgstr "Changes will be recorded here."
+
+msgid "Lọc"
+msgstr "Filter"
+
+msgid "Lọc sự kiện bảo mật"
+msgstr "Filter security events"
+
+msgid "Lọc trạng thái và nội dung"
+msgstr "Filter by status and content"
+
+msgid "Lọc video theo trạng thái"
+msgstr "Filter videos by status"
+
+msgid "LỐI VÀO"
+msgstr "ENTRANCE"
+
+msgid "Lối tắt quản trị"
+msgstr "Admin shortcuts"
+
+msgid "Lối vào rạp"
+msgstr "Cinema entrance"
+
+msgid "Lỗi"
+msgstr "Failed"
+
+msgid "M"
+msgstr "M"
+
+msgid "MUỐN CÓ BUỔI CHIẾU CỦA RIÊNG MÌNH?"
+msgstr "WANT YOUR OWN SCREENING?"
+
+msgid "Menu tài khoản"
+msgstr "Account menu"
+
+msgid "Mic đang bật"
+msgstr "Mic on"
+
+msgid "Mic đang bật."
+msgstr "Mic is on."
+
+msgid "Mic đang tắt"
+msgstr "Mic off"
+
+msgid "Mic đang tắt. Bấm avatar trên ghế của bạn để bật."
+msgstr "Your mic is muted. Select your seat avatar to unmute."
+
+msgid "Mic đã ngắt kết nối."
+msgstr "The microphone was disconnected."
+
+msgid "Mic đã tắt trên thiết bị."
+msgstr "The microphone is off on this device."
+
+msgid "Minh hoạ trải nghiệm xem chung"
+msgstr "An illustration of watching together"
+
+msgid "Miễn phí 3 người · VIP 10 người, tính cả chủ phòng. Giới hạn theo gói của chủ phòng. Mỗi người xem phim VIP cần có gói VIP riêng. Phòng có hiệu lực 6 giờ."
+msgstr "Free rooms hold 3 people and VIP rooms 10, including the host. Capacity follows the host's plan. Each viewer needs their own VIP plan for VIP films. Rooms last 6 hours."
+
+msgid "Miễn phí với tài khoản"
+msgstr "Free with an account"
+
+msgid "Mua trước gói tháng hoặc năm, tự tiếp nối khi gói hiện tại hết hạn."
+msgstr "Buy monthly or annual plans in advance; they follow your current plan automatically."
+
+msgid "Muốn tham gia buổi chiếu"
+msgstr "Wants to join the screening"
+
+msgid "Muốn xem cùng nhóm đông hơn?"
+msgstr "Want to watch with a larger group?"
+
+msgid "Màn chiếu đang mở."
+msgstr "The screen is ready."
+
+msgid "Máy chủ cần cài ffprobe để kiểm tra trailer."
+msgstr "The server requires ffprobe to validate trailers."
+
+msgid "Mã giao dịch VNPay"
+msgstr "VNPay transaction ID"
+
+msgid "Mã gồm 16 ký tự hex viết thường"
+msgstr "A 16-character lowercase hexadecimal code"
+
+msgid "Mã ngôn ngữ"
+msgstr "Language code"
+
+msgid "Mã phim IMDb"
+msgstr "IMDb title ID"
+
+msgid "Mã title trên IMDb. Liên kết nguồn được tạo từ mã này."
+msgstr "The title ID on IMDb. The source link is generated from this ID."
+
+msgid "Mã video"
+msgstr "Video ID"
+
+msgid "Mã yêu cầu"
+msgstr "Request ID"
+
+msgid "Mã đơn"
+msgstr "Order ID"
+
+msgid "Mã đơn đầy đủ"
+msgstr "Full order ID"
+
+msgid "Mã định danh nguồn"
+msgstr "Source identifier"
+
+msgid "Mô hình dựa trên"
+msgstr "Model based on"
+
+msgid "Mô hình phát hiện bất thường"
+msgstr "Anomaly detection model"
+
+msgid "Mô tả lỗi"
+msgstr "Issue description"
+
+msgid "Mô tả lỗi bạn gặp…"
+msgstr "Describe the issue…"
+
+msgid "Mô tả vấn đề"
+msgstr "Problem description"
+
+msgid "Mất kết nối buổi chiếu. Đang thử lại…"
+msgstr "Screening connection lost. Retrying…"
+
+msgid "Mật khẩu"
+msgstr "Password"
+
+msgid "Mật khẩu hiện tại"
+msgstr "Current password"
+
+msgid "Mật khẩu hiện tại không đúng."
+msgstr "The current password is incorrect."
+
+msgid "Mật khẩu phòng"
+msgstr "Room password"
+
+msgid "Mật khẩu phòng (không bắt buộc)"
+msgstr "Room password (optional)"
+
+msgid "Mật khẩu phòng cần từ 4 đến 128 ký tự."
+msgstr "The room password must contain 4 to 128 characters."
+
+msgid "Mật khẩu phòng không đúng."
+msgstr "Incorrect room password."
+
+msgid "Mật khẩu và duyệt khách"
+msgstr "Password and guest approval"
+
+msgid "Mật khẩu đã được cập nhật"
+msgstr "Your password has been updated"
+
+msgid "Mật khẩu đăng nhập"
+msgstr "Sign-in password"
+
+msgid "Mọi tài khoản"
+msgstr "All accounts"
+
+msgid "Mốc thời gian phụ đề không hợp lệ hoặc thiếu nội dung."
+msgstr "Invalid subtitle timing or missing text."
+
+msgid "Mốc thời gian phụ đề không được vượt quá 7 ngày."
+msgstr "Subtitle timestamps cannot exceed 7 days."
+
+msgid "MỖI TÂM TRẠNG, MỘT THỂ LOẠI."
+msgstr "A GENRE FOR EVERY MOOD."
+
+msgid "Mỗi câu phụ đề cần mốc bắt đầu, kết thúc và nội dung."
+msgstr "Each subtitle cue needs a start time, end time and text."
+
+msgid "Mỗi người xem phim VIP trong phòng cần có gói VIP riêng. Phòng có hiệu lực 6 giờ."
+msgstr "Each viewer needs their own VIP plan to watch VIP films in a room. Rooms last 6 hours."
+
+msgid "MỘT KHỞI ĐẦU THẬT NHẸ"
+msgstr "AN EASY START"
+
+msgid "Một buổi chiếu cùng nhau"
+msgstr "A screening together"
+
+msgid "Một buổi chiếu riêng"
+msgstr "A private screening"
+
+msgid "Một buổi tối"
+msgstr "An evening"
+
+msgid "Một bộ phim hay, một buổi tối đáng nhớ."
+msgstr "A great film, an evening to remember."
+
+msgid "Một bộ phim hay."
+msgstr "A great film."
+
+msgid "Một bộ phim."
+msgstr "One film."
+
+msgid "Một chút phiêu lưu, một chút rung động."
+msgstr "A little adventure, a little emotion."
+
+msgid "Một chút về bạn…"
+msgstr "A little about you…"
+
+msgid "Một cuộc hẹn."
+msgstr "A date."
+
+msgid "Một góc dành cho những bộ phim bạn yêu"
+msgstr "A space for the films you love"
+
+msgid "Một góc phim riêng"
+msgstr "Your own film space"
+
+msgid "Một gói thành viên cho toàn bộ phim VIP và phòng chiếu riêng của bạn."
+msgstr "One membership for all VIP films and your private screening room."
+
+msgid "Một không gian để chăm chút từng bộ phim"
+msgstr "A space to care for every film"
+
+msgid "Một phòng chiếu, cùng bạn bè"
+msgstr "One screening, with friends"
+
+msgid "Một tài khoản. Cả thế giới điện ảnh."
+msgstr "One account. A world of cinema."
+
+msgid "Một vài điều"
+msgstr "A few things"
+
+msgid "Mới lưu gần đây"
+msgstr "Recently saved"
+
+msgid "Mới nhất"
+msgstr "Newest"
+
+msgid "Mới trên Lumière"
+msgstr "New on Lumière"
+
+msgid "Mời bạn"
+msgstr "Invite friends"
+
+msgid "Mời bạn bè vào buổi chiếu"
+msgstr "Invite friends to a screening"
+
+msgid "MỞ CHO MỌI NGƯỜI"
+msgstr "OPEN TO EVERYONE"
+
+msgid "Mở Studio"
+msgstr "Open Studio"
+
+msgid "Mở cho mọi người"
+msgstr "Open to everyone"
+
+msgid "Mở cho mọi người hoặc dành riêng cho VIP."
+msgstr "Open to everyone or reserved for VIP members."
+
+msgid "Mở chất lượng 1080p / 1440p (2K) khi nguồn phim hỗ trợ và tham gia các suất công chiếu riêng cho VIP."
+msgstr "Unlock 1080p / 1440p (2K) when supported by the source, and join VIP-only premieres."
+
+msgid "Mở cửa duyệt người vào rạp"
+msgstr "Open the cinema entrance review"
+
+msgid "Mở menu quản trị"
+msgstr "Open admin menu"
+
+msgid "Mở mục quản lý"
+msgstr "Open management area"
+
+msgid "Mở phim, bật toàn màn hình và tận hưởng. Khi quay lại, bộ phim sẽ tiếp tục từ đúng nơi bạn đã dừng."
+msgstr "Open a film, go full screen and enjoy. When you return, continue from exactly where you stopped."
+
+msgid "Mở phòng, chọn phim và chia sẻ liên kết mời"
+msgstr "Open a room, choose a film and share the invite link"
+
+msgid "Mở rạp toàn màn hình"
+msgstr "Open theater fullscreen"
+
+msgid "Mở thêm những bộ phim dành riêng cho bạn."
+msgstr "Discover more films selected for you."
+
+msgid "Mở toàn bộ phim VIP"
+msgstr "Unlock all VIP films"
+
+msgid "Mở trailer MP4"
+msgstr "Open MP4 trailer"
+
+msgid "Mở trang trailer"
+msgstr "Open trailer page"
+
+msgid "Mở trò chuyện"
+msgstr "Open chat"
+
+msgid "Mở trọn thư viện VIP"
+msgstr "Unlock the full VIP library"
+
+msgid "Mở tìm kiếm"
+msgstr "Open search"
+
+msgid "Mở tủ phim của tôi"
+msgstr "Open my library"
+
+msgid "Mở điểm và thông tin trên IMDb"
+msgstr "Open ratings and details on IMDb"
+
+msgid "Mỹ"
+msgstr "USA"
+
+msgid "Mỹ / Anh"
+msgstr "USA / UK"
+
+msgid "Mỹ / Anh / Đài Loan"
+msgstr "USA / UK / Taiwan"
+
+msgid "Mỹ / Úc"
+msgstr "USA / Australia"
+
+msgid "Mỹ / Đức"
+msgstr "USA / Germany"
+
+msgid "New Zealand"
+msgstr "New Zealand"
+
+msgid "New Zealand / Mỹ"
+msgstr "New Zealand / USA"
+
+msgid "Nghe tiếng phòng"
+msgstr "Hear the room"
+
+msgid "Nguồn công chiếu không hợp lệ."
+msgstr "Invalid screening source."
+
+msgid "Nguồn cũ chưa xác minh được chất lượng. Vui lòng báo quản trị viên xử lý lại video."
+msgstr "The legacy source's quality could not be verified. Please ask an administrator to reprocess the video."
+
+msgid "Nguồn phim chưa sẵn sàng để công chiếu."
+msgstr "The film source is not ready for a premiere."
+
+msgid "Nguồn phát đã hết hạn."
+msgstr "The playback source has expired."
+
+msgid "Nguồn phụ đề đã thay đổi. Hãy yêu cầu tạo lại."
+msgstr "The subtitle source has changed. Request generation again."
+
+msgid "Nguồn tiểu sử"
+msgstr "Biography source"
+
+msgid "Nguồn video"
+msgstr "Video source"
+
+msgid "Nguồn điểm IMDb"
+msgstr "IMDb rating source"
+
+msgid "Nguồn đoạn video không hợp lệ."
+msgstr "Invalid video segment source."
+
+msgid "Nguồn ảnh"
+msgstr "Image source"
+
+msgid "Nguồn/ghi công trailer"
+msgstr "Trailer source and attribution"
+
+msgid "Ngày"
+msgstr "Date"
+
+msgid "Ngày gửi"
+msgstr "Submitted"
+
+msgid "Ngày thanh toán"
+msgstr "Payment date"
+
+msgid "Ngày tạo"
+msgstr "Created"
+
+msgid "Ngày đối chiếu không được ở tương lai."
+msgstr "The verification date cannot be in the future."
+
+msgid "Ngày đối chiếu điểm IMDb"
+msgstr "IMDb rating verified"
+
+msgid "Ngôn ngữ"
+msgstr "Language"
+
+msgid "Ngôn ngữ & bản dịch"
+msgstr "Languages and translations"
+
+msgid "Ngôn ngữ dịch"
+msgstr "Translation language"
+
+msgid "Ngôn ngữ giao diện"
+msgstr "Interface language"
+
+msgid "Ngôn ngữ lời thoại"
+msgstr "Spoken language"
+
+msgid "Ngôn ngữ phụ đề trả về không hợp lệ."
+msgstr "The returned subtitle language is invalid."
+
+msgid "Ngôn ngữ đích chưa được hỗ trợ."
+msgstr "The target language is not supported yet."
+
+msgid "Người báo lỗi"
+msgstr "Reporter"
+
+msgid "Người dùng"
+msgstr "Users"
+
+msgid "Người gửi"
+msgstr "Sender"
+
+msgid "Người này sẽ rời buổi chiếu và không thể vào lại bằng liên kết phòng."
+msgstr "This person will leave the screening and cannot rejoin using the room link."
+
+msgid "Người xem"
+msgstr "Viewer"
+
+msgid "Nhiều tín hiệu bất thường cùng nguồn"
+msgstr "Multiple unusual signals from the same source"
+
+msgid "Nhiều yêu cầu đến đường dẫn không khả dụng"
+msgstr "Repeated requests to unavailable paths"
+
+msgid "Nhấn Phát trong trình phát để tham gia."
+msgstr "Press Play in the player to join."
+
+msgid "Nhấn Phát để bắt đầu tập này."
+msgstr "Press Play to start this episode."
+
+msgid "Nhấn phát để tham gia buổi chiếu."
+msgstr "Press play to join the screening."
+
+msgid "Nhấn “Yêu thích” ở trang chi tiết để thêm phim vào tủ."
+msgstr "Select “Favorite” on the film page to add it to your library."
+
+msgid "Nhận dạng lời thoại trong phim. Quá trình này có thể mất vài phút."
+msgstr "Recognize speech in the film. This may take a few minutes."
+
+msgid "Nhập email đã đăng ký để nhận hướng dẫn đặt lại mật khẩu."
+msgstr "Enter your registered email for password-reset instructions."
+
+msgid "Nhập mã IMDb như tt1254207, không dán URL."
+msgstr "Enter an IMDb ID such as tt1254207, not a URL."
+
+msgid "Nhập mật khẩu mới"
+msgstr "Enter a new password"
+
+msgid "Nhập mật khẩu mới từ 4 đến 128 ký tự hoặc chọn bỏ mật khẩu."
+msgstr "Enter a new password with 4 to 128 characters, or choose to remove the password."
+
+msgid "Nhập ít nhất 2 ký tự để tìm phim hoặc diễn viên."
+msgstr "Enter at least 2 characters to search for films or actors."
+
+msgid "Nhật Bản"
+msgstr "Japan"
+
+msgid "Nhật ký sự kiện"
+msgstr "Event log"
+
+msgid "Nhật ký tường lửa lưu thời điểm, loại sự kiện, mã nguồn truy cập đã băm và các tín hiệu tổng hợp. Thời hạn dọn nhật ký theo lịch vận hành là 30 ngày."
+msgstr "The firewall log records the time, event type, hashed source identifier and aggregated signals. The scheduled log-retention period is 30 days."
+
+msgid "Nhắn với cả phòng…"
+msgstr "Message the room…"
+
+msgid "Những buổi chiếu"
+msgstr "Screenings"
+
+msgid "Những bộ phim VIP đang được chuẩn bị."
+msgstr "More VIP films are being prepared."
+
+msgid "Những bộ phim hiện có trong thư viện Lumière."
+msgstr "Films currently in the Lumière library."
+
+msgid "Những câu chuyện mới trong thư viện."
+msgstr "New stories in the library."
+
+msgid "Những gương mặt, giọng nói và câu chuyện phía sau vai diễn."
+msgstr "The faces, voices and stories behind the performances."
+
+msgid "Những điều bạn có thể muốn biết"
+msgstr "Things you may want to know"
+
+msgid "Nâng cấp VIP để mở phòng 10 người ↗"
+msgstr "Upgrade to VIP for 10-person rooms ↗"
+
+msgid "Nâng cấp để tham gia suất chiếu này."
+msgstr "Upgrade to join this screening."
+
+msgid "Nâng phòng xem từ 3 lên 10 người, tính cả chủ phòng. Đồng bộ phát phim và trò chuyện ngay khi xem."
+msgstr "Increase room capacity from 3 to 10 people, including the host. Enjoy synchronized playback and chat while watching."
+
+msgid "Năm"
+msgstr "Year"
+
+msgid "Năm phát hành"
+msgstr "Release year"
+
+msgid "Nếu email khớp với tài khoản, hướng dẫn đặt lại mật khẩu sẽ được gửi tới bạn."
+msgstr "If the email matches an account, password-reset instructions will be sent to you."
+
+msgid "Nếu không phải bạn, hãy bỏ qua email này."
+msgstr "If this wasn't you, ignore this email."
+
+msgid "Nội dung"
+msgstr "Content"
+
+msgid "Nội dung & hình ảnh"
+msgstr "Content and artwork"
+
+msgid "Nội dung Lumière"
+msgstr "Lumière content"
+
+msgid "Nội dung báo lỗi"
+msgstr "Report details"
+
+msgid "Nội dung bình luận"
+msgstr "Comment text"
+
+msgid "Nội dung chưa khả dụng"
+msgstr "Content unavailable"
+
+msgid "Nội dung mỗi câu phụ đề cần từ 1 đến 16.000 ký tự."
+msgstr "Each subtitle cue must contain 1 to 16,000 characters."
+
+msgid "Nội dung nhạy cảm"
+msgstr "Sensitive content"
+
+msgid "Nội dung này đã được chuyển hoặc không còn khả dụng."
+msgstr "This content has moved or is no longer available."
+
+msgid "Nội dung đang được cập nhật"
+msgstr "Content is being updated"
+
+msgid "PHIM LẺ · PHIM BỘ · XEM CHUNG"
+msgstr "MOVIES · SERIES · WATCH TOGETHER"
+
+msgid "PHIM TRÊN LUMIÈRE"
+msgstr "FILMS ON LUMIÈRE"
+
+msgid "PRIVATE SCREENING"
+msgstr "PRIVATE SCREENING"
+
+msgid "Phim"
+msgstr "Film"
+
+#, python-format
+msgid "Phim %(country)s"
+msgstr "%(country)s films"
+
+#, python-format
+msgid "Phim %(genre)s"
+msgstr "%(genre)s films"
+
+msgid "Phim / tập phim"
+msgstr "Film / episode"
+
+msgid "Phim bản nháp"
+msgstr "Draft films"
+
+msgid "Phim bộ"
+msgstr "Series"
+
+msgid "Phim chiếu rạp"
+msgstr "Cinema releases"
+
+msgid "Phim chưa có phụ đề. Bạn có thể tạo phụ đề từ lời thoại rồi dịch sang ngôn ngữ khác."
+msgstr "This film has no subtitles yet. You can generate them from the dialogue, then translate them into another language."
+
+msgid "Phim chưa có trailer."
+msgstr "This film has no trailer yet."
+
+#, python-format
+msgid "Phim có %(name)s"
+msgstr "Films featuring %(name)s"
+
+msgid "Phim dành cho thành viên VIP"
+msgstr "Films for VIP members"
+
+msgid "Phim hay."
+msgstr "Great films."
+
+msgid "Phim không còn khả dụng"
+msgstr "Film no longer available"
+
+msgid "Phim lẻ"
+msgstr "Movies"
+
+msgid "Phim miễn phí"
+msgstr "Free films"
+
+msgid "Phim muốn xem."
+msgstr "Films to watch."
+
+msgid "Phim ngắn"
+msgstr "Short films"
+
+msgid "Phim này hay quá ✨"
+msgstr "This film is wonderful ✨"
+
+msgid "Phim này hiện có tối đa"
+msgstr "This film is currently available up to"
+
+#, python-format
+msgid "Phim năm %(year)s"
+msgstr "Films from %(year)s"
+
+msgid "Phim nổi bật"
+msgstr "Featured films"
+
+msgid "Phim sẽ phát theo lịch công chiếu."
+msgstr "The film will play at its scheduled time."
+
+msgid "Phim sẽ được cập nhật khi video sẵn sàng."
+msgstr "The film will be updated when its video is ready."
+
+msgid "Phim tham gia"
+msgstr "Filmography"
+
+msgid "Phim trong phòng đã thay đổi. Kiểm tra lại rồi chọn phim."
+msgstr "The film in the room has changed. Review it and select a film again."
+
+msgid "Phim trong phòng đã thay đổi. Đang cập nhật nguồn phát."
+msgstr "The film in the room has changed. Updating the playback source."
+
+msgid "Phim và diễn viên phù hợp"
+msgstr "Matching films and actors"
+
+msgid "Phim vừa kết thúc"
+msgstr "The film has ended"
+
+msgid "Phim vừa thay đổi. Đang cập nhật lại…"
+msgstr "The film just changed. Updating…"
+
+msgid "Phim đang chiếu. Đăng nhập để tham gia tại mốc hiện tại."
+msgstr "The film is playing. Sign in to join at the current point."
+
+msgid "Phim đang lọc"
+msgstr "Filtered films"
+
+msgid "Phim đang được chuẩn bị"
+msgstr "The film is being prepared"
+
+msgid "Phim đã lưu"
+msgstr "Saved films"
+
+msgid "Phim đã lưu và tiến độ đang xem."
+msgstr "Saved films and viewing progress."
+
+msgid "Phim được xem nhiều nhất"
+msgstr "Most-watched films"
+
+msgid "Phim được đánh giá"
+msgstr "Rated films"
+
+msgid "Phim được đánh giá cao"
+msgstr "Highly rated films"
+
+msgid "Phim được đề xuất"
+msgstr "Suggested films"
+
+msgid "Phim đạo diễn"
+msgstr "Directed films"
+
+msgid "Phiên bản"
+msgstr "Version"
+
+msgid "Phiên chọn gói đã hết hạn hoặc không hợp lệ. Vui lòng kiểm tra lại gói trước khi tiếp tục."
+msgstr "Your plan selection has expired or is invalid. Review the plan before continuing."
+
+msgid "Phiên phát không hợp lệ."
+msgstr "Invalid playback session."
+
+msgid "Phiên thoại đã kết thúc. Bấm avatar của bạn để kết nối lại."
+msgstr "The voice session ended. Click your avatar to reconnect."
+
+msgid "Phiên trò chuyện thoại đã kết thúc. Hãy vào lại."
+msgstr "The voice chat session has ended. Please rejoin."
+
+msgid "Phiên đăng nhập đã hết hạn."
+msgstr "Your session expired."
+
+msgid "Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại."
+msgstr "Your session expired. Please sign in again."
+
+msgid "Phiêu lưu"
+msgstr "Adventure"
+
+msgid "Pháp"
+msgstr "France"
+
+msgid "Phát"
+msgstr "Play"
+
+msgid "Phát lại phim"
+msgstr "Replay film"
+
+msgid "Phát phim"
+msgstr "Play film"
+
+msgid "Phát tiếp theo"
+msgstr "Play next"
+
+msgid "Phát trailer"
+msgstr "Play trailer"
+
+msgid "Phát tập kế"
+msgstr "Play next episode"
+
+msgid "Phát video giới thiệu từ YouTube."
+msgstr "Play the introduction video from YouTube."
+
+msgid "Phát xem trước"
+msgstr "Play preview"
+
+msgid "Phát {p0}"
+msgstr "Play {p0}"
+
+msgid "Phân biệt vùng miền"
+msgstr "Regional discrimination"
+
+msgid "Phân loại"
+msgstr "Classification"
+
+msgid "Phân loại phim điện ảnh; không khẳng định phim hiện đang chiếu ngoài rạp."
+msgstr "Classify a theatrical film; this does not mean it is currently showing in cinemas."
+
+msgid "Phân trang"
+msgstr "Pagination"
+
+msgid "Phân trang nhật ký"
+msgstr "Log pagination"
+
+msgid "Phân trang tủ phim"
+msgstr "Library pagination"
+
+msgid "Phân trang {p0}"
+msgstr "{p0} pagination"
+
+msgid "Phân tích chuỗi hành vi"
+msgstr "Behavior-chain analysis"
+
+msgid "Phía sau"
+msgstr "Behind"
+
+msgid "Phòng VIP 10 người, tính cả chủ phòng"
+msgstr "VIP rooms for 10 people, including the host"
+
+msgid "Phòng bạn tạo hoặc đã tham gia sẽ xuất hiện ở đây."
+msgstr "Rooms you create or join appear here."
+
+msgid "Phòng chiếu riêng"
+msgstr "Private screening room"
+
+msgid "Phòng chưa đặt mật khẩu."
+msgstr "The room has no password."
+
+msgid "Phòng chờ"
+msgstr "Waiting room"
+
+msgid "Phòng công chiếu"
+msgstr "Premiere room"
+
+msgid "Phòng của bạn"
+msgstr "Your room"
+
+msgid "Phòng của bạn tối đa"
+msgstr "Your room holds up to"
+
+msgid "Phòng miễn phí 3 người, VIP 10 người, tính cả chủ phòng. Đồng bộ phim và trò chuyện cùng nhau."
+msgstr "Free rooms for 3 people, VIP rooms for 10, including the host. Synchronized playback and shared chat."
+
+msgid "Phòng riêng"
+msgstr "Private room"
+
+msgid "Phòng riêng của bạn"
+msgstr "Your private room"
+
+msgid "Phòng xem"
+msgstr "Screening room"
+
+msgid "Phòng xem chung"
+msgstr "Watch-together room"
+
+msgid "Phòng xem chung sẽ xuất hiện tại đây khi người xem tạo phòng."
+msgstr "Watch rooms appear here when viewers create them."
+
+msgid "Phòng xem chung tối đa 10 người"
+msgstr "Watch-together rooms for up to 10 people"
+
+msgid "Phòng xem chung · Lumière"
+msgstr "Watch together · Lumière"
+
+msgid "Phòng xem chung ↗"
+msgstr "Watch together ↗"
+
+msgid "Phòng xem của "
+msgstr "Watch room for "
+
+msgid "Phòng đang có mật khẩu."
+msgstr "The room has a password."
+
+msgid "Phòng đã sẵn sàng"
+msgstr "The room is ready"
+
+msgid "Phòng đã đóng hoặc bạn không còn quyền tham gia."
+msgstr "The room closed or you no longer have access."
+
+msgid "Phòng đã đóng hoặc bạn không còn quyền truy cập."
+msgstr "The room closed or you no longer have access."
+
+msgid "Phòng đã đóng."
+msgstr "The room is closed."
+
+#, python-format
+msgid "Phòng đã đủ %(value)s người, tính cả chủ phòng."
+msgstr "The room has reached its limit of %(value)s people, including the host."
+
+msgid "Phóng to rạp"
+msgstr "Expand cinema"
+
+msgid "Phù hợp đường truyền"
+msgstr "Best for your connection"
+
+msgid "Phương thức"
+msgstr "Method"
+
+msgid "Phương thức không được hỗ trợ"
+msgstr "Method not supported"
+
+msgid "Phạm vi điểm IMDb"
+msgstr "IMDb rating scope"
+
+msgid "Phản hồi cần xử lý"
+msgstr "Feedback to review"
+
+msgid "Phản hồi mới sẽ xuất hiện ở đây khi người xem gửi báo lỗi."
+msgstr "New feedback appears here when viewers report an issue."
+
+msgid "Phản hồi thiếu địa chỉ phụ đề."
+msgstr "The response has no subtitle URL."
+
+msgid "Phụ đề"
+msgstr "Subtitles"
+
+msgid "Phụ đề cần có ít nhất một câu hợp lệ."
+msgstr "Subtitles must contain at least one valid cue."
+
+msgid "Phụ đề gốc"
+msgstr "Original subtitles"
+
+msgid "Phụ đề gốc đã đổi. Hãy yêu cầu bản dịch mới."
+msgstr "The original subtitles have changed. Request a new translation."
+
+msgid "Phụ đề hiển thị"
+msgstr "Displayed subtitles"
+
+msgid "Phụ đề rỗng hoặc chứa ký tự điều khiển không hợp lệ."
+msgstr "The subtitles are empty or contain invalid control characters."
+
+msgid "Phụ đề sau chuẩn hóa vượt quá 2 MB."
+msgstr "The normalized subtitles exceed 2 MB."
+
+msgid "Phụ đề tối đa 10.000 câu."
+msgstr "Subtitles can contain at most 10,000 cues."
+
+msgid "Phụ đề tối đa 2 MB."
+msgstr "Subtitles cannot exceed 2 MB."
+
+msgid "Phụ đề và dịch tự động"
+msgstr "Subtitles and automatic translation"
+
+msgid "Phụ đề đã bị xóa. Bạn có thể yêu cầu tạo lại."
+msgstr "The subtitles were deleted. You can request them again."
+
+msgid "QUYỀN LỢI RÕ RÀNG"
+msgstr "CLEAR BENEFITS"
+
+msgid "Quay lại VIP của bạn"
+msgstr "Back to your VIP"
+
+msgid "Quay lại khám phá"
+msgstr "Back to discovery"
+
+msgid "Quay lại thông tin phim"
+msgstr "Back to film details"
+
+msgid "Quay lại website"
+msgstr "Back to the website"
+
+msgid "Quay lại đăng nhập"
+msgstr "Back to sign in"
+
+msgid "Quyền lợi"
+msgstr "Benefits"
+
+msgid "Quyền lợi Lumière"
+msgstr "Lumière benefits"
+
+msgid "Quyền lợi kích hoạt sau khi thanh toán được xác nhận."
+msgstr "Benefits activate once payment is confirmed."
+
+msgid "Quyền lợi đang có"
+msgstr "Your current benefits"
+
+msgid "Quyền lợi đã mở."
+msgstr "Benefits unlocked."
+
+msgid "Quyền quản trị"
+msgstr "Administrator access"
+
+msgid "Quyền riêng tư"
+msgstr "Privacy"
+
+msgid "Quyền riêng tư · Lumière"
+msgstr "Privacy · Lumière"
+
+msgid "Quyền vào phòng"
+msgstr "Room access"
+
+msgid "Quyền xem"
+msgstr "Viewing access"
+
+msgid "Quên mật khẩu?"
+msgstr "Forgot your password?"
+
+msgid "Quản lý VIP"
+msgstr "Manage VIP"
+
+msgid "Quản lý công chiếu ↗"
+msgstr "Manage premieres ↗"
+
+msgid "Quản lý dữ liệu của tôi"
+msgstr "Manage my data"
+
+msgid "Quản lý gói VIP"
+msgstr "Manage VIP plans"
+
+msgid "Quản lý gói ↗"
+msgstr "Manage plan ↗"
+
+msgid "Quản lý người dùng"
+msgstr "Manage users"
+
+msgid "Quản lý nội dung và hoạt động của Lumière."
+msgstr "Manage Lumière content and activity."
+
+msgid "Quản lý quyền lợi và thời hạn trong tài khoản"
+msgstr "Manage benefits and membership periods in your account"
+
+msgid "Quản lý quyền lợi và tiếp tục những buổi xem phim của bạn."
+msgstr "Manage your benefits and continue enjoying movie nights."
+
+msgid "Quản lý thư viện phim"
+msgstr "Manage the film library"
+
+msgid "Quản lý thư viện phim, người dùng và nội dung."
+msgstr "Manage the film library, users and content."
+
+msgid "Quản lý tài khoản"
+msgstr "Manage account"
+
+msgid "Quản lý video"
+msgstr "Manage videos"
+
+msgid "Quản lý và yêu cầu xử lý dữ liệu"
+msgstr "Manage and request data processing"
+
+msgid "Quản lý để mỗi buổi xem tốt hơn."
+msgstr "Better management for better movie nights."
+
+msgid "Quản trị"
+msgstr "Administration"
+
+msgid "Quản trị viên"
+msgstr "Administrator"
+
+msgid "Quản trị viên sẽ xem xét yêu cầu. Sau khi xử lý, tài khoản và quyền VIP sẽ ngừng hoạt động. Lumière giữ thông tin giao dịch cần cho đối soát."
+msgstr "An administrator will review your request. Once processed, your account and VIP access will be disabled. Lumière retains transaction details required for reconciliation."
+
+msgid "Quốc gia"
+msgstr "Country"
+
+msgid "Quốc gia sẽ xuất hiện khi có phim được xuất bản."
+msgstr "Countries appear once films have been published."
+
+msgid "Rút bình luận"
+msgstr "Withdraw comment"
+
+msgid "Rạp phim của bạn"
+msgstr "Your cinema"
+
+msgid "Rời phòng"
+msgstr "Leave room"
+
+msgid "Rời thoại"
+msgstr "Leave voice chat"
+
+msgid "SRT hoặc WebVTT UTF-8, tối đa 2 MB. Thêm mới cần file; khi sửa có thể giữ nguyên file hiện tại."
+msgstr "UTF-8 SRT or WebVTT, up to 2 MB. A file is required for new tracks; existing tracks can keep their current file."
+
+msgid "STUDIO"
+msgstr "STUDIO"
+
+msgid "SUẤT CHIẾU RIÊNG CHO THÀNH VIÊN"
+msgstr "A PRIVATE SCREENING FOR MEMBERS"
+
+msgid "SUẤT CHIẾU VIP"
+msgstr "VIP SCREENING"
+
+msgid "SUẤT CHIẾU ĐÃ HỦY"
+msgstr "CANCELLED SCREENING"
+
+msgid "Sau khi thanh toán được xác nhận, gói mới tự tiếp nối thời gian VIP đã mua."
+msgstr "Once payment is confirmed, the new plan follows your previously purchased VIP time automatically."
+
+msgid "Sau →"
+msgstr "Next →"
+
+msgid "Save"
+msgstr "Save"
+
+msgid "Singapore"
+msgstr "Singapore"
+
+msgid "Singapore / Ấn Độ / Mỹ"
+msgstr "Singapore / India / USA"
+
+msgid "Sinh tồn"
+msgstr "Survival"
+
+msgid "Siêu nhiên"
+msgstr "Supernatural"
+
+msgid "So sánh tài khoản thường và Lumière VIP"
+msgstr "Compare Free and Lumière VIP accounts"
+
+msgid "So sánh với"
+msgstr "Compare with"
+
+msgid "So với kỳ trước:"
+msgstr "Compared with the previous period:"
+
+msgid "Studio quản trị"
+msgstr "Admin Studio"
+
+msgid "Suất chiếu này cần quyền xem phù hợp."
+msgstr "This screening requires the appropriate viewing access."
+
+msgid "Suất chiếu vừa thay đổi. Vui lòng kiểm tra lại."
+msgstr "The screening has just changed. Please review it again."
+
+msgid "Suất chiếu đã bắt đầu hoặc kết thúc. Hãy tạo một suất chiếu mới."
+msgstr "The screening has already started or ended. Create a new screening."
+
+msgid "Suất chiếu đã hủy"
+msgstr "Cancelled screening"
+
+msgid "Suất công chiếu"
+msgstr "Premiere screening"
+
+msgid "Suất công chiếu VIP"
+msgstr "VIP premiere"
+
+msgid "Suất công chiếu chưa bắt đầu, đã kết thúc hoặc bạn chưa có quyền xem."
+msgstr "The premiere has not started, has ended, or you do not have access."
+
+msgid "Suất công chiếu không hợp lệ."
+msgstr "Invalid premiere screening."
+
+msgid "Suất công chiếu mở"
+msgstr "Public premiere"
+
+msgid "Suất công chiếu đã bắt đầu; không thể đổi lịch hoặc nguồn phim."
+msgstr "The premiere has started; its schedule and film source cannot be changed."
+
+msgid "Sảnh chờ"
+msgstr "Waiting room"
+
+msgid "Sắp công chiếu"
+msgstr "Upcoming premieres"
+
+msgid "Sắp xếp"
+msgstr "Sort by"
+
+msgid "Sắp xếp phim đã lưu"
+msgstr "Sort saved films"
+
+msgid "Sẵn sàng"
+msgstr "Ready"
+
+msgid "Sẵn sàng chưa?"
+msgstr "Ready?"
+
+msgid "Sẵn sàng phát"
+msgstr "Ready to play"
+
+msgid "Sẵn sàng phát trailer."
+msgstr "Ready to play the trailer."
+
+msgid "Sẽ dùng lại chữ cái mặc định sau khi bạn bấm “Lưu ảnh”."
+msgstr "Your default initial will return after you press “Save image”."
+
+msgid "Số liệu tổng quan"
+msgstr "Overview metrics"
+
+msgid "Số ngày sử dụng"
+msgstr "Days of access"
+
+msgid "Số phim"
+msgstr "Film count"
+
+msgid "Số sự kiện đã ghi trong 24 giờ qua"
+msgstr "Events recorded in the past 24 hours"
+
+msgid "Số tiền"
+msgstr "Amount"
+
+msgid "Số trường truy vấn hiếm gặp"
+msgstr "Unusual number of query fields"
+
+msgid "Số tập"
+msgstr "Episode count"
+
+msgid "THÊM KHÔNG GIAN CHO ĐIỆN ẢNH"
+msgstr "MORE SPACE FOR CINEMA"
+
+msgid "THƯ VIỆN LUMIÈRE"
+msgstr "LUMIÈRE LIBRARY"
+
+msgid "TRAILER"
+msgstr "TRAILER"
+
+msgid "TRÊN MÀN CHIẾU"
+msgstr "ON SCREEN"
+
+msgid "Tham gia các suất công chiếu dành riêng cho VIP."
+msgstr "Join premieres reserved for VIP members."
+
+msgid "Tham gia phòng"
+msgstr "Join room"
+
+msgid "Tham gia phòng xem · Lumière"
+msgstr "Join a screening room · Lumière"
+
+msgid "Tham gia thoại"
+msgstr "Join voice chat"
+
+msgid "Tham khảo tiểu sử"
+msgstr "Biography reference"
+
+msgid "Thanh toán"
+msgstr "Payment"
+
+msgid "Thanh toán VIP chuyển bạn sang VNPay. Lumière lưu mã đơn, gói, số tiền và trạng thái giao dịch để cấp quyền và đối soát. Bạn nhập thông tin thanh toán tại cổng VNPay."
+msgstr "VIP checkout takes you to VNPay. Lumière stores the order code, plan, amount and transaction status to grant access and reconcile payments. You enter payment information on VNPay."
+
+msgid "Thanh toán một lần"
+msgstr "One-time payment"
+
+msgid "Thanh toán một lần · Không tự động gia hạn"
+msgstr "One-time payment · No automatic renewal"
+
+msgid "Thanh toán qua VNPay"
+msgstr "Pay through VNPay"
+
+msgid "Thanh toán đang được thiết lập. Chưa thể mua gói."
+msgstr "Payments are being set up. Plans cannot be purchased yet."
+
+msgid "Thanh toán, trailer, mic và phụ đề"
+msgstr "Payments, trailers, microphone and subtitles"
+
+msgid "Thao tác"
+msgstr "Actions"
+
+msgid "Thao tác khác"
+msgstr "Other actions"
+
+msgid "Thao tác không hợp lệ"
+msgstr "Invalid action"
+
+msgid "Thao tác không hợp lệ."
+msgstr "Invalid action."
+
+msgid "Thao tác này áp dụng cho toàn bộ khán giả."
+msgstr "This action applies to everyone watching."
+
+msgid "Thao tác trò chuyện thoại không hợp lệ."
+msgstr "Invalid voice-chat action."
+
+msgid "Thao tác tắt mic không hợp lệ."
+msgstr "Invalid mute action."
+
+msgid "Thay đổi bộ lọc để tìm thêm sự kiện."
+msgstr "Change the filters to find more events."
+
+msgid "Thay đổi mật khẩu của bạn"
+msgstr "Change your password"
+
+msgid "Theo dõi công việc"
+msgstr "Task tracking"
+
+msgid "Theo dõi phòng theo phim, tập đang chiếu và chủ phòng."
+msgstr "Track rooms by film, current episode and host."
+
+msgid "Thiết bị đang giảm chuyển động. Bật hiệu ứng trên trang này."
+msgstr "Your device prefers reduced motion. Enable effects on this page."
+
+msgid "Thoát chế độ toàn màn hình"
+msgstr "Exit fullscreen"
+
+msgid "Thoát toàn màn hình"
+msgstr "Exit fullscreen"
+
+msgid "Thu gọn trò chuyện"
+msgstr "Collapse chat"
+
+msgid "Thu nhỏ rạp"
+msgstr "Exit theater"
+
+msgid "Thành viên"
+msgstr "Member"
+
+msgid "Thành viên VIP"
+msgstr "VIP member"
+
+msgid "Thành viên không còn trong cuộc trò chuyện thoại."
+msgstr "This member is no longer in voice chat."
+
+msgid "Thành viên không hợp lệ"
+msgstr "Invalid member"
+
+msgid "Thành viên miễn phí"
+msgstr "Free member"
+
+msgid "Thành viên mới"
+msgstr "New members"
+
+msgid "Thái Lan"
+msgstr "Thailand"
+
+msgid "Thêm"
+msgstr "Add"
+
+#, python-format
+msgid "Thêm %(value)s"
+msgstr "Add %(value)s"
+
+msgid "Thêm biểu tượng cảm xúc"
+msgstr "Add an emoji"
+
+msgid "Thêm bỏng ngô"
+msgstr "Add popcorn"
+
+msgid "Thêm chi tiết. Thêm khoảnh khắc."
+msgstr "More detail. More moments."
+
+msgid "Thêm hồ sơ"
+msgstr "Add profile"
+
+msgid "Thêm mặt cười"
+msgstr "Add a smile"
+
+msgid "Thêm mới"
+msgstr "Add new"
+
+msgid "Thêm ngạc nhiên"
+msgstr "Add surprise"
+
+msgid "Thêm ngọn lửa"
+msgstr "Add fire"
+
+msgid "Thêm nhiều phim rồi sắp xếp thứ tự trong phòng."
+msgstr "Add more films and arrange their order in the room."
+
+msgid "Thêm những buổi xem cùng nhau."
+msgstr "More shared movie nights."
+
+msgid "Thêm phim"
+msgstr "Add film"
+
+msgid "Thêm phim hay."
+msgstr "More great films."
+
+msgid "Thêm phim mới"
+msgstr "Add a new film"
+
+msgid "Thêm phim vào lịch chiếu"
+msgstr "Add a film to the playlist"
+
+msgid "Thêm phim để chuẩn bị buổi xem."
+msgstr "Add a film to prepare your screening."
+
+msgid "Thêm trái tim"
+msgstr "Add a heart"
+
+msgid "Thêm vào lịch chiếu"
+msgstr "Add to playlist"
+
+msgid "Thêm vỗ tay"
+msgstr "Add applause"
+
+msgid "Thông báo xử lý"
+msgstr "Processing message"
+
+msgid "Thông báo đồng bộ IMDb"
+msgstr "IMDb sync message"
+
+msgid "Thông tin"
+msgstr "Information"
+
+msgid "Thông tin buổi chiếu đã qua"
+msgstr "Past screening details"
+
+msgid "Thông tin chất lượng video không hợp lệ. Vui lòng báo quản trị viên."
+msgstr "Invalid video-quality metadata. Please contact an administrator."
+
+msgid "Thông tin cá nhân"
+msgstr "Personal information"
+
+msgid "Thông tin cơ bản"
+msgstr "Basic information"
+
+msgid "Thông tin giao dịch"
+msgstr "Transaction information"
+
+msgid "Thông tin gói VIP"
+msgstr "VIP plan details"
+
+msgid "Thông tin hiển thị trên tài khoản của bạn."
+msgstr "Information displayed on your account."
+
+msgid "Thông tin phim"
+msgstr "Film details"
+
+msgid "Thông tin phim ↗"
+msgstr "Film details ↗"
+
+msgid "Thông tin tập phim"
+msgstr "Episode information"
+
+msgid "Thông tin {p0}"
+msgstr "About {p0}"
+
+msgid "Thông tin {p0} đang được cập nhật"
+msgstr "The {p0} directory is being updated"
+
+msgid "Thư viện phim"
+msgstr "Film library"
+
+msgid "Thư viện phim VIP"
+msgstr "VIP film library"
+
+msgid "Thư viện đang được cập nhật. Hẹn bạn ở những buổi chiếu sắp tới."
+msgstr "The library is being updated. See you at an upcoming screening."
+
+msgid "Thư viện, thành viên và hoạt động của bạn."
+msgstr "Your library, members and activity."
+
+msgid "Thường"
+msgstr "Free"
+
+msgid "Thể loại"
+msgstr "Genre"
+
+msgid "Thể loại sẽ xuất hiện khi có phim được xuất bản."
+msgstr "Genres appear once films have been published."
+
+msgid "Thể loại và diễn viên"
+msgstr "Genres and cast"
+
+msgid "Thời gian chính xác được ghi nhận sau khi thanh toán thành công. Thời gian VIP còn lại được giữ nguyên."
+msgstr "Exact times are recorded after payment is confirmed. Your remaining VIP time is preserved."
+
+msgid "Thời gian gửi"
+msgstr "Sent"
+
+msgid "Thời gian kết thúc phải sau bắt đầu; sắp câu phụ đề theo mốc bắt đầu."
+msgstr "The end time must follow the start time; sort subtitle cues by start time."
+
+msgid "Thời gian đến buổi công chiếu"
+msgstr "Time until the screening"
+
+msgid "Thời hạn (ngày)"
+msgstr "Duration (days)"
+
+msgid "Thời hạn gói VIP"
+msgstr "VIP plan duration"
+
+msgid "Thời lượng"
+msgstr "Duration"
+
+msgid "Thời điểm"
+msgstr "Time"
+
+msgid "Thứ tự danh sách không hợp lệ."
+msgstr "Invalid playlist order."
+
+msgid "Thứ tự xem phim"
+msgstr "Viewing order"
+
+msgid "Thử phát lại"
+msgstr "Try playback again"
+
+msgid "Thử tìm bằng tên khác hoặc xóa từ khóa để xem danh sách."
+msgstr "Try another name or clear the search to see the list."
+
+msgid "Thử từ khóa khác hoặc bỏ bớt bộ lọc để xem thêm nội dung."
+msgstr "Try another keyword or fewer filters to see more content."
+
+msgid "Thử từ khóa khác hoặc bỏ bớt bộ lọc."
+msgstr "Try another keyword or fewer filters."
+
+msgid "Thử từ khóa khác hoặc xem lại toàn bộ danh sách."
+msgstr "Try another keyword or view the full list."
+
+msgid "Thử xóa ảnh lại"
+msgstr "Try removing the avatar again"
+
+msgid "Thử đổi từ khóa hoặc trạng thái để tìm lại phim trong tủ."
+msgstr "Try a different keyword or status to find films in your library."
+
+msgid "Thực hiện"
+msgstr "Apply"
+
+msgid "Thực thi"
+msgstr "Enforcement"
+
+msgid "Tin nhắn"
+msgstr "Messages"
+
+msgid "Tin nhắn công chiếu"
+msgstr "Screening messages"
+
+msgid "Tin nhắn cần 1–500 ký tự."
+msgstr "Messages must contain 1–500 characters."
+
+msgid "Tin nhắn trong phòng"
+msgstr "Room messages"
+
+msgid "Tin nhắn đang chờ quản trị viên kiểm duyệt."
+msgstr "The message is awaiting administrator review."
+
+msgid "Tiến độ"
+msgstr "Progress"
+
+msgid "Tiếng Việt"
+msgstr "Vietnamese"
+
+msgid "Tiếp"
+msgstr "Next"
+
+msgid "Tiếp nối"
+msgstr "Continues"
+
+msgid "Tiếp theo trong danh sách"
+msgstr "Up next in the playlist"
+
+msgid "Tiếp tục khám phá"
+msgstr "Keep exploring"
+
+msgid "Tiếp tục khám phá ↗"
+msgstr "Keep exploring ↗"
+
+msgid "Tiếp tục với VNPay"
+msgstr "Continue with VNPay"
+
+msgid "Tiểu sử"
+msgstr "Biography"
+
+msgid "Toàn bộ loạt phim"
+msgstr "Entire series"
+
+msgid "Toàn màn hình"
+msgstr "Full screen"
+
+msgid "Trailer"
+msgstr "Trailer"
+
+msgid "Trailer công khai, tối đa 50 MB / 5 phút, MP4 H.264 và AAC. Video phim đầy đủ vẫn upload ở Tập phim và lưu riêng tư."
+msgstr "Public trailer, up to 50 MB or 5 minutes, using H.264 video and AAC audio in MP4. Upload full films under Episodes; they remain private."
+
+msgid "Trailer cần là file MP4 hợp lệ."
+msgstr "The trailer must be a valid MP4 file."
+
+msgid "Trailer hỗ trợ kích thước tối đa 4096 × 2160 px."
+msgstr "Trailer dimensions cannot exceed 4096 × 2160 px."
+
+msgid "Trailer này đã bị gỡ hoặc chuyển sang riêng tư."
+msgstr "This trailer was removed or made private."
+
+msgid "Trailer phải có thời lượng lớn hơn 0 và không quá 5 phút."
+msgstr "The trailer must be longer than 0 and no longer than 5 minutes."
+
+msgid "Trailer qua YouTube được nhúng khi bạn bấm phát. Mic chỉ được xin quyền khi bạn bật trong phòng. WebRTC truyền âm thanh giữa các trình duyệt, có thể qua STUN/TURN tùy cấu hình. Lumière không tạo bản ghi âm phòng."
+msgstr "YouTube trailers are embedded when you select play. Microphone permission is requested only when you enable it in a room. WebRTC sends audio between browsers, potentially through STUN/TURN depending on configuration. Lumière does not record room audio."
+
+msgid "Trailer tối đa 50 MB."
+msgstr "Trailers cannot exceed 50 MB."
+
+msgid "Trailer đang tạm dừng."
+msgstr "Trailer paused."
+
+msgid "Trang"
+msgstr "Page"
+
+msgid "Trang kết quả"
+msgstr "Results page"
+
+msgid "Trang phim"
+msgstr "Film page"
+
+msgid "Trang sau"
+msgstr "Next page"
+
+msgid "Trang sau →"
+msgstr "Next page →"
+
+msgid "Trang sẽ báo khi chủ phòng phản hồi."
+msgstr "This page updates when the host responds."
+
+msgid "Trang trước"
+msgstr "Previous page"
+
+msgid "Trang yêu cầu"
+msgstr "Request page"
+
+msgid "Trong 24 giờ qua"
+msgstr "In the past 24 hours"
+
+msgid "Trung Quốc"
+msgstr "China"
+
+msgid "Trung Quốc, Mỹ"
+msgstr "China, USA"
+
+msgid "Truy vấn có điểm bất thường cao"
+msgstr "Query with a high anomaly score"
+
+msgid "Truy vấn dài hiếm gặp"
+msgstr "Unusually long query"
+
+msgid "Trình duyệt chưa cho phép mở toàn màn hình. Hãy bấm Phóng to rạp để thử lại."
+msgstr "Your browser did not allow fullscreen. Click Expand theater to try again."
+
+msgid "Trình duyệt chưa hỗ trợ phát video này."
+msgstr "Your browser does not support this video."
+
+msgid "Trình duyệt chưa hỗ trợ toàn màn hình cho rạp. Đã mở rạp kín vùng xem; nhấn Esc để thu nhỏ."
+msgstr "Your browser does not support theater fullscreen. The theater fills the viewing area; press Esc to exit."
+
+msgid "Trình duyệt này chưa hỗ trợ phát HLS. Hãy dùng trình duyệt hiện đại."
+msgstr "Your browser does not support HLS playback. Use a modern browser."
+
+msgid "Trình duyệt này chưa hỗ trợ toàn màn hình cho video."
+msgstr "Your browser does not support fullscreen video."
+
+msgid "Trình duyệt này chưa hỗ trợ trò chuyện thoại."
+msgstr "Your browser does not support voice chat."
+
+msgid "Trình phát phim"
+msgstr "Film player"
+
+msgid "Trò chuyện công chiếu"
+msgstr "Screening chat"
+
+msgid "Trò chuyện của buổi công chiếu đã đóng."
+msgstr "Chat for this premiere is closed."
+
+msgid "Trò chuyện mở cho khán giả có quyền tham gia buổi chiếu."
+msgstr "Chat is open to viewers with access to this screening."
+
+msgid "Trò chuyện trong phòng"
+msgstr "Room chat"
+
+msgid "Trò chuyện trực tiếp"
+msgstr "Live chat"
+
+msgid "Trước"
+msgstr "Previous"
+
+msgid "Trạng thái"
+msgstr "Status"
+
+msgid "Trạng thái bảo mật"
+msgstr "Security status"
+
+msgid "Trạng thái công chiếu"
+msgstr "Premiere status"
+
+msgid "Trạng thái duyệt"
+msgstr "Moderation status"
+
+msgid "Trạng thái hiện tại"
+msgstr "Current status"
+
+msgid "Trạng thái mic không hợp lệ."
+msgstr "Invalid microphone state."
+
+msgid "Trạng thái phim đã lưu"
+msgstr "Saved film status"
+
+msgid "Trạng thái phụ đề không hợp lệ."
+msgstr "Invalid subtitle status."
+
+msgid "Trạng thái xử lý"
+msgstr "Processing status"
+
+msgid "Trạng thái yêu thích không hợp lệ."
+msgstr "Invalid favorite state."
+
+msgid "Trải nghiệm"
+msgstr "Experience"
+
+msgid "Trở về phòng chờ"
+msgstr "Back to the waiting room"
+
+msgid "Trở về rạp phim"
+msgstr "Back to the cinema"
+
+msgid "Trở về website"
+msgstr "Back to the website"
+
+msgid "Tua 10 giây"
+msgstr "Forward 10 seconds"
+
+msgid "Tài khoản"
+msgstr "Account"
+
+msgid "Tài khoản & quyền hạn"
+msgstr "Accounts and permissions"
+
+msgid "Tài khoản gồm tên đăng nhập, email, mật khẩu đã băm và thông tin hồ sơ bạn chọn cung cấp. Tủ phim, tiến độ xem, bình luận, đánh giá và nội dung bạn gửi vào phòng xem được lưu để cung cấp các tính năng tương ứng. Phiên đăng nhập và các tuỳ chọn giao diện được lưu bằng cookie hoặc bộ nhớ trình duyệt."
+msgstr "Your account contains a username, email, hashed password and profile information you choose to provide. Your library, progress, comments, ratings and room messages are stored to provide those features. Sign-in sessions and interface preferences use cookies or browser storage."
+
+msgid "Tài khoản không còn hoạt động."
+msgstr "This account is no longer active."
+
+msgid "Tài khoản miễn phí tạo phòng tối đa 3 người; chủ phòng VIP mở phòng tối đa 10 người, tính cả chủ phòng. Giới hạn theo gói của chủ phòng, không theo gói của người tham gia. Với phim miễn phí, người tham gia chỉ cần đăng nhập. Với phim VIP, mỗi người cần gói VIP riêng. Mỗi phòng có hiệu lực 6 giờ."
+msgstr "Free hosts can create rooms for up to 3 people; VIP hosts can host up to 10, including themselves. Capacity follows the host's plan, not each guest's plan. Guests only need to sign in for free films. Each viewer needs their own VIP plan for VIP films. Rooms last 6 hours."
+
+msgid "Tài khoản miễn phí xem tối đa 720p, lưu phim và tạo phòng 3 người với đầy đủ chat, mic, playlist, mật khẩu và duyệt khách."
+msgstr "Free accounts can watch up to 720p, save films and host 3-person rooms with chat, voice, playlists, passwords and guest approval."
+
+msgid "Tài khoản này cần được xử lý qua quy trình quản trị riêng."
+msgstr "This account requires a separate administrative process."
+
+msgid "Tài khoản quản trị"
+msgstr "Administrator account"
+
+msgid "Tài khoản trên hệ thống"
+msgstr "Accounts on the system"
+
+msgid "Tài khoản · Lumière"
+msgstr "Account · Lumière"
+
+msgid "Tài khoản đã ẩn danh"
+msgstr "Anonymized account"
+
+msgid "Tài nguyên"
+msgstr "Resource"
+
+msgid "Tác giả và giấy phép ảnh"
+msgstr "Image creator and license"
+
+msgid "Tác phẩm này"
+msgstr "This title"
+
+msgid "Tác vụ vẫn đang xử lý. Bạn có thể tiếp tục xem và bấm lại để kiểm tra sau."
+msgstr "The task is still processing. Keep watching and check again later."
+
+msgid "Tâm lý"
+msgstr "Drama"
+
+msgid "Tây Ban Nha"
+msgstr "Spain"
+
+msgid "Tây Ban Nha / Mỹ / Pháp"
+msgstr "Spain / USA / France"
+
+msgid "Tên"
+msgstr "First name"
+
+msgid "Tên artwork minh họa trong static/art/"
+msgstr "Fallback artwork name in static/art/"
+
+msgid "Tên diễn viên"
+msgstr "Actor name"
+
+msgid "Tên gói"
+msgstr "Plan name"
+
+msgid "Tên gói khi mua"
+msgstr "Plan name at purchase"
+
+msgid "Tên hiển thị"
+msgstr "Display name"
+
+msgid "Tên phim"
+msgstr "Film title"
+
+msgid "Tên phim A–Z"
+msgstr "Title A–Z"
+
+msgid "Tên phim hoặc diễn viên trong tủ"
+msgstr "Film or actor name in your library"
+
+msgid "Tên phòng"
+msgstr "Room name"
+
+msgid "Tên phụ đề cần là văn bản thuần, không chứa mã HTML hoặc ký tự điều khiển."
+msgstr "Subtitle names must be plain text, without HTML or control characters."
+
+msgid "Tên phụ đề trả về không hợp lệ."
+msgstr "The returned subtitle name is invalid."
+
+msgid "Tên suất chiếu"
+msgstr "Screening title"
+
+msgid "Tên thể loại"
+msgstr "Genre name"
+
+msgid "Tên tập phim"
+msgstr "Episode title"
+
+msgid "Tên đăng nhập hoặc email"
+msgstr "Username or email"
+
+msgid "Tên đạo diễn"
+msgstr "Director name"
+
+msgid "Tìm"
+msgstr "Search"
+
+msgid "Tìm kiếm"
+msgstr "Search"
+
+msgid "Tìm kiếm phim"
+msgstr "Search films"
+
+msgid "Tìm những câu chuyện từ các nền điện ảnh có trong thư viện Lumière."
+msgstr "Find stories from the countries represented in the Lumière library."
+
+msgid "Tìm nội dung, tên phim hoặc tài khoản…"
+msgstr "Search content, film titles or accounts…"
+
+msgid "Tìm phim"
+msgstr "Find films"
+
+msgid "Tìm phim hoặc diễn viên"
+msgstr "Find a film or actor"
+
+msgid "Tìm phim hoặc diễn viên…"
+msgstr "Find a film or actor…"
+
+msgid "Tìm phim trong tủ…"
+msgstr "Search your library…"
+
+msgid "Tìm phim, diễn viên…"
+msgstr "Search films, actors…"
+
+msgid "Tìm quốc gia"
+msgstr "Find a country"
+
+msgid "Tìm quốc gia…"
+msgstr "Search countries…"
+
+msgid "Tìm theo tên phim hoặc tên tập."
+msgstr "Search by film title or episode title."
+
+msgid "Tìm thể loại"
+msgstr "Find a genre"
+
+msgid "Tìm thể loại…"
+msgstr "Search genres…"
+
+msgid "Tìm trong tủ phim"
+msgstr "Search your library"
+
+msgid "Tìm trên Lumière"
+msgstr "Search Lumière"
+
+msgid "Tìm tên"
+msgstr "Search names"
+
+msgid "Tìm tên phim hoặc tài khoản…"
+msgstr "Search film titles or accounts…"
+
+msgid "Tìm tên phim, tên Việt trong mô tả, diễn viên, đạo diễn hoặc mã IMDb; có thể nhập không dấu."
+msgstr "Search film titles, Vietnamese names in descriptions, actors, directors or IMDb IDs; accents are optional."
+
+msgid "Tìm tên phòng, phim, tập hoặc chủ phòng…"
+msgstr "Search room names, films, episodes or hosts…"
+
+msgid "Tìm tên {p0}…"
+msgstr "Search {p0} by name…"
+
+msgid "Tìm {p0}"
+msgstr "Search {p0}"
+
+msgid "Tìm {p0}…"
+msgstr "Search {p0}…"
+
+msgid "Tín hiệu trò chuyện thoại không hợp lệ."
+msgstr "Invalid voice-chat signal."
+
+msgid "Tôi yêu cầu đóng tài khoản và xử lý dữ liệu theo chính sách quyền riêng tư."
+msgstr "I request account closure and data processing under the privacy policy."
+
+msgid "Tôi đang có VIP thì mua thêm được không?"
+msgstr "Can I buy more time while I already have VIP?"
+
+msgid "Tương tác"
+msgstr "Engagement"
+
+msgid "Tạm dừng"
+msgstr "Pause"
+
+msgid "Tạm dừng xem trước"
+msgstr "Pause preview"
+
+msgid "Tạm thời không đọc được dữ liệu mẫu."
+msgstr "Sample data is temporarily unavailable."
+
+msgid "Tạo phòng"
+msgstr "Create room"
+
+msgid "Tạo phòng riêng"
+msgstr "Create a private room"
+
+msgid "Tạo phòng riêng, gửi lời mời và trò chuyện khi xem. Phim được đồng bộ để mọi người cùng theo dõi một khoảnh khắc."
+msgstr "Create a private room, share an invitation and chat while watching. Playback stays synchronized so everyone shares the same moment."
+
+msgid "Tạo phòng trước, chọn phim rồi chia sẻ liên kết cho bạn bè. Chủ phòng miễn phí có tối đa 3 người; chủ phòng VIP có tối đa 10 người, tính cả chủ phòng. Mọi người cần đăng nhập; nếu xem phim VIP, từng người cần có gói VIP đang hoạt động."
+msgstr "Create a room, choose a film and share the link with friends. Free hosts can invite up to 3 people in total; VIP hosts up to 10, including themselves. Everyone must sign in, and each viewer needs an active VIP plan for VIP films."
+
+msgid "Tạo phòng và chọn phim"
+msgstr "Create room and choose a film"
+
+msgid "Tạo phòng với phim này"
+msgstr "Create a room with this film"
+
+msgid "Tạo phòng với phim này rồi chọn thêm phim hoặc đổi tập ngay trong phòng."
+msgstr "Create a room with this film, then add films or change episodes inside the room."
+
+msgid "Tạo phòng xem chung tối đa 10 người"
+msgstr "Create rooms for up to 10 people"
+
+msgid "Tạo phòng xem chung tối đa 10 người, tính cả bạn; đồng bộ phim và trò chuyện."
+msgstr "Create rooms for up to 10 people, including you, with synchronized playback and chat."
+
+msgid "Tạo phòng xem chung tối đa 3 người"
+msgstr "Create rooms for up to 3 people"
+
+msgid "Tạo phòng xem chung, tự chọn phim và mời bạn bè."
+msgstr "Create a watch-together room, choose a film and invite friends."
+
+msgid "Tạo phòng, mời bạn bè rồi chọn phim cho buổi tối của bạn."
+msgstr "Create a room, invite friends and choose a film for your evening."
+
+msgid "Tạo phụ đề từ âm thanh"
+msgstr "Generate subtitles from audio"
+
+msgid "Tạo phụ đề tự động"
+msgstr "Generate subtitles automatically"
+
+msgid "Tạo tài khoản"
+msgstr "Create account"
+
+msgid "Tạo tài khoản miễn phí"
+msgstr "Create a free account"
+
+msgid "Tạo tài khoản để lưu phim, theo dõi lịch sử xem và tham gia phòng xem chung."
+msgstr "Create an account to save films, track viewing history and join watch-together rooms."
+
+msgid "Tải video"
+msgstr "Upload video"
+
+msgid "Tải video lên"
+msgstr "Upload video"
+
+msgid "Tất cả"
+msgstr "All"
+
+msgid "Tất cả bình luận"
+msgstr "All comments"
+
+msgid "Tất cả phim"
+msgstr "All films"
+
+msgid "Tất cả trạng thái"
+msgstr "All statuses"
+
+msgid "Tất cả đánh giá"
+msgstr "All ratings"
+
+msgid "Tận hưởng phim và những buổi xem cùng bạn bè."
+msgstr "Enjoy films and movie nights with friends."
+
+msgid "Tập"
+msgstr "Episode"
+
+#, python-format
+msgid "Tập %(number)s · %(title)s"
+msgstr "Episode %(number)s · %(title)s"
+
+msgid "Tập phim"
+msgstr "Episodes"
+
+msgid "Tập phim & xử lý"
+msgstr "Episodes and processing"
+
+msgid "Tập phim không hợp lệ."
+msgstr "Invalid episode."
+
+msgid "Tập phim và video"
+msgstr "Episodes and video"
+
+msgid "Tập tiếp theo"
+msgstr "Next episode"
+
+msgid "Tập tiếp theo sẽ tự phát sau 7 giây."
+msgstr "The next episode will autoplay in 7 seconds."
+
+msgid "Tập tiếp theo đã sẵn sàng."
+msgstr "The next episode is ready."
+
+msgid "Tập đang chiếu"
+msgstr "Current episode"
+
+msgid "Tắt"
+msgstr "Mute"
+
+msgid "Tắt hiệu ứng"
+msgstr "Turn effects off"
+
+msgid "Tắt mic"
+msgstr "Mute mic"
+
+msgid "Tắt phụ đề"
+msgstr "Turn subtitles off"
+
+msgid "Tắt tiếng"
+msgstr "Mute"
+
+msgid "Tỉ lệ điểm ảnh không hợp lệ."
+msgstr "Invalid pixel aspect ratio."
+
+msgid "Tối nay,"
+msgstr "Tonight,"
+
+msgid "Tối thiểu 4 ký tự. Để trống để giữ mật khẩu hiện tại."
+msgstr "At least 4 characters. Leave blank to keep the current password."
+
+msgid "Tối đa"
+msgstr "Up to"
+
+msgid "Tổ chức và điều khiển công chiếu"
+msgstr "Host and control premieres"
+
+msgid "Tổng quan"
+msgstr "Overview"
+
+msgid "Tổng quan danh sách"
+msgstr "List overview"
+
+msgid "Tổng quan hệ thống"
+msgstr "System overview"
+
+msgid "Tổng quan · Lumière Studio"
+msgstr "Overview · Lumière Studio"
+
+msgid "Tổng số lần bấm poster/thẻ phim để mở thông tin; không phải lượt phát video."
+msgstr "Total poster or film-card clicks that open the detail page; this is not a video-play count."
+
+msgid "Tủ phim"
+msgstr "My library"
+
+msgid "Tủ phim của bạn"
+msgstr "Your library"
+
+msgid "Tủ phim của bạn · Lumière"
+msgstr "Your library · Lumière"
+
+msgid "Tủ phim của tôi"
+msgstr "My library"
+
+msgid "Từ"
+msgstr "From"
+
+msgid "Từ chối"
+msgstr "Decline"
+
+msgid "Từ chối do giới hạn tạm"
+msgstr "Rejected by temporary limit"
+
+msgid "Từ chối {p0}"
+msgstr "Decline {p0}"
+
+msgid "Từ khoảnh khắc bấm phát đến lời bàn luận cuối phim,"
+msgstr "From the moment you press play to the final conversation,"
+
+msgid "Tự nhận diện"
+msgstr "Detect automatically"
+
+msgid "Tự phát sau"
+msgstr "Autoplay in"
+
+msgid "Tự phát tập tiếp theo"
+msgstr "Autoplay next episode"
+
+msgid "Tự tạo từ tên phim; dùng chữ thường, số và dấu gạch nối."
+msgstr "Generated from the title; use lowercase letters, numbers and hyphens."
+
+msgid "Tự động"
+msgstr "Auto"
+
+msgid "VIDEO GIỚI THIỆU"
+msgstr "INTRODUCTION VIDEO"
+
+msgid "VIP"
+msgstr "VIP"
+
+msgid "VIP Năm"
+msgstr "Annual VIP"
+
+msgid "VIP Tháng"
+msgstr "Monthly VIP"
+
+msgid "VIP bắt đầu"
+msgstr "VIP start"
+
+msgid "VIP có hiệu lực đến"
+msgstr "VIP valid until"
+
+msgid "VIP của bạn"
+msgstr "Your VIP"
+
+msgid "VIP của bạn đang hoạt động đến"
+msgstr "Your VIP is active until"
+
+msgid "VIP của bạn đang hoạt động."
+msgstr "Your VIP is active."
+
+msgid "VIP hết hạn trong 7 ngày tới"
+msgstr "VIP memberships expiring within 7 days"
+
+msgid "VIP kết thúc"
+msgstr "VIP end"
+
+msgid "VIP mở phòng 10 người ↗"
+msgstr "VIP opens 10-person rooms ↗"
+
+msgid "VIP mở thêm các phim dành riêng cho thành viên và tăng phòng xem chung từ 3 lên 10 người, tính cả chủ phòng. Mọi người có thể đồng bộ phát phim và trò chuyện. Gói có thời hạn rõ ràng và không tự gia hạn."
+msgstr "VIP unlocks member-only films and increases room capacity from 3 to 10 people, including the host. Everyone can enjoy synchronized playback and chat. Plans have clear durations and do not renew automatically."
+
+msgid "VIP ĐANG HOẠT ĐỘNG"
+msgstr "VIP IS ACTIVE"
+
+msgid "VNPay Sandbox · Giao dịch thử nghiệm."
+msgstr "VNPay Sandbox · Test transaction."
+
+msgid "VNPay chưa được cấu hình. Chưa tạo giao dịch hoặc thu tiền."
+msgstr "VNPay is not configured. No transaction has been created or charged."
+
+msgid "Vai trò gửi tín hiệu không hợp lệ."
+msgstr "Invalid signaling role."
+
+msgid "Video chỉ được tải khi bạn bấm phát."
+msgstr "The video loads only when you select play."
+
+msgid "Video cần theo dõi"
+msgstr "Videos to track"
+
+msgid "Video gần đây"
+msgstr "Recent videos"
+
+msgid "Video lỗi"
+msgstr "Failed videos"
+
+msgid "Video vượt quá dung lượng cho phép."
+msgstr "The video exceeds the allowed file size."
+
+msgid "Video đang xử lý và phản hồi cần xem lại."
+msgstr "Videos in progress and feedback to review."
+
+msgid "Video đã tải lên sẽ xuất hiện tại đây."
+msgstr "Uploaded videos appear here."
+
+msgid "Viết bình luận…"
+msgstr "Write a comment…"
+
+msgid "Viền sáng khi đang nói · Biểu tượng gạch chéo khi mic tắt"
+msgstr "A bright outline means speaking · A crossed-out icon means the mic is off"
+
+msgid "Viễn tưởng"
+msgstr "Science fiction"
+
+msgid "Việc cần hoàn thiện"
+msgstr "Needs attention"
+
+msgid "Việt Nam"
+msgstr "Vietnam"
+
+msgid "Vui lòng chọn ảnh JPG, PNG hoặc WebP."
+msgstr "Please choose a JPG, PNG or WebP image."
+
+msgid "Vui lòng chọn ảnh tĩnh JPG, PNG hoặc WebP."
+msgstr "Please choose a static JPG, PNG or WebP image."
+
+msgid "Vui lòng đăng nhập lại."
+msgstr "Please sign in again."
+
+msgid "Vào muộn vẫn có thể tham gia tại mốc đang chiếu. Mỗi người tự điều chỉnh âm lượng, phụ đề và chất lượng theo gói của mình."
+msgstr "Late arrivals can join at the current point. Each viewer controls their own volume, subtitles and quality according to their plan."
+
+msgid "Vào phòng"
+msgstr "Enter room"
+
+msgid "Vào phòng xem chung của bạn ↗"
+msgstr "Open your watch-together rooms ↗"
+
+msgid "Vào xem"
+msgstr "Watch"
+
+msgid "Ví dụ: Tiếng Việt hoặc English."
+msgstr "For example: Vietnamese or English."
+
+msgid "Ví dụ: vi, en hoặc en-US."
+msgstr "For example: vi, en or en-US."
+
+msgid "Võ thuật"
+msgstr "Martial arts"
+
+msgid "Vượt giới hạn tần suất POST"
+msgstr "POST rate limit exceeded"
+
+msgid "VỀ BỘ PHIM"
+msgstr "ABOUT THE FILM"
+
+msgid "Về bộ phim"
+msgstr "About the film"
+
+msgid "Về mốc đang chiếu"
+msgstr "Go to the live point"
+
+msgid "Về trang chủ"
+msgstr "Go home"
+
+msgid "Về trang xem phim"
+msgstr "Back to films"
+
+msgid "Vị trí không hợp lệ"
+msgstr "Invalid position"
+
+msgid "Vị trí phát"
+msgstr "Playback position"
+
+msgid "Vị trí phát (giây)"
+msgstr "Playback position (seconds)"
+
+msgid "WATCH. FEEL. CONNECT."
+msgstr "WATCH. FEEL. CONNECT."
+
+msgid "WebVTT đã chuẩn hóa"
+msgstr "Normalized WebVTT"
+
+msgid "XEM CÙNG BẠN BÈ"
+msgstr "WATCH WITH FRIENDS"
+
+msgid "Xa nhau vẫn chung một buổi chiếu."
+msgstr "A shared screening, even when apart."
+
+msgid "Xa nhau,"
+msgstr "Apart,"
+
+msgid "Xem"
+msgstr "View"
+
+msgid "Xem chung"
+msgstr "Watch together"
+
+msgid "Xem chung hoạt động như thế nào?"
+msgstr "How does watching together work?"
+
+msgid "Xem các giao dịch mua gói của bạn."
+msgstr "View your membership purchases."
+
+msgid "Xem các phim dành cho thành viên VIP"
+msgstr "View films for VIP members"
+
+msgid "Xem các phim dành cho thành viên VIP khi video sẵn sàng."
+msgstr "Watch member-only films when their videos are ready."
+
+msgid "Xem cùng bạn bè"
+msgstr "Watch with friends"
+
+msgid "Xem cùng nhau nhé?"
+msgstr "Shall we watch together?"
+
+msgid "Xem cùng nhau."
+msgstr "Watch together."
+
+msgid "Xem giao dịch"
+msgstr "View transactions"
+
+msgid "Xem gói VIP"
+msgstr "View VIP plans"
+
+msgid "Xem lại tập"
+msgstr "Rewatch episode"
+
+msgid "Xem ngay"
+msgstr "Watch now"
+
+msgid "Xem nhanh"
+msgstr "Quick view"
+
+msgid "Xem nhiều nhất"
+msgstr "Most viewed"
+
+msgid "Xem nhiều nhất: theo tổng lượt nhấp vào poster hoặc thẻ phim."
+msgstr "Most viewed: ranked by total clicks on a film poster or card."
+
+msgid "Xem nhật ký của nguồn"
+msgstr "View source log"
+
+msgid "Xem phim"
+msgstr "Watch film"
+
+msgid "Xem phim trong thư viện miễn phí"
+msgstr "Watch films in the free library"
+
+msgid "Xem phim với VIP"
+msgstr "Watch with VIP"
+
+msgid "Xem phim được chấm, người đánh giá và điểm từ 1 đến 5."
+msgstr "See the rated film, reviewer and score from 1 to 5."
+
+msgid "Xem quyền lợi VIP ↗"
+msgstr "View VIP benefits ↗"
+
+msgid "Xem số liệu từng ngày"
+msgstr "View daily figures"
+
+msgid "Xem tiếp"
+msgstr "Continue watching"
+
+msgid "Xem trailer"
+msgstr "Watch trailer"
+
+msgid "Xem trailer trên YouTube"
+msgstr "Watch the trailer on YouTube"
+
+msgid "Xem trên YouTube"
+msgstr "Watch on YouTube"
+
+msgid "Xem trước"
+msgstr "Preview"
+
+msgid "Xem trước ảnh đại diện"
+msgstr "Avatar preview"
+
+msgid "Xem tất cả"
+msgstr "View all"
+
+msgid "Xem tất cả báo lỗi chưa xử lý"
+msgstr "View all unresolved reports"
+
+msgid "Xem tất cả giao dịch"
+msgstr "View all transactions"
+
+msgid "Xem tất cả kết quả"
+msgstr "View all results"
+
+msgid "Xem tất cả phim đã lưu"
+msgstr "View all saved films"
+
+msgid "Xem tất cả quốc gia"
+msgstr "View all countries"
+
+msgid "Xem tất cả thể loại"
+msgstr "View all genres"
+
+msgid "Xem từ đầu"
+msgstr "Watch from the beginning"
+
+msgid "Xem và quản lý yêu cầu xử lý dữ liệu của bạn."
+msgstr "View and manage your data requests."
+
+msgid "Xem với VIP"
+msgstr "Watch with VIP"
+
+msgid "Xem website"
+msgstr "View site"
+
+msgid "Xem xét"
+msgstr "Review"
+
+msgid "Xem xét yêu cầu đóng tài khoản và kiểm tra tác vụ xóa ảnh."
+msgstr "Review account-closure requests and avatar-deletion tasks."
+
+msgid "Xem ảnh gốc"
+msgstr "View original image"
+
+msgid "Xuất bản và quyền xem"
+msgstr "Publication and access"
+
+msgid "Xác nhận vô hiệu hóa và ẩn danh hồ sơ"
+msgstr "Confirm account disabling and profile anonymization"
+
+msgid "Xác nhận đúng tác phẩm một lần rồi lưu. Điểm và ngày đối chiếu sẽ được cập nhật tự động."
+msgstr "Confirm the correct title once and save. Its rating and verification date will update automatically."
+
+msgid "Xóa bình luận"
+msgstr "Delete comment"
+
+msgid "Xóa bộ lọc"
+msgstr "Clear filters"
+
+msgid "Xóa các bản ghi đã chọn"
+msgstr "Delete selected records"
+
+msgid "Xóa nguồn còn lại trước khi lưu."
+msgstr "Remove the other source before saving."
+
+msgid "Xóa phim đã chọn"
+msgstr "Remove selected films"
+
+msgid "Xóa tìm kiếm"
+msgstr "Clear search"
+
+msgid "Xóa từ khóa"
+msgstr "Clear query"
+
+msgid "Xóa từ khóa tìm kiếm"
+msgstr "Clear search query"
+
+msgid "Xóa đã chọn"
+msgstr "Delete selected"
+
+msgid "Xóa ảnh hiện tại, dùng lại chữ cái mặc định"
+msgstr "Remove the current avatar and use your initial"
+
+msgid "Xóa ảnh đại diện"
+msgstr "Remove avatar"
+
+msgid "Xúc phạm đất nước hoặc tổ chức chính trị"
+msgstr "Insults targeting a country or political organization"
+
+msgid "Xử lý"
+msgstr "Process"
+
+msgid "Xử lý yêu cầu"
+msgstr "Process request"
+
+msgid "Yêu cầu bị từ chối quyền truy cập"
+msgstr "Access-denied requests"
+
+msgid "Yêu cầu bị từ chối. Kiểm tra quyền truy cập hoặc đăng nhập lại."
+msgstr "Request refused. Check your access or sign in again."
+
+msgid "Yêu cầu khớp quy tắc WAF"
+msgstr "Requests matching a WAF rule"
+
+msgid "Yêu cầu mất quá nhiều thời gian. Bạn có thể thử lại."
+msgstr "The request took too long. You can try again."
+
+msgid "Yêu cầu quyền riêng tư"
+msgstr "Privacy requests"
+
+msgid "Yêu cầu vào phòng không hợp lệ."
+msgstr "Invalid room admission request."
+
+msgid "Yêu cầu đã bị từ chối"
+msgstr "Request declined"
+
+msgid "Yêu cầu đã được xử lý hoặc hủy."
+msgstr "This request has already been processed or cancelled."
+
+msgid "Yêu cầu được ghi nhận sẽ xuất hiện ở đây."
+msgstr "Submitted requests appear here."
+
+msgid "Yêu thích"
+msgstr "Favorite"
+
+msgid "algorithm"
+msgstr "algorithm"
+
+msgid "bình luận chờ duyệt"
+msgstr "comments awaiting review"
+
+msgid "bạn đã xem"
+msgstr "you watched"
+
+msgid "bạn đã đánh giá cao"
+msgstr "you rated highly"
+
+msgid "bạn."
+msgstr "you."
+
+msgid "bản ghi"
+msgstr "records"
+
+msgid "chưa đăng nhập đến trang công khai và danh mục."
+msgstr "signed-out access to public pages and the catalog."
+
+msgid "chờ bạn."
+msgstr "awaits you."
+
+msgid "câu chuyện."
+msgstr "story."
+
+msgid "có nhau."
+msgstr "each other."
+
+msgid "của bạn"
+msgstr "your"
+
+msgid "diễn viên"
+msgstr "actors"
+
+msgid "giao dịch"
+msgstr "transactions"
+
+msgid "giao dịch thành công"
+msgstr "successful transactions"
+
+msgid "giao dịch đã thanh toán"
+msgstr "paid transactions"
+
+msgid "giây"
+msgstr "seconds"
+
+msgid "giây. Chính sách áp dụng cho yêu cầu"
+msgstr "seconds. The policy applies to requests"
+
+msgid "giờ Việt Nam"
+msgstr "Vietnam time"
+
+msgid "gợi ý"
+msgstr "suggestions"
+
+msgid "hash"
+msgstr "hash"
+
+msgid "home-page"
+msgstr "home-page"
+
+msgid "khung giờ đã kết thúc, cần tối thiểu"
+msgstr "completed time windows; at least"
+
+msgid "khung hình."
+msgstr "frames."
+
+msgid "khám phá thêm phim và xem cùng nhóm đông hơn."
+msgstr "discover more films and watch with a larger group."
+
+msgid "khỏi"
+msgstr "from"
+
+msgid "ký tự"
+msgstr "characters"
+
+msgid "kết quả ·"
+msgstr "results ·"
+
+msgid "l"
+msgstr "l"
+
+msgid "landing-page welcome-page home-page"
+msgstr "landing-page welcome-page home-page"
+
+msgid "lumière"
+msgstr "lumière"
+
+msgid "lumière / đang chiếu"
+msgstr "lumière / now showing"
+
+msgid "lượt đánh giá trên IMDb."
+msgstr "ratings on IMDb."
+
+msgid "mình xem gì?"
+msgstr "what shall we watch?"
+
+msgid "mẫu"
+msgstr "samples"
+
+msgid "mẫu cho mỗi trang."
+msgstr "samples per page."
+
+msgid "mọi thứ đều ở cùng một nơi."
+msgstr "everything is in one place."
+
+msgid "mỗi"
+msgstr "every"
+
+msgid "mục đã chọn"
+msgstr "items selected"
+
+msgid "ngày"
+msgstr "days"
+
+msgid "ngày sử dụng"
+msgstr "days of access"
+
+msgid "ngày · Không tự gia hạn"
+msgstr "days · No automatic renewal"
+
+msgid "ngày; số liệu chi tiết nằm trong bảng bên dưới"
+msgstr "days; detailed figures are in the table below"
+
+msgid "người, tính cả bạn · Mỗi người cần đăng nhập"
+msgstr "people, including you · Everyone must sign in"
+
+msgid "người, tính cả bạn. Miễn phí 3 người · VIP 10 người. Đổi phim vẫn giữ nguyên phòng, hoạt động trong 6 giờ."
+msgstr "people, including you. Free: 3 people · VIP: 10. Changing films keeps the same room, which lasts 6 hours."
+
+msgid "người, tính cả chủ phòng. Giới hạn theo gói của chủ phòng."
+msgstr "people, including the host. Capacity follows the host's plan."
+
+msgid "p. Chất lượng còn tùy nguồn phim."
+msgstr "p. Quality also depends on the film source."
+
+msgid "phim"
+msgstr "films"
+
+msgid "phim công khai"
+msgstr "published films"
+
+msgid "phim trong thư viện"
+msgstr "films in the library"
+
+msgid "phim trong thư viện Lumière"
+msgstr "films in the Lumière library"
+
+msgid "phim đã lưu"
+msgstr "saved films"
+
+msgid "phù hợp"
+msgstr "matching"
+
+msgid "phù hợp với “"
+msgstr "matching “"
+
+msgid "phút"
+msgstr "minutes"
+
+msgid "phút. Số liệu tính trong 24 giờ qua."
+msgstr "minutes. Figures cover the past 24 hours."
+
+msgid "quốc gia"
+msgstr "countries"
+
+msgid "room-cinema-page"
+msgstr "room-cinema-page"
+
+msgid "sang phải"
+msgstr "right"
+
+msgid "sang trái"
+msgstr "left"
+
+msgid "sao"
+msgstr "stars"
+
+msgid "studio-login-page"
+msgstr "studio-login-page"
+
+msgid "studio-shell"
+msgstr "studio-shell"
+
+msgid "suất công chiếu"
+msgstr "premiere screening"
+
+msgid "sẽ xuất hiện tại đây khi được cập nhật."
+msgstr "will appear here when updated."
+
+msgid "thưởng thức"
+msgstr "enjoy"
+
+msgid "thể loại"
+msgstr "genres"
+
+msgid "tin nhắn công chiếu"
+msgstr "premiere messages"
+
+msgid "tin nhắn mới"
+msgstr "new messages"
+
+msgid "trong lúc chờ cập nhật."
+msgstr "while waiting for an update."
+
+msgid "trong thư viện"
+msgstr "in the library"
+
+msgid "trong tủ phim của bạn"
+msgstr "in your library"
+
+msgid "trên 10 của"
+msgstr "out of 10 for"
+
+msgid "trên 10 — mở nguồn IMDb"
+msgstr "out of 10 — open IMDb source"
+
+msgid "trên 5 sao"
+msgstr "out of 5 stars"
+
+msgid "trước giờ chiếu."
+msgstr "before showtime."
+
+msgid "tập"
+msgstr "episode"
+
+msgid "tập hiện có đã xem"
+msgstr "available episodes watched"
+
+msgid "từ đầu"
+msgstr "from the beginning"
+
+msgid "video sẵn sàng"
+msgstr "ready videos"
+
+msgid "và"
+msgstr "and"
+
+msgid "và chỉ dẫn thử lại trong tối đa"
+msgstr "and retry instructions for up to"
+
+msgid "và những trải nghiệm đáng nhớ."
+msgstr "and memorable experiences."
+
+msgid "vào"
+msgstr "to"
+
+msgid "vẫn chung một cảnh phim."
+msgstr "still sharing the same scene."
+
+msgid "xem trailer"
+msgstr "watch trailer"
+
+msgid "yêu thích"
+msgstr "favorites"
+
+msgid "{p0} cho {p1}"
+msgstr "{p0} for {p1}"
+
+msgid "{p0} gợi ý tìm kiếm."
+msgstr "{p0} search suggestions."
+
+msgid "{p0} mic của bạn, ghế {p1}, {p2}, {p3}"
+msgstr "{p0} your mic, seat {p1}, {p2}, {p3}"
+
+msgid "{p0} phim trong thư viện"
+msgstr "{p0} films in the library"
+
+msgid "{p0} phim trên trang"
+msgstr "{p0} films on this page"
+
+msgid "{p0} phút"
+msgstr "{p0} min"
+
+msgid "{p0} tin nhắn mới"
+msgstr "{p0} new messages"
+
+msgid "{p0} trên {p1}"
+msgstr "{p0} of {p1}"
+
+msgid "{p0} {p1} trên 10 — mở nguồn IMDb"
+msgstr "{p0} {p1} out of 10 — open IMDb source"
+
+msgid "{p0} {p1} {p2} yêu thích"
+msgstr "{p0} {p1} {p2} favorites"
+
+msgid "{p0} {p1}{p2}"
+msgstr "{p0} {p1}{p2}"
+
+msgid "{p0} · Bạn"
+msgstr "{p0} · You"
+
+msgid "{p0} · {p1}"
+msgstr "{p0} · {p1}"
+
+msgid "© 2026 Lumière"
+msgstr "© 2026 Lumière"
+
+msgid "· Cách Lumière sử dụng và lưu dữ liệu."
+msgstr "· How Lumière uses and stores data."
+
+msgid "· Công chiếu Lumière"
+msgstr "· Lumière premieres"
+
+msgid "· Cập nhật"
+msgstr "· Updated"
+
+msgid "· Giờ Việt Nam"
+msgstr "· Vietnam time"
+
+msgid "· Gửi lúc"
+msgstr "· Sent at"
+
+msgid "· Không tự động gia hạn"
+msgstr "· No automatic renewal"
+
+msgid "· Lumière"
+msgstr "· Lumière"
+
+msgid "· Lumière Studio"
+msgstr "· Lumière Studio"
+
+msgid "· Tập"
+msgstr "· Episode"
+
+msgid "· VIP"
+msgstr "· VIP"
+
+msgid "Áp dụng"
+msgstr "Apply"
+
+msgid "Âm lượng"
+msgstr "Volume"
+
+msgid "Âm nhạc"
+msgstr "Music"
+
+msgid "×"
+msgstr "×"
+
+msgid "Úc"
+msgstr "Australia"
+
+msgid "Úc / Mỹ"
+msgstr "Australia / USA"
+
+msgid "Ý"
+msgstr "Italy"
+
+msgid "ĐANG CHIẾU"
+msgstr "NOW SHOWING"
+
+msgid "ĐANG CÓ TRONG THƯ VIỆN"
+msgstr "IN THE LIBRARY"
+
+msgid "ĐIỆN ẢNH KẾT NỐI CHÚNG TA"
+msgstr "CINEMA BRINGS US TOGETHER"
+
+msgid "Đang chiếu & sắp tới"
+msgstr "Live & upcoming"
+
+msgid "Đang chuyển phim cho phòng…"
+msgstr "Switching the room’s film…"
+
+msgid "Đang chuyển sang VNPay…"
+msgstr "Redirecting to VNPay…"
+
+msgid "Đang chuẩn bị"
+msgstr "Preparing"
+
+msgid "Đang chuẩn bị nguồn phát…"
+msgstr "Preparing the video source…"
+
+msgid "Đang chuẩn bị những giây phim đầu tiên…"
+msgstr "Preparing the opening frames…"
+
+msgid "Đang chờ"
+msgstr "Waiting"
+
+msgid "Đang chờ chủ phòng duyệt"
+msgstr "Waiting for the host's approval"
+
+msgid "Đang chờ cập nhật"
+msgstr "Awaiting update"
+
+msgid "Đang chờ xử lý"
+msgstr "Queued"
+
+msgid "Đang có nhiều video cần xử lý. Hãy thử lại sau."
+msgstr "There are many videos waiting to be processed. Please try again later."
+
+msgid "Đang công chiếu"
+msgstr "Now premiering"
+
+msgid "Đang cập nhật"
+msgstr "Updating"
+
+msgid "Đang cập nhật…"
+msgstr "Updating…"
+
+msgid "Đang dịch"
+msgstr "Translating"
+
+msgid "Đang dịch phụ đề… Bạn vẫn có thể tiếp tục xem."
+msgstr "Translating subtitles… You can keep watching."
+
+msgid "Đang hiển thị"
+msgstr "Visible"
+
+msgid "Đang hoạt động"
+msgstr "Active"
+
+msgid "Đang kết nối lại phòng…"
+msgstr "Reconnecting to the room…"
+
+msgid "Đang kết nối lại trò chuyện thoại…"
+msgstr "Reconnecting to voice chat…"
+
+msgid "Đang kết nối âm thanh phòng. Mic đang tắt."
+msgstr "Connecting room audio. Your mic is off."
+
+msgid "Đang lưu…"
+msgstr "Saving…"
+
+msgid "Đang mở bán"
+msgstr "Open for booking"
+
+msgid "Đang mở phim cho cả phòng…"
+msgstr "Opening the film for everyone…"
+
+msgid "Đang mở trailer…"
+msgstr "Opening trailer…"
+
+msgid "Đang nghe"
+msgstr "Listening"
+
+msgid "Đang nghe phòng. Bấm avatar trên ghế của bạn để bật mic."
+msgstr "Listening to the room. Click your seat avatar to turn on your mic."
+
+msgid "Đang nhận dạng"
+msgstr "Transcribing"
+
+msgid "Đang nói"
+msgstr "Speaking"
+
+msgid "Đang phát"
+msgstr "Playing"
+
+msgid "Đang phát trailer."
+msgstr "Playing trailer."
+
+msgid "Đang sắp chỗ ngồi cho mọi người…"
+msgstr "Arranging seats for everyone…"
+
+msgid "Đang sử dụng"
+msgstr "Active"
+
+msgid "Đang thu thập mẫu"
+msgstr "Collecting samples"
+
+msgid "Đang thử lại kết nối thoại với thành viên."
+msgstr "Retrying the voice connection with a member."
+
+msgid "Đang thực thi"
+msgstr "Enforcing"
+
+msgid "Đang tìm kiếm…"
+msgstr "Searching…"
+
+msgid "Đang tạo phụ đề từ lời thoại… Bạn có thể tiếp tục xem."
+msgstr "Creating subtitles from dialogue… You can keep watching."
+
+msgid "Đang tạo ảnh xem trước…"
+msgstr "Creating image preview…"
+
+msgid "Đang tải danh sách phim. Bạn thử lại sau giây lát."
+msgstr "Loading the playlist. Please try again shortly."
+
+msgid "Đang tải danh sách phim…"
+msgstr "Loading the playlist…"
+
+msgid "Đang tải kết quả…"
+msgstr "Loading results…"
+
+msgid "Đang tải lịch chiếu…"
+msgstr "Loading the playlist…"
+
+msgid "Đang tắt"
+msgstr "Off"
+
+msgid "Đang xem"
+msgstr "Watching"
+
+msgid "Đang xem nguồn"
+msgstr "Viewing source"
+
+msgid "Đang xem trước ảnh mới. Bấm “Lưu ảnh” để cập nhật ở cả hai vị trí."
+msgstr "Previewing your new image. Press “Save image” to update it in both places."
+
+msgid "Đang xóa…"
+msgstr "Removing…"
+
+msgid "Đang xử lý"
+msgstr "Processing"
+
+msgid "Đang được bảo vệ"
+msgstr "Protected"
+
+msgid "Đang ẩn"
+msgstr "Hidden"
+
+msgid "Điều hành buổi chiếu"
+msgstr "Manage screening"
+
+msgid "Điều hành công chiếu"
+msgstr "Manage premiere"
+
+msgid "Điều hướng chính"
+msgstr "Main navigation"
+
+msgid "Điều hướng quản trị"
+msgstr "Admin navigation"
+
+msgid "Điều tra chuỗi hành vi bất thường, truy vấn hiếm và yêu cầu bị chặn."
+msgstr "Investigate unusual behavior chains, rare queries and blocked requests."
+
+msgid "Điểm"
+msgstr "Score"
+
+msgid "Điểm / 5"
+msgstr "Rating / 5"
+
+msgid "Điểm 0–100 dùng để ưu tiên xem xét. Chọn mã định danh nguồn để xem các sự kiện có liên quan."
+msgstr "The 0–100 score helps prioritize review. Select a source identifier to view related events."
+
+msgid "Điểm 1,0–10,0 từ nguồn IMDb đã đối chiếu; để trống nếu chưa có dữ liệu."
+msgstr "A verified IMDb rating from 1.0 to 10.0; leave blank if unavailable."
+
+msgid "Điểm IMDb"
+msgstr "IMDb rating"
+
+msgid "Điểm IMDb của toàn bộ loạt phim"
+msgstr "Series IMDb rating"
+
+msgid "Điểm bất thường"
+msgstr "Anomaly score"
+
+msgid "Điểm do quản trị cập nhật, có thể thay đổi trên IMDb."
+msgstr "Updated by an administrator; the score may change on IMDb."
+
+msgid "Điểm nhập thủ công"
+msgstr "Manually entered rating"
+
+msgid "Điểm trung bình / 5"
+msgstr "Average rating / 5"
+
+msgid "Điểm đánh giá"
+msgstr "Rating"
+
+msgid "Điểm đánh giá (1–5)"
+msgstr "Rating (1–5)"
+
+msgid "Điện ảnh"
+msgstr "Cinema"
+
+msgid "Điệp viên"
+msgstr "Spy"
+
+msgid "Đoàn phim"
+msgstr "Cast & crew"
+
+msgid "Đoạn phim này chưa được công chiếu."
+msgstr "This film segment has not premiered yet."
+
+msgid "Đoạn video không hợp lệ."
+msgstr "Invalid video segment."
+
+msgid "Đài Loan"
+msgstr "Taiwan"
+
+msgid "Đài Loan, Hồng Kông"
+msgstr "Taiwan, Hong Kong"
+
+msgid "Đánh giá"
+msgstr "Ratings"
+
+msgid "Đánh giá cao"
+msgstr "Highly rated"
+
+msgid "Đánh giá của bạn"
+msgstr "Your rating"
+
+msgid "Đánh giá gần đây"
+msgstr "Recent ratings"
+
+msgid "Đây là suất chiếu dành riêng cho thành viên VIP."
+msgstr "This screening is exclusively for VIP members."
+
+msgid "Đây là video giới thiệu. Bạn có thể mở bản phim đầy đủ bên dưới."
+msgstr "This is an introduction video. You can open the full film below."
+
+msgid "Đây là video giới thiệu. Bản phim đầy đủ đang được chuẩn bị."
+msgstr "This is an introduction video. The full film is being prepared."
+
+msgid "Đã bật phụ đề dịch tự động."
+msgstr "Automatically translated subtitles are on."
+
+#, python-format
+msgid "Đã bỏ %(removed)s phim khỏi tủ. Lịch sử xem vẫn được giữ lại."
+msgstr "Removed %(removed)s films from your library. Your viewing history has been kept."
+
+msgid "Đã bỏ khỏi tủ phim yêu thích."
+msgstr "Removed from favorites."
+
+msgid "Đã bỏ phim khỏi danh sách."
+msgstr "Film removed from the playlist."
+
+msgid "Đã bỏ phim khỏi mục Xem tiếp."
+msgstr "Removed the film from Continue watching."
+
+msgid "Đã chặn"
+msgstr "Blocked"
+
+msgid "Đã chọn tất cả kết quả"
+msgstr "All results selected"
+
+msgid "Đã chọn {p0} / {p1} phim"
+msgstr "Selected {p0} / {p1} films"
+
+msgid "Đã có bản xem"
+msgstr "Available"
+
+msgid "Đã có phim"
+msgstr "Available"
+
+msgid "Đã cập nhật buổi công chiếu."
+msgstr "Screening updated."
+
+msgid "Đã cập nhật danh sách phim."
+msgstr "Playlist updated."
+
+msgid "Đã cập nhật hồ sơ."
+msgstr "Profile updated."
+
+msgid "Đã cập nhật ngôn ngữ."
+msgstr "Language updated."
+
+msgid "Đã cập nhật từ IMDb"
+msgstr "Updated from IMDb"
+
+msgid "Đã cập nhật ảnh đại diện."
+msgstr "Avatar updated."
+
+msgid "Đã duyệt"
+msgstr "Approved"
+
+msgid "Đã duyệt yêu cầu."
+msgstr "Request approved."
+
+msgid "Đã ghi nhận yêu cầu xử lý dữ liệu."
+msgstr "Your data-processing request has been received."
+
+msgid "Đã gửi báo lỗi cho quản trị viên."
+msgstr "Your report has been sent to the administrator."
+
+msgid "Đã gửi đề xuất cho chủ phòng."
+msgstr "Suggestion sent to the host."
+
+msgid "Đã hủy"
+msgstr "Cancelled"
+
+msgid "Đã hủy lúc"
+msgstr "Cancelled at"
+
+msgid "Đã hủy tự phát tập tiếp theo."
+msgstr "Autoplay canceled."
+
+msgid "Đã hủy yêu cầu đang chờ."
+msgstr "The pending request has been cancelled."
+
+msgid "Đã kiểm tra lại ảnh đại diện."
+msgstr "Avatar checked again."
+
+msgid "Đã kết thúc"
+msgstr "Ended"
+
+msgid "Đã lên lịch"
+msgstr "Scheduled"
+
+msgid "Đã lưu cài đặt phòng."
+msgstr "Room settings saved."
+
+msgid "Đã lưu thứ tự xem."
+msgstr "Viewing order saved."
+
+msgid "Đã lưu {p0}/5"
+msgstr "Saved {p0}/5"
+
+msgid "Đã mở trình phát YouTube. Nếu video không tải được, dùng liên kết bên dưới."
+msgstr "The YouTube player is open. If the video does not load, use the link below."
+
+msgid "Đã ngắt trò chuyện thoại."
+msgstr "Voice chat disconnected."
+
+msgid "Đã phát hết trailer."
+msgstr "Trailer finished."
+
+msgid "Đã sao chép liên kết mời."
+msgstr "Invitation link copied."
+
+msgid "Đã thanh toán"
+msgstr "Paid"
+
+msgid "Đã thêm"
+msgstr "Added"
+
+msgid "Đã thêm phim được đề xuất."
+msgstr "Suggested film added."
+
+msgid "Đã thêm vào danh sách"
+msgstr "Added to playlist"
+
+msgid "Đã thêm vào danh sách phim."
+msgstr "Added to the playlist."
+
+msgid "Đã thêm vào tủ phim yêu thích."
+msgstr "Added to favorites."
+
+msgid "Đã trở về từ VNPay. Trạng thái đơn hàng sẽ cập nhật sau khi nhận xác nhận từ cổng thanh toán."
+msgstr "You have returned from VNPay. The order status will update after confirmation from the payment gateway."
+
+msgid "Đã tua đến {p0}."
+msgstr "Skipped to {p0}."
+
+msgid "Đã tạo và bật phụ đề. Bạn có thể dịch sang ngôn ngữ khác."
+msgstr "Subtitles created and enabled. You can translate them into another language."
+
+msgid "Đã tắt"
+msgstr "Disabled"
+
+msgid "Đã tắt cùng WAF."
+msgstr "Disabled with WAF."
+
+msgid "Đã từ chối"
+msgstr "Declined"
+
+msgid "Đã từ chối yêu cầu."
+msgstr "Request declined."
+
+msgid "Đã từ chối đề xuất."
+msgstr "Suggestion declined."
+
+msgid "Đã xem"
+msgstr "Watched"
+
+msgid "Đã xuất bản"
+msgstr "Published"
+
+msgid "Đã xóa lịch sử xem của bạn."
+msgstr "Your viewing history has been cleared."
+
+msgid "Đã xóa ảnh đại diện."
+msgstr "Avatar removed."
+
+#, python-format
+msgid "Đã xếp hàng %(count)s phim có mã IMDb hợp lệ."
+msgstr "Queued %(count)s films with valid IMDb IDs."
+
+msgid "Đã xếp hàng cập nhật điểm IMDb."
+msgstr "IMDb rating update queued."
+
+msgid "Đã xử lý"
+msgstr "Processed"
+
+msgid "Đã xử lý hồ sơ"
+msgstr "Account request processed"
+
+msgid "Đã xử lý hồ sơ tài khoản."
+msgstr "The account request has been processed."
+
+msgid "Đã yêu thích"
+msgstr "Favorited"
+
+msgid "Đã đóng"
+msgstr "Closed"
+
+msgid "Đã đóng phòng"
+msgstr "Room closed"
+
+msgid "Đã đủ đề xuất đang chờ. Hãy chờ chủ phòng phản hồi."
+msgstr "The suggestion queue is full. Please wait for the host to respond."
+
+msgid "Đã ẩn"
+msgstr "Hidden"
+
+msgid "Đón bạn vào rạp"
+msgstr "Welcome to the cinema"
+
+msgid "Đóng"
+msgstr "Close"
+
+msgid "Đóng chọn phim"
+msgstr "Close film picker"
+
+msgid "Đóng cài đặt phát"
+msgstr "Close playback settings"
+
+msgid "Đóng duyệt thành viên"
+msgstr "Close member approval"
+
+msgid "Đóng menu quản trị"
+msgstr "Close admin menu"
+
+msgid "Đóng phụ đề"
+msgstr "Close subtitles"
+
+msgid "Đóng thông tin thành viên"
+msgstr "Close member details"
+
+msgid "Đóng trailer"
+msgstr "Close trailer"
+
+msgid "Đóng tài khoản và xử lý dữ liệu"
+msgstr "Close account and process data"
+
+msgid "Đóng tìm kiếm"
+msgstr "Close search"
+
+msgid "Đóng xem nhanh"
+msgstr "Close quick view"
+
+msgid "Đăng ký"
+msgstr "Sign up"
+
+msgid "Đăng nhập"
+msgstr "Sign in"
+
+msgid "Đăng nhập Studio"
+msgstr "Sign in to Studio"
+
+msgid "Đăng nhập · Lumière"
+msgstr "Sign in · Lumière"
+
+msgid "Đăng nhập để cùng xem."
+msgstr "Sign in to watch together."
+
+msgid "Đăng nhập để quản lý dữ liệu"
+msgstr "Sign in to manage your data"
+
+msgid "Đăng nhập để tham gia ↗"
+msgstr "Sign in to join ↗"
+
+msgid "Đăng nhập để tiếp tục"
+msgstr "Sign in to continue"
+
+msgid "Đăng nhập để tiếp tục cùng Lumière Studio."
+msgstr "Sign in to continue to Lumière Studio."
+
+msgid "Đăng nhập để xem"
+msgstr "Sign in to watch"
+
+msgid "Đăng xuất"
+msgstr "Sign out"
+
+msgid "Đơn mua và gia hạn gói VIP."
+msgstr "VIP purchases and renewals."
+
+msgid "Đưa lên trước"
+msgstr "Move earlier"
+
+msgid "Đưa xuống sau"
+msgstr "Move later"
+
+msgid "Đưa {p0} lên trước"
+msgstr "Move {p0} earlier"
+
+msgid "Đưa {p0} xuống sau"
+msgstr "Move {p0} later"
+
+msgid "Đường dẫn"
+msgstr "Slug"
+
+msgid "Đường dẫn không hợp lệ"
+msgstr "Invalid path"
+
+msgid "Đường dẫn không khả dụng"
+msgstr "Path unavailable"
+
+msgid "Được tổ chức bởi Lumière Studio."
+msgstr "Hosted by Lumière Studio."
+
+msgid "ĐẠO DIỄN"
+msgstr "DIRECTORS"
+
+msgid "Đạo diễn"
+msgstr "Directors"
+
+msgid "Đến"
+msgstr "To"
+
+msgid "Đến nội dung chính"
+msgstr "Skip to main content"
+
+msgid "Đến phòng chờ"
+msgstr "Go to the waiting room"
+
+msgid "Đề xuất của bạn"
+msgstr "Your suggestions"
+
+msgid "Để buổi tối của bạn bắt đầu dễ dàng hơn."
+msgstr "An easier start to your evening."
+
+msgid "Địa chỉ danh sách phim không hợp lệ."
+msgstr "Invalid playlist URL."
+
+msgid "Địa chỉ phòng không hợp lệ."
+msgstr "Invalid room URL."
+
+msgid "Địa chỉ phụ đề không hợp lệ. Hãy tải lại trang."
+msgstr "Invalid subtitle URL. Reload the page."
+
+msgid "Địa chỉ yêu cầu vượt giới hạn"
+msgstr "Source address rate limit exceeded"
+
+msgid "Định dạng"
+msgstr "Format"
+
+msgid "Định dạng HLS không được hỗ trợ."
+msgstr "HLS format not supported."
+
+msgid "Đọc bình luận theo phim, xem lý do gắn cờ và duyệt nội dung."
+msgstr "Read comments by film, review flag reasons and moderate content."
+
+msgid "Đọc chính sách quyền riêng tư"
+msgstr "Read the privacy policy"
+
+msgid "Đối chiếu thủ công"
+msgstr "Manual verification"
+
+msgid "Đối chiếu tác phẩm"
+msgstr "Verify title"
+
+msgid "Đối chiếu tín hiệu từ cùng một nguồn trong khoảng"
+msgstr "Compare signals from the same source over"
+
+msgid "Đối soát thanh toán"
+msgstr "Payment reconciliation"
+
+msgid "Đồng bộ"
+msgstr "Sync"
+
+msgid "Đồng bộ IMDb"
+msgstr "Sync IMDb"
+
+msgid "Đồng bộ IMDb đang được tắt trong cấu hình."
+msgstr "IMDb synchronization is disabled in the configuration."
+
+msgid "Đồng bộ phim và trò chuyện"
+msgstr "Synchronized films and chat"
+
+msgid "Đồng bộ phim và trò chuyện trong phòng"
+msgstr "Synchronized playback and room chat"
+
+msgid "Đồng bộ phát phim"
+msgstr "Synchronized playback"
+
+msgid "Đồng bộ từ bộ dữ liệu chính thức IMDb."
+msgstr "Synced from the official IMDb dataset."
+
+msgid "Đồng bộ với chủ phòng"
+msgstr "Sync with the host"
+
+msgid "Đồng bộ điểm IMDb"
+msgstr "Sync IMDb ratings"
+
+msgid "Đổi mật khẩu"
+msgstr "Change password"
+
+msgid "Đổi ảnh đại diện"
+msgstr "Change avatar"
+
+msgid "Độ dài và số trường hiếm khi xuất hiện cùng nhau"
+msgstr "Unusual combination of length and field count"
+
+msgid "Đức"
+msgstr "Germany"
+
+msgid "đang chờ"
+msgstr "waiting"
+
+msgid "đang được cập nhật"
+msgstr "being updated"
+
+msgid "đang được cập nhật."
+msgstr "being updated."
+
+msgid "điểm"
+msgstr "points"
+
+msgid "điểm trong 24 giờ qua"
+msgstr "points in the past 24 hours"
+
+msgid "điện ảnh."
+msgstr "cinema."
+
+msgid "đã hủy."
+msgstr "cancelled."
+
+msgid "đã qua."
+msgstr "past."
+
+msgid "đạo diễn"
+msgstr "directors"
+
+msgid "để đánh giá và bình luận."
+msgstr "to rate and comment."
+
+msgid "Ảnh"
+msgstr "Image"
+
+msgid "Ảnh bìa"
+msgstr "Poster"
+
+msgid "Ảnh chân dung"
+msgstr "Portrait"
+
+msgid "Ảnh chưa được lưu. Kiểm tra thông tin và chọn lại ảnh nếu cần."
+msgstr "The avatar has not been saved. Check the details and choose the image again if needed."
+
+msgid "Ảnh của bạn xuất hiện ở menu tài khoản và trong hồ sơ."
+msgstr "Your avatar appears in the account menu and on your profile."
+
+msgid "Ảnh dọc hiển thị trên thẻ phim."
+msgstr "Portrait image shown on the film card."
+
+msgid "Ảnh minh họa dự phòng"
+msgstr "Fallback artwork"
+
+msgid "Ảnh ngang dùng cho trang chủ và trang chi tiết phim."
+msgstr "Landscape image for the home page and film details."
+
+msgid "Ảnh nền"
+msgstr "Backdrop"
+
+msgid "Ảnh quá lớn. Chọn ảnh tối đa 20 megapixel và mỗi cạnh không quá 8192 px."
+msgstr "The image is too large. Choose an image up to 20 megapixels with each side no longer than 8192 px."
+
+msgid "Ảnh vượt quá 5 MB. Vui lòng chọn ảnh nhỏ hơn."
+msgstr "The image exceeds 5 MB. Choose a smaller image."
+
+msgid "Ảnh đại diện"
+msgstr "Avatar"
+
+msgid "Ảnh đại diện tối đa 5 MB."
+msgstr "Avatars cannot exceed 5 MB."
+
+msgid "Ấn Độ"
+msgstr "India"
+
+msgid "Ẩn bình luận đã chọn"
+msgstr "Hide selected comments"
+
+msgid "Ẩn mật khẩu"
+msgstr "Hide password"
+
+msgid "ồn ào ngoài kia."
+msgstr "the noise outside."
+
+msgid "— mở nguồn IMDb"
+msgstr "— open IMDb source"
+
+msgid "← Phòng xem chung"
+msgstr "← Watch-together rooms"
+
+msgid "← Quay lại"
+msgstr "← Back"
+
+msgid "← Quay lại khám phá"
+msgstr "← Back to discovery"
+
+msgid "← Quay lại tài khoản"
+msgstr "← Back to account"
+
+msgid "← Trang trước"
+msgstr "← Previous page"
+
+msgid "← Trước"
+msgstr "← Previous"
+
+msgid "tập phim"
+msgstr "episode"
+
+msgid "nhóm quyền"
+msgstr "permission group"
+
+msgid "Thư viện"
+msgstr "Library"
+
+msgid "Thành viên & doanh thu"
+msgstr "Members & revenue"
+
+msgid "Cộng đồng"
+msgstr "Community"
+
+msgid "Hệ thống"
+msgstr "System"
+
+msgid "Nhóm quyền"
+msgstr "Permission groups"
+
+msgid "phụ đề"
+msgstr "subtitle"
+
+msgid "người dùng"
+msgstr "user"
+
+msgid "gói VIP"
+msgstr "VIP plan"
+
+msgid "bình luận"
+msgstr "comment"
+
+msgid "đánh giá"
+msgstr "rating"
+
+msgid "phòng xem"
+msgstr "watch room"
+
+msgid "báo lỗi"
+msgstr "report"

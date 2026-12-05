@@ -1,5 +1,6 @@
 """Studio labels are presentation-only; model metadata stays unchanged."""
 from django import template
+from django.utils.translation import gettext
 
 from cinema.studio import MODEL_LABELS, build_navigation
 
@@ -18,7 +19,7 @@ def studio_model_label(value, form='plural'):
     model = getattr(value, 'model_name', str(value)).lower()
     labels = MODEL_LABELS.get(model)
     if labels:
-        return labels[0] if form == 'singular' else labels[1]
+        return gettext(labels[0] if form == 'singular' else labels[1])
     return getattr(value, 'verbose_name_plural', value)
 
 
@@ -27,16 +28,16 @@ def studio_page_title(context):
     request = context.get('request')
     path = getattr(request, 'path', '')
     if path.rstrip('/') == '/admin/login':
-        return 'Đăng nhập quản trị'
+        return gettext('Đăng nhập quản trị')
     if context.get('studio_dashboard') or path.rstrip('/') in ('/admin', '/studio'):
-        return 'Tổng quan hệ thống'
+        return gettext('Tổng quan hệ thống')
     opts = context.get('opts')
     if opts is not None:
         singular = studio_model_label(opts, 'singular')
         if context.get('add'):
-            return f'Thêm {singular}'
+            return gettext('Thêm %(value)s') % {'value': singular}
         if context.get('change'):
-            return f'Chỉnh sửa {singular}'
+            return gettext('Chỉnh sửa %(value)s') % {'value': singular}
         if context.get('cl') is not None:
             return studio_model_label(opts)
     return context.get('title') or 'Lumière Studio'

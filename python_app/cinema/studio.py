@@ -2,31 +2,32 @@
 from django.db.models import Case, Count, F, Q, Sum, Value, When
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.translation import gettext, gettext_noop
 
 from .models import Comment, Episode, Movie, Order, Rating, Report, User
 
 
 MODEL_LABELS = {
-    'movie': ('phim', 'Phim'),
-    'episode': ('tập phim', 'Tập phim'),
-    'subtitle': ('phụ đề', 'Phụ đề'),
-    'category': ('thể loại', 'Thể loại'),
-    'actor': ('diễn viên', 'Diễn viên'),
-    'director': ('đạo diễn', 'Đạo diễn'),
-    'user': ('người dùng', 'Người dùng'),
-    'plan': ('gói VIP', 'Gói VIP'),
-    'order': ('giao dịch', 'Giao dịch'),
-    'comment': ('bình luận', 'Bình luận'),
-    'rating': ('đánh giá', 'Đánh giá'),
-    'room': ('phòng xem', 'Phòng xem'),
-    'premiere': ('suất công chiếu', 'Công chiếu'),
-    'premieremessage': ('tin nhắn công chiếu', 'Tin nhắn công chiếu'),
-    'report': ('báo lỗi', 'Báo lỗi'),
-    'group': ('nhóm quyền', 'Nhóm quyền'),
+    'movie': (gettext_noop('phim'), gettext_noop('Phim')),
+    'episode': (gettext_noop('tập phim'), gettext_noop('Tập phim')),
+    'subtitle': (gettext_noop('phụ đề'), gettext_noop('Phụ đề')),
+    'category': (gettext_noop('thể loại'), gettext_noop('Thể loại')),
+    'actor': (gettext_noop('diễn viên'), gettext_noop('Diễn viên')),
+    'director': (gettext_noop('đạo diễn'), gettext_noop('Đạo diễn')),
+    'user': (gettext_noop('người dùng'), gettext_noop('Người dùng')),
+    'plan': (gettext_noop('gói VIP'), gettext_noop('Gói VIP')),
+    'order': (gettext_noop('giao dịch'), gettext_noop('Giao dịch')),
+    'comment': (gettext_noop('bình luận'), gettext_noop('Bình luận')),
+    'rating': (gettext_noop('đánh giá'), gettext_noop('Đánh giá')),
+    'room': (gettext_noop('phòng xem'), gettext_noop('Phòng xem')),
+    'premiere': (gettext_noop('suất công chiếu'), gettext_noop('Công chiếu')),
+    'premieremessage': (gettext_noop('tin nhắn công chiếu'), gettext_noop('Tin nhắn công chiếu')),
+    'report': (gettext_noop('báo lỗi'), gettext_noop('Báo lỗi')),
+    'group': (gettext_noop('nhóm quyền'), gettext_noop('Nhóm quyền')),
 }
 
 NAVIGATION = (
-    ('Thư viện', (
+    (gettext_noop('Thư viện'), (
         ('cinema', 'movie', 'film'),
         ('cinema', 'episode', 'video'),
         ('cinema', 'subtitle', 'captions'),
@@ -34,12 +35,12 @@ NAVIGATION = (
         ('cinema', 'actor', 'actors'),
         ('cinema', 'director', 'actors'),
     )),
-    ('Thành viên & doanh thu', (
+    (gettext_noop('Thành viên & doanh thu'), (
         ('cinema', 'user', 'users'),
         ('cinema', 'plan', 'crown'),
         ('cinema', 'order', 'receipt'),
     )),
-    ('Cộng đồng', (
+    (gettext_noop('Cộng đồng'), (
         ('cinema', 'comment', 'chat'),
         ('cinema', 'rating', 'star'),
         ('cinema', 'room', 'room'),
@@ -47,7 +48,7 @@ NAVIGATION = (
         ('cinema', 'premieremessage', 'chat'),
         ('cinema', 'report', 'flag'),
     )),
-    ('Hệ thống', (('auth', 'group', 'shield'),)),
+    (gettext_noop('Hệ thống'), (('auth', 'group', 'shield'),)),
 )
 
 
@@ -80,9 +81,9 @@ def build_navigation(user, path=''):
     if not is_studio_user(user):
         return []
     sections = [{
-        'label': 'Không gian quản trị',
+        'label': gettext('Không gian quản trị'),
         'items': [{
-            'label': 'Tổng quan', 'url': reverse('studio'), 'icon': 'grid',
+            'label': gettext('Tổng quan'), 'url': reverse('studio'), 'icon': 'grid',
             'active': path.rstrip('/') in ('/admin', '/studio'),
         }],
     }]
@@ -94,23 +95,23 @@ def build_navigation(user, path=''):
                 continue
             list_url = reverse(f'admin:{app}_{model}_changelist')
             items.append({
-                'label': MODEL_LABELS[model][1], 'icon': icon,
+                'label': gettext(MODEL_LABELS[model][1]), 'icon': icon,
                 'url': list_url if viewable else reverse(f'admin:{app}_{model}_add'),
                 'active': path.startswith(list_url),
             })
         if label == 'Hệ thống' and can_view_waf(user):
             waf_url = reverse('admin:waf')
             items.append({
-                'label': 'Bảo mật WAF', 'icon': 'shield', 'url': waf_url,
+                'label': gettext('Bảo mật WAF'), 'icon': 'shield', 'url': waf_url,
                 'active': path == waf_url,
             })
             privacy_url = reverse('admin:privacy_requests')
             items.append({
-                'label': 'Quyền riêng tư', 'icon': 'users', 'url': privacy_url,
+                'label': gettext('Quyền riêng tư'), 'icon': 'users', 'url': privacy_url,
                 'active': path.startswith(privacy_url),
             })
         if items:
-            sections.append({'label': label, 'items': items})
+            sections.append({'label': gettext(label), 'items': items})
     return sections
 
 

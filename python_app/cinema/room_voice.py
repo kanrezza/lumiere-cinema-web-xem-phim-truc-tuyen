@@ -1,5 +1,6 @@
 """Room-scoped signaling and microphone permissions for browser voice chat."""
 
+from django.utils.translation import gettext
 import json
 from datetime import timedelta
 from uuid import UUID, uuid4
@@ -125,20 +126,20 @@ def relay_signal(request, me, members, room, now):
     kind = request.POST.get('type')
     raw_payload = request.POST.get('payload', '')
     if len(raw_payload) > 2 * MAX_SDP_LENGTH:
-        return error('Tín hiệu trò chuyện thoại không hợp lệ.')
+        return error(gettext('Tín hiệu trò chuyện thoại không hợp lệ.'))
     try:
         payload = json.loads(raw_payload)
     except (ValueError, RecursionError):
-        return error('Tín hiệu trò chuyện thoại không hợp lệ.')
+        return error(gettext('Tín hiệu trò chuyện thoại không hợp lệ.'))
     if not valid_signal_payload(kind, payload):
-        return error('Tín hiệu trò chuyện thoại không hợp lệ.')
+        return error(gettext('Tín hiệu trò chuyện thoại không hợp lệ.'))
     recipient_id = integer_id(request.POST.get('user'))
     recipient_session = uuid_value(request.POST.get('target_session'))
     recipient = members.exclude(pk=me.pk).filter(user_id=recipient_id, voice_session=recipient_session).first()
     if not recipient_session or not recipient or voice_session(recipient, now) != recipient_session:
-        return error('Thành viên không còn trong cuộc trò chuyện thoại.', 409)
+        return error(gettext('Thành viên không còn trong cuộc trò chuyện thoại.'), 409)
     if (kind == 'offer') != (me.user_id < recipient.user_id):
-        return error('Vai trò gửi tín hiệu không hợp lệ.')
+        return error(gettext('Vai trò gửi tín hiệu không hợp lệ.'))
 
     queue = RoomVoiceSignal.objects.filter(room=room, recipient_id=recipient_id, recipient_session=recipient_session)
     RoomVoiceSignal.objects.filter(expires_at__lte=now).delete()
@@ -185,7 +186,7 @@ def command(request, pk):
             muted = request.POST.get('muted')
             user_id = integer_id(request.POST.get('user'))
             if muted not in ('true', 'false') or not user_id or user_id == me.user_id:
-                return error('Thao tác tắt mic không hợp lệ.')
+                return error(gettext('Thao tác tắt mic không hợp lệ.'))
             target = get_object_or_404(members, user_id=user_id)
             target.voice_host_muted = muted == 'true'
             if target.voice_host_muted:
@@ -194,19 +195,19 @@ def command(request, pk):
             return JsonResponse({'ok': True})
 
         if action not in ('leave', 'mic', 'signal'):
-            return error('Thao tác trò chuyện thoại không hợp lệ.')
+            return error(gettext('Thao tác trò chuyện thoại không hợp lệ.'))
         requested_session = uuid_value(request.POST.get('session'))
         if not requested_session or requested_session != voice_session(me, now):
-            return error('Phiên trò chuyện thoại đã kết thúc. Hãy vào lại.', 409)
+            return error(gettext('Phiên trò chuyện thoại đã kết thúc. Hãy vào lại.'), 409)
 
         if action == 'signal':
             return relay_signal(request, me, members, room, now)
         if action == 'mic':
             enabled = request.POST.get('enabled')
             if enabled not in ('true', 'false'):
-                return error('Trạng thái mic không hợp lệ.')
+                return error(gettext('Trạng thái mic không hợp lệ.'))
             if enabled == 'true' and me.voice_host_muted:
-                return error('Chủ phòng đang tắt mic của bạn.', 403)
+                return error(gettext('Chủ phòng đang tắt mic của bạn.'), 403)
             me.voice_mic_on = enabled == 'true'
             me.save(update_fields=['voice_mic_on'])
         else:

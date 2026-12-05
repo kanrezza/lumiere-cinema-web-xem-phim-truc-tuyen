@@ -1,3 +1,4 @@
+from django.utils.translation import gettext, gettext_lazy
 import uuid
 import re
 import math
@@ -28,7 +29,7 @@ def trailer_path(instance, filename):
 
 def validate_video(file):
     if file.size > settings.MAX_VIDEO_BYTES:
-        raise ValidationError('Video vượt quá dung lượng cho phép.')
+        raise ValidationError(gettext('Video vượt quá dung lượng cho phép.'))
 
 class User(AbstractUser):
     email = models.EmailField(unique=True)
@@ -36,6 +37,7 @@ class User(AbstractUser):
     vip_until = models.DateTimeField(null=True, blank=True)
     erased_at = models.DateTimeField(null=True, blank=True, editable=False)
     avatar = models.ImageField(upload_to=avatar_path, blank=True)
+    interface_language = models.CharField(gettext_lazy('Ngôn ngữ giao diện'), max_length=2, choices=[('vi', 'Tiếng Việt'), ('en', 'English')], default='vi')
     @property
     def is_vip(self):
         return self.is_active and bool(self.vip_until and self.vip_until > timezone.now())
@@ -90,8 +92,8 @@ class Director(SearchableModel):
 
     class Meta:
         ordering = ['name', 'pk']
-        verbose_name = 'đạo diễn'
-        verbose_name_plural = 'đạo diễn'
+        verbose_name = gettext_lazy('đạo diễn')
+        verbose_name_plural = gettext_lazy('đạo diễn')
 
     def __str__(self): return self.name
 
@@ -100,32 +102,32 @@ class Movie(SearchableModel):
     slug = models.SlugField(unique=True)
     description = models.TextField()
     poster = models.ImageField(upload_to='posters/', blank=True)
-    backdrop = models.ImageField(upload_to='backdrops/', blank=True, help_text='Ảnh ngang dùng cho trang chủ và trang chi tiết phim.')
-    artwork = models.CharField(max_length=40, default='orbit', help_text='Tên artwork minh họa trong static/art/')
+    backdrop = models.ImageField(upload_to='backdrops/', blank=True, help_text=gettext_lazy('Ảnh ngang dùng cho trang chủ và trang chi tiết phim.'))
+    artwork = models.CharField(max_length=40, default='orbit', help_text=gettext_lazy('Tên artwork minh họa trong static/art/'))
     categories = models.ManyToManyField(Category, blank=True)
     actors = models.ManyToManyField(Actor, blank=True)
     directors = models.ManyToManyField(Director, blank=True)
-    original_voice_cast = models.BooleanField('Danh sách lồng tiếng bản gốc', default=False, help_text='Chỉ bật khi danh sách diễn viên đã được đối chiếu là dàn lồng tiếng của bản gốc.')
+    original_voice_cast = models.BooleanField(gettext_lazy('Danh sách lồng tiếng bản gốc'), default=False, help_text=gettext_lazy('Chỉ bật khi danh sách diễn viên đã được đối chiếu là dàn lồng tiếng của bản gốc.'))
     year = models.PositiveIntegerField(default=2026)
     country = models.CharField(max_length=100, default='Việt Nam')
-    kind = models.CharField(max_length=20, choices=[('movie', 'Phim lẻ'), ('series', 'Phim bộ')], default='movie')
-    imdb_id = models.CharField('Mã phim IMDb', max_length=12, blank=True, validators=[RegexValidator(r'\Att[0-9]{7,10}\Z', 'Nhập mã IMDb như tt1254207, không dán URL.')], help_text='Mã title trên IMDb. Liên kết nguồn được tạo từ mã này.')
-    imdb_rating = models.DecimalField('Điểm IMDb', max_digits=3, decimal_places=1, null=True, blank=True, validators=[MinValueValidator(Decimal('1.0')), MaxValueValidator(Decimal('10.0'))], help_text='Điểm 1,0–10,0 từ nguồn IMDb đã đối chiếu; để trống nếu chưa có dữ liệu.')
-    imdb_rating_checked_at = models.DateField('Ngày đối chiếu điểm IMDb', null=True, blank=True)
-    imdb_rating_votes = models.PositiveBigIntegerField('Lượt đánh giá trên IMDb', null=True, blank=True, editable=False)
-    imdb_rating_source = models.CharField('Nguồn điểm IMDb', max_length=16, default='manual', choices=[('manual', 'Đối chiếu thủ công'), ('dataset', 'Dữ liệu chính thức IMDb')], editable=False)
-    imdb_rating_scope = models.CharField('Phạm vi điểm IMDb', max_length=16, default='title', choices=[('title', 'Tác phẩm này'), ('series', 'Toàn bộ loạt phim')], help_text='Chọn Toàn bộ loạt phim khi gắn mã series cho một mục chia theo mùa; không gọi đó là điểm riêng của mùa.')
-    imdb_sync_requested_at = models.DateTimeField('Lần yêu cầu đồng bộ IMDb', null=True, blank=True, editable=False)
-    imdb_sync_attempted_at = models.DateTimeField('Lần thử đồng bộ IMDb', null=True, blank=True, editable=False)
-    imdb_sync_error = models.CharField('Thông báo đồng bộ IMDb', max_length=240, blank=True, editable=False)
-    is_cinema_release = models.BooleanField('Phim chiếu rạp', default=False, help_text='Phân loại phim điện ảnh; không khẳng định phim hiện đang chiếu ngoài rạp.')
-    trailer_url = models.URLField('Liên kết trailer YouTube', max_length=500, blank=True, validators=[validate_youtube_url], help_text='Chọn liên kết YouTube HTTPS hoặc upload MP4 bên dưới, không dùng đồng thời cả hai.')
-    trailer_file = models.FileField('File trailer MP4', upload_to=trailer_path, blank=True, validators=[FileExtensionValidator(['mp4']), validate_trailer_file], help_text='Trailer công khai, tối đa 50 MB / 5 phút, MP4 H.264 và AAC. Video phim đầy đủ vẫn upload ở Tập phim và lưu riêng tư.')
-    trailer_credit = models.CharField('Nguồn/ghi công trailer', max_length=500, blank=True, help_text='Ghi tác giả, nguồn và giấy phép sử dụng trailer nếu cần; chỉ nhập văn bản hoặc liên kết, không nhập HTML.')
+    kind = models.CharField(max_length=20, choices=[('movie', gettext_lazy('Phim lẻ')), ('series', gettext_lazy('Phim bộ'))], default='movie')
+    imdb_id = models.CharField(gettext_lazy('Mã phim IMDb'), max_length=12, blank=True, validators=[RegexValidator(r'\Att[0-9]{7,10}\Z', gettext_lazy('Nhập mã IMDb như tt1254207, không dán URL.'))], help_text=gettext_lazy('Mã title trên IMDb. Liên kết nguồn được tạo từ mã này.'))
+    imdb_rating = models.DecimalField(gettext_lazy('Điểm IMDb'), max_digits=3, decimal_places=1, null=True, blank=True, validators=[MinValueValidator(Decimal('1.0')), MaxValueValidator(Decimal('10.0'))], help_text=gettext_lazy('Điểm 1,0–10,0 từ nguồn IMDb đã đối chiếu; để trống nếu chưa có dữ liệu.'))
+    imdb_rating_checked_at = models.DateField(gettext_lazy('Ngày đối chiếu điểm IMDb'), null=True, blank=True)
+    imdb_rating_votes = models.PositiveBigIntegerField(gettext_lazy('Lượt đánh giá trên IMDb'), null=True, blank=True, editable=False)
+    imdb_rating_source = models.CharField(gettext_lazy('Nguồn điểm IMDb'), max_length=16, default='manual', choices=[('manual', gettext_lazy('Đối chiếu thủ công')), ('dataset', gettext_lazy('Dữ liệu chính thức IMDb'))], editable=False)
+    imdb_rating_scope = models.CharField(gettext_lazy('Phạm vi điểm IMDb'), max_length=16, default='title', choices=[('title', gettext_lazy('Tác phẩm này')), ('series', gettext_lazy('Toàn bộ loạt phim'))], help_text=gettext_lazy('Chọn Toàn bộ loạt phim khi gắn mã series cho một mục chia theo mùa; không gọi đó là điểm riêng của mùa.'))
+    imdb_sync_requested_at = models.DateTimeField(gettext_lazy('Lần yêu cầu đồng bộ IMDb'), null=True, blank=True, editable=False)
+    imdb_sync_attempted_at = models.DateTimeField(gettext_lazy('Lần thử đồng bộ IMDb'), null=True, blank=True, editable=False)
+    imdb_sync_error = models.CharField(gettext_lazy('Thông báo đồng bộ IMDb'), max_length=240, blank=True, editable=False)
+    is_cinema_release = models.BooleanField(gettext_lazy('Phim chiếu rạp'), default=False, help_text=gettext_lazy('Phân loại phim điện ảnh; không khẳng định phim hiện đang chiếu ngoài rạp.'))
+    trailer_url = models.URLField(gettext_lazy('Liên kết trailer YouTube'), max_length=500, blank=True, validators=[validate_youtube_url], help_text=gettext_lazy('Chọn liên kết YouTube HTTPS hoặc upload MP4 bên dưới, không dùng đồng thời cả hai.'))
+    trailer_file = models.FileField('File trailer MP4', upload_to=trailer_path, blank=True, validators=[FileExtensionValidator(['mp4']), validate_trailer_file], help_text=gettext_lazy('Trailer công khai, tối đa 50 MB / 5 phút, MP4 H.264 và AAC. Video phim đầy đủ vẫn upload ở Tập phim và lưu riêng tư.'))
+    trailer_credit = models.CharField(gettext_lazy('Nguồn/ghi công trailer'), max_length=500, blank=True, help_text=gettext_lazy('Ghi tác giả, nguồn và giấy phép sử dụng trailer nếu cần; chỉ nhập văn bản hoặc liên kết, không nhập HTML.'))
     is_vip = models.BooleanField(default=False)
     published = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
-    poster_clicks = models.PositiveBigIntegerField('Lượt bấm poster', default=0, editable=False, db_index=True)
+    poster_clicks = models.PositiveBigIntegerField(gettext_lazy('Lượt bấm poster'), default=0, editable=False, db_index=True)
     search_title = models.CharField(max_length=600, blank=True, editable=False, db_index=True)
     search_description = models.TextField(blank=True, editable=False)
     search_sources = {'search_title': 'title', 'search_description': 'description'}
@@ -136,16 +138,16 @@ class Movie(SearchableModel):
         super().clean()
         errors = {}
         if self.trailer_url and self.trailer_file:
-            errors.update({'trailer_url': 'Chỉ chọn một nguồn trailer: YouTube hoặc file MP4.', 'trailer_file': 'Xóa nguồn còn lại trước khi lưu.'})
+            errors.update({'trailer_url': gettext('Chỉ chọn một nguồn trailer: YouTube hoặc file MP4.'), 'trailer_file': gettext('Xóa nguồn còn lại trước khi lưu.')})
         if self.imdb_rating is not None and not self.imdb_url:
-            errors['imdb_id'] = 'Cần mã IMDb hợp lệ để xác định nguồn điểm.'
+            errors['imdb_id'] = gettext('Cần mã IMDb hợp lệ để xác định nguồn điểm.')
         if self.imdb_rating_votes is not None and (self.imdb_rating is None or not self.imdb_url):
-            errors['imdb_rating_votes'] = 'Lượt đánh giá IMDb cần có mã phim và điểm tương ứng.'
+            errors['imdb_rating_votes'] = gettext('Lượt đánh giá IMDb cần có mã phim và điểm tương ứng.')
         if self.imdb_rating_checked_at:
             if self.imdb_rating is None:
-                errors['imdb_rating_checked_at'] = 'Chỉ nhập ngày đối chiếu khi có điểm IMDb.'
+                errors['imdb_rating_checked_at'] = gettext('Chỉ nhập ngày đối chiếu khi có điểm IMDb.')
             elif isinstance(self.imdb_rating_checked_at, date) and self.imdb_rating_checked_at > timezone.localdate():
-                errors['imdb_rating_checked_at'] = 'Ngày đối chiếu không được ở tương lai.'
+                errors['imdb_rating_checked_at'] = gettext('Ngày đối chiếu không được ở tương lai.')
         if errors:
             raise ValidationError(errors)
 
@@ -155,7 +157,7 @@ class Movie(SearchableModel):
 
     @property
     def imdb_rating_label(self):
-        return 'Điểm IMDb của toàn bộ loạt phim' if self.imdb_rating_scope == 'series' else 'Điểm IMDb'
+        return gettext('Điểm IMDb của toàn bộ loạt phim') if self.imdb_rating_scope == 'series' else gettext('Điểm IMDb')
 
     @property
     def has_imdb_rating(self):
@@ -183,7 +185,7 @@ class Episode(models.Model):
     title = models.CharField(max_length=200)
     source = models.FileField(storage=private_storage, upload_to=video_path, validators=[FileExtensionValidator(['mp4', 'mkv', 'mov', 'webm']), validate_video])
     asset_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
-    status = models.CharField(max_length=20, choices=[('planned', 'Chờ video'), ('pending', 'Chờ xử lý'), ('processing', 'Đang xử lý'), ('ready', 'Sẵn sàng'), ('failed', 'Lỗi')], default='pending')
+    status = models.CharField(max_length=20, choices=[('planned', gettext_lazy('Chờ video')), ('pending', gettext_lazy('Chờ xử lý')), ('processing', gettext_lazy('Đang xử lý')), ('ready', gettext_lazy('Sẵn sàng')), ('failed', gettext_lazy('Lỗi'))], default='pending')
     duration = models.FloatField(default=0)
     error = models.CharField(max_length=500, blank=True)
     class Meta:
@@ -198,23 +200,23 @@ class Episode(models.Model):
         return super().clean_fields(exclude=exclude)
 
 class Subtitle(models.Model):
-    episode = models.ForeignKey(Episode, on_delete=models.CASCADE, related_name='subtitles', verbose_name='Tập phim')
-    language = models.CharField('Mã ngôn ngữ', max_length=35, validators=[subtitle_language_validator], help_text='Ví dụ: vi, en hoặc en-US.')
-    label = models.CharField('Tên hiển thị', max_length=80, help_text='Ví dụ: Tiếng Việt hoặc English.')
-    content = models.TextField('WebVTT đã chuẩn hóa', editable=False)
+    episode = models.ForeignKey(Episode, on_delete=models.CASCADE, related_name='subtitles', verbose_name=gettext_lazy('Tập phim'))
+    language = models.CharField(gettext_lazy('Mã ngôn ngữ'), max_length=35, validators=[subtitle_language_validator], help_text=gettext_lazy('Ví dụ: vi, en hoặc en-US.'))
+    label = models.CharField(gettext_lazy('Tên hiển thị'), max_length=80, help_text=gettext_lazy('Ví dụ: Tiếng Việt hoặc English.'))
+    content = models.TextField(gettext_lazy('WebVTT đã chuẩn hóa'), editable=False)
 
     class Meta:
         ordering = ['language', 'pk']
         constraints = [models.UniqueConstraint(fields=['episode', 'language'], name='unique_episode_subtitle_language')]
-        verbose_name = 'Phụ đề'
-        verbose_name_plural = 'Phụ đề'
+        verbose_name = gettext_lazy('Phụ đề')
+        verbose_name_plural = gettext_lazy('Phụ đề')
 
     def clean(self):
         super().clean()
         self.language = self.language.strip().lower()
         self.label = self.label.strip()
         if not self.label or any(ord(char) < 32 for char in self.label) or '<' in self.label or '>' in self.label:
-            raise ValidationError({'label': 'Tên phụ đề cần là văn bản thuần, không chứa mã HTML hoặc ký tự điều khiển.'})
+            raise ValidationError({'label': gettext('Tên phụ đề cần là văn bản thuần, không chứa mã HTML hoặc ký tự điều khiển.')})
 
     def __str__(self):
         return f'{self.episode} · {self.label}'
@@ -236,16 +238,16 @@ class History(models.Model):
 
 class Comment(models.Model):
     class Status(models.TextChoices):
-        PUBLISHED = 'published', 'Đang hiển thị'
-        PENDING = 'pending', 'Chờ duyệt'
-        HIDDEN = 'hidden', 'Đã ẩn'
+        PUBLISHED = 'published', gettext_lazy('Đang hiển thị')
+        PENDING = 'pending', gettext_lazy('Chờ duyệt')
+        HIDDEN = 'hidden', gettext_lazy('Đã ẩn')
 
     class Reason(models.TextChoices):
-        REGIONAL = 'regional', 'Phân biệt vùng miền'
-        COUNTRY_PARTY = 'country_party', 'Xúc phạm đất nước hoặc tổ chức chính trị'
-        HARASSMENT = 'harassment', 'Công kích, quấy rối'
-        SENSITIVE = 'sensitive', 'Nội dung nhạy cảm'
-        PROFANITY = 'profanity', 'Chửi bới, tục tĩu'
+        REGIONAL = 'regional', gettext_lazy('Phân biệt vùng miền')
+        COUNTRY_PARTY = 'country_party', gettext_lazy('Xúc phạm đất nước hoặc tổ chức chính trị')
+        HARASSMENT = 'harassment', gettext_lazy('Công kích, quấy rối')
+        SENSITIVE = 'sensitive', gettext_lazy('Nội dung nhạy cảm')
+        PROFANITY = 'profanity', gettext_lazy('Chửi bới, tục tĩu')
 
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     movie = models.ForeignKey(Movie, on_delete=models.CASCADE, related_name='comments')
@@ -304,13 +306,13 @@ class Order(models.Model):
     plan = models.ForeignKey(Plan, on_delete=models.PROTECT)
     amount = models.PositiveIntegerField()
     days = models.PositiveIntegerField()
-    status = models.CharField(max_length=20, default='pending', choices=[('pending', 'Chờ thanh toán'), ('paid', 'Đã thanh toán'), ('failed', 'Không thành công')])
+    status = models.CharField(max_length=20, default='pending', choices=[('pending', gettext_lazy('Chờ thanh toán')), ('paid', gettext_lazy('Đã thanh toán')), ('failed', gettext_lazy('Không thành công'))])
     transaction_no = models.CharField(max_length=100, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     paid_at = models.DateTimeField(null=True, blank=True)
-    plan_name_snapshot = models.CharField('Tên gói khi mua', max_length=100, blank=True, default='', editable=False)
-    period_start = models.DateTimeField('VIP bắt đầu', null=True, blank=True, editable=False)
-    period_end = models.DateTimeField('VIP kết thúc', null=True, blank=True, editable=False)
+    plan_name_snapshot = models.CharField(gettext_lazy('Tên gói khi mua'), max_length=100, blank=True, default='', editable=False)
+    period_start = models.DateTimeField(gettext_lazy('VIP bắt đầu'), null=True, blank=True, editable=False)
+    period_end = models.DateTimeField(gettext_lazy('VIP kết thúc'), null=True, blank=True, editable=False)
 
     class Meta:
         constraints = [models.CheckConstraint(
@@ -351,9 +353,9 @@ class RoomPlaylistItem(models.Model):
 
 class RoomSuggestion(models.Model):
     class Status(models.TextChoices):
-        PENDING = 'pending', 'Chờ chủ phòng duyệt'
-        APPROVED = 'approved', 'Đã thêm vào danh sách'
-        REJECTED = 'rejected', 'Đã từ chối'
+        PENDING = 'pending', gettext_lazy('Chờ chủ phòng duyệt')
+        APPROVED = 'approved', gettext_lazy('Đã thêm vào danh sách')
+        REJECTED = 'rejected', gettext_lazy('Đã từ chối')
 
     room = models.ForeignKey(Room, on_delete=models.CASCADE, related_name='suggestions')
     episode = models.ForeignKey(Episode, on_delete=models.CASCADE)
@@ -368,9 +370,9 @@ class RoomSuggestion(models.Model):
 
 class RoomJoinRequest(models.Model):
     class Status(models.TextChoices):
-        PENDING = 'pending', 'Chờ duyệt'
-        APPROVED = 'approved', 'Đã duyệt'
-        REJECTED = 'rejected', 'Từ chối'
+        PENDING = 'pending', gettext_lazy('Chờ duyệt')
+        APPROVED = 'approved', gettext_lazy('Đã duyệt')
+        REJECTED = 'rejected', gettext_lazy('Từ chối')
 
     room = models.ForeignKey(Room, on_delete=models.CASCADE, related_name='join_requests')
     user = models.ForeignKey(User, on_delete=models.CASCADE)
@@ -433,7 +435,7 @@ class SubtitleTranslation(models.Model):
     provider_key = models.CharField(max_length=64, editable=False)
     source_content = models.TextField(editable=False)
     content = models.TextField(blank=True, editable=False)
-    status = models.CharField(max_length=12, default='pending', choices=[('pending', 'Đang chờ'), ('processing', 'Đang dịch'), ('ready', 'Sẵn sàng'), ('failed', 'Lỗi')])
+    status = models.CharField(max_length=12, default='pending', choices=[('pending', gettext_lazy('Đang chờ')), ('processing', gettext_lazy('Đang dịch')), ('ready', gettext_lazy('Sẵn sàng')), ('failed', gettext_lazy('Lỗi'))])
     error = models.CharField(max_length=300, blank=True)
     requested_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, editable=False)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -452,7 +454,7 @@ class SubtitleTranscription(models.Model):
     source_key = models.CharField(max_length=64, editable=False)
     language = models.CharField(max_length=12, default='auto')
     detected_language = models.CharField(max_length=35, blank=True)
-    status = models.CharField(max_length=12, default='pending', choices=[('pending', 'Đang chờ'), ('processing', 'Đang nhận dạng'), ('ready', 'Sẵn sàng'), ('failed', 'Lỗi')])
+    status = models.CharField(max_length=12, default='pending', choices=[('pending', gettext_lazy('Đang chờ')), ('processing', gettext_lazy('Đang nhận dạng')), ('ready', gettext_lazy('Sẵn sàng')), ('failed', gettext_lazy('Lỗi'))])
     subtitle = models.ForeignKey(Subtitle, on_delete=models.SET_NULL, null=True, blank=True)
     error = models.CharField(max_length=300, blank=True)
     requested_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, editable=False)
@@ -466,39 +468,39 @@ class SubtitleTranscription(models.Model):
 
 class SecurityEvent(models.Model):
     class Action(models.TextChoices):
-        OBSERVED = 'observed', 'Cảnh báo'
-        BLOCKED = 'blocked', 'Đã chặn'
+        OBSERVED = 'observed', gettext_lazy('Cảnh báo')
+        BLOCKED = 'blocked', gettext_lazy('Đã chặn')
 
     class Reason(models.TextChoices):
-        UNSAFE_PATH = 'unsafe_path', 'Đường dẫn không hợp lệ'
-        REQUEST_TARGET = 'request_target', 'Địa chỉ yêu cầu vượt giới hạn'
-        INVALID_METHOD = 'invalid_method', 'Phương thức không được hỗ trợ'
-        RATE_LIMIT = 'rate_limit', 'Vượt giới hạn tần suất POST'
-        ROUTE_MISS_BURST = 'route_miss_burst', 'Nhiều yêu cầu đến đường dẫn không khả dụng'
-        QUERY_ANOMALY = 'query_anomaly', 'Chuỗi truy vấn khác thường'
-        BEHAVIOR_ANOMALY = 'behavior_anomaly', 'Nhiều tín hiệu bất thường cùng nguồn'
-        BEHAVIOR_COOLDOWN = 'behavior_cooldown', 'Giảm tốc do hành vi bất thường'
+        UNSAFE_PATH = 'unsafe_path', gettext_lazy('Đường dẫn không hợp lệ')
+        REQUEST_TARGET = 'request_target', gettext_lazy('Địa chỉ yêu cầu vượt giới hạn')
+        INVALID_METHOD = 'invalid_method', gettext_lazy('Phương thức không được hỗ trợ')
+        RATE_LIMIT = 'rate_limit', gettext_lazy('Vượt giới hạn tần suất POST')
+        ROUTE_MISS_BURST = 'route_miss_burst', gettext_lazy('Nhiều yêu cầu đến đường dẫn không khả dụng')
+        QUERY_ANOMALY = 'query_anomaly', gettext_lazy('Chuỗi truy vấn khác thường')
+        BEHAVIOR_ANOMALY = 'behavior_anomaly', gettext_lazy('Nhiều tín hiệu bất thường cùng nguồn')
+        BEHAVIOR_COOLDOWN = 'behavior_cooldown', gettext_lazy('Giảm tốc do hành vi bất thường')
 
     class Area(models.TextChoices):
-        AUTH = 'auth', 'Tài khoản'
-        STUDIO = 'studio', 'Quản trị'
-        CATALOG = 'catalog', 'Danh mục'
+        AUTH = 'auth', gettext_lazy('Tài khoản')
+        STUDIO = 'studio', gettext_lazy('Quản trị')
+        CATALOG = 'catalog', gettext_lazy('Danh mục')
         VIEWING = 'viewing', 'Xem phim'
-        ROOM = 'room', 'Phòng xem'
-        PAYMENT = 'payment', 'Thanh toán'
-        ASSET = 'asset', 'Tài nguyên'
-        OTHER = 'other', 'Khác'
+        ROOM = 'room', gettext_lazy('Phòng xem')
+        PAYMENT = 'payment', gettext_lazy('Thanh toán')
+        ASSET = 'asset', gettext_lazy('Tài nguyên')
+        OTHER = 'other', gettext_lazy('Khác')
 
     class Signal(models.TextChoices):
-        LENGTH = 'length', 'Truy vấn dài hiếm gặp'
-        FIELD_COUNT = 'field_count', 'Số trường truy vấn hiếm gặp'
-        COMBINATION = 'combination', 'Độ dài và số trường hiếm khi xuất hiện cùng nhau'
-        ROUTE_MISSES = 'route_misses', 'Đường dẫn không khả dụng'
-        RULE_MATCHES = 'rule_matches', 'Yêu cầu khớp quy tắc WAF'
-        DENIED = 'denied', 'Yêu cầu bị từ chối quyền truy cập'
-        LOGIN_FAILURES = 'login_failures', 'Lần đăng nhập thất bại'
-        QUERY_ANOMALIES = 'query_anomalies', 'Truy vấn có điểm bất thường cao'
-        AREAS = 'areas', 'Khu vực có hoạt động bất thường'
+        LENGTH = 'length', gettext_lazy('Truy vấn dài hiếm gặp')
+        FIELD_COUNT = 'field_count', gettext_lazy('Số trường truy vấn hiếm gặp')
+        COMBINATION = 'combination', gettext_lazy('Độ dài và số trường hiếm khi xuất hiện cùng nhau')
+        ROUTE_MISSES = 'route_misses', gettext_lazy('Đường dẫn không khả dụng')
+        RULE_MATCHES = 'rule_matches', gettext_lazy('Yêu cầu khớp quy tắc WAF')
+        DENIED = 'denied', gettext_lazy('Yêu cầu bị từ chối quyền truy cập')
+        LOGIN_FAILURES = 'login_failures', gettext_lazy('Lần đăng nhập thất bại')
+        QUERY_ANOMALIES = 'query_anomalies', gettext_lazy('Truy vấn có điểm bất thường cao')
+        AREAS = 'areas', gettext_lazy('Khu vực có hoạt động bất thường')
 
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
     action = models.CharField(max_length=8, choices=Action.choices)
@@ -531,9 +533,9 @@ class SecurityEvent(models.Model):
 
 class ErasureRequest(models.Model):
     class Status(models.TextChoices):
-        PENDING = 'pending', 'Đang chờ xử lý'
-        CANCELLED = 'cancelled', 'Đã hủy'
-        COMPLETED = 'completed', 'Đã xử lý hồ sơ'
+        PENDING = 'pending', gettext_lazy('Đang chờ xử lý')
+        CANCELLED = 'cancelled', gettext_lazy('Đã hủy')
+        COMPLETED = 'completed', gettext_lazy('Đã xử lý hồ sơ')
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.ForeignKey(User, on_delete=models.PROTECT, related_name='erasure_requests')
@@ -553,23 +555,23 @@ class Premiere(models.Model):
     """An editorial screening is independent of user-created watch rooms."""
     MIN_DURATION = 13
     class Status(models.TextChoices):
-        SCHEDULED = 'scheduled', 'Đã lên lịch'
-        LIVE = 'live', 'Đang công chiếu'
-        ENDED = 'ended', 'Đã kết thúc'
-        CANCELLED = 'cancelled', 'Đã hủy'
+        SCHEDULED = 'scheduled', gettext_lazy('Đã lên lịch')
+        LIVE = 'live', gettext_lazy('Đang công chiếu')
+        ENDED = 'ended', gettext_lazy('Đã kết thúc')
+        CANCELLED = 'cancelled', gettext_lazy('Đã hủy')
 
     class Audience(models.TextChoices):
-        FREE = 'free', 'Mọi tài khoản'
-        VIP = 'vip', 'Thành viên VIP'
+        FREE = 'free', gettext_lazy('Mọi tài khoản')
+        VIP = 'vip', gettext_lazy('Thành viên VIP')
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    title = models.CharField('Tên suất chiếu', max_length=160)
-    episode = models.ForeignKey(Episode, on_delete=models.PROTECT, related_name='premieres', verbose_name='Tập phim')
-    audience = models.CharField('Người xem', max_length=4, choices=Audience.choices, default=Audience.FREE)
-    scheduled_at = models.DateTimeField('Giờ công chiếu', db_index=True)
-    started_at = models.DateTimeField('Bắt đầu thực tế', null=True, blank=True, editable=False)
-    ended_at = models.DateTimeField('Kết thúc thực tế', null=True, blank=True, editable=False)
-    status = models.CharField('Trạng thái', max_length=9, choices=Status.choices, default=Status.SCHEDULED)
+    title = models.CharField(gettext_lazy('Tên suất chiếu'), max_length=160)
+    episode = models.ForeignKey(Episode, on_delete=models.PROTECT, related_name='premieres', verbose_name=gettext_lazy('Tập phim'))
+    audience = models.CharField(gettext_lazy('Người xem'), max_length=4, choices=Audience.choices, default=Audience.FREE)
+    scheduled_at = models.DateTimeField(gettext_lazy('Giờ công chiếu'), db_index=True)
+    started_at = models.DateTimeField(gettext_lazy('Bắt đầu thực tế'), null=True, blank=True, editable=False)
+    ended_at = models.DateTimeField(gettext_lazy('Kết thúc thực tế'), null=True, blank=True, editable=False)
+    status = models.CharField(gettext_lazy('Trạng thái'), max_length=9, choices=Status.choices, default=Status.SCHEDULED)
     created_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, editable=False, related_name='+')
     state_version = models.PositiveIntegerField(default=1, editable=False)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -577,9 +579,9 @@ class Premiere(models.Model):
 
     class Meta:
         ordering = ['-scheduled_at', '-pk']
-        verbose_name = 'suất công chiếu'
-        verbose_name_plural = 'Công chiếu'
-        permissions = [('manage_premieres', 'Tổ chức và điều khiển công chiếu')]
+        verbose_name = gettext_lazy('suất công chiếu')
+        verbose_name_plural = gettext_lazy('Công chiếu')
+        permissions = [('manage_premieres', gettext_lazy('Tổ chức và điều khiển công chiếu'))]
 
     def __str__(self):
         return self.title
@@ -589,21 +591,21 @@ class Premiere(models.Model):
         if self.episode_id:
             episode = self.episode
             if not episode.movie.published or episode.status != 'ready' or not math.isfinite(episode.duration) or episode.duration < self.MIN_DURATION:
-                raise ValidationError({'episode': 'Chọn tập phim đã công khai, xử lý xong và dài ít nhất 13 giây để có đủ bộ đệm công chiếu.'})
+                raise ValidationError({'episode': gettext('Chọn tập phim đã công khai, xử lý xong và dài ít nhất 13 giây để có đủ bộ đệm công chiếu.')})
 
 
 class PremiereMessage(models.Model):
     premiere = models.ForeignKey(Premiere, on_delete=models.CASCADE, related_name='messages')
     user = models.ForeignKey(User, on_delete=models.CASCADE)
-    content = models.CharField('Nội dung', max_length=500)
-    hidden = models.BooleanField('Đang ẩn', default=False)
+    content = models.CharField(gettext_lazy('Nội dung'), max_length=500)
+    hidden = models.BooleanField(gettext_lazy('Đang ẩn'), default=False)
     moderation_matches = models.JSONField(default=dict, editable=False)
-    created_at = models.DateTimeField('Thời gian gửi', auto_now_add=True)
+    created_at = models.DateTimeField(gettext_lazy('Thời gian gửi'), auto_now_add=True)
 
     class Meta:
         ordering = ['created_at', 'pk']
-        verbose_name = 'tin nhắn công chiếu'
-        verbose_name_plural = 'Tin nhắn công chiếu'
+        verbose_name = gettext_lazy('tin nhắn công chiếu')
+        verbose_name_plural = gettext_lazy('Tin nhắn công chiếu')
         indexes = [models.Index(fields=['premiere', '-id'], name='premiere_chat_recent_idx')]
 
     def __str__(self):

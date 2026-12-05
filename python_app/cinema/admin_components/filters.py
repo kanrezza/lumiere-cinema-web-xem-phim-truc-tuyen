@@ -1,11 +1,12 @@
 """Community changelist filters shared by comments, ratings and rooms."""
+from django.utils.translation import gettext, gettext_lazy
 from django.contrib import admin
 
 from ..models import Comment, Movie
 
 
 class CommunityMovieFilter(admin.SimpleListFilter):
-    title = 'Phim'
+    title = gettext_lazy('Phim')
     parameter_name = 'movie'
     template = 'admin/community_filter.html'
     movie_field = 'movie'
@@ -29,7 +30,7 @@ class CommunityRoomMovieFilter(CommunityMovieFilter):
 
 
 class ModerationReasonFilter(admin.SimpleListFilter):
-    title = 'Lý do gắn cờ'
+    title = gettext_lazy('Lý do gắn cờ')
     parameter_name = 'moderation_reason'
     template = 'admin/community_filter.html'
 
@@ -44,7 +45,7 @@ class ModerationReasonFilter(admin.SimpleListFilter):
 
 
 class CommunityRatingFilter(admin.SimpleListFilter):
-    title = 'Điểm đánh giá'
+    title = gettext_lazy('Điểm đánh giá')
     parameter_name = 'score'
     template = 'admin/community_filter.html'
 
@@ -62,4 +63,4 @@ class CommentDateFilter(admin.DateFieldListFilter):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.title = 'Ngày gửi'
+        self.title = gettext('Ngày gửi')

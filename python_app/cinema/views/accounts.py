@@ -1,5 +1,6 @@
 """Registration, profile editing and managed avatar replacement."""
 
+from django.utils.translation import gettext
 from contextlib import suppress
 
 from django.contrib import messages
@@ -11,12 +12,15 @@ from django.http import HttpResponseRedirect
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils import translation
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from ..avatars import is_managed_avatar
 from ..forms import AvatarForm, ProfileForm, RegisterForm
 from ..models import Order, User
 from ..memberships import membership_timeline
+from ..language_preferences import LanguagePreferenceForm, set_language_cookie
 
 
 def register(request):
@@ -32,15 +36,16 @@ def register(request):
         login(request, form.save())
         return HttpResponseRedirect(next_url or reverse('catalog'))
     return render(request, 'registration/form.html', {
-        'form': form, 'next': next_url, 'title': 'Tạo tài khoản',
-        'subtitle': 'Một tài khoản. Cả thế giới điện ảnh.', 'button': 'Bắt đầu khám phá',
+        'form': form, 'next': next_url, 'title': gettext('Tạo tài khoản'),
+        'subtitle': gettext('Một tài khoản. Cả thế giới điện ảnh.'), 'button': gettext('Bắt đầu khám phá'),
     })
 
 
-def _profile_context(user, *, form=None, avatar_form=None):
+def _profile_context(user, *, form=None, avatar_form=None, language_form=None):
     return {
         'form': ProfileForm(instance=user) if form is None else form,
         'avatar_form': AvatarForm() if avatar_form is None else avatar_form,
+        'language_form': LanguagePreferenceForm(initial={'language': user.interface_language}) if language_form is None else language_form,
         'orders': Order.objects.filter(user=user).select_related('plan').order_by('-created_at')[:30],
         'membership': membership_timeline(user),
     }
@@ -57,8 +62,35 @@ def profile(request):
             form = ProfileForm(request.POST, instance=user)
             if form.is_valid():
                 form.save(commit=False).save(update_fields=ProfileForm.Meta.fields)
-                messages.success(request, 'Đã cập nhật hồ sơ.')
+                messages.success(request, gettext('Đã cập nhật hồ sơ.'))
     return render(request, 'cinema/profile.html', _profile_context(request.user, form=form))
+
+
+@login_required
+@require_POST
+def profile_language(request):
+    form = LanguagePreferenceForm(request.POST)
+    if not form.is_valid():
+        return render(request, 'cinema/profile.html', _profile_context(request.user, language_form=form), status=400)
+    with transaction.atomic():
+        user = User.objects.select_for_update().get(pk=request.user.pk)
+        if not user.is_active or user.erased_at:
+            raise PermissionDenied
+        language = form.cleaned_data['language']
+        user.interface_language = language
+        user.save(update_fields=['interface_language'])
+    request.user.interface_language = language
+    request.LANGUAGE_CODE = language
+    translation.activate(language)
+    destination = request.POST.get('next', '').strip()
+    if not url_has_allowed_host_and_scheme(
+        destination, allowed_hosts={request.get_host()}, require_https=request.is_secure(),
+    ):
+        destination = ''
+    messages.success(request, _('Đã cập nhật ngôn ngữ.'))
+    response = redirect(destination or reverse('profile') + '#language')
+    set_language_cookie(response, language)
+    return response
 
 
 def _delete_unused_avatar(name, storage):
@@ -96,5 +128,5 @@ def profile_avatar(request):
             if candidate:
                 _delete_unused_avatar(candidate, storage)
         raise
-    messages.success(request, 'Đã xóa ảnh đại diện.' if form.cleaned_data['remove_avatar'] else 'Đã cập nhật ảnh đại diện.')
+    messages.success(request, gettext('Đã xóa ảnh đại diện.') if form.cleaned_data['remove_avatar'] else gettext('Đã cập nhật ảnh đại diện.'))
     return redirect(reverse('profile') + '#avatar')

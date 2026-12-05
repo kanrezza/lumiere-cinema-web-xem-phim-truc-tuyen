@@ -25,7 +25,13 @@ def unfinished_history(user):
     return history
 
 
-def continue_cards(user, limit):
+def continue_card_limit(user):
+    """Keep the same membership limit wherever the continue shelf is shown."""
+    return 6 if user.is_authenticated and user.is_active and (user.is_vip or user.is_staff) else 1
+
+
+def continue_cards(user, limit=None):
+    limit = min(limit, continue_card_limit(user)) if limit is not None else continue_card_limit(user)
     visible = unfinished_history(user).filter(hidden_from_continue=False)
     latest = visible.filter(episode__movie_id=OuterRef('episode__movie_id')).values('pk')[:1]
     return history_cards(visible.filter(pk=Subquery(latest)).select_related('episode__movie')[:limit])

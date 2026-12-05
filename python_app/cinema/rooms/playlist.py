@@ -1,5 +1,6 @@
 """Playlist serialization and ordered collection operations."""
 
+from django.utils.translation import gettext
 from django.templatetags.static import static
 
 from ..models import RoomPlaylistItem, RoomSuggestion
@@ -8,7 +9,7 @@ from ..models import RoomPlaylistItem, RoomSuggestion
 def playlist_episode_data(episode):
     if not episode.movie.published or episode.status != 'ready':
         return {
-            'episode_id': episode.pk, 'title': 'Phim không còn khả dụng',
+            'episode_id': episode.pk, 'title': gettext('Phim không còn khả dụng'),
             'episode_title': '', 'poster_url': '', 'available': False,
         }
     movie = episode.movie
@@ -52,7 +53,7 @@ def append_playlist_item(room, episode):
         return False
     count = room.playlist_items.count()
     if count >= 50:
-        raise ValueError('Danh sách đã đủ 50 tập phim.')
+        raise ValueError(gettext('Danh sách đã đủ 50 tập phim.'))
     last_position = room.playlist_items.order_by('-position').values_list('position', flat=True).first() or 0
     room.playlist_items.create(episode=episode, position=last_position + 1)
     return True

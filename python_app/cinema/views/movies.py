@@ -1,5 +1,6 @@
 """Public film details and trailers."""
 
+from django.utils.translation import gettext
 from django.db.models import F
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, render
@@ -40,7 +41,7 @@ def movie_detail(request, slug):
 def movie_trailer(request, slug):
     movie = get_object_or_404(catalog_movies(), slug=slug)
     if not movie.has_trailer:
-        raise Http404('Phim chưa có trailer.')
+        raise Http404(gettext('Phim chưa có trailer.'))
     return render(request, 'cinema/trailer.html', {'movie': movie})
 
 
@@ -48,7 +49,7 @@ def movie_trailer(request, slug):
 def movie_trailer_data(request, slug):
     movie = get_object_or_404(Movie, slug=slug, published=True)
     if not movie.has_trailer:
-        raise Http404('Phim chưa có trailer.')
+        raise Http404(gettext('Phim chưa có trailer.'))
     return JsonResponse({
         'title': movie.title,
         'embed_url': movie.trailer_embed_url,
@@ -63,5 +64,5 @@ def movie_trailer_data(request, slug):
 def movie_poster_click(request, slug):
     changed = Movie.objects.filter(slug=slug, published=True).update(poster_clicks=F('poster_clicks') + 1)
     if not changed:
-        raise Http404('Không tìm thấy phim.')
+        raise Http404(gettext('Không tìm thấy phim.'))
     return HttpResponse(status=204, headers={'Cache-Control': 'no-store'})

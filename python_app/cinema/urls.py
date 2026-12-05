@@ -22,6 +22,7 @@ urlpatterns = [
     path('accounts/reset/<uidb64>/<token>/', auth.PasswordResetConfirmView.as_view(form_class=LockedSetPasswordForm), name='password_reset_confirm'),
     path('accounts/', include('django.contrib.auth.urls')),
     path('library/', v.library, name='library'), path('profile/', v.profile, name='profile'), path('profile/avatar/', v.profile_avatar, name='profile_avatar'),
+    path('profile/language/', v.profile_language, name='profile_language'),
     path('library/remove/', v.remove_saved, name='library_remove'),
     path('privacy/', privacy_views.policy, name='privacy_policy'),
     path('profile/privacy/', privacy_views.account_privacy, name='account_privacy'),

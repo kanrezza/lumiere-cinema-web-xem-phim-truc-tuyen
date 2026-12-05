@@ -1,4 +1,5 @@
 """Public marketing trailers are separate from private episode originals."""
+from django.utils.translation import gettext
 import json
 import math
 import re
@@ -48,7 +49,7 @@ def youtube_embed_url(value):
 
 def validate_youtube_url(value):
     if value and not youtube_embed_url(value):
-        raise ValidationError('Dùng liên kết YouTube HTTPS hợp lệ (youtube.com hoặc youtu.be), không dán mã iframe.')
+        raise ValidationError(gettext('Dùng liên kết YouTube HTTPS hợp lệ (youtube.com hoặc youtu.be), không dán mã iframe.'))
 
 
 def validate_trailer_file(upload):
@@ -56,7 +57,7 @@ def validate_trailer_file(upload):
     if not upload or getattr(upload, '_committed', False):
         return
     if upload.size > MAX_TRAILER_BYTES:
-        raise ValidationError('Trailer tối đa 50 MB.')
+        raise ValidationError(gettext('Trailer tối đa 50 MB.'))
     try:
         upload.seek(0)
         with tempfile.TemporaryDirectory(prefix='lumiere-trailer-') as directory:
@@ -66,7 +67,7 @@ def validate_trailer_file(upload):
                 for chunk in upload.chunks():
                     count += len(chunk)
                     if count > MAX_TRAILER_BYTES:
-                        raise ValidationError('Trailer tối đa 50 MB.')
+                        raise ValidationError(gettext('Trailer tối đa 50 MB.'))
                     target.write(chunk)
             with source.open('rb') as handle:
                 header = handle.read(64)
@@ -74,7 +75,7 @@ def validate_trailer_file(upload):
                 b'isom', b'iso2', b'iso3', b'iso4', b'iso5', b'iso6', b'mp41',
                 b'mp42', b'avc1', b'M4V ', b'dash', b'MSNV',
             ):
-                raise ValidationError('Chọn trailer MP4 mã hóa H.264; đổi đuôi file không chuyển đổi được video.')
+                raise ValidationError(gettext('Chọn trailer MP4 mã hóa H.264; đổi đuôi file không chuyển đổi được video.'))
             result = subprocess.run(
                 ['ffprobe', '-v', 'error', '-protocol_whitelist', 'file,pipe',
                  '-format_whitelist', 'mov', '-show_entries',
@@ -85,22 +86,22 @@ def validate_trailer_file(upload):
             data = json.loads(result.stdout)
             duration = float(data.get('format', {}).get('duration', 0))
             if not math.isfinite(duration) or not 0 < duration <= MAX_TRAILER_SECONDS:
-                raise ValidationError('Trailer phải có thời lượng lớn hơn 0 và không quá 5 phút.')
+                raise ValidationError(gettext('Trailer phải có thời lượng lớn hơn 0 và không quá 5 phút.'))
             if 'mp4' not in data.get('format', {}).get('format_name', '').split(','):
-                raise ValidationError('Trailer cần là file MP4 hợp lệ.')
+                raise ValidationError(gettext('Trailer cần là file MP4 hợp lệ.'))
             streams = data.get('streams', [])
             video = [stream for stream in streams if stream.get('codec_type') == 'video']
             audio = [stream for stream in streams if stream.get('codec_type') == 'audio']
             if len(video) != 1 or video[0].get('codec_name') != 'h264' or len(audio) > 1 or any(stream.get('codec_name') != 'aac' for stream in audio) or len(streams) != len(video) + len(audio):
-                raise ValidationError('Dùng MP4 với một luồng H.264 và âm thanh AAC (nếu có).')
+                raise ValidationError(gettext('Dùng MP4 với một luồng H.264 và âm thanh AAC (nếu có).'))
             if not 0 < video[0].get('width', 0) <= 4096 or not 0 < video[0].get('height', 0) <= 2160:
-                raise ValidationError('Trailer hỗ trợ kích thước tối đa 4096 × 2160 px.')
+                raise ValidationError(gettext('Trailer hỗ trợ kích thước tối đa 4096 × 2160 px.'))
     except ValidationError:
         raise
     except FileNotFoundError as error:
-        raise ValidationError('Máy chủ cần cài ffprobe để kiểm tra trailer.') from error
+        raise ValidationError(gettext('Máy chủ cần cài ffprobe để kiểm tra trailer.')) from error
     except (OSError, ValueError, TypeError, AttributeError, OverflowError, subprocess.SubprocessError) as error:
-        raise ValidationError('Không đọc được trailer MP4 hoặc việc kiểm tra đã hết thời gian. Chọn file H.264 khác.') from error
+        raise ValidationError(gettext('Không đọc được trailer MP4 hoặc việc kiểm tra đã hết thời gian. Chọn file H.264 khác.')) from error
     finally:
         with suppress(OSError, ValueError):
             upload.seek(0)

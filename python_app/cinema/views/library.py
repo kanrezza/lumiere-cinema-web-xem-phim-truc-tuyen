@@ -1,5 +1,6 @@
 """Saved films and viewing-history endpoints."""
 
+from django.utils.translation import gettext, gettext_lazy
 import re
 from urllib.parse import urlencode
 
@@ -20,10 +21,10 @@ from ..search import filter_movie_search
 
 
 LIBRARY_STATES = (
-    ('all', 'Tất cả'), ('unwatched', 'Chưa xem'), ('inprogress', 'Đang xem'),
-    ('completed', 'Đã xem'), ('preparing', 'Đang chuẩn bị'),
+    ('all', gettext_lazy('Tất cả')), ('unwatched', gettext_lazy('Chưa xem')), ('inprogress', gettext_lazy('Đang xem')),
+    ('completed', gettext_lazy('Đã xem')), ('preparing', gettext_lazy('Đang chuẩn bị')),
 )
-LIBRARY_SORTS = (('saved', 'Mới lưu gần đây'), ('title', 'Tên phim A–Z'), ('year', 'Năm phát hành'))
+LIBRARY_SORTS = (('saved', gettext_lazy('Mới lưu gần đây')), ('title', gettext_lazy('Tên phim A–Z')), ('year', gettext_lazy('Năm phát hành')))
 
 
 def _filters(values):
@@ -73,7 +74,7 @@ def _saved_movies(user):
 def _locked_viewer(user_id):
     user = User.objects.select_for_update().get(pk=user_id)
     if not user.is_active or user.erased_at:
-        raise PermissionDenied('Tài khoản không còn hoạt động.')
+        raise PermissionDenied(gettext('Tài khoản không còn hoạt động.'))
     return user
 
 
@@ -108,7 +109,7 @@ def library(request):
         'library_filtered': bool(filters['q'] or filters['status'] != 'all'),
         'library_previous': _library_url(filters, page=page.previous_page_number()) if page.has_previous() else '',
         'library_next': _library_url(filters, page=page.next_page_number()) if page.has_next() else '',
-        'continue_watching': continue_cards(request.user, 30),
+        'continue_watching': continue_cards(request.user),
     })
 
 
@@ -122,15 +123,15 @@ def remove_saved(request):
     if not 1 <= len(submitted) <= 100 or any(
         not re.fullmatch(r'[1-9][0-9]{0,18}', value) or int(value) > 9223372036854775807 for value in submitted
     ):
-        messages.error(request, 'Chọn từ 1 đến 100 phim hợp lệ để bỏ khỏi tủ.')
+        messages.error(request, gettext('Chọn từ 1 đến 100 phim hợp lệ để bỏ khỏi tủ.'))
         return redirect(destination)
     with transaction.atomic():
         viewer = _locked_viewer(request.user.pk)
         removed, _ = Watchlist.objects.filter(user=viewer, movie_id__in=set(map(int, submitted))).delete()
     if removed:
-        messages.success(request, f'Đã bỏ {removed} phim khỏi tủ. Lịch sử xem vẫn được giữ lại.')
+        messages.success(request, gettext('Đã bỏ %(removed)s phim khỏi tủ. Lịch sử xem vẫn được giữ lại.') % {'removed': removed})
     else:
-        messages.info(request, 'Các phim đã chọn không còn trong tủ phim của bạn.')
+        messages.info(request, gettext('Các phim đã chọn không còn trong tủ phim của bạn.'))
     return redirect(destination)
 
 
@@ -141,7 +142,7 @@ def hide_continue(request, pk):
         user=request.user, episode__movie_id=pk, hidden_from_continue=False,
     ).update(hidden_from_continue=True)
     if hidden:
-        messages.success(request, 'Đã bỏ phim khỏi mục Xem tiếp.')
+        messages.success(request, gettext('Đã bỏ phim khỏi mục Xem tiếp.'))
     return redirect('library' if request.POST.get('source') == 'library' else 'catalog')
 
 
@@ -149,5 +150,5 @@ def hide_continue(request, pk):
 @require_POST
 def clear_history(request):
     History.objects.filter(user=request.user).delete()
-    messages.success(request, 'Đã xóa lịch sử xem của bạn.')
+    messages.success(request, gettext('Đã xóa lịch sử xem của bạn.'))
     return redirect('library')

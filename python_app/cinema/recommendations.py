@@ -4,6 +4,7 @@ No external service or fabricated affinity score is involved. Genre overlap is
 ranked before actors, then country; each card explains an actual shared feature.
 """
 
+from django.utils.translation import gettext
 from django.db.models import Case, Count, Exists, F, OuterRef, Q, Value, When
 
 from .models import Episode, History, Movie, Rating, Watchlist
@@ -59,17 +60,17 @@ def _reason(movie, seeds, choices):
         return ''
     _, seed, source = max(matches, key=lambda item: item[0])
     if genres & seed.recommendation_genres:
-        connection = 'Cùng thể loại'
+        connection = gettext('Cùng thể loại')
     elif actors & seed.recommendation_actors:
-        connection = 'Có diễn viên chung'
+        connection = gettext('Có diễn viên chung')
     else:
-        connection = 'Cùng quốc gia'
+        connection = gettext('Cùng quốc gia')
     context = {
-        'saved': 'trong tủ phim của bạn',
-        'history': 'bạn đã xem',
-        'rating': 'bạn đã đánh giá cao',
+        'saved': gettext('trong tủ phim của bạn'),
+        'history': gettext('bạn đã xem'),
+        'rating': gettext('bạn đã đánh giá cao'),
     }[source]
-    return f'{connection} với “{seed.title}” {context}.'
+    return gettext('%(connection)s với “%(title)s” %(context)s.') % {'connection': connection, 'title': seed.title, 'context': context}
 
 
 def recommendation_shelf(user, limit=8):
@@ -120,8 +121,8 @@ def recommendation_shelf(user, limit=8):
     if not movies:
         return None
     return {
-        'title': 'Dành cho bạn',
-        'subtitle': 'Gợi ý từ những phim bạn đã lưu, xem hoặc đánh giá cao.',
+        'title': gettext('Dành cho bạn'),
+        'subtitle': gettext('Gợi ý từ những phim bạn đã lưu, xem hoặc đánh giá cao.'),
         'movies': movies,
         'href': None,
         'personalized': True,

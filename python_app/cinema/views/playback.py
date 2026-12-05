@@ -1,5 +1,6 @@
 """Authenticated playback, signed HLS streaming and viewer progress."""
 
+from django.utils.translation import gettext
 import math
 from urllib.parse import urlencode
 
@@ -50,8 +51,8 @@ def progress(request, pk):
     episode = get_object_or_404(Episode.objects.select_related('movie'), pk=pk)
     require_watch(request.user, episode)
     try: position = float(request.POST.get('position', 0))
-    except ValueError: return JsonResponse({'error': 'Vị trí không hợp lệ'}, status=400)
-    if not math.isfinite(position) or not 0 <= position <= episode.duration + 1: return JsonResponse({'error': 'Vị trí không hợp lệ'}, status=400)
+    except ValueError: return JsonResponse({'error': gettext('Vị trí không hợp lệ')}, status=400)
+    if not math.isfinite(position) or not 0 <= position <= episode.duration + 1: return JsonResponse({'error': gettext('Vị trí không hợp lệ')}, status=400)
     defaults = {'position': position}
     if position > 0:
         defaults['hidden_from_continue'] = False
@@ -66,7 +67,7 @@ def report(request, pk):
     description = request.POST.get('description', '').strip()
     if 1 <= len(description) <= 1000:
         Report.objects.create(user=request.user, episode=episode, description=description)
-        messages.success(request, 'Đã gửi báo lỗi cho quản trị viên.')
+        messages.success(request, gettext('Đã gửi báo lỗi cho quản trị viên.'))
     return redirect('movie', slug=episode.movie.slug)
 
 
@@ -144,9 +145,9 @@ def stream(request, pk, filename):
     try:
         ticket = signing.loads(token, salt='video', max_age=settings.STREAM_TOKEN_AGE)
     except signing.BadSignature:
-        raise PermissionDenied('Nguồn phát đã hết hạn.')
+        raise PermissionDenied(gettext('Nguồn phát đã hết hạn.'))
     if ticket != _playback_claims(request, episode, premiere) or cache.get(f'playback:{request.user.pk}') != request.session.session_key:
-        raise PermissionDenied('Phiên phát không hợp lệ.')
+        raise PermissionDenied(gettext('Phiên phát không hợp lệ.'))
     if filename != 'index.m3u8' and not any(pattern.fullmatch(filename) for pattern in (RENDITION_PLAYLIST, RENDITION_SEGMENT, LEGACY_SEGMENT)):
         raise Http404
     directory = settings.PRIVATE_MEDIA_ROOT / 'hls' / str(episode.asset_id)
@@ -158,7 +159,7 @@ def stream(request, pk, filename):
         rendition = next((item for item in qualities if item.playlist == filename or item.owns_segment(filename)), None)
         if rendition is None:
             if (RENDITION_PLAYLIST.fullmatch(filename) or RENDITION_SEGMENT.fullmatch(filename)):
-                raise PermissionDenied('Chất lượng video này cần gói VIP còn hiệu lực.')
+                raise PermissionDenied(gettext('Chất lượng video này cần gói VIP còn hiệu lực.'))
             raise Http404
         path = directory / filename
         if not path.is_file():
@@ -176,7 +177,7 @@ def stream(request, pk, filename):
             if premiere is not None:
                 limit = premiere_stream_limit(premiere)
                 if segment[1] + segment[2] > limit + .001 and limit < episode.duration:
-                    raise PermissionDenied('Đoạn phim này chưa được công chiếu.')
+                    raise PermissionDenied(gettext('Đoạn phim này chưa được công chiếu.'))
             response = FileResponse(path.open('rb'), content_type='video/mp2t')
     response['Cache-Control'] = 'private, no-store'
     return response

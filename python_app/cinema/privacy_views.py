@@ -1,3 +1,4 @@
+from django.utils.translation import gettext, gettext_lazy
 from django import forms
 from django.conf import settings
 from django.contrib import messages
@@ -14,11 +15,11 @@ from .models import ErasureRequest
 
 class ErasureForm(forms.Form):
     password = forms.CharField(
-        label='Mật khẩu hiện tại', strip=False, max_length=4096,
+        label=gettext_lazy('Mật khẩu hiện tại'), strip=False, max_length=4096,
         widget=forms.PasswordInput(attrs={'autocomplete': 'current-password'}),
     )
     confirmed = forms.BooleanField(
-        label='Tôi yêu cầu đóng tài khoản và xử lý dữ liệu theo chính sách quyền riêng tư.',
+        label=gettext_lazy('Tôi yêu cầu đóng tài khoản và xử lý dữ liệu theo chính sách quyền riêng tư.'),
     )
 
 
@@ -42,7 +43,7 @@ def account_privacy(request):
         action = request.POST.get('action')
         if action == 'cancel':
             privacy.cancel_erasure(request.user.pk)
-            messages.success(request, 'Đã hủy yêu cầu đang chờ.')
+            messages.success(request, gettext('Đã hủy yêu cầu đang chờ.'))
             return redirect('account_privacy')
         if action != 'request':
             raise PermissionDenied
@@ -53,7 +54,7 @@ def account_privacy(request):
             except ValidationError as error:
                 form.add_error('password', error)
             else:
-                messages.success(request, 'Đã ghi nhận yêu cầu xử lý dữ liệu.')
+                messages.success(request, gettext('Đã ghi nhận yêu cầu xử lý dữ liệu.'))
                 return redirect('account_privacy')
     history = request.user.erasure_requests.all()
     return render(request, 'cinema/account_privacy.html', {
@@ -82,7 +83,7 @@ def review_queue(request, admin_site):
     request.current_app = admin_site.name
     return render(request, 'studio/privacy_requests.html', {
         **admin_site.each_context(request),
-        'title': 'Yêu cầu quyền riêng tư',
+        'title': gettext('Yêu cầu quyền riêng tư'),
         'entries': Paginator(requests, 25).get_page(request.GET.get('page')),
         'status': status,
         'status_choices': ErasureRequest.Status.choices,
@@ -102,14 +103,14 @@ def review_action(request, erasure_id):
         except ValidationError as error:
             messages.error(request, error.messages[0])
         else:
-            messages.success(request, 'Đã xử lý hồ sơ tài khoản.')
+            messages.success(request, gettext('Đã xử lý hồ sơ tài khoản.'))
     elif action == 'retry_avatar' and entry.status == ErasureRequest.Status.COMPLETED:
         try:
             privacy.cleanup_avatar(entry.pk)
         except OSError:
-            messages.error(request, 'Kho ảnh chưa phản hồi. Thử lại sau khi kiểm tra kho tệp.')
+            messages.error(request, gettext('Kho ảnh chưa phản hồi. Thử lại sau khi kiểm tra kho tệp.'))
         else:
-            messages.success(request, 'Đã kiểm tra lại ảnh đại diện.')
+            messages.success(request, gettext('Đã kiểm tra lại ảnh đại diện.'))
     else:
         raise PermissionDenied
     return redirect('admin:privacy_requests')

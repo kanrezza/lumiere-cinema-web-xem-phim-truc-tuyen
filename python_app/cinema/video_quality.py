@@ -4,6 +4,7 @@ Rendition names stay flat so the existing authenticated stream route remains the
 only way to fetch media. The encoder's metadata is private alongside its files.
 """
 
+from django.utils.translation import gettext
 import json
 import math
 import re
@@ -57,14 +58,14 @@ def probe_dimensions(source):
     )
     streams = json.loads(result.stdout).get('streams', [])
     if not streams:
-        raise ValueError('File không có kích thước video hợp lệ.')
+        raise ValueError(gettext('File không có kích thước video hợp lệ.'))
     stream = streams[0]
     width, height = int(stream['width']), int(stream['height'])
     aspect = stream.get('sample_aspect_ratio', '1:1')
     if aspect not in ('N/A', '0:1'):
         numerator, denominator = (int(part) for part in aspect.split(':', 1))
         if numerator <= 0 or denominator <= 0 or numerator / denominator > 100:
-            raise ValueError('Tỉ lệ điểm ảnh không hợp lệ.')
+            raise ValueError(gettext('Tỉ lệ điểm ảnh không hợp lệ.'))
         width = round(width * numerator / denominator)
     rotation = stream.get('tags', {}).get('rotate', 0)
     for item in stream.get('side_data_list', []):
@@ -74,7 +75,7 @@ def probe_dimensions(source):
     if round(float(rotation)) % 180:
         width, height = height, width
     if not 2 <= width <= 16384 or not 2 <= height <= 16384:
-        raise ValueError('Kích thước video không được hỗ trợ.')
+        raise ValueError(gettext('Kích thước video không được hỗ trợ.'))
     return width, height
 
 
@@ -116,7 +117,7 @@ def media_segments(path, rendition):
     """Parse encoder-generated VOD media playlists; reject external/file URLs."""
     text = path.read_text(encoding='utf-8')
     if len(text) > 2 * 1024 * 1024 or not text.startswith('#EXTM3U'):
-        raise ValueError('Danh sách phát không hợp lệ.')
+        raise ValueError(gettext('Danh sách phát không hợp lệ.'))
     segments, headers, elapsed, duration = [], [], 0.0, None
     for line in text.splitlines():
         line = line.strip()
@@ -125,19 +126,19 @@ def media_segments(path, rendition):
         if line.startswith('#EXTINF:'):
             duration = float(line.split(':', 1)[1].split(',', 1)[0])
             if not math.isfinite(duration) or not 0 < duration <= 60:
-                raise ValueError('Đoạn video không hợp lệ.')
+                raise ValueError(gettext('Đoạn video không hợp lệ.'))
         elif not line.startswith('#'):
             if duration is None or not rendition.owns_segment(line):
-                raise ValueError('Nguồn đoạn video không hợp lệ.')
+                raise ValueError(gettext('Nguồn đoạn video không hợp lệ.'))
             segments.append((line, elapsed, duration))
             elapsed += duration
             duration = None
         elif line.startswith(('#EXT-X-TARGETDURATION:', '#EXT-X-VERSION:')):
             headers.append(line)
         elif line.startswith(('#EXT-X-KEY:', '#EXT-X-MAP:', '#EXT-X-BYTERANGE:', '#EXT-X-STREAM-INF:')):
-            raise ValueError('Định dạng HLS không được hỗ trợ.')
+            raise ValueError(gettext('Định dạng HLS không được hỗ trợ.'))
     if duration is not None or not segments:
-        raise ValueError('Danh sách phát thiếu đoạn video.')
+        raise ValueError(gettext('Danh sách phát thiếu đoạn video.'))
     return headers, segments
 
 
@@ -164,7 +165,7 @@ def asset_renditions(directory):
         try:
             return _legacy_rendition(directory)
         except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
-            raise PermissionDenied('Nguồn cũ chưa xác minh được chất lượng. Vui lòng báo quản trị viên xử lý lại video.')
+            raise PermissionDenied(gettext('Nguồn cũ chưa xác minh được chất lượng. Vui lòng báo quản trị viên xử lý lại video.'))
     try:
         if metadata.stat().st_size > 32768:
             raise ValueError
@@ -189,12 +190,12 @@ def asset_renditions(directory):
             raise ValueError
         return sorted(renditions, key=lambda item: item.height)
     except (OSError, ValueError, KeyError, TypeError):
-        raise PermissionDenied('Thông tin chất lượng video không hợp lệ. Vui lòng báo quản trị viên.')
+        raise PermissionDenied(gettext('Thông tin chất lượng video không hợp lệ. Vui lòng báo quản trị viên.'))
 
 
 def permitted_renditions(user, directory, *, renditions=None):
     source = asset_renditions(directory) if renditions is None else renditions
     available = [item for item in source if item.height <= max_quality(user)]
     if not available:
-        raise PermissionDenied('Chưa có bản phát phù hợp với gói của bạn. Vui lòng báo quản trị viên xử lý lại video.')
+        raise PermissionDenied(gettext('Chưa có bản phát phù hợp với gói của bạn. Vui lòng báo quản trị viên xử lý lại video.'))
     return available

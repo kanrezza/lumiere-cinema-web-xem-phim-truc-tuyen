@@ -1,4 +1,5 @@
 """Lumière's management workspace, using Django's existing permission checks."""
+from django.utils.translation import gettext, gettext_lazy
 import re
 from datetime import timedelta
 
@@ -22,7 +23,7 @@ WAF_SOURCE_CODE = re.compile(r'[0-9a-f]{16}')
 class LumiereAdminSite(AdminSite):
     site_header = 'Lumière Studio'
     site_title = 'Lumière Studio'
-    index_title = 'Tổng quan hệ thống'
+    index_title = gettext_lazy('Tổng quan hệ thống')
     site_url = '/browse/'
 
     def get_urls(self):
@@ -89,7 +90,7 @@ class LumiereAdminSite(AdminSite):
         request.current_app = self.name
         return TemplateResponse(request, 'studio/waf.html', {
             **self.each_context(request),
-            'title': 'Bảo mật WAF',
+            'title': gettext('Bảo mật WAF'),
             'waf_mode': settings.WAF_MODE,
             'waf_totals': totals,
             'waf_page': page,
@@ -111,7 +112,7 @@ class LumiereAdminSite(AdminSite):
         apps = super().get_app_list(request, app_label)
         for app in apps:
             if app['app_label'] == 'cinema':
-                app['name'] = 'Nội dung Lumière'
+                app['name'] = gettext('Nội dung Lumière')
             for model in app['models']:
                 labels = MODEL_LABELS.get(model['object_name'].lower())
                 if labels:

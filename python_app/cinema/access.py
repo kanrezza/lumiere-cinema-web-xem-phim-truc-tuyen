@@ -1,5 +1,6 @@
 """Playback access policy shared by streaming, captions and watch rooms."""
 
+from django.utils.translation import gettext
 from django.core.exceptions import PermissionDenied
 
 
@@ -8,4 +9,4 @@ def can_watch(user, episode):
 
 
 def require_watch(user, episode):
-    if not can_watch(user, episode): raise PermissionDenied('Bạn chưa có quyền xem hoặc video chưa sẵn sàng.')
+    if not can_watch(user, episode): raise PermissionDenied(gettext('Bạn chưa có quyền xem hoặc video chưa sẵn sàng.'))

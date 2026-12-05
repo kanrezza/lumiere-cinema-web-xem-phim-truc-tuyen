@@ -1,11 +1,12 @@
 """Permission-aware content health filtering."""
+from django.utils.translation import gettext_lazy
 from django.contrib import admin
 
 from ..content_health import HEALTH_LABELS, health_queryset, permitted_health_checks
 
 
 class ContentHealthFilter(admin.SimpleListFilter):
-    title = 'Việc cần hoàn thiện'
+    title = gettext_lazy('Việc cần hoàn thiện')
     parameter_name = 'health'
 
     def lookups(self, request, model_admin):

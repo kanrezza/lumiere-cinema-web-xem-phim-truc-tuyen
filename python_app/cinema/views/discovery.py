@@ -1,5 +1,6 @@
 """Genre, country and actor directory endpoints."""
 
+from django.utils.translation import gettext, gettext_lazy
 from urllib.parse import urlencode
 
 from django.core.paginator import Paginator
@@ -13,6 +14,7 @@ from django.views.decorators.vary import vary_on_headers
 from ..models import Actor, Director
 from ..queries import catalog_movies, public_categories, public_country_groups
 from ..search import filter_actor_search, normalize_search
+from ..language_preferences import taxonomy_label
 
 
 def directory_response(request, template_name, context, data):
@@ -28,18 +30,20 @@ def discovery_index(request, kind):
         items = [{'name': group['name'], 'count': group['count'],
                   'href': reverse('catalog') + '?' + urlencode({'country': group['name']})}
                  for group in public_country_groups()]
-        title, eyebrow = 'Quốc gia', 'KHÁM PHÁ THEO QUỐC GIA'
-        description = 'Tìm những câu chuyện từ các nền điện ảnh có trong thư viện Lumière.'
+        title, eyebrow = gettext('Quốc gia'), gettext('KHÁM PHÁ THEO QUỐC GIA')
+        description = gettext('Tìm những câu chuyện từ các nền điện ảnh có trong thư viện Lumière.')
     else:
         items = [{'name': genre.name, 'count': genre.published_count,
                   'href': reverse('catalog') + '?' + urlencode({'category': genre.slug})}
                  for genre in public_categories()]
-        title, eyebrow = 'Thể loại', 'KHÁM PHÁ THEO THỂ LOẠI'
-        description = 'Chọn thể loại phù hợp với tâm trạng và tìm bộ phim tiếp theo của bạn.'
+        title, eyebrow = gettext('Thể loại'), gettext('KHÁM PHÁ THEO THỂ LOẠI')
+        description = gettext('Chọn thể loại phù hợp với tâm trạng và tìm bộ phim tiếp theo của bạn.')
     total_count = len(items)
     search_term = normalize_search(query)
     if search_term:
-        items = [item for item in items if search_term in normalize_search(item['name'])]
+        items = [item for item in items if search_term in normalize_search(item['name'])
+                 or search_term in normalize_search(taxonomy_label(item['name']))]
+    items = [{**item, 'name': taxonomy_label(item['name'])} for item in items]
     context = {
         'title': title, 'eyebrow': eyebrow, 'description': description,
         'discovery_kind': kind, 'items': items, 'q': query, 'total_count': total_count,
@@ -66,12 +70,12 @@ def categories(request):
 
 
 PERSON_DIRECTORIES = {
-    'actors': {'model': Actor, 'detail': 'actor', 'label': 'diễn viên',
-               'title': 'Diễn viên', 'role': 'DIỄN VIÊN', 'relation': 'actors',
-               'description': 'Những gương mặt, giọng nói và câu chuyện phía sau vai diễn.'},
-    'directors': {'model': Director, 'detail': 'director', 'label': 'đạo diễn',
-                  'title': 'Đạo diễn', 'role': 'ĐẠO DIỄN', 'relation': 'directors',
-                  'description': 'Khám phá những người tạo nên thế giới và ngôn ngữ của mỗi bộ phim.'},
+    'actors': {'model': Actor, 'detail': 'actor', 'label': gettext_lazy('diễn viên'),
+               'title': gettext_lazy('Diễn viên'), 'role': gettext_lazy('DIỄN VIÊN'), 'relation': 'actors',
+               'description': gettext_lazy('Những gương mặt, giọng nói và câu chuyện phía sau vai diễn.')},
+    'directors': {'model': Director, 'detail': 'director', 'label': gettext_lazy('đạo diễn'),
+                  'title': gettext_lazy('Đạo diễn'), 'role': gettext_lazy('ĐẠO DIỄN'), 'relation': 'directors',
+                  'description': gettext_lazy('Khám phá những người tạo nên thế giới và ngôn ngữ của mỗi bộ phim.')},
 }
 
 
@@ -99,7 +103,7 @@ def people_directory(request, kind):
         'kind': kind,
         'title': config['title'],
         'personLabel': config['label'],
-        'eyebrow': 'KHÁM PHÁ LUMIÈRE',
+        'eyebrow': gettext('KHÁM PHÁ LUMIÈRE'),
         'description': config['description'],
         'items': [
             {'name': person.name, 'count': person.film_count,
@@ -140,7 +144,7 @@ def person_detail(request, pk, kind):
     return render(request, 'cinema/actor.html', {
         'actor': person, 'person': person, 'person_label': config['label'],
         'person_role': config['role'], 'people_url': reverse(kind),
-        'filmography_title': 'Phim đạo diễn' if kind == 'directors' else 'Phim tham gia',
+        'filmography_title': gettext('Phim đạo diễn') if kind == 'directors' else gettext('Phim tham gia'),
         'movies': catalog_movies(request.user).filter(**{config['relation']: person}),
     })
 

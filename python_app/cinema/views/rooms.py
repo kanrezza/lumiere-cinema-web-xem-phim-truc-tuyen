@@ -1,5 +1,6 @@
 """Persistent room creation, room pages and leaving a screening."""
 
+from django.utils.translation import gettext
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
@@ -25,12 +26,12 @@ def rooms(request):
     error = ''
     if request.method == 'POST':
         if not can_host_room(request.user):
-            raise PermissionDenied('Tài khoản không còn hoạt động.')
+            raise PermissionDenied(gettext('Tài khoản không còn hoạt động.'))
         if form.is_valid():
             created = create_watch_room(request, None, form)
             if created:
                 return redirect('room', pk=created.pk)
-            error = 'Bạn đã có 3 phòng đang hoạt động.'
+            error = gettext('Bạn đã có 3 phòng đang hoạt động.')
     available = Room.objects.filter(
         Q(host=request.user) | Q(members__user=request.user, members__banned=False, members__active=True),
         closed=False, created_at__gt=timezone.now() - ROOM_LIFETIME,
@@ -47,14 +48,14 @@ def create_room(request, pk):
     episode = get_object_or_404(Episode.objects.select_related('movie'), pk=pk)
     require_watch(request.user, episode)
     if not can_host_room(request.user):
-        raise PermissionDenied('Tài khoản không còn hoạt động.')
+        raise PermissionDenied(gettext('Tài khoản không còn hoạt động.'))
     form = RoomAccessForm(request.POST)
     if not form.is_valid():
-        messages.error(request, 'Mật khẩu phòng cần từ 4 đến 128 ký tự.')
+        messages.error(request, gettext('Mật khẩu phòng cần từ 4 đến 128 ký tự.'))
         return redirect(reverse('watch', args=[pk]) + '#watch-together')
     created = create_watch_room(request, episode, form)
     if not created:
-        messages.error(request, 'Bạn đã có 3 phòng đang hoạt động.')
+        messages.error(request, gettext('Bạn đã có 3 phòng đang hoạt động.'))
         return redirect('watch', pk=pk)
     return redirect('room', pk=created.pk)
 
@@ -74,7 +75,7 @@ def room(request, pk):
     room = accessible_room(request, pk)
     member = Membership.objects.filter(room=room, user=request.user).first()
     if member and member.banned:
-        raise PermissionDenied('Bạn đã bị loại khỏi phòng.')
+        raise PermissionDenied(gettext('Bạn đã bị loại khỏi phòng.'))
     if not member or not member.active:
         return room_lobby(request, room)
     if room_is_full(room, request.user):

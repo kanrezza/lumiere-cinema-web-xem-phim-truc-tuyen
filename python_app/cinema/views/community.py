@@ -1,5 +1,6 @@
 """Viewer watchlists, film comments and ratings."""
 
+from django.utils.translation import gettext
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
@@ -27,7 +28,7 @@ def watchlist_toggle(request, pk):
         Watchlist.objects.filter(user=request.user, movie=movie).delete()
         saved = False
     else:
-        return JsonResponse({'error': 'Trạng thái yêu thích không hợp lệ.'}, status=400)
+        return JsonResponse({'error': gettext('Trạng thái yêu thích không hợp lệ.')}, status=400)
     if 'application/json' in request.headers.get('Accept', ''):
         return JsonResponse({'saved': saved}, headers={'Cache-Control': 'private, no-store'})
     return redirect('movie', slug=movie.slug)
@@ -41,7 +42,7 @@ def comment(request, pk):
     if 1 <= len(content) <= 1000:
         submitted = Comment.objects.create(user=request.user, movie=movie, content=content)
         if submitted.moderation_status == Comment.Status.PENDING:
-            messages.info(request, 'Bình luận đã được gửi và đang chờ duyệt.')
+            messages.info(request, gettext('Bình luận đã được gửi và đang chờ duyệt.'))
     return redirect(reverse('movie', args=[movie.slug]) + '#discussion')
 
 
@@ -53,7 +54,7 @@ def rate(request, pk):
     except ValueError: score = 0
     if not 1 <= score <= 5:
         if 'application/json' in request.headers.get('Accept', ''):
-            return JsonResponse({'error': 'Chọn điểm từ 1 đến 5 sao.'}, status=400)
+            return JsonResponse({'error': gettext('Chọn điểm từ 1 đến 5 sao.')}, status=400)
         return redirect('movie', slug=movie.slug)
     Rating.objects.update_or_create(user=request.user, movie=movie, defaults={'score': score})
     if 'application/json' in request.headers.get('Accept', ''):

@@ -1,4 +1,5 @@
 """Normalize public profile images; never publish an original uploaded file."""
+from django.utils.translation import gettext
 import io
 import re
 import warnings
@@ -15,19 +16,19 @@ AVATAR_SIZE = 512
 
 def normalized_avatar(upload):
     if upload.size > MAX_AVATAR_BYTES:
-        raise ValidationError('Ảnh đại diện tối đa 5 MB.')
+        raise ValidationError(gettext('Ảnh đại diện tối đa 5 MB.'))
     try:
         with warnings.catch_warnings():
             warnings.simplefilter('error', Image.DecompressionBombWarning)
             upload.seek(0)
             with Image.open(upload) as image:
                 if image.format not in ('JPEG', 'PNG', 'WEBP'):
-                    raise ValidationError('Chọn ảnh JPG, PNG hoặc WebP.')
+                    raise ValidationError(gettext('Chọn ảnh JPG, PNG hoặc WebP.'))
                 width, height = image.size
                 if width <= 0 or height <= 0 or max(width, height) > MAX_AVATAR_EDGE or width * height > MAX_AVATAR_PIXELS:
-                    raise ValidationError('Ảnh quá lớn. Chọn ảnh tối đa 20 megapixel và mỗi cạnh không quá 8192 px.')
+                    raise ValidationError(gettext('Ảnh quá lớn. Chọn ảnh tối đa 20 megapixel và mỗi cạnh không quá 8192 px.'))
                 if getattr(image, 'n_frames', 1) != 1:
-                    raise ValidationError('Vui lòng chọn ảnh tĩnh JPG, PNG hoặc WebP.')
+                    raise ValidationError(gettext('Vui lòng chọn ảnh tĩnh JPG, PNG hoặc WebP.'))
                 image.verify()
             upload.seek(0)
             with Image.open(upload) as image:
@@ -44,7 +45,7 @@ def normalized_avatar(upload):
     except ValidationError:
         raise
     except Exception as error:
-        raise ValidationError('File ảnh không hợp lệ hoặc bị hỏng. Chọn ảnh JPG, PNG hoặc WebP khác.') from error
+        raise ValidationError(gettext('File ảnh không hợp lệ hoặc bị hỏng. Chọn ảnh JPG, PNG hoặc WebP khác.')) from error
 
 
 def is_managed_avatar(name):

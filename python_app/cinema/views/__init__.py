@@ -7,7 +7,7 @@ Shared access checks and queries are implemented outside the view layer.
 from ..access import can_watch, require_watch
 from ..queries import catalog_movies, public_country_groups
 from ..rooms.access import accessible_room
-from .accounts import profile, profile_avatar, register
+from .accounts import profile, profile_avatar, profile_language, register
 from .catalog import catalog, landing
 from .community import comment, delete_comment, rate, watchlist_toggle
 from .dashboard import studio
@@ -27,7 +27,7 @@ __all__ = [
     'director_detail', 'directors', 'categories', 'checkout', 'clear_history', 'comment', 'countries', 'create_room',
     'delete_comment', 'hide_continue', 'ipn', 'join_room', 'landing', 'leave_room',
     'library', 'remove_saved', 'movie_detail', 'movie_poster_click', 'movie_trailer', 'movie_trailer_data', 'payment_return', 'plans', 'profile',
-    'profile_avatar', 'progress', 'public_country_groups', 'rate', 'register',
+    'profile_avatar', 'profile_language', 'progress', 'public_country_groups', 'rate', 'register',
     'report', 'require_watch', 'room', 'room_admission', 'room_player', 'room_playlist',
     'room_selection', 'room_state', 'rooms', 'stream', 'stream_ticket', 'studio',
     'watch', 'watchlist_toggle', 'premieres', 'premiere', 'premiere_state_view', 'premiere_control',

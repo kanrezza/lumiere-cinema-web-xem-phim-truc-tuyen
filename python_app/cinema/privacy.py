@@ -1,4 +1,5 @@
 """Account erasure without destroying payment reconciliation records."""
+from django.utils.translation import gettext
 import uuid
 
 from django.contrib.admin.models import LogEntry
@@ -31,7 +32,7 @@ def _lock_viewer(user_id):
 def request_erasure(user_id, password):
     user = _lock_viewer(user_id)
     if not user.check_password(password):
-        raise ValidationError('Mật khẩu hiện tại không đúng.')
+        raise ValidationError(gettext('Mật khẩu hiện tại không đúng.'))
     pending = user.erasure_requests.filter(status=ErasureRequest.Status.PENDING).first()
     return pending or user.erasure_requests.create(notice_version=NOTICE_VERSION)
 
@@ -62,9 +63,9 @@ def complete_erasure(erasure_id, reviewer):
     user = User.objects.select_for_update().get(pk=reference.user_id)
     erasure = ErasureRequest.objects.select_for_update().get(pk=erasure_id)
     if erasure.status != ErasureRequest.Status.PENDING:
-        raise ValidationError('Yêu cầu đã được xử lý hoặc hủy.')
+        raise ValidationError(gettext('Yêu cầu đã được xử lý hoặc hủy.'))
     if user.is_staff or user.is_superuser or user.erased_at:
-        raise ValidationError('Tài khoản này cần được xử lý qua quy trình quản trị riêng.')
+        raise ValidationError(gettext('Tài khoản này cần được xử lý qua quy trình quản trị riêng.'))
 
     Room.objects.filter(host=user).delete()
     RoomSuggestion.objects.filter(proposed_by=user).delete()
@@ -74,7 +75,7 @@ def complete_erasure(erasure_id, reviewer):
     for model in (SubtitleTranslation, SubtitleTranscription):
         model.objects.filter(requested_by=user).update(requested_by=None)
     LogEntry.objects.filter(content_type=ContentType.objects.get_for_model(User), object_id=str(user.pk)).update(
-        object_repr='Tài khoản đã ẩn danh', change_message='',
+        object_repr=gettext('Tài khoản đã ẩn danh'), change_message='',
     )
 
     avatar_name = user.avatar.name

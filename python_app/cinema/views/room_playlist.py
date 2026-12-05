@@ -1,5 +1,6 @@
 """Host-managed playlists and participant film suggestions."""
 
+from django.utils.translation import gettext
 import json
 
 from django.contrib.auth.decorators import login_required
@@ -42,7 +43,7 @@ def room_playlist(request, pk):
             if room.host_id != request.user.pk:
                 raise PermissionDenied
             if request.POST.get('playlist_version') != str(room.playlist_version):
-                return room_playlist_error(room, request.user, 'Danh sách đã thay đổi. Kiểm tra lại rồi thử tiếp.', 409)
+                return room_playlist_error(room, request.user, gettext('Danh sách đã thay đổi. Kiểm tra lại rồi thử tiếp.'), 409)
         changed = True
         playing = False
         try:
@@ -59,7 +60,7 @@ def room_playlist(request, pk):
                     else:
                         pending = room.suggestions.filter(status=RoomSuggestion.Status.PENDING)
                         if pending.count() >= 20 or pending.filter(proposed_by=request.user).count() >= 5:
-                            raise ValueError('Đã đủ đề xuất đang chờ. Hãy chờ chủ phòng phản hồi.')
+                            raise ValueError(gettext('Đã đủ đề xuất đang chờ. Hãy chờ chủ phòng phản hồi.'))
                         if existing:
                             existing.status = RoomSuggestion.Status.PENDING
                             existing.proposed_by = request.user
@@ -75,14 +76,14 @@ def room_playlist(request, pk):
                 try:
                     ordered_ids = json.loads(request.POST.get('item_ids', ''))
                 except (ValueError, TypeError, RecursionError):
-                    raise ValueError('Thứ tự danh sách không hợp lệ.')
+                    raise ValueError(gettext('Thứ tự danh sách không hợp lệ.'))
                 current_ids = list(room.playlist_items.values_list('pk', flat=True))
                 if (
                     not isinstance(ordered_ids, list) or len(ordered_ids) != len(current_ids)
                     or any(type(value) is not int for value in ordered_ids)
                     or set(ordered_ids) != set(current_ids)
                 ):
-                    raise ValueError('Thứ tự danh sách không hợp lệ.')
+                    raise ValueError(gettext('Thứ tự danh sách không hợp lệ.'))
                 changed = ordered_ids != current_ids
                 if changed:
                     renumber_playlist(room, ordered_ids)
@@ -104,7 +105,7 @@ def room_playlist(request, pk):
                     suggestion.status = RoomSuggestion.Status.REJECTED
                 suggestion.save(update_fields=['status'])
             else:
-                raise ValueError('Thao tác không hợp lệ.')
+                raise ValueError(gettext('Thao tác không hợp lệ.'))
         except ValueError as error:
             return room_playlist_error(room, request.user, str(error))
         if changed:

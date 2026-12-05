@@ -1,5 +1,6 @@
 """Room film selection and synchronized playback/chat endpoint."""
 
+from django.utils.translation import gettext
 import math
 from contextlib import nullcontext
 
@@ -36,18 +37,18 @@ def room_selection(request, pk):
             if request.POST.get('media_version') != str(room.media_version):
                 return JsonResponse({
                     **room_media_state(room, request.user), 'code': 'media_changed',
-                    'error': 'Phim trong phòng đã thay đổi. Kiểm tra lại rồi chọn phim.',
+                    'error': gettext('Phim trong phòng đã thay đổi. Kiểm tra lại rồi chọn phim.'),
                 }, status=409)
             action = request.POST.get('action', 'select')
             episode = None
             if action == 'select':
                 episode_id = positive_id(request.POST.get('episode', ''))
                 if episode_id is None:
-                    return JsonResponse({'error': 'Tập phim không hợp lệ.'}, status=400)
+                    return JsonResponse({'error': gettext('Tập phim không hợp lệ.')}, status=400)
                 episode = get_object_or_404(Episode.objects.select_related('movie'), pk=episode_id, status='ready', movie__published=True)
                 require_watch(request.user, episode)
             elif action != 'clear':
-                return JsonResponse({'error': 'Thao tác không hợp lệ.'}, status=400)
+                return JsonResponse({'error': gettext('Thao tác không hợp lệ.')}, status=400)
             room.save(update_fields=reset_room_media(room, episode))
             if request.headers.get('X-Lumiere-Room-Selection') == '1':
                 return JsonResponse(room_media_state(room, request.user))
@@ -78,7 +79,7 @@ def room_state(request, pk):
             action = request.POST.get('action')
             if action == 'chat':
                 content = request.POST.get('content', '').strip()
-                if not 1 <= len(content) <= 500: return JsonResponse({'error': 'Tin nhắn cần 1–500 ký tự.'}, status=400)
+                if not 1 <= len(content) <= 500: return JsonResponse({'error': gettext('Tin nhắn cần 1–500 ký tự.')}, status=400)
                 Chat.objects.create(room=room, user=request.user, content=content)
             else:
                 if room.host_id != request.user.pk: raise PermissionDenied
@@ -89,7 +90,7 @@ def room_state(request, pk):
                 elif action == 'kick':
                     target = positive_id(request.POST.get('user', ''))
                     if target is None:
-                        return JsonResponse({'error': 'Thành viên không hợp lệ'}, status=400)
+                        return JsonResponse({'error': gettext('Thành viên không hợp lệ')}, status=400)
                     removed = Membership.objects.filter(room=room, user_id=target, banned=False).exclude(user=room.host).update(
                         banned=True, active=False, voice_session=None, voice_seen_at=None, voice_mic_on=False,
                     )
@@ -100,18 +101,18 @@ def room_state(request, pk):
                     if version != str(room.media_version) and not (version is None and room.media_version == 1):
                         return JsonResponse({
                             **room_media_state(room, request.user), 'code': 'media_changed',
-                            'error': 'Phim trong phòng đã thay đổi. Đang cập nhật nguồn phát.',
+                            'error': gettext('Phim trong phòng đã thay đổi. Đang cập nhật nguồn phát.'),
                         }, status=409)
                     if not room.episode:
-                        return JsonResponse({'error': 'Chọn phim trước khi bắt đầu phát.'}, status=400)
+                        return JsonResponse({'error': gettext('Chọn phim trước khi bắt đầu phát.')}, status=400)
                     require_watch(request.user, room.episode)
                     try: position = float(request.POST.get('position', 0))
-                    except ValueError: return JsonResponse({'error': 'Vị trí không hợp lệ'}, status=400)
-                    if not math.isfinite(position) or not 0 <= position <= room.episode.duration + 1: return JsonResponse({'error': 'Vị trí không hợp lệ'}, status=400)
+                    except ValueError: return JsonResponse({'error': gettext('Vị trí không hợp lệ')}, status=400)
+                    if not math.isfinite(position) or not 0 <= position <= room.episode.duration + 1: return JsonResponse({'error': gettext('Vị trí không hợp lệ')}, status=400)
                     room.position = position
                     room.playing = request.POST.get('playing') == 'true'
                     room.updated_at = timezone.now()
-                else: return JsonResponse({'error': 'Thao tác không hợp lệ'}, status=400)
+                else: return JsonResponse({'error': gettext('Thao tác không hợp lệ')}, status=400)
                 room.save()
         member.last_seen = timezone.now()
         member.save(update_fields=['last_seen'])

@@ -1,5 +1,6 @@
 """Password-protected joining and host approval endpoints."""
 
+from django.utils.translation import gettext
 from contextlib import nullcontext
 
 from django.contrib.auth.decorators import login_required
@@ -39,10 +40,10 @@ def join_room(request, pk):
         approved = admission and admission.status == RoomJoinRequest.Status.APPROVED
         if room.password_hash and not approved:
             if not room_password_attempt_allowed(room.pk, request.user.pk):
-                return room_lobby(request, room, 'Bạn đã thử quá nhiều lần. Hãy đợi một phút.', 429)
+                return room_lobby(request, room, gettext('Bạn đã thử quá nhiều lần. Hãy đợi một phút.'), 429)
             password = request.POST.get('password', '')
             if not 4 <= len(password) <= 128 or not check_password(password, room.password_hash):
-                return room_lobby(request, room, 'Mật khẩu phòng không đúng.', 400)
+                return room_lobby(request, room, gettext('Mật khẩu phòng không đúng.'), 400)
         if room.requires_approval and not approved:
             RoomJoinRequest.objects.get_or_create(room=room, user=request.user)
             return redirect('room', pk=pk)
@@ -71,7 +72,7 @@ def room_admission(request, pk):
             if action in ('approve', 'reject'):
                 entry_id = positive_id(request.POST.get('request', ''))
                 if entry_id is None:
-                    return JsonResponse({'error': 'Yêu cầu vào phòng không hợp lệ.'}, status=400)
+                    return JsonResponse({'error': gettext('Yêu cầu vào phòng không hợp lệ.')}, status=400)
                 entry = get_object_or_404(room.join_requests, pk=entry_id, status=RoomJoinRequest.Status.PENDING)
                 entry.status = RoomJoinRequest.Status.APPROVED if action == 'approve' else RoomJoinRequest.Status.REJECTED
                 entry.save(update_fields=['status'])
@@ -80,12 +81,12 @@ def room_admission(request, pk):
                 if request.POST.get('settings_version') != current_settings['settings_version']:
                     return JsonResponse({
                         **current_settings,
-                        'error': 'Cài đặt phòng đã thay đổi. Kiểm tra lại rồi bấm lưu.',
+                        'error': gettext('Cài đặt phòng đã thay đổi. Kiểm tra lại rồi bấm lưu.'),
                     }, status=409)
                 form = RoomAccessForm(request.POST)
                 remove_password = request.POST.get('remove_password') == 'on'
                 if not form.is_valid() or (remove_password and form.cleaned_data['password']):
-                    return JsonResponse({'error': 'Nhập mật khẩu mới từ 4 đến 128 ký tự hoặc chọn bỏ mật khẩu.'}, status=400)
+                    return JsonResponse({'error': gettext('Nhập mật khẩu mới từ 4 đến 128 ký tự hoặc chọn bỏ mật khẩu.')}, status=400)
                 password = form.cleaned_data['password']
                 if password or remove_password:
                     room.password_hash = make_password(password) if password else ''
@@ -93,7 +94,7 @@ def room_admission(request, pk):
                 room.requires_approval = form.cleaned_data['requires_approval']
                 room.save(update_fields=['password_hash', 'requires_approval'])
             else:
-                return JsonResponse({'error': 'Thao tác không hợp lệ.'}, status=400)
+                return JsonResponse({'error': gettext('Thao tác không hợp lệ.')}, status=400)
         pending = room.join_requests.filter(status=RoomJoinRequest.Status.PENDING).order_by('created_at', 'pk')
         return JsonResponse({
             **room_access_settings(room),

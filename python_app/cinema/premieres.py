@@ -1,5 +1,6 @@
 """Server-clock premiere policy shared by pages and signed video delivery."""
 
+from django.utils.translation import gettext
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
@@ -44,7 +45,7 @@ def premiere_times(premiere):
     end = min(natural_end, premiere.ended_at) if premiere.ended_at else natural_end
     elapsed = max(0, int((end - start).total_seconds()))
     minutes, seconds = divmod(elapsed, 60)
-    duration = f'{minutes} phút {seconds:02d} giây' if minutes else f'{seconds} giây'
+    duration = gettext('%(minutes)s phút %(seconds)s giây') % {'minutes': minutes, 'seconds': f'{seconds:02d}'} if minutes else gettext('%(seconds)s giây') % {'seconds': seconds}
     return {'start': start, 'end': end, 'duration': duration}
 
 
@@ -63,12 +64,12 @@ def require_premiere_playback(request, episode, *, allow_ended=False):
     try:
         premiere_id = UUID(value)
     except (ValueError, TypeError, AttributeError):
-        raise PermissionDenied('Suất công chiếu không hợp lệ.')
+        raise PermissionDenied(gettext('Suất công chiếu không hợp lệ.'))
     premiere = get_object_or_404(Premiere.objects.select_related('episode__movie'), pk=premiere_id, episode=episode)
     require_watch(request.user, episode)
     phases = (Premiere.Status.LIVE, Premiere.Status.ENDED) if allow_ended else (Premiere.Status.LIVE,)
     if not can_view_premiere(request.user, premiere) or premiere_phase(premiere) not in phases:
-        raise PermissionDenied('Suất công chiếu chưa bắt đầu, đã kết thúc hoặc bạn chưa có quyền xem.')
+        raise PermissionDenied(gettext('Suất công chiếu chưa bắt đầu, đã kết thúc hoặc bạn chưa có quyền xem.'))
     return premiere
 
 
