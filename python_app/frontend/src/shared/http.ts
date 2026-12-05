@@ -1,3 +1,4 @@
+import { uiText } from './i18n'
 export type FormFields = Record<string, string | number | boolean>
 
 export function csrfToken(): string {
@@ -21,7 +22,7 @@ export async function postForm<T>(url: string, fields: FormFields): Promise<T> {
     body: formParams(fields),
   })
   if (!response.ok || response.redirected) {
-    throw new Error('Yêu cầu bị từ chối. Kiểm tra quyền truy cập hoặc đăng nhập lại.')
+    throw new Error(uiText('Yêu cầu bị từ chối. Kiểm tra quyền truy cập hoặc đăng nhập lại.'))
   }
   return response.json()
 }
