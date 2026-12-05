@@ -99,3 +99,7 @@ Use the [environment example](python_app/.env.example) for configuration keys. T
 - [Database and media backup and restore](python_app/docs/BACKUP_RESTORE.md)
 - [Privacy requests and incident response](python_app/docs/PRIVACY_INCIDENTS.md)
 - [Application configuration, captions, and WAF](python_app/README.md)
+
+Interface language is saved per account (`vi` / `en`) under Account → Language. The saved choice applies to server-rendered pages and frontend controls; movie titles, biographies and other catalog/user content retain their original text. Anonymous pages use the supported language cookie, with Vietnamese as the default.
+
+When adding interface text, mark Django strings with gettext and add frontend strings through `frontend/src/shared/i18n.ts`. Update the English catalogs and run `python manage.py compilemessages -l en` after translation changes, then rebuild the frontend. Migration `0031_user_interface_language` adds the preference without changing existing account data.
