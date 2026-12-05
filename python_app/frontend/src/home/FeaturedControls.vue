@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { uiText } from '../shared/i18n'
+
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import type { FeaturedSlide } from './featured'
 
@@ -11,7 +13,7 @@ const motionPaused = ref(false)
 const manuallyPaused = ref(false)
 const playbackBlocked = ref(false)
 const previewPaused = computed(() => manuallyPaused.value || motionPaused.value)
-const previewLabel = computed(() => previewPaused.value ? 'Phát xem trước' : 'Tạm dừng xem trước')
+const previewLabel = computed(() => previewPaused.value ? uiText('Phát xem trước') : uiText('Tạm dừng xem trước'))
 
 let playRequest = 0
 let bodyObserver: MutationObserver
@@ -134,7 +136,7 @@ onUnmounted(() => {
       <span class="preview-symbol" aria-hidden="true">{{ previewPaused ? '▷' : 'Ⅱ' }}</span>
       <span data-preview-label>{{ previewLabel }}</span>
     </button>
-    <div ref="tabs" class="feature-tabs" role="tablist" aria-label="Chọn phim nổi bật">
+    <div ref="tabs" class="feature-tabs" role="tablist" :aria-label="uiText('Chọn phim nổi bật')">
       <button
         v-for="(slide, index) in slides" :id="slide.tabId" :key="slide.tabId" class="feature-tab"
         type="button" role="tab" :aria-controls="slide.panel.id" :aria-selected="index === active"

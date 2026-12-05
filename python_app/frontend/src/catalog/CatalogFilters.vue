@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { uiText } from '../shared/i18n'
+
 import { computed, reactive, watch } from 'vue'
 import type { CatalogData } from './types'
 
@@ -30,48 +32,48 @@ function apply(event: Event) {
     <input type="hidden" name="release" :value="values.release">
     <input type="hidden" name="trailer" :value="values.trailer">
     <label class="browse-query">
-      <span class="sr-only">Tìm phim</span>
+      <span class="sr-only">{{ uiText('Tìm phim') }}</span>
       <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
-      <input v-model="values.q" type="search" name="q" placeholder="Tìm phim, diễn viên…">
+      <input v-model="values.q" type="search" name="q" :placeholder="uiText('Tìm phim, diễn viên…')">
     </label>
     <label class="catalog-filter">
-      <span class="sr-only">Thể loại</span>
+      <span class="sr-only">{{ uiText('Thể loại') }}</span>
       <select v-model="values.category" name="category">
-        <option value="">Thể loại</option>
-        <option v-for="option in data.categories" :key="option.value" :value="option.value">{{ option.label }}</option>
+        <option value="">{{ uiText('Thể loại') }}</option>
+        <option v-for="option in data.categories" :key="option.value" :value="option.value">{{ uiText(option.label) }}</option>
       </select>
     </label>
     <label class="catalog-filter">
-      <span class="sr-only">Quốc gia</span>
+      <span class="sr-only">{{ uiText('Quốc gia') }}</span>
       <select v-model="values.country" name="country">
-        <option value="">Quốc gia</option>
-        <option v-for="option in data.countries" :key="option.value" :value="option.value">{{ option.label }}</option>
+        <option value="">{{ uiText('Quốc gia') }}</option>
+        <option v-for="option in data.countries" :key="option.value" :value="option.value">{{ uiText(option.label) }}</option>
       </select>
     </label>
     <label class="catalog-filter">
-      <span class="sr-only">Năm phát hành</span>
+      <span class="sr-only">{{ uiText('Năm phát hành') }}</span>
       <select v-model="values.year" name="year">
-        <option value="">Năm</option>
+        <option value="">{{ uiText('Năm') }}</option>
         <option v-for="year in data.years" :key="year" :value="String(year)">{{ year }}</option>
       </select>
     </label>
     <label class="catalog-filter">
-      <span class="sr-only">Định dạng</span>
+      <span class="sr-only">{{ uiText('Định dạng') }}</span>
       <select v-model="values.kind" name="kind">
-        <option value="">Định dạng</option>
-        <option value="movie">Phim lẻ</option>
-        <option value="series">Phim bộ</option>
+        <option value="">{{ uiText('Định dạng') }}</option>
+        <option value="movie">{{ uiText('Phim lẻ') }}</option>
+        <option value="series">{{ uiText('Phim bộ') }}</option>
       </select>
     </label>
     <label class="catalog-filter">
-      <span class="sr-only">Sắp xếp</span>
-      <select v-model="values.sort" name="sort" title="Xem nhiều nhất: theo tổng lượt nhấp vào poster hoặc thẻ phim.">
-        <option value="">Mới nhất</option>
-        <option value="rating">Đánh giá cao</option>
-        <option value="popular">Xem nhiều nhất</option>
+      <span class="sr-only">{{ uiText('Sắp xếp') }}</span>
+      <select v-model="values.sort" name="sort" :title="uiText('Xem nhiều nhất: theo tổng lượt nhấp vào poster hoặc thẻ phim.')">
+        <option value="">{{ uiText('Mới nhất') }}</option>
+        <option value="rating">{{ uiText('Đánh giá cao') }}</option>
+        <option value="popular">{{ uiText('Xem nhiều nhất') }}</option>
       </select>
     </label>
-    <button class="catalog-apply" type="submit">Áp dụng <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></button>
-    <a v-if="hasFilters" class="reset-filter" :href="catalogPath">Xóa bộ lọc</a>
+    <button class="catalog-apply" type="submit">{{ uiText('Áp dụng') }} <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></button>
+    <a v-if="hasFilters" class="reset-filter" :href="catalogPath">{{ uiText('Xóa bộ lọc') }}</a>
   </form>
 </template>

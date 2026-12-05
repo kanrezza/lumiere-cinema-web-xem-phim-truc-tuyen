@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { uiText } from '../shared/i18n'
+
 import { nextTick, onMounted, onUnmounted, ref, shallowRef } from 'vue'
 import CatalogFilters from './CatalogFilters.vue'
 import CatalogPagination from './CatalogPagination.vue'
@@ -97,18 +99,18 @@ onUnmounted(() => {
   <section class="catalog-section">
     <div class="browse-heading">
       <div>
-        <p class="eyebrow">THƯ VIỆN LUMIÈRE</p>
-        <h1 ref="heading" tabindex="-1">{{ data.title }}</h1>
-        <p class="muted" role="status">{{ loading ? 'Đang tải kết quả…' : `${data.count} phim trong thư viện` }}</p>
+        <p class="eyebrow">{{ uiText('THƯ VIỆN LUMIÈRE') }}</p>
+        <h1 ref="heading" tabindex="-1">{{ uiText(data.title) }}</h1>
+        <p class="muted" role="status">{{ loading ? uiText('Đang tải kết quả…') : uiText('{p0} phim trong thư viện', { p0: data.count }) }}</p>
       </div>
     </div>
-    <nav class="catalog-segments" aria-label="Lọc trạng thái và nội dung">
+    <nav class="catalog-segments" :aria-label="uiText('Lọc trạng thái và nội dung')">
       <a v-for="item in data.contentLinks" :key="item.label" :href="item.href" :class="{ selected: item.active }"
-         :aria-current="item.active ? 'true' : undefined" @click="follow($event, item.href)">{{ item.label }}</a>
+         :aria-current="item.active ? 'true' : undefined" @click="follow($event, item.href)">{{ uiText(item.label) }}</a>
     </nav>
     <CatalogFilters :catalog-path="catalogPath" :data="data" @apply="apply" />
-    <div v-if="data.activeFilters.length" class="discovery-active-filters" aria-label="Bộ lọc đang áp dụng">
-      <span v-for="label in data.activeFilters" :key="label">{{ label }}</span>
+    <div v-if="data.activeFilters.length" class="discovery-active-filters" :aria-label="uiText('Bộ lọc đang áp dụng')">
+      <span v-for="label in data.activeFilters" :key="label">{{ uiText(label) }}</span>
     </div>
     <!-- Django renders these shared cards with the current viewer's playback permissions. -->
     <div class="movie-grid portrait-grid" :aria-busy="loading" v-html="data.gridHtml"></div>

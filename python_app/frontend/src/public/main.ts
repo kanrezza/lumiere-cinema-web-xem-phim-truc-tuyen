@@ -1,3 +1,4 @@
+import { uiText } from '../shared/i18n'
 import { createApp } from 'vue'
 import { mountShelves } from '../home/shelves'
 import { AvatarController } from './avatar'
@@ -122,7 +123,7 @@ for (const enhance of [mountDirectory, mountMembership, mountLibraryTools, mount
   try {
     enhance()
   } catch (error) {
-    console.error('Lumière public controls could not start', error)
+    console.error(uiText('Lumière public controls could not start'), error)
   }
 }
 const library = document.querySelector('.library-page')

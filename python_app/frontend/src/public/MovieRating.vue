@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { uiText } from '../shared/i18n'
+
 import { computed, ref } from 'vue'
 import { postForm } from '../shared/http'
 
@@ -15,17 +17,17 @@ async function save(points: number) {
   if (pending.value || points === saved.value) return
   pending.value = true
   error.value = false
-  message.value = 'Đang lưu…'
+  message.value = uiText('Đang lưu…')
   try {
     const result = await postForm<{ score: number }>(props.endpoint, { score: points })
     if (!Number.isInteger(result.score) || result.score < 1 || result.score > 5) throw new Error('Invalid score')
     saved.value = result.score
     selected.value = result.score
-    message.value = `Đã lưu ${result.score}/5`
+    message.value = uiText('Đã lưu {p0}/5', { p0: result.score })
   } catch {
     selected.value = saved.value
     error.value = true
-    message.value = 'Chưa lưu được. Chọn lại để thử.'
+    message.value = uiText('Chưa lưu được. Chọn lại để thử.')
   } finally {
     pending.value = false
     hovered.value = 0
@@ -35,12 +37,12 @@ async function save(points: number) {
 
 <template>
   <div class="movie-rating-controls" :aria-busy="pending">
-    <span class="movie-rating-label">Đánh giá của bạn</span>
+    <span class="movie-rating-label">{{ uiText('Đánh giá của bạn') }}</span>
     <fieldset class="movie-rating-stars" :disabled="pending" @mouseleave="hovered = 0">
-      <legend class="visually-hidden">Chấm điểm phim từ 1 đến 5 sao</legend>
+      <legend class="visually-hidden">{{ uiText('Chấm điểm phim từ 1 đến 5 sao') }}</legend>
       <label v-for="points in 5" :key="points" class="movie-rating-star" :class="{ 'is-filled': points <= shown }"
              @mouseenter="hovered = points">
-        <input v-model="selected" type="radio" name="score" :value="points" :aria-label="`Chấm ${points} trên 5 sao`" @change="save(points)">
+        <input v-model="selected" type="radio" name="score" :value="points" :aria-label="uiText('Chấm {p0} trên 5 sao', { p0: points })" @change="save(points)">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z" /></svg>
       </label>
     </fieldset>

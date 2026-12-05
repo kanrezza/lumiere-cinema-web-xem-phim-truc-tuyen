@@ -1,3 +1,4 @@
+import { uiText } from '../shared/i18n'
 import { defineComponent, h, onMounted, onUnmounted, ref, watchEffect } from 'vue'
 import type { PropType } from 'vue'
 
@@ -59,23 +60,23 @@ export const AvatarController = defineComponent({
       error.value = false
       preview.value = saved
       if (chosen.size > 5 * 1024 * 1024) {
-        rejectFile('Ảnh vượt quá 5 MB. Vui lòng chọn ảnh nhỏ hơn.')
+        rejectFile(uiText('Ảnh vượt quá 5 MB. Vui lòng chọn ảnh nhỏ hơn.'))
         return
       }
       if (chosen.type && !imageTypes.has(chosen.type)) {
-        rejectFile('Vui lòng chọn ảnh JPG, PNG hoặc WebP.')
+        rejectFile(uiText('Vui lòng chọn ảnh JPG, PNG hoặc WebP.'))
         return
       }
-      message.value = 'Đang tạo ảnh xem trước…'
+      message.value = uiText('Đang tạo ảnh xem trước…')
       const current = new FileReader()
       reader = current
       current.addEventListener('load', () => {
         if (reader !== current || typeof current.result !== 'string') return
         preview.value = current.result
-        message.value = 'Đang xem trước ảnh mới. Bấm “Lưu ảnh” để cập nhật ở cả hai vị trí.'
+        message.value = uiText('Đang xem trước ảnh mới. Bấm “Lưu ảnh” để cập nhật ở cả hai vị trí.')
       })
       current.addEventListener('error', () => {
-        if (reader === current) rejectFile('Không đọc được ảnh. Vui lòng chọn lại tệp khác.')
+        if (reader === current) rejectFile(uiText('Không đọc được ảnh. Vui lòng chọn lại tệp khác.'))
       })
       current.readAsDataURL(chosen)
     }
@@ -85,7 +86,7 @@ export const AvatarController = defineComponent({
       if (remove) remove.checked = true
       preview.value = ''
       changed.value = true
-      message.value = 'Sẽ dùng lại chữ cái mặc định sau khi bạn bấm “Lưu ảnh”.'
+      message.value = uiText('Sẽ dùng lại chữ cái mặc định sau khi bạn bấm “Lưu ảnh”.')
     }
 
     function toggleRemoval() {
@@ -97,7 +98,7 @@ export const AvatarController = defineComponent({
       // A stale load error must not replace a newer preview.
       if (image.getAttribute('src') !== preview.value) return
       if (preview.value.startsWith('data:')) {
-        rejectFile('Không thể xem trước ảnh này. Vui lòng chọn ảnh JPG, PNG hoặc WebP hợp lệ.')
+        rejectFile(uiText('Không thể xem trước ảnh này. Vui lòng chọn ảnh JPG, PNG hoặc WebP hợp lệ.'))
       } else {
         preview.value = ''
       }

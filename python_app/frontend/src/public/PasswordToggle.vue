@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import { uiText } from '../shared/i18n'
+
 import { computed, ref } from 'vue'
 
 const props = defineProps<{ field: HTMLInputElement }>()
 const visible = ref(false)
-const label = computed(() => visible.value ? 'Ẩn mật khẩu' : 'Hiện mật khẩu')
+const label = computed(() => visible.value ? uiText('Ẩn mật khẩu') : uiText('Hiện mật khẩu'))
 
 function toggle() {
   visible.value = !visible.value

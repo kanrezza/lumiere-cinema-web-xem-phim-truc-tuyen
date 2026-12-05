@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const loadFrontend = require('./load-frontend.cjs');
 
-function page({saved = false, token = 'form-token', metaToken = 'meta-token', transport} = {}) {
+function page({saved = false, token = 'form-token', metaToken = 'meta-token', transport, lang = 'vi'} = {}) {
   const handlers = new Map();
   const requests = [];
   class HTMLFormElement {
@@ -31,6 +31,7 @@ function page({saved = false, token = 'form-token', metaToken = 'meta-token', tr
     }
   }
   const document = {
+    documentElement: {lang},
     cookie: 'csrftoken=cookie-token',
     querySelector(selector) {
       if (selector === '[name=csrfmiddlewaretoken]') return token ? {value: token} : null;
@@ -86,6 +87,17 @@ test('favorite saves explicitly, updates its heart state and feedback without na
   assert.match(form.status.textContent, /Đã bỏ khỏi/);
   unbind();
   assert.equal(handlers.size, 0);
+});
+
+test('English favorite actions preserve the film title and update both accessible states', async () => {
+  const {form, submit} = page({lang: 'en'});
+  form.dataset.movieTitle = 'Tom và Jerry: Bay đến Sao Hỏa';
+  await submit().completion;
+  assert.equal(form.label.textContent, 'Favorited');
+  assert.equal(form.attributes.get('aria-label'), 'Remove Tom và Jerry: Bay đến Sao Hỏa from favorites');
+  await submit().completion;
+  assert.equal(form.label.textContent, 'Favorite');
+  assert.equal(form.attributes.get('aria-label'), 'Add Tom và Jerry: Bay đến Sao Hỏa to favorites');
 });
 
 test('repeated submits during a pending save are suppressed and the server response is authoritative', async () => {

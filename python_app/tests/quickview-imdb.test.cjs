@@ -23,3 +23,10 @@ test('IMDb accepts both scale boundaries', () => {
   assert.equal(imdbRating('tt1254207', '1.0').score, '1,0');
   assert.equal(imdbRating('tt1254207', '10.0').score, '10,0');
 });
+
+test('IMDb uses a decimal point on English pages without changing the source link', () => {
+  const {imdbRating: englishRating} = loadFrontend('shell/imdb.ts', {document: {documentElement: {lang: 'en'}}});
+  const rating = englishRating('tt1254207', '6.5');
+  assert.equal(rating.score, '6.5');
+  assert.equal(rating.url, 'https://www.imdb.com/title/tt1254207/');
+});

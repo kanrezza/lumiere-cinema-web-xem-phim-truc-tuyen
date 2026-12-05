@@ -1,3 +1,4 @@
+import { uiText } from '../shared/i18n'
 import { createApp } from 'vue'
 import CatalogApp from './CatalogApp.vue'
 import type { CatalogData } from './types'
@@ -27,7 +28,7 @@ if (root?.dataset.catalogUrl && fallback && state?.textContent) {
         app.unmount()
       }
     } catch (error) {
-      console.error('Lumière catalog could not start', error)
+      console.error(uiText('Lumière catalog could not start'), error)
     }
   }
 }

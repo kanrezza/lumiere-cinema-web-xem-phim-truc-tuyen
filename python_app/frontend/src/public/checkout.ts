@@ -1,3 +1,4 @@
+import { uiText } from '../shared/i18n'
 export function bindCheckoutSubmission(form: HTMLFormElement, page: Window = window) {
   const button = form.querySelector<HTMLButtonElement>('[data-payment-submit]')
   const status = form.querySelector<HTMLElement>('[data-payment-status]')
@@ -14,7 +15,7 @@ export function bindCheckoutSubmission(form: HTMLFormElement, page: Window = win
     pending = true
     button.disabled = true
     button.setAttribute('aria-busy', 'true')
-    status.textContent = 'Đang chuyển sang VNPay…'
+    status.textContent = uiText('Đang chuyển sang VNPay…')
   })
 
   page.addEventListener('pageshow', () => {

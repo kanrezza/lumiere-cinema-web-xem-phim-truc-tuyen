@@ -1,3 +1,4 @@
+import { uiText } from '../shared/i18n'
 import { computed, ref, watchEffect } from 'vue'
 
 export function mountMotion() {
@@ -71,9 +72,9 @@ export function mountMotion() {
     document.body.classList.toggle('motion-enabled', !paused.value);
     document.body.classList.toggle('motion-suspended', pageHidden.value);
     for (const toggle of toggles) {
-      const label = paused.value ? 'Bật hiệu ứng' : 'Tắt hiệu ứng';
+      const label = paused.value ? uiText('Bật hiệu ứng') : uiText('Tắt hiệu ứng');
       const description = motionPreference.value === null && reduced.value
-        ? 'Thiết bị đang giảm chuyển động. Bật hiệu ứng trên trang này.' : label;
+        ? uiText('Thiết bị đang giảm chuyển động. Bật hiệu ứng trên trang này.') : label;
       const text = toggle.querySelector('[data-motion-label]');
       if (text) text.textContent = label;
       toggle.setAttribute('aria-pressed', String(paused.value));

@@ -1,3 +1,4 @@
+import { uiText } from '../shared/i18n'
 import { postForm } from '../shared/http'
 import { localUrl } from '../shared/local-url'
 
@@ -20,7 +21,7 @@ export function bindMovieFavorites(root: Document = document) {
     pending.add(form)
     button.disabled = true
     button.setAttribute('aria-busy', 'true')
-    label.textContent = 'Đang cập nhật…'
+    label.textContent = uiText('Đang cập nhật…')
     status.textContent = ''
     status.hidden = true
     delete form.dataset.favoriteError
@@ -28,12 +29,12 @@ export function bindMovieFavorites(root: Document = document) {
       const result = await postForm<{ saved: boolean }>(endpoint, { saved: saved ? '0' : '1' })
       if (typeof result.saved !== 'boolean') throw new Error('Missing saved state')
       button.setAttribute('aria-pressed', String(result.saved))
-      button.setAttribute('aria-label', `${result.saved ? 'Bỏ' : 'Thêm'} ${form.dataset.movieTitle || 'phim'} ${result.saved ? 'khỏi' : 'vào'} yêu thích`)
-      label.textContent = result.saved ? 'Đã yêu thích' : 'Yêu thích'
-      status.textContent = result.saved ? 'Đã thêm vào tủ phim yêu thích.' : 'Đã bỏ khỏi tủ phim yêu thích.'
+      button.setAttribute('aria-label', uiText('{p0} {p1} {p2} yêu thích', { p0: result.saved ? uiText('Bỏ') : uiText('Thêm'), p1: form.dataset.movieTitle || uiText('phim'), p2: result.saved ? uiText('khỏi') : uiText('vào') }))
+      label.textContent = result.saved ? uiText('Đã yêu thích') : uiText('Yêu thích')
+      status.textContent = result.saved ? uiText('Đã thêm vào tủ phim yêu thích.') : uiText('Đã bỏ khỏi tủ phim yêu thích.')
     } catch {
       label.textContent = initialLabel
-      status.textContent = 'Chưa thể cập nhật. Vui lòng thử lại.'
+      status.textContent = uiText('Chưa thể cập nhật. Vui lòng thử lại.')
       form.dataset.favoriteError = 'true'
     } finally {
       status.hidden = false

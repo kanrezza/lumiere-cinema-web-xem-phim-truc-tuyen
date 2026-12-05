@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { uiText } from '../shared/i18n'
+
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
 const props = defineProps<{ form: HTMLFormElement }>()
@@ -39,7 +41,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <label class="library-select-page"><input type="checkbox" :checked="allSelected" :indeterminate="selected > 0 && !allSelected" @change="togglePage">Chọn trang này</label>
-  <span class="library-selection-count" role="status" aria-live="polite">{{ selected ? `Đã chọn ${selected} / ${fields.length} phim` : `${fields.length} phim trên trang` }}</span>
-  <button class="btn secondary small library-remove" type="submit" :disabled="!selected || submitting">{{ submitting ? 'Đang xóa…' : 'Xóa phim đã chọn' }}</button>
+  <label class="library-select-page"><input type="checkbox" :checked="allSelected" :indeterminate="selected > 0 && !allSelected" @change="togglePage">{{ uiText('Chọn trang này') }}</label>
+  <span class="library-selection-count" role="status" aria-live="polite">{{ selected ? uiText('Đã chọn {p0} / {p1} phim', { p0: selected, p1: fields.length }) : uiText('{p0} phim trên trang', { p0: fields.length }) }}</span>
+  <button class="btn secondary small library-remove" type="submit" :disabled="!selected || submitting">{{ submitting ? uiText('Đang xóa…') : uiText('Xóa phim đã chọn') }}</button>
 </template>

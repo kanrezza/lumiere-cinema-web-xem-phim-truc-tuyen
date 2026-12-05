@@ -1,3 +1,4 @@
+import { uiText } from '../shared/i18n'
 import { ref, watchEffect } from 'vue'
 
 type Theme = 'light' | 'dark'
@@ -25,7 +26,7 @@ export function mountTheme() {
   const stop = watchEffect(() => {
     root.dataset.theme = value.value
     if (meta) meta.content = value.value === 'light' ? '#f6f5f1' : '#0b0d0e'
-    const label = value.value === 'light' ? 'Chuyển sang giao diện tối' : 'Chuyển sang giao diện sáng'
+    const label = value.value === 'light' ? uiText('Chuyển sang giao diện tối') : uiText('Chuyển sang giao diện sáng')
     for (const button of buttons) {
       button.setAttribute('aria-label', label)
       button.title = label
