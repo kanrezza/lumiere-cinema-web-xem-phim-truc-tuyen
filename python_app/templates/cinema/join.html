@@ -1,32 +1,32 @@
-{% extends 'base.html' %}{% load static frontend_assets %}
-{% block title %}Tham gia phòng xem · Lumière{% endblock %}
+{% extends 'base.html' %}{% load static frontend_assets  i18n %}
+{% block title %}{% translate "Tham gia phòng xem · Lumière" %}{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% static 'watch-room.css' %}?v=open-layout-20261204">{% endblock %}
 {% block content %}
 <section class="content-section room-lobby">
-  <a class="room-back" href="{% url 'rooms' %}">← Phòng xem chung</a>
+  <a class="room-back" href="{% url 'rooms' %}">{% translate "← Phòng xem chung" %}</a>
   <article class="room-panel">
     <span class="room-lobby-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
     <h1>{{ room.name }}</h1>
-    <p>Chủ phòng {{ room.host.username }}{% if room.episode and room.episode.movie.published %} · {{ room.episode.movie.title }}{% endif %}</p>
-    <p class="muted">Tối đa {{ room_capacity }} người, tính cả chủ phòng. Giới hạn theo gói của chủ phòng.</p>
+    <p>{% translate "Chủ phòng" %} {{ room.host.username }}{% if room.episode and room.episode.movie.published %} · {{ room.episode.movie.title }}{% endif %}</p>
+    <p class="muted">{% translate "Tối đa" %} {{ room_capacity }} {% translate "người, tính cả chủ phòng. Giới hạn theo gói của chủ phòng." %}</p>
     {% if join_error %}<p class="room-lobby-error" role="alert">{{ join_error }}</p>{% endif %}
     <div data-room-lobby="{% url 'room_admission' room.pk %}" data-lobby-status="{{ join_status|default:'' }}" data-requires-approval="{{ room.requires_approval|yesno:'true,false' }}">
       <div data-vue-lobby></div>
       <section data-lobby-pending {% if join_status != 'pending' or not room.requires_approval %}hidden{% endif %}>
-        <h2>Đang chờ chủ phòng duyệt</h2><p role="status">Trang sẽ báo khi chủ phòng phản hồi.</p>
-        <a class="btn secondary small" href="{% url 'room' room.pk %}">Kiểm tra lại</a>
+        <h2>{% translate "Đang chờ chủ phòng duyệt" %}</h2><p role="status">{% translate "Trang sẽ báo khi chủ phòng phản hồi." %}</p>
+        <a class="btn secondary small" href="{% url 'room' room.pk %}">{% translate "Kiểm tra lại" %}</a>
       </section>
       <section data-lobby-rejected {% if join_status != 'rejected' %}hidden{% endif %}>
-        <h2>Yêu cầu đã bị từ chối</h2><p>Chủ phòng đã từ chối yêu cầu vào phòng của bạn.</p>
+        <h2>{% translate "Yêu cầu đã bị từ chối" %}</h2><p>{% translate "Chủ phòng đã từ chối yêu cầu vào phòng của bạn." %}</p>
       </section>
       {% if join_status != 'rejected' %}
       <form method="post" action="{% url 'join_room' room.pk %}" class="room-access-form" data-lobby-form {% if join_status == 'pending' and room.requires_approval %}hidden{% endif %}>
         {% csrf_token %}
-        <p data-lobby-approved role="status" {% if join_status != 'approved' %}hidden{% endif %}>Chủ phòng đã duyệt. Bạn có thể vào phòng.</p>
+        <p data-lobby-approved role="status" {% if join_status != 'approved' %}hidden{% endif %}>{% translate "Chủ phòng đã duyệt. Bạn có thể vào phòng." %}</p>
         {% if room.password_hash %}
-        <label data-lobby-password {% if join_status == 'approved' %}hidden{% endif %}>Mật khẩu phòng<input name="password" type="password" maxlength="128" autocomplete="off" {% if join_status != 'approved' %}required{% endif %}></label>
+        <label data-lobby-password {% if join_status == 'approved' %}hidden{% endif %}>{% translate "Mật khẩu phòng" %}<input name="password" type="password" maxlength="128" autocomplete="off" {% if join_status != 'approved' %}required{% endif %}></label>
         {% endif %}
-        <button class="btn" data-lobby-submit>{% if room.requires_approval and join_status != 'approved' %}Gửi yêu cầu vào phòng{% else %}Tham gia phòng{% endif %}</button>
+        <button class="btn" data-lobby-submit>{% if room.requires_approval and join_status != 'approved' %}{% translate "Gửi yêu cầu vào phòng" %}{% else %}{% translate "Tham gia phòng" %}{% endif %}</button>
       </form>
       {% endif %}
     </div>

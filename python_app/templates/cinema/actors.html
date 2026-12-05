@@ -1,36 +1,36 @@
-{% extends 'base.html' %}{% load static frontend_assets %}
-{% block title %}{{ people_title }} · Lumière{% endblock %}
+{% extends 'base.html' %}{% load static frontend_assets  i18n %}
+{% block title %}{{ people_title }} {% translate "· Lumière" %}{% endblock %}
 {% block head %}{% frontend_assets 'public' %}<link rel="stylesheet" href="{% static 'actors.css' %}?v=person-profiles-20261204-2">{% endblock %}
 {% block content %}
 {{ directory_data|json_script:"vue-directory-data" }}
 <div data-vue-directory hidden></div>
 <section data-directory-fallback class="content-section actors-directory">
-  <nav class="people-tabs" aria-label="Khám phá người làm phim">{% for tab in people_tabs %}<a href="{{ tab.href }}"{% if tab.active %} aria-current="page"{% endif %}>{{ tab.label }}</a>{% endfor %}</nav>
+  <nav class="people-tabs" aria-label="{% translate 'Khám phá người làm phim' %}">{% for tab in people_tabs %}<a href="{{ tab.href }}"{% if tab.active %} aria-current="page"{% endif %}>{{ tab.label }}</a>{% endfor %}</nav>
   <div class="actors-heading">
-    <div><p class="eyebrow">KHÁM PHÁ LUMIÈRE</p><h1>{{ people_title }}</h1><p class="muted">{{ people_description }}</p></div>
+    <div><p class="eyebrow">{% translate "KHÁM PHÁ LUMIÈRE" %}</p><h1>{{ people_title }}</h1><p class="muted">{{ people_description }}</p></div>
     {% if people %}<span class="actors-count">{{ total_count }} {{ person_label }}</span>{% endif %}
   </div>
   <form class="actors-search" method="get" action="{{ people_url }}" role="search">
-    <label class="actors-search-field"><span class="sr-only">Tìm {{ person_label }}</span><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" name="q" value="{{ q }}" placeholder="Tìm tên {{ person_label }}…" autocomplete="off"></label>
-    <button class="btn" type="submit">Tìm kiếm</button>
-    {% if q %}<a class="actors-reset" href="{{ people_url }}">Xóa tìm kiếm</a>{% endif %}
+    <label class="actors-search-field"><span class="sr-only">{% translate "Tìm" %} {{ person_label }}</span><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" name="q" value="{{ q }}" placeholder="{% translate 'Tìm tên' %} {{ person_label }}…" autocomplete="off"></label>
+    <button class="btn" type="submit">{% translate "Tìm kiếm" %}</button>
+    {% if q %}<a class="actors-reset" href="{{ people_url }}">{% translate "Xóa tìm kiếm" %}</a>{% endif %}
   </form>
   <div class="actors-grid">
     {% for person in people %}
     <a class="actor-card" href="{% url person_detail_route person.pk %}">
       <span class="actor-card-avatar" aria-hidden="true">{{ person.name|slice:':1'|upper }}{% if person.photo %}<img src="{{ person.photo.url }}" alt="" width="72" height="72" loading="lazy" decoding="async">{% endif %}</span>
-      <div class="actor-card-copy"><h2>{{ person.name }}</h2><p>{{ person.film_count }} phim trong thư viện</p>{% if person.bio %}<p class="actor-card-bio">{{ person.bio|truncatewords:24 }}</p>{% endif %}</div>
+      <div class="actor-card-copy"><h2>{{ person.name }}</h2><p>{{ person.film_count }} {% translate "phim trong thư viện" %}</p>{% if person.bio %}<p class="actor-card-bio">{{ person.bio|truncatewords:24 }}</p>{% endif %}</div>
       <svg class="icon actor-card-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
     </a>
     {% empty %}
     <div class="actors-empty">
       <span class="actors-empty-icon" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>
-      <h2>{% if q %}Không tìm thấy {{ person_label }} phù hợp{% else %}Thông tin {{ person_label }} đang được cập nhật{% endif %}</h2>
-      <p>{% if q %}Thử tìm bằng tên khác hoặc xóa từ khóa để xem danh sách.{% else %}Bạn vẫn có thể khám phá các bộ phim đang có trong thư viện Lumière.{% endif %}</p>
-      <div class="actions">{% if q %}<a class="btn" href="{{ people_url }}">Xem tất cả {{ person_label }}</a>{% else %}<a class="btn" href="{% url 'catalog' %}">Khám phá phim</a>{% endif %}{% if add_person_url %}<a class="btn secondary" href="{{ add_person_url }}">Thêm {{ person_label }}</a>{% endif %}</div>
+      <h2>{% if q %}{% translate "Không tìm thấy" %} {{ person_label }} {% translate "phù hợp" %}{% else %}{% translate "Thông tin" %} {{ person_label }} {% translate "đang được cập nhật" %}{% endif %}</h2>
+      <p>{% if q %}{% translate "Thử tìm bằng tên khác hoặc xóa từ khóa để xem danh sách." %}{% else %}{% translate "Bạn vẫn có thể khám phá các bộ phim đang có trong thư viện Lumière." %}{% endif %}</p>
+      <div class="actions">{% if q %}<a class="btn" href="{{ people_url }}">{% translate "Xem tất cả" %} {{ person_label }}</a>{% else %}<a class="btn" href="{% url 'catalog' %}">{% translate "Khám phá phim" %}</a>{% endif %}{% if add_person_url %}<a class="btn secondary" href="{{ add_person_url }}">{% translate "Thêm" %} {{ person_label }}</a>{% endif %}</div>
     </div>
     {% endfor %}
   </div>
-  {% if people.has_other_pages %}<nav class="pagination" aria-label="Phân trang {{ person_label }}">{% if people.has_previous %}<a class="btn secondary" href="?q={{ q|urlencode }}&page={{ people.previous_page_number }}">Trang trước</a>{% endif %}<span>{{ people.number }} / {{ people.paginator.num_pages }}</span>{% if people.has_next %}<a class="btn secondary" href="?q={{ q|urlencode }}&page={{ people.next_page_number }}">Trang sau</a>{% endif %}</nav>{% endif %}
+  {% if people.has_other_pages %}<nav class="pagination" aria-label="{% translate 'Phân trang' %} {{ person_label }}">{% if people.has_previous %}<a class="btn secondary" href="?q={{ q|urlencode }}&page={{ people.previous_page_number }}">{% translate "Trang trước" %}</a>{% endif %}<span>{{ people.number }} / {{ people.paginator.num_pages }}</span>{% if people.has_next %}<a class="btn secondary" href="?q={{ q|urlencode }}&page={{ people.next_page_number }}">{% translate "Trang sau" %}</a>{% endif %}</nav>{% endif %}
 </section>
 {% endblock %}

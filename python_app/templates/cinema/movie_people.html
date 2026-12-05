@@ -1,6 +1,6 @@
-{% if movie_credits %}
+{% load i18n %}{% if movie_credits %}
 <section class="movie-people{% if compact %} movie-people-compact{% endif %}" id="people" aria-labelledby="movie-people-title">
-  <h2 id="movie-people-title">Đoàn phim</h2>
+  <h2 id="movie-people-title">{% translate "Đoàn phim" %}</h2>
   <div class="movie-people-groups">
     {% for group in movie_credits %}
     <div class="movie-people-group">

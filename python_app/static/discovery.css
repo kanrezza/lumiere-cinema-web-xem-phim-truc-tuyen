@@ -16,3 +16,6 @@
 @media(max-width:850px){.nav-genre-trigger{font-size:12px}}
 @media(max-width:600px){.nav-genre-trigger.is-current:after{bottom:6px}.genre-dropdown-panel{padding:16px}.genre-dropdown-heading{font-size:12px}.genre-dropdown-links>a{font-size:12px;padding:11px 9px}.genre-dropdown-links>a>small{font-size:9px}}
 .motion-paused .genre-dropdown-panel{animation:none}.motion-paused .genre-chevron{transition:none}@media(prefers-reduced-motion:reduce){body:not(.motion-enabled) .genre-dropdown-panel{animation:none}body:not(.motion-enabled) .genre-chevron{transition:none}}
+
+/* Longer English labels fit the desktop header without clipping the last link. */
+@media(min-width:851px){html[lang="en"] .header-inner{gap:24px}html[lang="en"] .main-nav{gap:14px}}

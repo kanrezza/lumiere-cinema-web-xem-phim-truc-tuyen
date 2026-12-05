@@ -1,22 +1,22 @@
-{% extends 'base.html' %}{% load static %}
-{% block title %}{{ person.name }} · {{ person_label|capfirst }} · Lumière{% endblock %}
+{% extends 'base.html' %}{% load static  i18n %}
+{% block title %}{{ person.name }} · {{ person_label|capfirst }} {% translate "· Lumière" %}{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% static 'actors.css' %}?v=person-profiles-20261204-2">{% endblock %}
 {% block content %}
 <section class="content-section actor-detail">
-  <a class="actors-back" href="{{ people_url }}"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>Tất cả {{ person_label }}</a>
+  <a class="actors-back" href="{{ people_url }}"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>{% translate "Tất cả" %} {{ person_label }}</a>
   <div class="actor-profile">
     <figure class="actor-portrait">
-      {% if person.photo %}<img class="actor-profile-photo" src="{{ person.photo.url }}" alt="Chân dung {{ person.name }}" width="240" height="320" decoding="async">{% else %}<span class="actor-profile-avatar" aria-hidden="true">{{ person.name|slice:':1'|upper }}</span>{% endif %}
-      {% if person.photo and person.photo_source or person.photo and person.photo_credit %}<figcaption><details><summary>Nguồn ảnh</summary>{% if person.photo_credit %}<p>{{ person.photo_credit }}</p>{% endif %}{% if person.photo_source %}<a href="{{ person.photo_source }}" target="_blank" rel="noopener noreferrer">Xem ảnh gốc <span aria-hidden="true">↗</span></a>{% endif %}</details></figcaption>{% endif %}
+      {% if person.photo %}<img class="actor-profile-photo" src="{{ person.photo.url }}" alt="{% translate 'Chân dung' %} {{ person.name }}" width="240" height="320" decoding="async">{% else %}<span class="actor-profile-avatar" aria-hidden="true">{{ person.name|slice:':1'|upper }}</span>{% endif %}
+      {% if person.photo and person.photo_source or person.photo and person.photo_credit %}<figcaption><details><summary>{% translate "Nguồn ảnh" %}</summary>{% if person.photo_credit %}<p>{{ person.photo_credit }}</p>{% endif %}{% if person.photo_source %}<a href="{{ person.photo_source }}" target="_blank" rel="noopener noreferrer">{% translate "Xem ảnh gốc" %} <span aria-hidden="true">↗</span></a>{% endif %}</details></figcaption>{% endif %}
     </figure>
     <div class="actor-profile-copy">
-      <header><p class="eyebrow">{{ person_role }}</p><h1>{{ person.name }}</h1><p class="actor-profile-count">{{ person.film_count }} phim trong thư viện Lumière</p></header>
-      {% if person.bio %}<div class="actor-biography">{{ person.bio|linebreaks }}</div>{% else %}<p class="muted actor-biography">Thông tin {{ person_label }} đang được cập nhật.</p>{% endif %}
-      {% if person.bio_source %}<p class="actor-biography-source"><a href="{{ person.bio_source }}" target="_blank" rel="noopener noreferrer">Tham khảo tiểu sử <span aria-hidden="true">↗</span></a></p>{% endif %}
+      <header><p class="eyebrow">{{ person_role }}</p><h1>{{ person.name }}</h1><p class="actor-profile-count">{{ person.film_count }} {% translate "phim trong thư viện Lumière" %}</p></header>
+      {% if person.bio %}<div class="actor-biography">{{ person.bio|linebreaks }}</div>{% else %}<p class="muted actor-biography">{% translate "Thông tin" %} {{ person_label }} {% translate "đang được cập nhật." %}</p>{% endif %}
+      {% if person.bio_source %}<p class="actor-biography-source"><a href="{{ person.bio_source }}" target="_blank" rel="noopener noreferrer">{% translate "Tham khảo tiểu sử" %} <span aria-hidden="true">↗</span></a></p>{% endif %}
     </div>
   </div>
-  <div class="actor-filmography"><div class="section-heading"><div><h2>{{ filmography_title }}</h2><p class="muted">Những bộ phim hiện có trong thư viện Lumière.</p></div><a class="actors-catalog-link" href="{% url 'catalog' %}">Khám phá tất cả <span aria-hidden="true">↗</span></a></div>
-    <div class="movie-grid portrait-grid">{% for movie in movies %}{% include 'cinema/card.html' with portrait=True %}{% empty %}<div class="actors-empty actor-empty-films"><h2>Chưa có phim được công bố</h2><p>Các tựa phim của {{ person.name }} sẽ xuất hiện tại đây khi được cập nhật.</p><a class="btn secondary" href="{% url 'catalog' %}">Khám phá thư viện</a></div>{% endfor %}</div>
+  <div class="actor-filmography"><div class="section-heading"><div><h2>{{ filmography_title }}</h2><p class="muted">{% translate "Những bộ phim hiện có trong thư viện Lumière." %}</p></div><a class="actors-catalog-link" href="{% url 'catalog' %}">{% translate "Khám phá tất cả" %} <span aria-hidden="true">↗</span></a></div>
+    <div class="movie-grid portrait-grid">{% for movie in movies %}{% include 'cinema/card.html' with portrait=True %}{% empty %}<div class="actors-empty actor-empty-films"><h2>{% translate "Chưa có phim được công bố" %}</h2><p>{% translate "Các tựa phim của" %} {{ person.name }} {% translate "sẽ xuất hiện tại đây khi được cập nhật." %}</p><a class="btn secondary" href="{% url 'catalog' %}">{% translate "Khám phá thư viện" %}</a></div>{% endfor %}</div>
   </div>
 </section>
 {% endblock %}

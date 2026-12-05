@@ -1,11 +1,11 @@
-{% extends 'base.html' %}{% load static frontend_assets %}
-{% block title %}Đang xem {{ episode.movie.title }} · Lumière{% endblock %}
+{% extends 'base.html' %}{% load static frontend_assets  i18n %}
+{% block title %}{% translate "Đang xem" %} {{ episode.movie.title }} {% translate "· Lumière" %}{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% static 'watch-room.css' %}?v=open-layout-20261204"><link rel="stylesheet" href="{% static 'movie-people.css' %}?v=credits-20261204-2">{% endblock %}
 
 {% block content %}
 <section class="content-section watch-page">
   <div class="watch-topline">
-    <a class="breadcrumb" href="{% url 'movie' episode.movie.slug %}"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>Thông tin phim</a>
+    <a class="breadcrumb" href="{% url 'movie' episode.movie.slug %}"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>{% translate "Thông tin phim" %}</a>
     <span class="watch-quality">LUMIÈRE CINEMA</span>
   </div>
 
@@ -14,53 +14,53 @@
   <div class="watch-info">
     <div>
       <h1><a href="{% url 'movie' episode.movie.slug %}">{{ episode.movie.title }}<span class="watch-title-arrow" aria-hidden="true">↗</span></a></h1>
-      <p>{% if episode.movie.kind == 'series' %}Tập {{ episode.number }} · {% endif %}{{ episode.title }} · {{ episode.movie.year }} · {{ duration_minutes }} phút</p>
+      <p>{% if episode.movie.kind == 'series' %}{% translate "Tập" %} {{ episode.number }} · {% endif %}{{ episode.title }} · {{ episode.movie.year }} · {{ duration_minutes }} {% translate "phút" %}</p>
     </div>
     <div class="actions watch-actions">
-      {% if start_over_url %}<a class="btn secondary small" href="{{ start_over_url }}">Xem từ đầu</a>{% endif %}
-      <a class="btn secondary small" href="#watch-together"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Xem cùng bạn bè</a>
-      {% if next_episode %}<a class="btn small" href="{% url 'watch' next_episode.pk %}?play=1">Tập tiếp theo <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>{% endif %}
+      {% if start_over_url %}<a class="btn secondary small" href="{{ start_over_url }}">{% translate "Xem từ đầu" %}</a>{% endif %}
+      <a class="btn secondary small" href="#watch-together"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>{% translate "Xem cùng bạn bè" %}</a>
+      {% if next_episode %}<a class="btn small" href="{% url 'watch' next_episode.pk %}?play=1">{% translate "Tập tiếp theo" %} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>{% endif %}
     </div>
   </div>
 
   <div class="watch-bottom">
     <div>
-      <h2>Về bộ phim</h2>
+      <h2>{% translate "Về bộ phim" %}</h2>
       <p class="muted">{{ episode.movie.description|urlize|linebreaksbr }}</p>
       {% include 'cinema/movie_people.html' with compact=True %}
       {% if episodes|length > 1 %}
       <div class="watch-episode-heading">
-        <h2>Chọn tập</h2>
-        {% if next_episode %}<label class="watch-autoplay" data-autoplay-setting hidden><input type="checkbox" data-autoplay-next> Tự phát tập tiếp theo</label>{% endif %}
+        <h2>{% translate "Chọn tập" %}</h2>
+        {% if next_episode %}<label class="watch-autoplay" data-autoplay-setting hidden><input type="checkbox" data-autoplay-next> {% translate "Tự phát tập tiếp theo" %}</label>{% endif %}
       </div>
       <div class="actions">
         {% for ep in episodes %}
-        <a class="btn small {% if ep.pk != episode.pk %}secondary{% endif %}" href="{% url 'watch' ep.pk %}"{% if ep.pk == episode.pk %} aria-current="page"{% endif %}>Tập {{ ep.number }}</a>
+        <a class="btn small {% if ep.pk != episode.pk %}secondary{% endif %}" href="{% url 'watch' ep.pk %}"{% if ep.pk == episode.pk %} aria-current="page"{% endif %}>{% translate "Tập" %} {{ ep.number }}</a>
         {% endfor %}
       </div>
       {% endif %}
       <details class="report-details">
-        <summary>Gặp vấn đề khi xem? Báo lỗi video</summary>
+        <summary>{% translate "Gặp vấn đề khi xem? Báo lỗi video" %}</summary>
         <form method="post" action="{% url 'report' episode.pk %}">
           {% csrf_token %}
-          <textarea name="description" required maxlength="1000" placeholder="Mô tả lỗi bạn gặp…" aria-label="Mô tả lỗi"></textarea>
-          <button class="btn small secondary">Gửi báo lỗi</button>
+          <textarea name="description" required maxlength="1000" placeholder="{% translate 'Mô tả lỗi bạn gặp…' %}" aria-label="{% translate 'Mô tả lỗi' %}"></textarea>
+          <button class="btn small secondary">{% translate "Gửi báo lỗi" %}</button>
         </form>
       </details>
     </div>
     <div id="watch-together">
-      <h2>Mời bạn bè vào buổi chiếu</h2>
-      <p class="muted">Tạo phòng với phim này rồi chọn thêm phim hoặc đổi tập ngay trong phòng.</p>
-      <p><a class="inline-link" href="{% url 'rooms' %}">Vào phòng xem chung của bạn ↗</a></p>
+      <h2>{% translate "Mời bạn bè vào buổi chiếu" %}</h2>
+      <p class="muted">{% translate "Tạo phòng với phim này rồi chọn thêm phim hoặc đổi tập ngay trong phòng." %}</p>
+      <p><a class="inline-link" href="{% url 'rooms' %}">{% translate "Vào phòng xem chung của bạn ↗" %}</a></p>
       <form method="post" action="{% url 'create_room' episode.pk %}" class="room-access-form">
         {% csrf_token %}
-        <label>Tên phòng<input name="name" placeholder="Cuối tuần xem phim" maxlength="100"></label>
-        <label>Mật khẩu phòng (không bắt buộc)<input name="password" type="password" minlength="4" maxlength="128" autocomplete="new-password" placeholder="4 ký tự trở lên"></label>
-        <label class="room-check"><input type="checkbox" name="requires_approval"> Duyệt người vào phòng</label>
-        <button class="btn small">Tạo phòng với phim này</button>
+        <label>{% translate "Tên phòng" %}<input name="name" placeholder="{% translate 'Cuối tuần xem phim' %}" maxlength="100"></label>
+        <label>{% translate "Mật khẩu phòng (không bắt buộc)" %}<input name="password" type="password" minlength="4" maxlength="128" autocomplete="new-password" placeholder="{% translate '4 ký tự trở lên' %}"></label>
+        <label class="room-check"><input type="checkbox" name="requires_approval"> {% translate "Duyệt người vào phòng" %}</label>
+        <button class="btn small">{% translate "Tạo phòng với phim này" %}</button>
       </form>
-      <p class="watch-credit">Phòng của bạn tối đa {{ room_capacity }} người, tính cả bạn · Mỗi người cần đăng nhập</p>
-      {% if not user.is_vip and not user.is_staff %}<a class="inline-link" href="{% url 'plans' %}">Nâng cấp VIP để mở phòng 10 người ↗</a>{% endif %}
+      <p class="watch-credit">{% translate "Phòng của bạn tối đa" %} {{ room_capacity }} {% translate "người, tính cả bạn · Mỗi người cần đăng nhập" %}</p>
+      {% if not user.is_vip and not user.is_staff %}<a class="inline-link" href="{% url 'plans' %}">{% translate "Nâng cấp VIP để mở phòng 10 người ↗" %}</a>{% endif %}
     </div>
   </div>
 </section>

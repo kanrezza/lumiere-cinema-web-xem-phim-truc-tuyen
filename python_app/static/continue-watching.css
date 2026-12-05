@@ -7,24 +7,6 @@
   color: var(--muted);
 }
 
-.continue-actions button {
-  min-height: 28px;
-  padding: 2px 0;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  font-size: 12px;
-  text-align: left;
-  cursor: pointer;
-}
-
-.continue-actions button:hover,
-.continue-actions button:focus-visible {
-  color: var(--text);
-  text-decoration: underline;
-}
-
 .continue-shelf .film-row > .continue-card:only-child {
   display: block;
 }

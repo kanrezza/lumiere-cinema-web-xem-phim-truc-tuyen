@@ -1,29 +1,29 @@
-{% load cinema_format %}
+{% load cinema_format  i18n %}
 {% if insights.available %}
 <section class="sd-insights" aria-labelledby="sd-insights-title">
   <header class="sd-insights-heading">
-    <div><h2 id="sd-insights-title">Hoạt động trong kỳ</h2><p>{{ insights.start_date|date:'d/m/Y' }} — {{ insights.end_date|date:'d/m/Y' }} <span>· Cập nhật {{ insights.now|date:'H:i' }}</span></p></div>
-    <nav aria-label="Khoảng thời gian báo cáo">{% for choice in insights.periods %}<a href="{{ choice.href }}"{% if choice.selected %} aria-current="true"{% endif %}>{{ choice.days }} ngày</a>{% endfor %}</nav>
+    <div><h2 id="sd-insights-title">{% translate "Hoạt động trong kỳ" %}</h2><p>{{ insights.start_date|date:'d/m/Y' }} — {{ insights.end_date|date:'d/m/Y' }} <span>{% translate "· Cập nhật" %} {{ insights.now|date:'H:i' }}</span></p></div>
+    <nav aria-label="{% translate 'Khoảng thời gian báo cáo' %}">{% for choice in insights.periods %}<a href="{{ choice.href }}"{% if choice.selected %} aria-current="true"{% endif %}>{{ choice.days }} {% translate "ngày" %}</a>{% endfor %}</nav>
   </header>
   <div class="sd-insights-layout">
     {% if insights.revenue != None or insights.new_users != None %}
     <div class="sd-insights-activity">
       <div class="sd-insights-totals">
-        {% if insights.revenue != None %}<div><span>Doanh thu trong kỳ</span><strong>{{ insights.revenue|vnd }}<small>₫</small></strong><p>{{ insights.paid_count }} giao dịch đã thanh toán{% if insights.previous_revenue %}<span>So với kỳ trước: {{ insights.revenue_change }}%</span>{% else %}<span>Kỳ trước chưa có doanh thu</span>{% endif %}</p></div>{% endif %}
-        {% if insights.new_users != None %}<div><span>Thành viên mới</span><strong>{{ insights.new_users|vnd }}</strong><p>{{ insights.expiring_vips|vnd }} VIP hết hạn trong 7 ngày tới</p></div>{% endif %}
+        {% if insights.revenue != None %}<div><span>{% translate "Doanh thu trong kỳ" %}</span><strong>{{ insights.revenue|vnd }}<small>₫</small></strong><p>{{ insights.paid_count }} {% translate "giao dịch đã thanh toán" %}{% if insights.previous_revenue %}<span>{% translate "So với kỳ trước:" %} {{ insights.revenue_change }}%</span>{% else %}<span>{% translate "Kỳ trước chưa có doanh thu" %}</span>{% endif %}</p></div>{% endif %}
+        {% if insights.new_users != None %}<div><span>{% translate "Thành viên mới" %}</span><strong>{{ insights.new_users|vnd }}</strong><p>{{ insights.expiring_vips|vnd }} {% translate "VIP hết hạn trong 7 ngày tới" %}</p></div>{% endif %}
       </div>
       {% if insights.chart %}
         {% if insights.paid_count %}
-        <figure class="sd-revenue-chart"><figcaption>Doanh thu theo ngày <span>Chỉ tính giao dịch đã thanh toán.</span></figcaption><svg viewBox="0 0 720 154" role="img" aria-label="Doanh thu từng ngày trong {{ insights.days }} ngày; số liệu chi tiết nằm trong bảng bên dưới"><line x1="0" y1="121" x2="720" y2="121"/>{% for day in insights.chart %}<rect x="{{ day.x }}" y="{{ day.y }}" width="{{ day.width }}" height="{{ day.height }}" rx="2"><title>{{ day.date|date:'d/m/Y' }}: {{ day.amount|vnd }} ₫ · {{ day.orders }} giao dịch</title></rect>{% endfor %}<text x="0" y="146">{{ insights.start_date|date:'d/m' }}</text><text x="720" y="146" text-anchor="end">{{ insights.end_date|date:'d/m' }}</text></svg></figure>
+        <figure class="sd-revenue-chart"><figcaption>{% translate "Doanh thu theo ngày" %} <span>{% translate "Chỉ tính giao dịch đã thanh toán." %}</span></figcaption><svg viewBox="0 0 720 154" role="img" aria-label="{% translate 'Doanh thu từng ngày trong' %} {{ insights.days }} {% translate 'ngày; số liệu chi tiết nằm trong bảng bên dưới' %}"><line x1="0" y1="121" x2="720" y2="121"/>{% for day in insights.chart %}<rect x="{{ day.x }}" y="{{ day.y }}" width="{{ day.width }}" height="{{ day.height }}" rx="2"><title>{{ day.date|date:'d/m/Y' }}: {{ day.amount|vnd }} ₫ · {{ day.orders }} {% translate "giao dịch" %}</title></rect>{% endfor %}<text x="0" y="146">{{ insights.start_date|date:'d/m' }}</text><text x="720" y="146" text-anchor="end">{{ insights.end_date|date:'d/m' }}</text></svg></figure>
         {% else %}
-        <div class="sd-chart-empty"><svg aria-hidden="true"><use href="#s-receipt"/></svg><div><p>Chưa có doanh thu trong kỳ này.</p><span>Biểu đồ sẽ xuất hiện khi có giao dịch đã thanh toán.</span></div></div>
+        <div class="sd-chart-empty"><svg aria-hidden="true"><use href="#s-receipt"/></svg><div><p>{% translate "Chưa có doanh thu trong kỳ này." %}</p><span>{% translate "Biểu đồ sẽ xuất hiện khi có giao dịch đã thanh toán." %}</span></div></div>
         {% endif %}
-        <details class="sd-insights-data"><summary>Xem số liệu từng ngày</summary><div class="sd-insights-table-scroll"><table><caption class="sd-visually-hidden">Doanh thu và giao dịch từng ngày</caption><thead><tr><th scope="col">Ngày</th><th scope="col">Giao dịch</th><th scope="col">Doanh thu</th></tr></thead><tbody>{% for day in insights.chart %}<tr><th scope="row">{{ day.date|date:'d/m/Y' }}</th><td>{{ day.orders }}</td><td>{{ day.amount|vnd }} ₫</td></tr>{% endfor %}</tbody></table></div></details>
+        <details class="sd-insights-data"><summary>{% translate "Xem số liệu từng ngày" %}</summary><div class="sd-insights-table-scroll"><table><caption class="sd-visually-hidden">{% translate "Doanh thu và giao dịch từng ngày" %}</caption><thead><tr><th scope="col">{% translate "Ngày" %}</th><th scope="col">{% translate "Giao dịch" %}</th><th scope="col">{% translate "Doanh thu" %}</th></tr></thead><tbody>{% for day in insights.chart %}<tr><th scope="row">{{ day.date|date:'d/m/Y' }}</th><td>{{ day.orders }}</td><td>{{ day.amount|vnd }} ₫</td></tr>{% endfor %}</tbody></table></div></details>
       {% endif %}
     </div>
     {% endif %}
     {% if insights.health %}
-    <aside class="sd-content-health" aria-labelledby="sd-health-title"><div class="sd-health-heading"><h3 id="sd-health-title">Hoàn thiện thư viện</h3><span>Nội dung</span></div><p>Các mục còn thiếu trước khi sẵn sàng phát.</p><ul>{% for check in insights.health %}<li><a href="{{ check.url }}"><span class="sd-health-icon" aria-hidden="true"><svg><use href="{% if check.issue == 'poster' %}#s-film{% elif check.issue == 'subtitles' %}#s-captions{% else %}#s-video{% endif %}"/></svg></span><span>{{ check.label }}</span><strong{% if not check.count %} class="is-zero"{% endif %}>{{ check.count|vnd }}</strong><span class="sd-health-arrow" aria-hidden="true">↗</span></a></li>{% endfor %}</ul><small>Bao gồm danh mục đang chuẩn bị. Phụ đề không tính chữ đã gắn sẵn trong video.</small></aside>
+    <aside class="sd-content-health" aria-labelledby="sd-health-title"><div class="sd-health-heading"><h3 id="sd-health-title">{% translate "Hoàn thiện thư viện" %}</h3><span>{% translate "Nội dung" %}</span></div><p>{% translate "Các mục còn thiếu trước khi sẵn sàng phát." %}</p><ul>{% for check in insights.health %}<li><a href="{{ check.url }}"><span class="sd-health-icon" aria-hidden="true"><svg><use href="{% if check.issue == 'poster' %}#s-film{% elif check.issue == 'subtitles' %}#s-captions{% else %}#s-video{% endif %}"/></svg></span><span>{{ check.label }}</span><strong{% if not check.count %} class="is-zero"{% endif %}>{{ check.count|vnd }}</strong><span class="sd-health-arrow" aria-hidden="true">↗</span></a></li>{% endfor %}</ul><small>{% translate "Bao gồm danh mục đang chuẩn bị. Phụ đề không tính chữ đã gắn sẵn trong video." %}</small></aside>
     {% endif %}
   </div>
 </section>
