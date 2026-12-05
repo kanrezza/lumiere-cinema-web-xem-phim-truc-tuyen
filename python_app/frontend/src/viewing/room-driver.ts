@@ -1,3 +1,4 @@
+import { uiText } from '../shared/i18n'
 import { postForm } from '../shared/http'
 import type { FormFields } from '../shared/http'
 import { initRoomMedia } from './room-media'
@@ -81,9 +82,9 @@ export function initRoom(room: HTMLElement, initialVideo: HTMLVideoElement | nul
   invite.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(location.href);
-      status.textContent = 'Đã sao chép liên kết mời.';
+      status.textContent = uiText('Đã sao chép liên kết mời.');
     } catch {
-      status.textContent = 'Liên kết mời ' + location.href;
+      status.textContent = uiText('Liên kết mời ') + location.href;
     }
   });
 
@@ -91,7 +92,7 @@ export function initRoom(room: HTMLElement, initialVideo: HTMLVideoElement | nul
     try {
       return await postForm<RoomSnapshot>(endpoint, data);
     } catch (error) {
-      status.textContent = error instanceof Error ? error.message : 'Không thể kết nối phòng.';
+      status.textContent = error instanceof Error ? error.message : uiText('Không thể kết nối phòng.');
       throw error;
     }
   }
@@ -110,11 +111,11 @@ export function initRoom(room: HTMLElement, initialVideo: HTMLVideoElement | nul
   if (isHost) {
     syncTimer = setInterval(sync, 6000);
     close?.addEventListener('click', async () => {
-      if (stopped || !confirm('Kết thúc phòng cho tất cả thành viên?')) return;
+      if (stopped || !confirm(uiText('Kết thúc phòng cho tất cả thành viên?'))) return;
       close.disabled = true;
       try {
         await send({action: 'close'});
-        stopRoom('Phòng đã đóng.');
+        stopRoom(uiText('Phòng đã đóng.'));
         location.href = '/rooms/';
       } catch {
         close.disabled = false;
@@ -194,14 +195,14 @@ export function initRoom(room: HTMLElement, initialVideo: HTMLVideoElement | nul
       const response = await fetch(endpoint, {credentials: 'same-origin'});
       if (stopped) return;
       if ([403, 404, 409].includes(response.status) || response.redirected) {
-        stopRoom('Phòng đã đóng hoặc bạn không còn quyền tham gia.');
+        stopRoom(uiText('Phòng đã đóng hoặc bạn không còn quyền tham gia.'));
         return;
       }
-      if (!response.ok) throw new Error('Đang kết nối lại phòng…');
+      if (!response.ok) throw new Error(uiText('Đang kết nối lại phòng…'));
       const data: RoomSnapshot = await response.json();
       if (stopped) return;
       if (data.closed) {
-        stopRoom('Phòng đã đóng.');
+        stopRoom(uiText('Phòng đã đóng.'));
         return;
       }
       if (media) {
@@ -221,7 +222,7 @@ export function initRoom(room: HTMLElement, initialVideo: HTMLVideoElement | nul
         if (data.playing && video.paused) {
           // Waiting on autoplay here would also delay the roster and chat.
           video.play().catch(() => {
-            if (!stopped) status.textContent = 'Nhấn phát để tham gia buổi chiếu.';
+            if (!stopped) status.textContent = uiText('Nhấn phát để tham gia buổi chiếu.');
           });
         }
         if (!data.playing && !video.paused) video.pause();
@@ -231,7 +232,7 @@ export function initRoom(room: HTMLElement, initialVideo: HTMLVideoElement | nul
     } catch {
       if (!stopped && !reconnecting) {
         reconnecting = true;
-        status.textContent = 'Đang kết nối lại phòng…';
+        status.textContent = uiText('Đang kết nối lại phòng…');
       }
     } finally {
       if (!stopped) pollingTimer = setTimeout(poll, 2000);

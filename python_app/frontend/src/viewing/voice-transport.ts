@@ -1,9 +1,10 @@
+import { uiText } from '../shared/i18n'
 import { csrfToken } from '../shared/http'
 import type { VoiceAction } from './voice-types'
 
 export class VoiceRequestError extends Error {
   constructor(readonly status: number) {
-    super('Không kết nối được với phòng thoại.')
+    super(uiText('Không kết nối được với phòng thoại.'))
   }
 }
 

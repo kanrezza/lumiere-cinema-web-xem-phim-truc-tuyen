@@ -1,3 +1,4 @@
+import { uiText } from '../shared/i18n'
 import { computed, onMounted, onUnmounted, ref, shallowRef } from 'vue'
 import { csrfToken, formParams } from '../shared/http'
 import type { FormFields } from '../shared/http'
@@ -12,7 +13,7 @@ export function useRoomPlaylist(room: HTMLElement) {
   const loaded = ref(false)
   const busy = ref(false)
   const stopped = ref(false)
-  const message = ref('Đang tải danh sách phim…')
+  const message = ref(uiText('Đang tải danh sách phim…'))
   const failed = ref(false)
   const currentEpisode = ref(Number(room.dataset.episodeId) || null)
   const currentMediaVersion = ref(Number(room.dataset.mediaVersion) || 1)
@@ -34,7 +35,7 @@ export function useRoomPlaylist(room: HTMLElement) {
   function endpoint() {
     const url = new URL(room.dataset.playlist || '', window.location.href)
     if (url.origin !== window.location.origin || !url.pathname.startsWith('/rooms/')) {
-      throw new Error('Địa chỉ danh sách phim không hợp lệ.')
+      throw new Error(uiText('Địa chỉ danh sách phim không hợp lệ.'))
     }
     return url.href
   }
@@ -53,7 +54,7 @@ export function useRoomPlaylist(room: HTMLElement) {
   function apply(snapshot: PlaylistSnapshot) {
     if (!Number.isSafeInteger(snapshot.playlist_version) || snapshot.playlist_version < version.value) return
     if (!Array.isArray(snapshot.items) || !Array.isArray(snapshot.suggestions)) {
-      throw new Error('Không đọc được danh sách phim. Hãy thử lại.')
+      throw new Error(uiText('Không đọc được danh sách phim. Hãy thử lại.'))
     }
     version.value = snapshot.playlist_version
     items.value = snapshot.items
@@ -74,14 +75,14 @@ export function useRoomPlaylist(room: HTMLElement) {
     reading = controller
     try {
       const response = await fetch(endpoint(), {credentials: 'same-origin', signal: controller.signal})
-      if (!response.ok || response.redirected) throw new Error('Chưa thể tải danh sách phim. Kiểm tra kết nối rồi thử lại.')
+      if (!response.ok || response.redirected) throw new Error(uiText('Chưa thể tải danh sách phim. Kiểm tra kết nối rồi thử lại.'))
       const snapshot = await response.json() as PlaylistSnapshot
       if (stopped.value || controller.signal.aborted) return
       const firstLoad = !loaded.value
       apply(snapshot)
       if (firstLoad || failed.value) announce('')
     } catch (error) {
-      if (!controller.signal.aborted) announce(error instanceof Error ? error.message : 'Không tải được danh sách phim.', true)
+      if (!controller.signal.aborted) announce(error instanceof Error ? error.message : uiText('Không tải được danh sách phim.'), true)
     } finally {
       if (reading === controller) reading = undefined
       if (!stopped.value) timer = setTimeout(read, 6000)
@@ -101,21 +102,21 @@ export function useRoomPlaylist(room: HTMLElement) {
         headers: {'X-CSRFToken': csrfToken(), 'Content-Type': 'application/x-www-form-urlencoded'},
         body: formParams({action, ...fields, playlist_version: version.value}),
       })
-      if (response.redirected) throw new Error('Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.')
+      if (response.redirected) throw new Error(uiText('Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.'))
       let snapshot: PlaylistSnapshot
       try { snapshot = await response.json() as PlaylistSnapshot }
-      catch { throw new Error('Không đọc được phản hồi. Kiểm tra kết nối và quyền truy cập rồi thử lại.') }
+      catch { throw new Error(uiText('Không đọc được phản hồi. Kiểm tra kết nối và quyền truy cập rồi thử lại.')) }
       if (stopped.value) return
       if (response.ok || response.status === 409) apply(snapshot)
-      if (!response.ok) throw new Error(snapshot.error || 'Danh sách đã thay đổi. Kiểm tra lại trước khi thao tác.')
+      if (!response.ok) throw new Error(snapshot.error || uiText('Danh sách đã thay đổi. Kiểm tra lại trước khi thao tác.'))
       const messages: Record<string, string> = {
-        add: 'Đã thêm vào danh sách phim.', suggest: 'Đã gửi đề xuất cho chủ phòng.',
-        remove: 'Đã bỏ phim khỏi danh sách.', reorder: 'Đã lưu thứ tự xem.',
-        play: 'Đang mở phim cho cả phòng…', approve: 'Đã thêm phim được đề xuất.', reject: 'Đã từ chối đề xuất.',
+        add: uiText('Đã thêm vào danh sách phim.'), suggest: uiText('Đã gửi đề xuất cho chủ phòng.'),
+        remove: uiText('Đã bỏ phim khỏi danh sách.'), reorder: uiText('Đã lưu thứ tự xem.'),
+        play: uiText('Đang mở phim cho cả phòng…'), approve: uiText('Đã thêm phim được đề xuất.'), reject: uiText('Đã từ chối đề xuất.'),
       }
-      announce(messages[action] || 'Đã cập nhật danh sách phim.')
+      announce(messages[action] || uiText('Đã cập nhật danh sách phim.'))
     } catch (error) {
-      if (!stopped.value) announce(error instanceof Error ? error.message : 'Chưa thể cập nhật danh sách.', true)
+      if (!stopped.value) announce(error instanceof Error ? error.message : uiText('Chưa thể cập nhật danh sách.'), true)
     } finally {
       writing = undefined
       busy.value = false
@@ -182,7 +183,7 @@ export function useRoomPlaylist(room: HTMLElement) {
       const episode = new FormData(form).get('episode')
       if (typeof episode !== 'string') return
       if (!loaded.value) {
-        announce('Đang tải danh sách phim. Bạn thử lại sau giây lát.')
+        announce(uiText('Đang tải danh sách phim. Bạn thử lại sau giây lát.'))
         return
       }
       void change(canManage.value ? 'add' : 'suggest', {episode}, form)

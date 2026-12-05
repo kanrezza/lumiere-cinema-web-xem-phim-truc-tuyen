@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { uiText } from '../shared/i18n'
+
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 
 type JoinStatus = 'pending' | 'approved' | 'rejected' | 'open'
@@ -61,20 +63,20 @@ onUnmounted(() => { listeners.abort(); stop() })
 
 <template>
   <section v-if="awaitingApproval" data-lobby-pending>
-    <h2>Đang chờ chủ phòng duyệt</h2>
-    <p role="status">{{ closed ? 'Phòng đã đóng hoặc bạn không còn quyền truy cập.' : 'Trang sẽ báo khi chủ phòng phản hồi.' }}</p>
-    <a class="btn secondary small" :href="checkUrl">Kiểm tra lại</a>
+    <h2>{{ uiText('Đang chờ chủ phòng duyệt') }}</h2>
+    <p role="status">{{ closed ? uiText('Phòng đã đóng hoặc bạn không còn quyền truy cập.') : uiText('Trang sẽ báo khi chủ phòng phản hồi.') }}</p>
+    <a class="btn secondary small" :href="checkUrl">{{ uiText('Kiểm tra lại') }}</a>
   </section>
   <section v-else-if="status === 'rejected'" data-lobby-rejected>
-    <h2>Yêu cầu đã bị từ chối</h2>
-    <p>Chủ phòng đã từ chối yêu cầu vào phòng của bạn.</p>
+    <h2>{{ uiText('Yêu cầu đã bị từ chối') }}</h2>
+    <p>{{ uiText('Chủ phòng đã từ chối yêu cầu vào phòng của bạn.') }}</p>
   </section>
   <form v-else method="post" :action="action" class="room-access-form" data-lobby-form>
     <input type="hidden" name="csrfmiddlewaretoken" :value="csrf">
-    <p v-if="status === 'approved'" data-lobby-approved role="status">Chủ phòng đã duyệt. Bạn có thể vào phòng.</p>
+    <p v-if="status === 'approved'" data-lobby-approved role="status">{{ uiText('Chủ phòng đã duyệt. Bạn có thể vào phòng.') }}</p>
     <label v-if="passwordProtected && status !== 'approved'" data-lobby-password>
-      Mật khẩu phòng<input name="password" type="password" maxlength="128" autocomplete="off" required>
+      {{ uiText('Mật khẩu phòng') }}<input name="password" type="password" maxlength="128" autocomplete="off" required>
     </label>
-    <button class="btn" data-lobby-submit>{{ requiresApproval && status !== 'approved' ? 'Gửi yêu cầu vào phòng' : 'Tham gia phòng' }}</button>
+    <button class="btn" data-lobby-submit>{{ requiresApproval && status !== 'approved' ? uiText('Gửi yêu cầu vào phòng') : uiText('Tham gia phòng') }}</button>
   </form>
 </template>

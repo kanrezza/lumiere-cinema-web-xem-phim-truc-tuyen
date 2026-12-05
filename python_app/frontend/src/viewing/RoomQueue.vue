@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { uiText } from '../shared/i18n'
+
 import { onMounted, onUnmounted, ref, shallowRef } from 'vue'
 
 type Decision = 'approve' | 'reject'
@@ -47,10 +49,10 @@ onUnmounted(() => listeners.abort())
 <template>
   <li v-for="entry in entries" :key="entry.pk" class="admission-request">
     <span class="admission-guest-avatar" aria-hidden="true">{{ Array.from(entry.user__username)[0]?.toUpperCase() }}</span>
-    <div class="admission-guest-copy"><strong>{{ entry.user__username }}</strong><small>Muốn tham gia buổi chiếu</small></div>
+    <div class="admission-guest-copy"><strong>{{ entry.user__username }}</strong><small>{{ uiText('Muốn tham gia buổi chiếu') }}</small></div>
     <span class="admission-decisions">
-      <button type="button" class="admission-allow" :disabled="busy" :aria-label="`Duyệt ${entry.user__username}`" @click="decide('approve', entry.pk)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Cho vào</button>
-      <button type="button" class="admission-decline" :disabled="busy" :aria-label="`Từ chối ${entry.user__username}`" title="Từ chối" @click="decide('reject', entry.pk)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <button type="button" class="admission-allow" :disabled="busy" :aria-label="uiText('Duyệt {p0}', { p0: entry.user__username })" @click="decide('approve', entry.pk)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>{{ uiText('Cho vào') }}</button>
+      <button type="button" class="admission-decline" :disabled="busy" :aria-label="uiText('Từ chối {p0}', { p0: entry.user__username })" :title="uiText('Từ chối')" @click="decide('reject', entry.pk)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </span>
   </li>
 </template>

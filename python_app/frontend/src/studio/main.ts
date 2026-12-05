@@ -1,3 +1,4 @@
+import { uiText } from '../shared/i18n'
 import { createApp } from 'vue'
 import StudioNavigation from './StudioNavigation.vue'
 import StudioPassword from './StudioPassword.vue'
@@ -35,7 +36,7 @@ function mountSearch() {
     inputName: input.name,
     initialQuery: input.value,
     placeholder: input.placeholder,
-    label: fallback.querySelector('label')?.textContent?.trim() || 'Tìm kiếm',
+    label: fallback.querySelector('label')?.textContent?.trim() || uiText('Tìm kiếm'),
     hiddenFields: [...fallback.querySelectorAll<HTMLInputElement>('input[type=hidden]')].map(
       field => ({ name: field.name, value: field.value }),
     ),

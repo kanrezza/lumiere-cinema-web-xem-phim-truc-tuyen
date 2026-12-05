@@ -1,3 +1,4 @@
+import { uiText } from '../shared/i18n'
 import { csrfToken, formParams } from '../shared/http'
 import type { FormFields } from '../shared/http'
 
@@ -60,9 +61,9 @@ export function initCaptions(video: HTMLVideoElement) {
     node.dataset.error = error ? 'true' : 'false';
   };
   const safeUrl = (value: string | undefined) => {
-    if (!value) throw new Error('Phản hồi thiếu địa chỉ phụ đề.');
+    if (!value) throw new Error(uiText('Phản hồi thiếu địa chỉ phụ đề.'));
     const url = new URL(value, window.location.href);
-    if (url.origin !== window.location.origin || !url.pathname.startsWith(scope)) throw new Error('Địa chỉ phụ đề không hợp lệ. Hãy tải lại trang.');
+    if (url.origin !== window.location.origin || !url.pathname.startsWith(scope)) throw new Error(uiText('Địa chỉ phụ đề không hợp lệ. Hãy tải lại trang.'));
     return url.href;
   };
   const showPanel = () => {panel.hidden = false; toggle.setAttribute('aria-expanded', 'true'); closeButton.focus();};
@@ -92,7 +93,7 @@ export function initCaptions(video: HTMLVideoElement) {
     if (!translated.length) return;
     const current = Array.from(video.querySelectorAll<HTMLTrackElement>('track[data-subtitle]'))[Number(selection.value)];
     for (const element of translated) {element.track.mode = 'disabled'; element.remove();}
-    const off = document.createElement('option'); off.value = 'off'; off.textContent = 'Tắt phụ đề';
+    const off = document.createElement('option'); off.value = 'off'; off.textContent = uiText('Tắt phụ đề');
     selection.replaceChildren(off);
     const remaining = Array.from(video.querySelectorAll<HTMLTrackElement>('track[data-subtitle]'));
     remaining.forEach((element, index) => {const option = document.createElement('option'); option.value = String(index); option.textContent = element.label; selection.append(option);});
@@ -103,8 +104,8 @@ export function initCaptions(video: HTMLVideoElement) {
   const addTrack = ({url, language, label, id, translateUrl, translated = false}: TrackDetails) => {
     const trackUrl = safeUrl(url);
     const translationUrl = translateUrl ? safeUrl(translateUrl) : '';
-    if (typeof language !== 'string' || !/^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8}){0,3}$/.test(language)) throw new Error('Ngôn ngữ phụ đề trả về không hợp lệ.');
-    if (typeof label !== 'string' || !label.trim()) throw new Error('Tên phụ đề trả về không hợp lệ.');
+    if (typeof language !== 'string' || !/^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8}){0,3}$/.test(language)) throw new Error(uiText('Ngôn ngữ phụ đề trả về không hợp lệ.'));
+    if (typeof label !== 'string' || !label.trim()) throw new Error(uiText('Tên phụ đề trả về không hợp lệ.'));
     if (id && source.value !== String(id)) invalidateTranslation();
     if (translated) removeTranslated();
     let element = id ? Array.from(video.querySelectorAll<HTMLTrackElement>('track[data-subtitle]')).find(track => track.dataset.subtitleId === String(id)) : null;
@@ -152,8 +153,8 @@ export function initCaptions(video: HTMLVideoElement) {
         body: data ? formParams(data) : undefined,
       });
       let payload: CaptionJob;
-      try {payload = await response.json();} catch (_) {throw new Error('Không đọc được phản hồi. Hãy thử lại sau.');}
-      if (!response.ok) throw new Error(typeof payload.error === 'string' ? payload.error : 'Chưa thể xử lý phụ đề. Kiểm tra quyền xem và thử lại.');
+      try {payload = await response.json();} catch (_) {throw new Error(uiText('Không đọc được phản hồi. Hãy thử lại sau.'));}
+      if (!response.ok) throw new Error(typeof payload.error === 'string' ? payload.error : uiText('Chưa thể xử lý phụ đề. Kiểm tra quyền xem và thử lại.'));
       return payload;
     } finally {clearTimeout(timeout); if (state.controller === controller) state.controller = null;}
   };
@@ -167,8 +168,8 @@ export function initCaptions(video: HTMLVideoElement) {
     const fail = (error: unknown) => {
       if (!active()) return;
       state.busy = false; state.button.disabled = false; updateTranslateButton();
-      const failure = error instanceof Error ? error : new Error('Chưa thể xử lý phụ đề.');
-      const message = failure.name === 'AbortError' ? 'Yêu cầu mất quá nhiều thời gian. Bạn có thể thử lại.' : failure.name === 'TypeError' ? 'Không kết nối được máy chủ. Hãy thử lại.' : failure.message;
+      const failure = error instanceof Error ? error : new Error(uiText('Chưa thể xử lý phụ đề.'));
+      const message = failure.name === 'AbortError' ? uiText('Yêu cầu mất quá nhiều thời gian. Bạn có thể thử lại.') : failure.name === 'TypeError' ? uiText('Không kết nối được máy chủ. Hãy thử lại.') : failure.message;
       setStatus(state.status, message, true);
     };
     const handle = async (job: CaptionJob) => {
@@ -179,11 +180,11 @@ export function initCaptions(video: HTMLVideoElement) {
         setStatus(state.status, messages.ready);
         return;
       }
-      if (job.status === 'failed') throw new Error(job.error || 'Không xử lý được phụ đề. Bạn có thể thử lại.');
-      if (!['pending', 'processing'].includes(job.status)) throw new Error('Trạng thái phụ đề không hợp lệ.');
+      if (job.status === 'failed') throw new Error(job.error || uiText('Không xử lý được phụ đề. Bạn có thể thử lại.'));
+      if (!['pending', 'processing'].includes(job.status)) throw new Error(uiText('Trạng thái phụ đề không hợp lệ.'));
       if (++polls > MAX_POLLS) {
         state.busy = false; state.button.disabled = false; updateTranslateButton();
-        setStatus(state.status, 'Tác vụ vẫn đang xử lý. Bạn có thể tiếp tục xem và bấm lại để kiểm tra sau.');
+        setStatus(state.status, uiText('Tác vụ vẫn đang xử lý. Bạn có thể tiếp tục xem và bấm lại để kiểm tra sau.'));
         return;
       }
       const statusUrl = safeUrl(job.status_url);
@@ -203,20 +204,20 @@ export function initCaptions(video: HTMLVideoElement) {
   translateForm.addEventListener('submit', event => {
     event.preventDefault();
     const option = sourceOption();
-    if (!option?.dataset.translateUrl) {setStatus(translateStatus, 'Cần phụ đề gốc trước khi dịch.', true); return;}
-    if ((option.dataset.language || '').split('-')[0] === target.value) {setStatus(translateStatus, 'Hãy chọn ngôn ngữ khác với phụ đề gốc.', true); return;}
+    if (!option?.dataset.translateUrl) {setStatus(translateStatus, uiText('Cần phụ đề gốc trước khi dịch.'), true); return;}
+    if ((option.dataset.language || '').split('-')[0] === target.value) {setStatus(translateStatus, uiText('Hãy chọn ngôn ngữ khác với phụ đề gốc.'), true); return;}
     runJob(translationState, option.dataset.translateUrl, {target: target.value, retry: '1'}, job => {
-      if (job.target !== target.value || !job.track_url) throw new Error('Bản dịch trả về không khớp ngôn ngữ đã chọn.');
+      if (job.target !== target.value || !job.track_url) throw new Error(uiText('Bản dịch trả về không khớp ngôn ngữ đã chọn.'));
       addTrack({url: job.track_url, language: job.target, label: job.label, translated: true});
-    }, {pending: 'Đang dịch phụ đề… Bạn vẫn có thể tiếp tục xem.', ready: 'Đã bật phụ đề dịch tự động.'});
+    }, {pending: uiText('Đang dịch phụ đề… Bạn vẫn có thể tiếp tục xem.'), ready: uiText('Đã bật phụ đề dịch tự động.')});
   });
   generateForm.addEventListener('submit', event => {
     event.preventDefault();
     runJob(generationState, generateUrl, {language: speechLanguage.value, retry: '1'}, job => {
       const subtitle = job.subtitle;
-      if (!subtitle || !Number.isInteger(subtitle.id) || subtitle.id <= 0) throw new Error('Chưa tìm thấy lời thoại để tạo phụ đề.');
+      if (!subtitle || !Number.isInteger(subtitle.id) || subtitle.id <= 0) throw new Error(uiText('Chưa tìm thấy lời thoại để tạo phụ đề.'));
       addTrack({url: subtitle.url, language: subtitle.language, label: subtitle.label, id: subtitle.id, translateUrl: subtitle.translate_url});
-    }, {pending: 'Đang tạo phụ đề từ lời thoại… Bạn có thể tiếp tục xem.', ready: 'Đã tạo và bật phụ đề. Bạn có thể dịch sang ngôn ngữ khác.'});
+    }, {pending: uiText('Đang tạo phụ đề từ lời thoại… Bạn có thể tiếp tục xem.'), ready: uiText('Đã tạo và bật phụ đề. Bạn có thể dịch sang ngôn ngữ khác.')});
   });
   speechLanguage.addEventListener('change', () => {cancel(generationState); setStatus(generateStatus, '');});
   const stop = () => {stopped = true; for (const state of states) cancel(state);};

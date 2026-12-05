@@ -1,3 +1,4 @@
+import { uiText } from '../shared/i18n'
 import { csrfToken, formParams, postForm } from '../shared/http'
 
 interface HlsInstance {
@@ -73,7 +74,7 @@ export function initPlayback(video: HTMLVideoElement) {
     } catch {
       if (playOnReady && !stopped && current === generation) {
         const message = document.getElementById('player-status')
-        if (message) message.textContent = 'Nhấn Phát để bắt đầu tập này.'
+        if (message) message.textContent = uiText('Nhấn Phát để bắt đầu tập này.')
       }
     }
   }
@@ -116,7 +117,7 @@ export function initPlayback(video: HTMLVideoElement) {
         removeReady()
         const playOnReady = first && video.dataset.playOnReady === 'true'
         first = false
-        status.textContent = 'Sẵn sàng phát'
+        status.textContent = uiText('Sẵn sàng phát')
         retry.hidden = true
         video.dataset.loading = 'false'
         void resume(playing, playOnReady, current)
@@ -131,7 +132,7 @@ export function initPlayback(video: HTMLVideoElement) {
         hls = new Hls({enableWorker: true})
         hls.on(Hls.Events.ERROR, (_event, data) => {
           if (data.fatal && !stopped && current === generation) {
-            showFailure('Không thể phát video. Nguồn phát có thể đã hết hạn hoặc phiên đang được dùng ở thiết bị khác.')
+            showFailure(uiText('Không thể phát video. Nguồn phát có thể đã hết hạn hoặc phiên đang được dùng ở thiết bị khác.'))
           }
         })
         hls.loadSource(source)
@@ -139,11 +140,11 @@ export function initPlayback(video: HTMLVideoElement) {
       } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
         video.src = source
       } else {
-        showFailure('Trình duyệt này chưa hỗ trợ phát HLS. Hãy dùng trình duyệt hiện đại.')
+        showFailure(uiText('Trình duyệt này chưa hỗ trợ phát HLS. Hãy dùng trình duyệt hiện đại.'))
       }
     } catch (error) {
       if (!stopped && current === generation) {
-        showFailure(error instanceof Error ? error.message : 'Chưa thể lấy nguồn phát. Hãy thử lại.')
+        showFailure(error instanceof Error ? error.message : uiText('Chưa thể lấy nguồn phát. Hãy thử lại.'))
       }
     } finally {
       loading = false
@@ -152,7 +153,7 @@ export function initPlayback(video: HTMLVideoElement) {
 
   const onPlaying = () => {
     hasPlayed = true
-    if (!stopped && video.dataset.loading !== 'true') status.textContent = premiere ? 'Đang công chiếu' : 'Đang phát'
+    if (!stopped && video.dataset.loading !== 'true') status.textContent = premiere ? uiText('Đang công chiếu') : uiText('Đang phát')
   }
   const onQualitySelect = (event: Event) => {
     const height = (event as CustomEvent<{height?: number | 'auto'}>).detail?.height

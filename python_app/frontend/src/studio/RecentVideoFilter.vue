@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { uiText } from '../shared/i18n'
+
 import { computed, onUnmounted, ref, watchEffect } from 'vue'
 
 const props = defineProps<{
@@ -21,10 +23,10 @@ onUnmounted(() => {
 
 <template>
   <div class="sd-video-filter">
-    <label for="studio-video-status">Lọc video theo trạng thái</label>
+    <label for="studio-video-status">{{ uiText('Lọc video theo trạng thái') }}</label>
     <select id="studio-video-status" v-model="status">
-      <option value="">Tất cả trạng thái</option>
-      <option v-for="option in options" :key="option.value" :value="option.value">{{ option.label }}</option>
+      <option value="">{{ uiText('Tất cả trạng thái') }}</option>
+      <option v-for="option in options" :key="option.value" :value="option.value">{{ uiText(option.label) }}</option>
     </select>
     <span role="status">{{ visibleRows.length }} / {{ rows.length }} video</span>
   </div>

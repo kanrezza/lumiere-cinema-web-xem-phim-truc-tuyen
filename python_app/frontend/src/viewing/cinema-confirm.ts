@@ -1,3 +1,4 @@
+import { uiText } from '../shared/i18n'
 /** Keep a moderation confirmation inside the auditorium, including fullscreen. */
 export function confirmRoomKick(room: HTMLElement, name: string): Promise<boolean> {
   return new Promise(resolve => {
@@ -6,18 +7,18 @@ export function confirmRoomKick(room: HTMLElement, name: string): Promise<boolea
     dialog.setAttribute('aria-labelledby', 'cinema-kick-title')
     const title = document.createElement('h2')
     title.id = 'cinema-kick-title'
-    title.textContent = `Loại ${name} khỏi phòng?`
+    title.textContent = uiText('Loại {p0} khỏi phòng?', { p0: name })
     const description = document.createElement('p')
-    description.textContent = 'Người này sẽ rời buổi chiếu và không thể vào lại bằng liên kết phòng.'
+    description.textContent = uiText('Người này sẽ rời buổi chiếu và không thể vào lại bằng liên kết phòng.')
     const actions = document.createElement('div')
     const cancel = document.createElement('button')
     cancel.type = 'button'
     cancel.className = 'btn secondary small'
-    cancel.textContent = 'Giữ lại'
+    cancel.textContent = uiText('Giữ lại')
     const confirm = document.createElement('button')
     confirm.type = 'button'
     confirm.className = 'btn small'
-    confirm.textContent = 'Loại khỏi phòng'
+    confirm.textContent = uiText('Loại khỏi phòng')
     actions.append(cancel, confirm)
     dialog.append(title, description, actions)
     room.append(dialog)

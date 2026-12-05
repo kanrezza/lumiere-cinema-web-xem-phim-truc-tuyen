@@ -1,11 +1,13 @@
 <script setup lang="ts">
+import { uiText } from '../shared/i18n'
+
 import { nextTick, onMounted, onUnmounted, shallowRef } from 'vue'
 import type { RoomMember } from './room-types'
 import type { VoiceMemberState } from './voice-types'
 
 const voiceLabels = {
-  muted: 'Chủ phòng đã tắt mic', off: 'Chưa vào thoại',
-  speaking: 'Mic đang bật', listening: 'Đang nghe',
+  muted: uiText('Chủ phòng đã tắt mic'), off: uiText('Chưa vào thoại'),
+  speaking: uiText('Mic đang bật'), listening: uiText('Đang nghe'),
 }
 
 const { room, count } = defineProps<{ room: HTMLElement; count: HTMLElement | null }>()
@@ -21,8 +23,8 @@ function initial(name: string) {
 }
 
 function roleFor(id: number) {
-  const role = String(id) === host ? 'Chủ phòng' : 'Thành viên'
-  return String(id) === currentUser ? `${role} · Bạn` : role
+  const role = String(id) === host ? uiText('Chủ phòng') : uiText('Thành viên')
+  return String(id) === currentUser ? uiText('{p0} · Bạn', { p0: role }) : role
 }
 
 async function applyRoster(event: Event) {
@@ -70,12 +72,12 @@ onUnmounted(() => listeners.abort())
       <button v-if="isHost && String(member.user_id) !== currentUser" type="button" class="room-mic-action"
               :data-voice-mute="member.user_id" :data-muted="String(voiceState(member.user_id)?.mode === 'muted')"
               :disabled="voiceState(member.user_id)?.disabled ?? true"
-              :aria-label="`${voiceState(member.user_id)?.mode === 'muted' ? 'Cho phép bật mic' : 'Tắt mic'} cho ${member.user__username}`">
-        {{ voiceState(member.user_id)?.mode === 'muted' ? 'Cho phép bật mic' : 'Tắt mic' }}
+              :aria-label="uiText('{p0} cho {p1}', { p0: voiceState(member.user_id)?.mode === 'muted' ? uiText('Cho phép bật mic') : uiText('Tắt mic'), p1: member.user__username })">
+        {{ voiceState(member.user_id)?.mode === 'muted' ? uiText('Cho phép bật mic') : uiText('Tắt mic') }}
       </button>
       <button v-if="isHost && String(member.user_id) !== currentUser"
-              type="button" class="room-member-action room-member-kick" title="Loại khỏi phòng"
-              :aria-label="`Loại ${member.user__username} khỏi phòng`" @click="kick(member, $event)">×</button>
+              type="button" class="room-member-action room-member-kick" :title="uiText('Loại khỏi phòng')"
+              :aria-label="uiText('Loại {p0} khỏi phòng', { p0: member.user__username })" @click="kick(member, $event)">{{ uiText('×') }}</button>
     </div>
   </div>
 </template>

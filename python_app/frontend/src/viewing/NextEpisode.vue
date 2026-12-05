@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { uiText } from '../shared/i18n'
+
 import { onMounted, onUnmounted, ref } from 'vue'
 
 const { video, title, href, preference, viewer } = defineProps<{
@@ -22,7 +24,7 @@ function stop(announce = false) {
   window.clearInterval(timer)
   timer = undefined
   remaining.value = null
-  if (announce) announcement.value = 'Đã hủy tự phát tập tiếp theo.'
+  if (announce) announcement.value = uiText('Đã hủy tự phát tập tiếp theo.')
 }
 
 function clear() {
@@ -41,11 +43,11 @@ function showCountdown() {
   stop()
   showNext.value = true
   if (!enabled.value || document.hidden) {
-    announcement.value = 'Tập tiếp theo đã sẵn sàng.'
+    announcement.value = uiText('Tập tiếp theo đã sẵn sàng.')
     return
   }
   remaining.value = 7
-  announcement.value = 'Tập tiếp theo sẽ tự phát sau 7 giây.'
+  announcement.value = uiText('Tập tiếp theo sẽ tự phát sau 7 giây.')
   timer = window.setInterval(() => {
     if (!video.ended || document.hidden) return stop()
     if (remaining.value === null) return
@@ -77,16 +79,16 @@ onUnmounted(() => { listeners.abort(); stop() })
 <template>
   <Teleport :to="preference">
     <label class="watch-autoplay" data-autoplay-setting>
-      <input :checked="enabled" type="checkbox" data-autoplay-next @change="setEnabled"> Tự phát tập tiếp theo
+      <input :checked="enabled" type="checkbox" data-autoplay-next @change="setEnabled"> {{ uiText('Tự phát tập tiếp theo') }}
     </label>
   </Teleport>
   <section class="player-next" aria-labelledby="player-next-title" data-next-episode data-vue-next-episode="true" :hidden="!showNext">
-    <p class="player-next-label">Tập tiếp theo</p>
+    <p class="player-next-label">{{ uiText('Tập tiếp theo') }}</p>
     <h2 id="player-next-title">{{ title }}</h2>
-    <p class="player-next-countdown" data-next-countdown :hidden="remaining === null">Tự phát sau <span data-next-seconds>{{ remaining ?? 7 }}</span> giây</p>
+    <p class="player-next-countdown" data-next-countdown :hidden="remaining === null">{{ uiText('Tự phát sau') }} <span data-next-seconds>{{ remaining ?? 7 }}</span> {{ uiText('giây') }}</p>
     <div class="player-next-actions">
-      <a ref="nextLink" class="btn small" :href="href" data-next-link>Phát tập kế</a>
-      <button type="button" class="btn small secondary" data-next-cancel :hidden="remaining === null" @click="cancel">Hủy tự phát</button>
+      <a ref="nextLink" class="btn small" :href="href" data-next-link>{{ uiText('Phát tập kế') }}</a>
+      <button type="button" class="btn small secondary" data-next-cancel :hidden="remaining === null" @click="cancel">{{ uiText('Hủy tự phát') }}</button>
     </div>
     <span class="sr-only" role="status" data-next-announcement>{{ announcement }}</span>
   </section>

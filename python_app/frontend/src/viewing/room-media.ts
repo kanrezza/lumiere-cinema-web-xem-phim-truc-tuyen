@@ -1,3 +1,4 @@
+import { uiText } from '../shared/i18n'
 import type { RoomMediaState } from './room-types'
 
 export type MountPlayer = (video: HTMLVideoElement) => () => void
@@ -29,7 +30,7 @@ export function initRoomMedia(
   function roomUrl(path: string) {
     const url = new URL(path, window.location.href)
     const roomPath = new URL(room.dataset.state || '', window.location.href).pathname.replace(/state\/$/, '')
-    if (url.origin !== location.origin || !url.pathname.startsWith(roomPath)) throw new Error('Địa chỉ phòng không hợp lệ.')
+    if (url.origin !== location.origin || !url.pathname.startsWith(roomPath)) throw new Error(uiText('Địa chỉ phòng không hợp lệ.'))
     return url.href
   }
 
@@ -38,7 +39,7 @@ export function initRoomMedia(
     version = state.media_version!
     room.dataset.mediaVersion = String(version)
     const next = [version, state.episode_id ?? '', Boolean(state.can_watch)].join(':')
-    if (title) title.textContent = state.title ? state.title + (state.episode_title ? ' · ' + state.episode_title : '') : 'Chưa chọn phim'
+    if (title) title.textContent = state.title ? state.title + (state.episode_title ? ' · ' + state.episode_title : '') : uiText('Chưa chọn phim')
     for (const input of room.querySelectorAll<HTMLInputElement>('input[name=media_version]')) input.value = String(version)
     if (!screen || !state.player_url || next === signature || next === pendingSignature) return
 
@@ -52,18 +53,18 @@ export function initRoomMedia(
     screen.setAttribute('aria-busy', 'true')
     const loading = document.createElement('p')
     loading.className = 'room-waiting'
-    loading.textContent = 'Đang chuyển phim cho phòng…'
+    loading.textContent = uiText('Đang chuyển phim cho phòng…')
     screen.replaceChildren(loading)
     try {
       const response = await fetch(roomUrl(state.player_url), {credentials: 'same-origin', signal: controller.signal})
-      if (!response.ok || response.redirected) throw new Error('Chưa thể tải phim trong phòng.')
+      if (!response.ok || response.redirected) throw new Error(uiText('Chưa thể tải phim trong phòng.'))
       const html = await response.text()
       if (disposed || controller.signal.aborted) return
       const parsed = document.createElement('template')
       parsed.innerHTML = html
       const fragment = parsed.content.querySelector<HTMLElement>('[data-media-version][data-can-watch]')
       if (!fragment || fragment.dataset.mediaVersion !== String(version) || fragment.dataset.canWatch !== String(Boolean(state.can_watch))) {
-        throw new Error('Phim vừa thay đổi. Đang cập nhật lại…')
+        throw new Error(uiText('Phim vừa thay đổi. Đang cập nhật lại…'))
       }
       screen.replaceChildren(fragment)
       const video = screen.querySelector<HTMLVideoElement>('video#player')
@@ -72,7 +73,7 @@ export function initRoomMedia(
       signature = next
       if (status) status.textContent = ''
     } catch (error) {
-      if (!controller.signal.aborted && status) status.textContent = error instanceof Error ? error.message : 'Không thể chuyển phim.'
+      if (!controller.signal.aborted && status) status.textContent = error instanceof Error ? error.message : uiText('Không thể chuyển phim.')
     } finally {
       if (mediaRequest === controller) {
         mediaRequest = undefined
@@ -101,19 +102,19 @@ export function initRoomMedia(
         credentials: 'same-origin', signal: controller.signal,
         headers: {'X-Lumiere-Room-Selection': '1'},
       })
-      if (!response.ok || response.redirected) throw new Error('Không thể tải danh sách phim.')
+      if (!response.ok || response.redirected) throw new Error(uiText('Không thể tải danh sách phim.'))
       const html = await response.text()
       if (disposed || controller.signal.aborted) return
       const parsed = document.createElement('template')
       parsed.innerHTML = html
       const content = parsed.content.querySelector('[data-room-picker-content]')
-      if (!content) throw new Error('Danh sách phim chưa sẵn sàng.')
+      if (!content) throw new Error(uiText('Danh sách phim chưa sẵn sàng.'))
       results.replaceChildren(content)
       if (focusSearch && picker && !picker.hidden) {
         results.querySelector<HTMLInputElement>('input[type="search"]')?.focus({preventScroll: true})
       }
     } catch (error) {
-      if (!controller.signal.aborted) pickerFeedback(error instanceof Error ? error.message : 'Không thể tìm phim.', true)
+      if (!controller.signal.aborted) pickerFeedback(error instanceof Error ? error.message : uiText('Không thể tìm phim.'), true)
     } finally {
       if (pickerRequest === controller) {
         pickerRequest = undefined
@@ -195,17 +196,17 @@ export function initRoomMedia(
           method: 'POST', credentials: 'same-origin', body: new FormData(form),
           headers: {'X-Lumiere-Room-Selection': '1'},
         })
-        if (response.redirected || ![200, 409].includes(response.status)) throw new Error('Chưa thể chọn phim. Kiểm tra quyền xem và thử lại.')
+        if (response.redirected || ![200, 409].includes(response.status)) throw new Error(uiText('Chưa thể chọn phim. Kiểm tra quyền xem và thử lại.'))
         const state = await response.json() as RoomMediaState & {error?: string}
         await apply(state)
         if (response.status === 409) {
           await loadPicker(selectionEndpoint)
-          pickerFeedback(state.error || 'Chủ phòng đã chọn phim khác. Vui lòng chọn lại.', true)
+          pickerFeedback(state.error || uiText('Chủ phòng đã chọn phim khác. Vui lòng chọn lại.'), true)
         } else {
           closePicker()
         }
       } catch (error) {
-        pickerFeedback(error instanceof Error ? error.message : 'Không thể chọn phim.', true)
+        pickerFeedback(error instanceof Error ? error.message : uiText('Không thể chọn phim.'), true)
       } finally {
         selecting = false
         if (button) button.disabled = false

@@ -1,3 +1,4 @@
+import { uiText } from '../shared/i18n'
 import { csrfToken, formParams } from '../shared/http'
 import type { FormFields } from '../shared/http'
 
@@ -48,13 +49,13 @@ export function initAdmission(room: HTMLElement) {
     if (!preserveEdits || !data.has_password) removePassword.checked = false;
     removePassword.disabled = !data.has_password;
     version.value = data.settings_version;
-    passwordStatus.textContent = data.has_password ? 'Phòng đang có mật khẩu.' : 'Phòng chưa đặt mật khẩu.';
+    passwordStatus.textContent = data.has_password ? uiText('Phòng đang có mật khẩu.') : uiText('Phòng chưa đặt mật khẩu.');
   }
 
   function refreshSettings(data: AdmissionState) {
     if (data.settings_version === version.value) return;
     if (approval.checked !== savedApproval || password.value || removePassword.checked) {
-      status.textContent = 'Cài đặt phòng vừa thay đổi. Bản chỉnh sửa của bạn vẫn được giữ.';
+      status.textContent = uiText('Cài đặt phòng vừa thay đổi. Bản chỉnh sửa của bạn vẫn được giữ.');
       return;
     }
     settings(data);
@@ -77,17 +78,17 @@ export function initAdmission(room: HTMLElement) {
         headers: {'X-CSRFToken': csrfToken()},
         body: formParams(data),
       });
-      if (response.redirected) throw new Error('Phiên đăng nhập đã hết hạn.');
+      if (response.redirected) throw new Error(uiText('Phiên đăng nhập đã hết hạn.'));
       const result: AdmissionState = await response.json().catch(() => ({}));
       if (stopped) return;
       if (response.status === 409 && data.action === 'settings' && result.settings_version) settings(result, true);
-      if (!response.ok) throw new Error(result.error || 'Không thể cập nhật phòng. Hãy thử lại.');
+      if (!response.ok) throw new Error(result.error || uiText('Không thể cập nhật phòng. Hãy thử lại.'));
       renderQueue(result);
       if (data.action === 'settings') settings(result);
       else refreshSettings(result);
-      status.textContent = {approve: 'Đã duyệt yêu cầu.', reject: 'Đã từ chối yêu cầu.', settings: 'Đã lưu cài đặt phòng.'}[data.action];
+      status.textContent = {approve: uiText('Đã duyệt yêu cầu.'), reject: uiText('Đã từ chối yêu cầu.'), settings: uiText('Đã lưu cài đặt phòng.')}[data.action];
     } catch (error) {
-      status.textContent = error instanceof Error ? error.message : 'Không thể cập nhật phòng.';
+      status.textContent = error instanceof Error ? error.message : uiText('Không thể cập nhật phòng.');
     } finally {
       pendingAction = false;
       if (!stopped) room.dispatchEvent(new CustomEvent('lumiere:room-queue-busy', {detail: false}));

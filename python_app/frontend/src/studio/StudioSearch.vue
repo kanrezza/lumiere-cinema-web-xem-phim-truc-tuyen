@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { uiText } from '../shared/i18n'
+
 import { ref } from 'vue'
 
 const props = defineProps<{
@@ -31,9 +33,9 @@ function clearQuery() {
       </label>
       <input v-model="query" ref="input" id="searchbar" type="search" :name="inputName"
              :placeholder="placeholder" :aria-describedby="help ? 'searchbar_helptext' : undefined">
-      <input type="submit" value="Tìm kiếm">
+      <input type="submit" :value="uiText('Tìm kiếm')">
       <button v-if="query" class="studio-clear-search" type="button" @click="clearQuery">
-        Xóa từ khóa
+        {{ uiText('Xóa từ khóa') }}
       </button>
       <span v-if="clearHref" class="small quiet">
         {{ resultCount }} <a :href="clearHref">{{ clearLabel }}</a>

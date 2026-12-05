@@ -1,3 +1,4 @@
+import { uiText } from '../shared/i18n'
 import { csrfToken } from '../shared/http'
 import { createVoiceActivityMonitor } from './voice-activity'
 import { createVoicePeers } from './voice-peers'
@@ -63,16 +64,16 @@ export function initVoice(room: HTMLElement): void {
   function render() {
     let message = notice
     if (!message) {
-      if (closed) message = 'Đã ngắt trò chuyện thoại.'
-      else if (recovering) message = 'Đang kết nối lại trò chuyện thoại…'
-      else if (!canListen) message = 'Trình duyệt này chưa hỗ trợ trò chuyện thoại.'
-      else if (joinBusy) message = 'Đang kết nối âm thanh phòng. Mic đang tắt.'
-      else if (!session) message = 'Chưa kết nối âm thanh. Bấm avatar của bạn để thử lại.'
-      else if (selfMuted) message = 'Chủ phòng đã tắt mic của bạn. Bạn vẫn nghe được mọi người.'
-      else if (peers.retrying()) message = 'Đang thử lại kết nối thoại với thành viên.'
-      else if (microphone) message = 'Mic đang bật.'
-      else if (!canSpeak) message = 'Bạn đang nghe. Bật mic cần trình duyệt hỗ trợ và kết nối HTTPS.'
-      else message = 'Đang nghe phòng. Bấm avatar trên ghế của bạn để bật mic.'
+      if (closed) message = uiText('Đã ngắt trò chuyện thoại.')
+      else if (recovering) message = uiText('Đang kết nối lại trò chuyện thoại…')
+      else if (!canListen) message = uiText('Trình duyệt này chưa hỗ trợ trò chuyện thoại.')
+      else if (joinBusy) message = uiText('Đang kết nối âm thanh phòng. Mic đang tắt.')
+      else if (!session) message = uiText('Chưa kết nối âm thanh. Bấm avatar của bạn để thử lại.')
+      else if (selfMuted) message = uiText('Chủ phòng đã tắt mic của bạn. Bạn vẫn nghe được mọi người.')
+      else if (peers.retrying()) message = uiText('Đang thử lại kết nối thoại với thành viên.')
+      else if (microphone) message = uiText('Mic đang bật.')
+      else if (!canSpeak) message = uiText('Bạn đang nghe. Bật mic cần trình duyệt hỗ trợ và kết nối HTTPS.')
+      else message = uiText('Đang nghe phòng. Bấm avatar trên ghế của bạn để bật mic.')
     }
     const micState = selfMuted ? 'muted' : microphone ? 'live' : 'off'
     const showAudio = peers.blockedAudio()
@@ -170,7 +171,7 @@ export function initVoice(room: HTMLElement): void {
       if (wasRecovering && session) activity.resume()
       if (session && data.self.voice_session !== session) {
         stopSession()
-        notice = 'Phiên thoại đã kết thúc. Bấm avatar của bạn để kết nối lại.'
+        notice = uiText('Phiên thoại đã kết thúc. Bấm avatar của bạn để kết nối lại.')
       }
       selfMuted = data.self.host_muted
       if (selfMuted) {
@@ -221,7 +222,7 @@ export function initVoice(room: HTMLElement): void {
         revision += 1
         return true
       } catch {
-        notice = 'Chưa kết nối được âm thanh. Bấm avatar của bạn để thử lại.'
+        notice = uiText('Chưa kết nối được âm thanh. Bấm avatar của bạn để thử lại.')
         return false
       } finally {
         joining = null
@@ -254,7 +255,7 @@ export function initVoice(room: HTMLElement): void {
       micBusy = true
       render()
       try { await post('mic', {session, enabled: 'false'}) }
-      catch { notice = 'Mic đã tắt trên thiết bị.' }
+      catch { notice = uiText('Mic đã tắt trên thiết bị.') }
       micBusy = false
     } else {
       const change = ++micChange
@@ -291,7 +292,7 @@ export function initVoice(room: HTMLElement): void {
         microphone.addEventListener('ended', () => {
           if (microphone !== track) return
           clearMicrophone()
-          notice = 'Mic đã ngắt kết nối.'
+          notice = uiText('Mic đã ngắt kết nối.')
           post('mic', {session, enabled: 'false'}).catch(() => {})
           render()
           schedulePoll()
@@ -301,9 +302,9 @@ export function initVoice(room: HTMLElement): void {
         if (enabledSession && enabledSession === session) post('mic', {session, enabled: 'false'}).catch(() => {})
         if (change !== micChange || closed || suspended) return
         const reason = error instanceof Error ? error.name : ''
-        notice = reason === 'NotAllowedError' ? 'Hãy cấp quyền dùng mic trong trình duyệt.'
-          : reason === 'NotFoundError' ? 'Chưa tìm thấy mic trên thiết bị.'
-          : 'Chưa bật được mic. Hãy kiểm tra thiết bị và thử lại.'
+        notice = reason === 'NotAllowedError' ? uiText('Hãy cấp quyền dùng mic trong trình duyệt.')
+          : reason === 'NotFoundError' ? uiText('Chưa tìm thấy mic trên thiết bị.')
+          : uiText('Chưa bật được mic. Hãy kiểm tra thiết bị và thử lại.')
       } finally {
         if (pendingMicrophone === track) pendingMicrophone = null
         if (change === micChange) micBusy = false
@@ -337,7 +338,7 @@ export function initVoice(room: HTMLElement): void {
       }
       notice = ''
       peers.reconcile()
-    } catch { notice = 'Chưa cập nhật được mic của thành viên.'; }
+    } catch { notice = uiText('Chưa cập nhật được mic của thành viên.'); }
     finally {
       muteRequests.delete(id)
       renderMembers()

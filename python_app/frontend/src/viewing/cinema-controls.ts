@@ -1,3 +1,4 @@
+import { uiText } from '../shared/i18n'
 type FullscreenDocument = Document & {
   webkitFullscreenElement?: Element | null
   webkitExitFullscreen?: () => Promise<void> | void
@@ -38,9 +39,9 @@ export function initCinemaControls(room: HTMLElement) {
 
   function renderFullscreen() {
     const active = isFullscreen()
-    if (label) label.textContent = active ? 'Thu nhỏ rạp' : 'Phóng to rạp'
+    if (label) label.textContent = active ? uiText('Thu nhỏ rạp') : uiText('Phóng to rạp')
     button?.setAttribute('aria-pressed', String(active))
-    button?.setAttribute('title', active ? 'Thoát chế độ toàn màn hình' : 'Mở rạp toàn màn hình')
+    button?.setAttribute('title', active ? uiText('Thoát chế độ toàn màn hình') : uiText('Mở rạp toàn màn hình'))
   }
 
   function exitFallback() {
@@ -92,7 +93,7 @@ export function initCinemaControls(room: HTMLElement) {
         fallback = true
         room.classList.add('is-immersive')
         document.body.style.overflow = 'hidden'
-        announceFullscreen('Trình duyệt chưa hỗ trợ toàn màn hình cho rạp. Đã mở rạp kín vùng xem; nhấn Esc để thu nhỏ.')
+        announceFullscreen(uiText('Trình duyệt chưa hỗ trợ toàn màn hình cho rạp. Đã mở rạp kín vùng xem; nhấn Esc để thu nhỏ.'))
         keepNotice = true
       }
       if (!keepNotice) clearFullscreenNotice()
@@ -102,8 +103,8 @@ export function initCinemaControls(room: HTMLElement) {
       if (!disposed) {
         if (fullscreenMatches(entering)) clearFullscreenNotice()
         else announceFullscreen(entering
-          ? 'Trình duyệt chưa cho phép mở toàn màn hình. Hãy bấm Phóng to rạp để thử lại.'
-          : 'Chưa thể thoát toàn màn hình. Nhấn Esc hoặc thử Thu nhỏ rạp lần nữa.')
+          ? uiText('Trình duyệt chưa cho phép mở toàn màn hình. Hãy bấm Phóng to rạp để thử lại.')
+          : uiText('Chưa thể thoát toàn màn hình. Nhấn Esc hoặc thử Thu nhỏ rạp lần nữa.'))
       }
     } finally {
       busy = false
@@ -134,7 +135,7 @@ export function initCinemaControls(room: HTMLElement) {
       approvalButton.setAttribute('aria-expanded', 'true')
       approvalClose?.focus({preventScroll: true})
     } catch {
-      if (status) status.textContent = 'Không thể mở mục duyệt thành viên. Hãy tải lại trang rồi thử lại.'
+      if (status) status.textContent = uiText('Không thể mở mục duyệt thành viên. Hãy tải lại trang rồi thử lại.')
     }
   }
 

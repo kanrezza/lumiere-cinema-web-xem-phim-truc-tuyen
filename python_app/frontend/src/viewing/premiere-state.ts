@@ -1,3 +1,4 @@
+import { uiText } from '../shared/i18n'
 export interface PremiereMessage {
   id: number
   user_id: number
@@ -58,5 +59,5 @@ export function countdownLabel(seconds: number): string {
   const hours = String(Math.floor(value % 86400 / 3600)).padStart(2, '0')
   const minutes = String(Math.floor(value % 3600 / 60)).padStart(2, '0')
   const remaining = String(value % 60).padStart(2, '0')
-  return (days ? days + ' ngày · ' : '') + hours + ':' + minutes + ':' + remaining
+  return (days ? days + uiText(' ngày · ') : '') + hours + ':' + minutes + ':' + remaining
 }

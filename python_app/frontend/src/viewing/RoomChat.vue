@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { uiText } from '../shared/i18n'
+
 import { nextTick, onMounted, onUnmounted, ref, shallowRef } from 'vue'
 import type { ChatMessage } from './room-types'
 
@@ -51,7 +53,7 @@ function toggleChat() {
   body.hidden = collapsed.value
   panel?.classList.toggle('is-collapsed', collapsed.value)
   collapseButton.setAttribute('aria-expanded', String(!collapsed.value))
-  const label = collapsed.value ? 'Mở trò chuyện' : 'Thu gọn trò chuyện'
+  const label = collapsed.value ? uiText('Mở trò chuyện') : uiText('Thu gọn trò chuyện')
   collapseButton.setAttribute('aria-label', label)
   collapseButton.title = label
   closeEmoji()
@@ -118,13 +120,13 @@ onUnmounted(() => {disposed = true; listeners.abort()})
     </span>
     <span class="room-chat-copy">
       <strong class="room-chat-author" :data-host="fromHost(message.user_id) ? 'true' : undefined" :title="`@${message.user}`">{{ authorName(message) }}</strong>
-      <svg v-if="fromHost(message.user_id)" class="room-chat-host" viewBox="0 0 20 20" role="img" aria-label="Chủ phòng"><path d="m3 6 4 3 3-5 3 5 4-3-2 9H5Z"/></svg>
+      <svg v-if="fromHost(message.user_id)" class="room-chat-host" viewBox="0 0 20 20" role="img" :aria-label="uiText('Chủ phòng')"><path d="m3 6 4 3 3-5 3 5 4-3-2 9H5Z"/></svg>
       <span class="room-chat-body">{{ message.content }}</span>
     </span>
   </p>
   <Teleport v-if="unreadMount" :to="unreadMount">
     <button v-show="unread > 0" class="room-chat-new" type="button" @click="readLatest">
-      {{ unread }} tin nhắn mới <span aria-hidden="true">↓</span>
+      {{ uiText('{p0} tin nhắn mới', { p0: unread }) }} <span aria-hidden="true">↓</span>
     </button>
   </Teleport>
 </template>

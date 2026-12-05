@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { uiText } from '../shared/i18n'
+
 import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 
 const { player, button, placeholder, status } = defineProps<{
@@ -29,11 +31,11 @@ async function loadTrailer() {
     url.searchParams.set('autoplay', '1')
     source.value = url.href
   } catch {
-    message.value = 'Chưa thể mở trailer. Bạn có thể thử liên kết YouTube bên dưới.'
+    message.value = uiText('Chưa thể mở trailer. Bạn có thể thử liên kết YouTube bên dưới.')
     return
   }
   if (placeholder) placeholder.hidden = true
-  message.value = 'Đã mở trình phát YouTube. Nếu video không tải được, dùng liên kết bên dưới.'
+  message.value = uiText('Đã mở trình phát YouTube. Nếu video không tải được, dùng liên kết bên dưới.')
   await nextTick()
   iframe.value?.focus()
 }
@@ -49,11 +51,11 @@ function resetTrailer() {
 onMounted(() => {
   button?.addEventListener('click', loadTrailer, { signal })
   video?.addEventListener('error', () => {
-    message.value = 'Chưa thể phát trailer. Hãy tải lại trang để thử lại.'
+    message.value = uiText('Chưa thể phát trailer. Hãy tải lại trang để thử lại.')
   }, { signal })
-  video?.addEventListener('playing', () => { message.value = 'Đang phát trailer.' }, { signal })
+  video?.addEventListener('playing', () => { message.value = uiText('Đang phát trailer.') }, { signal })
   video?.addEventListener('pause', () => {
-    if (!video.error) message.value = video.ended ? 'Đã phát hết trailer.' : 'Trailer đang tạm dừng.'
+    if (!video.error) message.value = video.ended ? uiText('Đã phát hết trailer.') : uiText('Trailer đang tạm dừng.')
   }, { signal })
   window.addEventListener('pagehide', resetTrailer, { signal })
 })

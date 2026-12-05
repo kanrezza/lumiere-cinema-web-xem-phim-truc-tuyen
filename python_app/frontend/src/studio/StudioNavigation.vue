@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { uiText } from '../shared/i18n'
+
 import { onMounted, onUnmounted, ref } from 'vue'
 
 const props = defineProps<{
@@ -64,7 +66,7 @@ onUnmounted(() => {
 <template>
   <button ref="trigger" type="button" class="studio-menu-toggle studio-icon-button"
           data-studio-menu aria-controls="studio-sidebar" :aria-expanded="expanded"
-          :aria-label="expanded ? 'Đóng menu quản trị' : 'Mở menu quản trị'"
+          :aria-label="expanded ? uiText('Đóng menu quản trị') : uiText('Mở menu quản trị')"
           @click="setMenu(!expanded)">
     <svg class="studio-icon" aria-hidden="true"><use href="#s-menu" /></svg>
   </button>
