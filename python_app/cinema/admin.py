@@ -13,9 +13,11 @@ from .admin_components.filters import (
     CommunityRoomMovieFilter, ModerationReasonFilter,
 )
 from .admin_components.membership import CustomUserAdmin, OrderAdmin, PlanAdmin
+from .admin_components.movie_requests import MovieRequestAdmin
 from .admin_components.reports import ReportAdmin
 from .admin_components.premieres import PremiereAdmin, PremiereMessageAdmin
 from .admin_components.subtitles import SubtitleAdmin, SubtitleAdminForm
+from .movie_request_models import MovieRequest
 from .models import Actor, Category, Comment, Director, Episode, Movie, Order, Plan, Premiere, PremiereMessage, Rating, Report, Room, Subtitle, User
 
 __all__ = [
@@ -38,6 +40,7 @@ for model, model_admin in (
     (Comment, CommentAdmin),
     (Rating, RatingAdmin),
     (Report, ReportAdmin),
+    (MovieRequest, MovieRequestAdmin),
     (Plan, PlanAdmin),
     (Room, RoomAdmin),
     (Premiere, PremiereAdmin),

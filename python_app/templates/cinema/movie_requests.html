@@ -1,0 +1,55 @@
+{% extends 'base.html' %}{% load static i18n %}
+{% block title %}{% translate "Yêu cầu thêm phim" %} · Lumière{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'movie-requests.css' %}?v=1">{% endblock %}
+{% block content %}
+<section class="content-section request-page" aria-labelledby="request-title">
+  <header class="request-heading">
+    <h1 id="request-title">{% translate "Yêu cầu thêm phim" %}</h1>
+    <p>{% translate "Bạn muốn xem phim nào trên Lumière?" %}</p>
+  </header>
+  <div class="request-layout">
+    <form class="request-form" method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <div>
+        {{ form.title.label_tag }}
+        {{ form.title }}
+        {{ form.title.errors }}
+      </div>
+      <div>
+        {{ form.note.label_tag }}
+        {{ form.note }}
+        {{ form.note.errors }}
+        <p class="request-hint">{% translate "Có thể ghi thêm tên gốc, năm phát hành hoặc mùa phim." %}</p>
+      </div>
+      <button class="btn small" type="submit">{% translate "Gửi yêu cầu" %}</button>
+    </form>
+    <section class="request-history" aria-labelledby="request-history-title">
+      <h2 id="request-history-title">{% translate "Yêu cầu của bạn" %}</h2>
+      <ul class="request-list">
+        {% for entry in requests_page %}
+          <li>
+            <div>
+              <strong>{{ entry.title }}</strong>
+              <time datetime="{{ entry.created_at|date:'c' }}">{{ entry.created_at|date:'d/m/Y' }}</time>
+              {% if entry.status == 'available' and entry.movie.published %}
+                <a href="{% url 'movie' entry.movie.slug %}">{% translate "Thông tin phim" %} ↗</a>
+              {% endif %}
+            </div>
+            <span class="request-status" data-state="{{ entry.status }}">{{ entry.get_status_display }}</span>
+          </li>
+        {% empty %}
+          <li class="request-empty">{% translate "Bạn chưa gửi yêu cầu nào." %}</li>
+        {% endfor %}
+      </ul>
+      {% if requests_page.has_other_pages %}
+        <nav class="pagination" aria-label="{% translate 'Phân trang' %}">
+          {% if requests_page.has_previous %}<a href="?page={{ requests_page.previous_page_number }}">{% translate "Trước" %}</a>{% endif %}
+          <span>{% translate "Trang" %} {{ requests_page.number }} / {{ requests_page.paginator.num_pages }}</span>
+          {% if requests_page.has_next %}<a href="?page={{ requests_page.next_page_number }}">{% translate "Tiếp" %}</a>{% endif %}
+        </nav>
+      {% endif %}
+    </section>
+  </div>
+</section>
+{% endblock %}
