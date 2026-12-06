@@ -1,0 +1,98 @@
+# Vietnamese strings for Django admin text that Django's own vi catalog lacks.
+# Lumière's own interface is written in Vietnamese and needs no vi catalog.
+msgid ""
+msgstr ""
+"Project-Id-Version: Lumière\n"
+"PO-Revision-Date: 2026-12-07 00:00+0700\n"
+"Last-Translator: Lumière\n"
+"Language-Team: Vietnamese\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Select this object for an action - {}"
+msgstr "Chọn mục này để thao tác - {}"
+
+msgid "Breadcrumbs"
+msgstr "Đường dẫn trang"
+
+msgid "Model name"
+msgstr "Tên mục"
+
+msgid "Add link"
+msgstr "Liên kết thêm mới"
+
+msgid "Change or view list link"
+msgstr "Liên kết sửa hoặc xem danh sách"
+
+msgid "After you’ve created a user, you’ll be able to edit more user options."
+msgstr "Sau khi tạo người dùng, bạn có thể chỉnh thêm các tùy chọn khác."
+
+msgid "Error:"
+msgstr "Lỗi:"
+
+msgid "Set password"
+msgstr "Đặt mật khẩu"
+
+msgid "This action will <strong>enable</strong> password-based authentication for this user."
+msgstr "Thao tác này sẽ <strong>bật</strong> đăng nhập bằng mật khẩu cho người dùng này."
+
+msgid "Disable password-based authentication"
+msgstr "Tắt đăng nhập bằng mật khẩu"
+
+msgid "Enable password-based authentication"
+msgstr "Bật đăng nhập bằng mật khẩu"
+
+msgid "Skip to main content"
+msgstr "Chuyển đến nội dung chính"
+
+msgid "Hide counts"
+msgstr "Ẩn số lượng"
+
+msgid "Show counts"
+msgstr "Hiện số lượng"
+
+msgid "Toggle theme (current theme: auto)"
+msgstr "Đổi giao diện (hiện tại: tự động)"
+
+msgid "Toggle theme (current theme: light)"
+msgstr "Đổi giao diện (hiện tại: sáng)"
+
+msgid "Toggle theme (current theme: dark)"
+msgstr "Đổi giao diện (hiện tại: tối)"
+
+msgid "Added:"
+msgstr "Đã thêm:"
+
+msgid "Changed:"
+msgstr "Đã sửa:"
+
+msgid "Deleted:"
+msgstr "Đã xóa:"
+
+msgid "Forgotten your login credentials?"
+msgstr "Quên thông tin đăng nhập?"
+
+msgid "Toggle navigation"
+msgstr "Mở hoặc đóng điều hướng"
+
+msgid "Sidebar"
+msgstr "Thanh bên"
+
+msgid "Filter navigation items"
+msgstr "Lọc mục điều hướng"
+
+msgid "entry"
+msgid_plural "entries"
+msgstr[0] "mục"
+
+msgid "View selected %(model)s"
+msgstr "Xem %(model)s đã chọn"
+
+msgid "In case you’ve forgotten, you are:"
+msgstr "Nếu bạn quên, tài khoản của bạn là:"
+
+msgid "Select all objects on this page for an action"
+msgstr "Chọn mọi mục trên trang này để thao tác"
