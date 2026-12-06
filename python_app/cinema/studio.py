@@ -22,6 +22,7 @@ MODEL_LABELS = {
     'room': (gettext_noop('phòng xem'), gettext_noop('Phòng xem')),
     'premiere': (gettext_noop('suất công chiếu'), gettext_noop('Công chiếu')),
     'premieremessage': (gettext_noop('tin nhắn công chiếu'), gettext_noop('Tin nhắn công chiếu')),
+    'movierequest': (gettext_noop('yêu cầu thêm phim'), gettext_noop('Yêu cầu thêm phim')),
     'report': (gettext_noop('báo lỗi'), gettext_noop('Báo lỗi')),
     'group': (gettext_noop('nhóm quyền'), gettext_noop('Nhóm quyền')),
 }
@@ -47,6 +48,7 @@ NAVIGATION = (
         ('cinema', 'premiere', 'video'),
         ('cinema', 'premieremessage', 'chat'),
         ('cinema', 'report', 'flag'),
+        ('cinema', 'movierequest', 'film'),
     )),
     (gettext_noop('Hệ thống'), (('auth', 'group', 'shield'),)),
 )
@@ -98,6 +100,12 @@ def build_navigation(user, path=''):
                 'label': gettext(MODEL_LABELS[model][1]), 'icon': icon,
                 'url': list_url if viewable else reverse(f'admin:{app}_{model}_add'),
                 'active': path.startswith(list_url),
+            })
+        if label == 'Thư viện' and can_view(user, 'episode'):
+            video_url = reverse('admin:video_center')
+            items.append({
+                'label': gettext('Trung tâm xử lý video'), 'icon': 'video',
+                'url': video_url, 'active': path.startswith(video_url),
             })
         if label == 'Hệ thống' and can_view_waf(user):
             waf_url = reverse('admin:waf')

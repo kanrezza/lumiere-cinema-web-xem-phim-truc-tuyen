@@ -28,12 +28,21 @@ class LumiereAdminSite(AdminSite):
 
     def get_urls(self):
         from .privacy_views import review_action
+        from .views import studio_video
 
         return [
+            path('video-center/', self.admin_view(self.video_center), name='video_center'),
+            path('video-center/status/', self.admin_view(studio_video.video_center_status), name='video_center_status'),
+            path('video-center/<int:pk>/retry/', self.admin_view(studio_video.video_center_retry), name='video_center_retry'),
             path('security/', self.admin_view(self.waf), name='waf'),
             path('privacy/', self.admin_view(self.privacy_queue), name='privacy_requests'),
             path('privacy/<uuid:erasure_id>/', self.admin_view(review_action), name='privacy_review'),
         ] + super().get_urls()
+
+    def video_center(self, request):
+        from .views.studio_video import video_center
+
+        return video_center(request, self)
 
     def privacy_queue(self, request):
         from .privacy_views import review_queue

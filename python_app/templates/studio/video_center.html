@@ -1,0 +1,122 @@
+{% extends 'admin/base_site.html' %}
+{% load static i18n l10n %}
+{% block content_title %}{% endblock %}
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'studio-video-center.css' %}?v=1">
+  <script src="{% static 'studio-video-center.js' %}?v=1" defer></script>
+{% endblock %}
+{% block content %}
+<section class="studio-dashboard svc" aria-labelledby="svc-title" data-video-center
+         data-status-url="{% url 'admin:video_center_status' %}"
+         data-refresh-error="{% translate 'Chưa cập nhật được trạng thái video. Vui lòng tải lại trang.' %}">
+  <header class="sd-heading">
+    <h1 id="svc-title">{% translate "Trung tâm xử lý video" %}</h1>
+    {% if can_add_episode %}
+      <div class="sd-heading-actions">
+        <a class="sd-button sd-button-primary" href="{% url 'admin:cinema_episode_add' %}">
+          <svg aria-hidden="true"><use href="#s-upload"/></svg>
+          {% translate "Tải video lên" %}
+        </a>
+      </div>
+    {% endif %}
+  </header>
+
+  <nav class="svc-summary" aria-label="{% translate 'Lọc theo trạng thái video' %}">
+    {% for entry in counts %}
+      <a class="svc-summary-link" href="{{ entry.url }}"{% if entry.key == status %} aria-current="page"{% endif %}
+         data-video-count-key="{{ entry.key }}">
+        <span>{{ entry.label }}</span><strong data-video-count>{{ entry.count }}</strong>
+      </a>
+    {% endfor %}
+  </nav>
+
+  <form class="svc-filters" method="get" action="{% url 'admin:video_center' %}" role="search"
+        aria-label="{% translate 'Tìm video' %}">
+    <div class="svc-field svc-search">
+      <label for="svc-query">{% translate "Tìm video" %}</label>
+      <input type="search" id="svc-query" name="q" value="{{ query }}" maxlength="150"
+             placeholder="{% translate 'Tên phim hoặc tên tập' %}">
+    </div>
+    <div class="svc-field">
+      <label for="svc-status">{% translate "Trạng thái" %}</label>
+      <select id="svc-status" name="status">
+        {% for key, label in status_choices %}
+          <option value="{{ key }}"{% if key == status %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="sd-button">{% translate "Áp dụng" %}</button>
+    {% if query or status or episode_focus %}<a class="svc-clear" href="{% url 'admin:video_center' %}">{% translate "Xóa bộ lọc" %}</a>{% endif %}
+  </form>
+
+  <p class="svc-refresh-error" data-video-refresh-error role="status" hidden></p>
+  {% if rows %}
+    <div class="svc-table-scroll" role="region" tabindex="0" aria-label="{% translate 'Danh sách video' %}">
+      <table class="svc-table">
+        <thead>
+          <tr>
+            <th scope="col">{% translate "Phim / tập phim" %}</th>
+            <th scope="col">{% translate "Tiến độ xử lý" %}</th>
+            <th scope="col">{% translate "Dung lượng" %}</th>
+            {% if can_change_episode %}<th scope="col"><span class="sd-visually-hidden">{% translate "Thao tác" %}</span></th>{% endif %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+            <tr data-video-id="{{ row.id|unlocalize }}" data-video-status="{{ row.status }}">
+              <th scope="row">
+                {% if row.edit_url %}<a class="svc-title" href="{{ row.edit_url }}">{{ row.movie_title }}</a>
+                {% else %}<span class="svc-title">{{ row.movie_title }}</span>{% endif %}
+                <small>{% translate "Tập" %} {{ row.number }}{% if row.episode_title %} · {{ row.episode_title }}{% endif %}</small>
+              </th>
+              <td>
+                <div class="svc-state">
+                  <span class="svc-status" data-status-label>{{ row.status_label }}</span>
+                  <span data-stage-label{% if not row.stage_label %} hidden{% endif %}>{{ row.stage_label }}</span>
+                </div>
+                <div class="svc-progress" data-video-progress{% if row.percent == None %} hidden{% endif %}>
+                  <progress max="100" {% if row.percent != None %}value="{{ row.percent|unlocalize }}"{% endif %}
+                            aria-label="{% translate 'Tiến độ xử lý' %} · {{ row.movie_title }} · {% translate 'Tập' %} {{ row.number }}"></progress>
+                  <span data-video-percent>{% if row.percent != None %}{{ row.percent }}%{% endif %}</span>
+                </div>
+                <p class="svc-note" data-video-note{% if not row.note %} hidden{% endif %}>{{ row.note }}</p>
+                <p class="svc-error" data-video-error{% if not row.error %} hidden{% endif %}>{{ row.error }}</p>
+              </td>
+              <td>
+                <div class="svc-storage">
+                  <span>{% translate "Nguồn" %} <strong data-video-source>{{ row.source_size|default:'—' }}</strong></span>
+                  <ul class="svc-renditions" data-video-renditions aria-label="{% translate 'Các bản video' %}"{% if not row.renditions %} hidden{% endif %}>
+                    {% for rendition in row.renditions %}
+                      <li><span>{{ rendition.label }}</span> <strong>{{ rendition.size }}</strong></li>
+                    {% endfor %}
+                  </ul>
+                </div>
+              </td>
+              {% if can_change_episode %}
+                <td class="svc-action">
+                  <form method="post" action="{% url 'admin:video_center_retry' row.id %}" data-video-retry{% if not row.can_retry %} hidden{% endif %}>
+                    {% csrf_token %}
+                    <button class="sd-button svc-retry" type="submit" aria-label="{% translate 'Thử xử lý lại' %} · {{ row.movie_title }}">{% translate "Thử lại" %}</button>
+                  </form>
+                </td>
+              {% endif %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if page_obj.has_other_pages %}
+      <nav class="svc-pagination" aria-label="{% translate 'Phân trang' %}">
+        {% if prev_url %}<a class="sd-button" href="{{ prev_url }}">{% translate "Trang trước" %}</a>{% endif %}
+        <span>{% translate "Trang" %} {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+        {% if next_url %}<a class="sd-button" href="{{ next_url }}">{% translate "Trang sau" %}</a>{% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="sd-empty svc-empty">
+      <strong>{% if query or status %}{% translate "Không có video phù hợp" %}{% else %}{% translate "Chưa có video nào" %}{% endif %}</strong>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

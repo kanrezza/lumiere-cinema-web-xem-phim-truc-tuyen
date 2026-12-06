@@ -84,7 +84,7 @@ class StudioContextTests(TestCase):
         self.assertEqual(context['orders'], [])
         menu = build_navigation(staff, reverse('admin:cinema_movie_add'))
         items = [item for section in menu for item in section['items']]
-        self.assertEqual([item['label'] for item in items], ['Tổng quan', 'Phim', 'Tập phim'])
+        self.assertEqual([item['label'] for item in items], ['Tổng quan', 'Phim', 'Tập phim', 'Trung tâm xử lý video'])
         self.assertTrue(next(item for item in items if item['label'] == 'Phim')['active'])
 
     def test_add_only_permission_opens_add_form_and_never_exposes_inventory(self):
@@ -158,7 +158,7 @@ class StudioContextTests(TestCase):
                 self.assertEqual(response.context['revenue'], 59000)
                 self.assertEqual(response.context['paid_count'], 1)
 
-    def test_dashboard_work_links_open_the_matching_admin_lists(self):
+    def test_dashboard_work_links_open_the_matching_studio_filters(self):
         self.client.force_login(self.admin)
         dashboard = self.client.get(reverse('studio'))
         self.assertEqual(dashboard.context['pending_episodes_count'], 1)
@@ -167,11 +167,14 @@ class StudioContextTests(TestCase):
             [episode.status for episode in dashboard.context['attention_episodes']],
             ['failed', 'processing', 'pending'],
         )
+        for state in ('failed', 'processing', 'pending', 'ready'):
+            url = reverse('admin:video_center') + f'?status={state}'
+            with self.subTest(status=state):
+                self.assertContains(dashboard, f'href="{url}"')
+                response = self.client.get(url)
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual([row['status'] for row in response.context['rows']], [state])
         for name, query, attribute, value in (
-            ('episode', 'status__exact=failed', 'status', 'failed'),
-            ('episode', 'status__exact=processing', 'status', 'processing'),
-            ('episode', 'status__exact=pending', 'status', 'pending'),
-            ('episode', 'status__exact=ready', 'status', 'ready'),
             ('movie', 'published__exact=0', 'published', False),
             ('report', 'resolved__exact=0', 'resolved', False),
         ):
