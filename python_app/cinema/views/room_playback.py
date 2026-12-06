@@ -22,6 +22,7 @@ from ..rooms.chat import room_messages
 from ..rooms.media import reset_room_media, room_media_state
 from ..search import filter_movie_search
 from ..validation import positive_id
+from .room_vote import room_vote_round
 
 
 @login_required
@@ -59,9 +60,15 @@ def room_selection(request, pk):
         episodes = Episode.objects.select_related('movie').filter(movie__in=movies, status='ready')
         if not (request.user.is_vip or request.user.is_staff):
             episodes = episodes.filter(movie__is_vip=False)
+        nominating = request.GET.get('vote') == '1'
+        if nominating:
+            episodes = episodes.exclude(pk=room.episode_id)
+            if not (room.host.is_vip or room.host.is_staff):
+                episodes = episodes.filter(movie__is_vip=False)
         context = {
             'room': room, 'q': query, 'is_host': room.host_id == request.user.pk,
             'episodes': Paginator(episodes.order_by('movie__title', 'movie_id', 'number', 'pk'), 12).get_page(request.GET.get('page')),
+            'nominating': nominating, 'vote_round': room_vote_round(room) if nominating else None,
         }
         template = 'cinema/room_selection_results.html' if request.headers.get('X-Lumiere-Room-Selection') == '1' else 'cinema/room_selection.html'
         return render(request, template, context)

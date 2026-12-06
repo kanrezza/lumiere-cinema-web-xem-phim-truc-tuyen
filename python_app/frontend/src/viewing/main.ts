@@ -6,6 +6,7 @@ import RoomLobby from './RoomLobby.vue'
 import RoomQueue from './RoomQueue.vue'
 import RoomRoster from './RoomRoster.vue'
 import RoomPlaylist from './RoomPlaylist.vue'
+import RoomFilmVote from './RoomFilmVote.vue'
 import CinemaSeats from './CinemaSeats.vue'
 import TrailerPlayer from './TrailerPlayer.vue'
 import { mountVoiceControls } from './voice-controls'
@@ -86,6 +87,8 @@ if (room) {
   }
   const playlist = room.querySelector('[data-room-playlist]')
   if (playlist && room.dataset.playlist) createApp(RoomPlaylist, { room }).mount(playlist)
+  const vote = room.querySelector('[data-room-vote]')
+  if (vote && room.dataset.vote) createApp(RoomFilmVote, { room, endpoint: room.dataset.vote }).mount(vote)
   const initialVideo = room.querySelector('video#player')
   initRoom(room, initialVideo instanceof HTMLVideoElement ? initialVideo : null, mountPlayer)
   initAdmission(room)

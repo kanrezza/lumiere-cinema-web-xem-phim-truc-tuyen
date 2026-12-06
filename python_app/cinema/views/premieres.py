@@ -15,6 +15,7 @@ from django.utils import timezone
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_POST, require_http_methods
 
+from ..engagement_models import PremiereReminder
 from ..models import Premiere, PremiereMessage
 from ..moderation import classify_comment_v1
 from ..access import can_watch
@@ -51,6 +52,12 @@ def premieres(request):
     page = Paginator(selected, 18).get_page(request.GET.get('page'))
     screenings = [{'premiere': screening, 'state': premiere_state(screening, request.user, now, include_messages=False),
                    'times': premiere_times(screening)} for screening in page]
+    if request.user.is_authenticated:
+        reminders = set(PremiereReminder.objects.filter(
+            user=request.user, premiere_id__in=[item['premiere'].pk for item in screenings],
+        ).values_list('premiere_id', flat=True))
+        for item in screenings:
+            item['reminding'] = item['premiere'].pk in reminders
     return render(request, 'cinema/premieres.html', {
         'premieres': page, 'screenings': screenings,
         'can_manage_premiere': can_manage_premieres(request.user),
@@ -70,11 +77,14 @@ def premieres(request):
 def premiere(request, pk):
     screening = _visible_screening(request, pk)
     state = premiere_state(screening, request.user)
+    can_remind = state['can_watch'] and state['status'] == Premiere.Status.SCHEDULED
     return render(request, 'cinema/premiere.html', {
         'premiere': screening, 'episode': screening.episode, 'premiere_state': state,
         'can_manage_premiere': state['can_manage'], 'can_watch_premiere': state['can_watch'],
         'premiere_ticket_url': state['ticket_url'],
         'screening_times': premiere_times(screening),
+        'can_remind': can_remind,
+        'reminding': can_remind and PremiereReminder.objects.filter(user=request.user, premiere=screening).exists(),
         'screening_archive': state['status'] in (Premiere.Status.ENDED, Premiere.Status.CANCELLED),
         'vod_url': reverse('watch', args=[screening.episode_id]) if state['status'] == Premiere.Status.ENDED and can_watch(request.user, screening.episode) else '',
     })

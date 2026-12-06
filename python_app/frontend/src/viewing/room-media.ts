@@ -14,7 +14,9 @@ export function initRoomMedia(
   const title = room.querySelector<HTMLElement>('[data-room-film-title]')
   const picker = room.querySelector<HTMLElement>('[data-room-picker]')
   const results = picker?.querySelector<HTMLElement>('[data-room-picker-results]')
-  const open = room.querySelector<HTMLElement>('[data-room-picker-open]')
+  const openers = room.querySelectorAll<HTMLAnchorElement>('[data-room-picker-open]')
+  const standardPickerTitle = picker?.querySelector<HTMLElement>('[data-picker-standard-title]')
+  const nominationPickerTitle = picker?.querySelector<HTMLElement>('[data-picker-vote-title]')
   const close = picker?.querySelector<HTMLButtonElement>('[data-room-picker-close]')
   const pickerStatus = picker?.querySelector<HTMLElement>('[data-room-picker-status]')
   const selectionEndpoint = room.dataset.selection
@@ -124,20 +126,33 @@ export function initRoomMedia(
   }
 
   const events = new AbortController()
-  if (open && picker && results && selectionEndpoint) {
+  if (openers.length && picker && results && selectionEndpoint) {
+    let opener: HTMLAnchorElement | undefined
     const closePicker = () => {
       pickerRequest?.abort()
       picker.hidden = true
-      open.setAttribute('aria-expanded', 'false')
-      open.focus({preventScroll: true})
+      opener?.setAttribute('aria-expanded', 'false')
+      opener?.focus({preventScroll: true})
+      opener = undefined
     }
-    open.addEventListener('click', event => {
-      event.preventDefault()
-      picker.hidden = false
-      open.setAttribute('aria-expanded', 'true')
-      pickerFeedback('')
-      picker.focus({preventScroll: true})
-      void loadPicker(selectionEndpoint, true)
+    for (const link of openers) {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+        event.preventDefault()
+        opener = link
+        const nominating = link.hasAttribute('data-room-picker-nominate')
+        if (standardPickerTitle) standardPickerTitle.hidden = nominating
+        if (nominationPickerTitle) nominationPickerTitle.hidden = !nominating
+        results.replaceChildren()
+        picker.hidden = false
+        link.setAttribute('aria-expanded', 'true')
+        pickerFeedback('')
+        picker.focus({preventScroll: true})
+        void loadPicker(link.href, true)
+      }, {signal: events.signal})
+    }
+    room.addEventListener('lumiere:room-vote-nominated', () => {
+      if (opener?.hasAttribute('data-room-picker-nominate')) closePicker()
     }, {signal: events.signal})
     close?.addEventListener('click', closePicker, {signal: events.signal})
     document.addEventListener('keydown', event => {

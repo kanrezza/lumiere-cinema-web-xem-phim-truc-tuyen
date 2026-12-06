@@ -4,7 +4,7 @@
 {% block navigation %}<span class="cinema-header-label">{% translate "Phòng chiếu riêng" %}</span>{% endblock %}
 {% block header_search %}<a class="cinema-return" href="{% url 'rooms' %}">{% translate "Các phòng của bạn" %}</a>{% endblock %}
 {% block footer %}{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'watch-room.css' %}?v=open-layout-20261204"><link rel="stylesheet" href="{% static 'cinema-room.css' %}?v=site-palette-3"><link rel="stylesheet" href="{% static 'cinema-controls.css' %}?v=admission-layout-2"><link rel="stylesheet" href="{% static 'cinema-room-light.css' %}?v=open-layout-20261204"><link rel="stylesheet" href="{% static 'cinema-chat.css' %}?v=open-layout-20261204"><link rel="stylesheet" href="{% static 'cinema-seats-controls.css' %}?v=theme-arch-3"><link rel="stylesheet" href="{% static 'cinema-admission.css' %}?v=open-layout-20261204">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'watch-room.css' %}?v=open-layout-20261204"><link rel="stylesheet" href="{% static 'cinema-room.css' %}?v=site-palette-3"><link rel="stylesheet" href="{% static 'cinema-controls.css' %}?v=admission-layout-2"><link rel="stylesheet" href="{% static 'cinema-room-light.css' %}?v=open-layout-20261204"><link rel="stylesheet" href="{% static 'cinema-chat.css' %}?v=open-layout-20261204"><link rel="stylesheet" href="{% static 'cinema-seats-controls.css' %}?v=theme-arch-3"><link rel="stylesheet" href="{% static 'cinema-admission.css' %}?v=open-layout-20261204"><link rel="stylesheet" href="{% static 'room-vote.css' %}">{% endblock %}
 {% block content %}
 <section class="content-section room-page watch-room" id="room"
   data-state="{% url 'room_state' room.pk %}" data-host="{{ is_host|yesno:'true,false' }}" data-capacity="{{ room_capacity|unlocalize }}"
@@ -12,6 +12,7 @@
   data-episode-id="{{ room.episode_id|unlocalize|default_if_none:'' }}"
   data-selection="{% url 'room_selection' room.pk %}"
   data-playlist="{% url 'room_playlist' room.pk %}"
+  data-vote="{% url 'room_vote' room.pk %}"
   data-user="{{ user.pk|unlocalize }}" data-host-user="{{ room.host_id|unlocalize }}" data-username="{{ user.username }}"
   data-voice="{% url 'room_voice' room.pk %}" data-voice-action="{% url 'room_voice_action' room.pk %}"
   {% if is_host %}data-admission="{% url 'room_admission' room.pk %}"{% endif %}>
@@ -70,8 +71,15 @@
       </div>
       <div class="cinema-program-toolbar"><div><span class="cinema-section-label">{% translate "BUỔI TỐI CỦA CHÚNG TA" %}</span><h2>{% translate "Lịch chiếu trong phòng" %}</h2></div><a class="btn small" href="{% url 'room_selection' room.pk %}" data-room-picker-open><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>{% if is_host %}{% translate "Thêm phim" %}{% else %}{% translate "Gợi ý phim" %}{% endif %}</a></div>
       <div data-room-playlist><p class="cinema-loading" role="status">{% translate "Đang tải lịch chiếu…" %}</p></div>
+      <section class="room-film-vote" id="room-film-vote" aria-labelledby="room-film-vote-title">
+        <div class="room-vote-heading">
+          <h2 id="room-film-vote-title">{% translate "Bình chọn phim tiếp theo" %}</h2>
+          <a class="btn secondary small" href="{% url 'room_selection' room.pk %}?vote=1" data-room-picker-open data-room-picker-nominate aria-haspopup="dialog" aria-expanded="false">{% translate "Đề cử phim" %}</a>
+        </div>
+        <div data-room-vote></div>
+      </section>
       <section class="room-panel room-picker" data-room-picker hidden role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="room-picker-title">
-        <header><div><span class="cinema-section-label">{% translate "THƯ VIỆN LUMIÈRE" %}</span><h2 id="room-picker-title">{% if is_host %}{% translate "Thêm vào lịch chiếu" %}{% else %}{% translate "Gợi ý cho buổi chiếu" %}{% endif %}</h2></div><button type="button" class="room-picker-close" data-room-picker-close aria-label="{% translate 'Đóng chọn phim' %}">{% translate "×" %}</button></header>
+        <header><div><span class="cinema-section-label">{% translate "THƯ VIỆN LUMIÈRE" %}</span><h2 id="room-picker-title"><span data-picker-standard-title>{% if is_host %}{% translate "Thêm vào lịch chiếu" %}{% else %}{% translate "Gợi ý cho buổi chiếu" %}{% endif %}</span><span data-picker-vote-title hidden>{% translate "Đề cử phim" %}</span></h2></div><button type="button" class="room-picker-close" data-room-picker-close aria-label="{% translate 'Đóng chọn phim' %}">{% translate "×" %}</button></header>
         <p class="playlist-notice" data-room-picker-status role="status"></p><div data-room-picker-results></div>
       </section>
     </div>

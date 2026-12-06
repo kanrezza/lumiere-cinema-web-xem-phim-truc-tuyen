@@ -6,6 +6,7 @@ from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, render
 from django.views.decorators.http import require_GET, require_POST
 
+from ..engagement_models import MovieFollow
 from ..models import Comment, Movie, Watchlist
 from ..movie_credits import credit_groups
 from ..queries import catalog_movies
@@ -33,6 +34,10 @@ def movie_detail(request, slug):
         'viewer_score': viewer_score,
         'rating_choices': range(5, 0, -1),
         'saved': request.user.is_authenticated and Watchlist.objects.filter(user=request.user, movie=movie).exists(),
+        'movie_following': (
+            request.user.is_authenticated and movie.kind == 'series'
+            and MovieFollow.objects.filter(user=request.user, movie=movie).exists()
+        ),
         'related': related,
     })
 

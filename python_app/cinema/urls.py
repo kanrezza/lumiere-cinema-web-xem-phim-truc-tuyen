@@ -5,6 +5,9 @@ from django.urls import include, path
 
 from . import privacy_views, room_voice, views as v
 from .forms import LoginForm
+from .views import engagement
+from .views.movie_requests import movie_requests
+from .views.room_vote import room_vote
 from .views.search import search_suggestions
 from .privacy_auth import LockedPasswordChangeForm, LockedSetPasswordForm
 from .subtitle_views import subtitle
@@ -13,6 +16,13 @@ from .translation_views import subtitle_translate, subtitle_translation_status, 
 
 urlpatterns = [
     path('', v.landing, name='landing'), path('browse/', v.catalog, name='catalog'), path('movies/<slug:slug>/', v.movie_detail, name='movie'),
+    path('collections/', include('cinema.collection_urls')),
+    path('movie-requests/', movie_requests, name='movie_requests'),
+    path('notifications/', engagement.notifications, name='notifications'),
+    path('notifications/summary/', engagement.notification_summary, name='notification_summary'),
+    path('notifications/read/', engagement.notification_read, name='notification_read'),
+    path('movies/<slug:slug>/follow/', engagement.movie_follow, name='movie_follow'),
+    path('premieres/<uuid:pk>/reminder/', engagement.premiere_reminder, name='premiere_reminder'),
     path('search/suggestions/', search_suggestions, name='search_suggestions'),
     path('movies/<slug:slug>/trailer/', v.movie_trailer, name='trailer'),
     path('movies/<slug:slug>/trailer-data/', v.movie_trailer_data, name='trailer_data'),
@@ -43,6 +53,7 @@ urlpatterns = [
     path('premieres/<uuid:pk>/control/', v.premiere_control, name='premiere_control'),
     path('rooms/<uuid:pk>/selection/', v.room_selection, name='room_selection'),
     path('rooms/<uuid:pk>/playlist/', v.room_playlist, name='room_playlist'),
+    path('rooms/<uuid:pk>/vote/', room_vote, name='room_vote'),
     path('rooms/<uuid:pk>/player/', v.room_player, name='room_player'),
     path('watch/<int:pk>/room/', v.create_room, name='create_room'), path('rooms/<uuid:pk>/', v.room, name='room'), path('rooms/<uuid:pk>/join/', v.join_room, name='join_room'), path('rooms/<uuid:pk>/state/', v.room_state, name='room_state'),
     path('rooms/<uuid:pk>/admission/', v.room_admission, name='room_admission'),
