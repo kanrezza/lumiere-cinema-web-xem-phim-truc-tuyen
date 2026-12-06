@@ -12,9 +12,10 @@ from django.views.decorators.debug import sensitive_variables
 
 from .avatars import is_managed_avatar
 from .models import (
-    Chat, Comment, ErasureRequest, History, Membership, PremiereMessage, Rating, Report, Room,
+    Chat, Comment, ErasureRequest, History, Membership, MovieFollow, MovieRequest,
+    PremiereMessage, PremiereReminder, Rating, Report, Room, RoomFilmNomination,
     RoomJoinRequest, RoomSuggestion, RoomVoiceSignal, SubtitleTranscription, SubtitleTranslation,
-    User, Watchlist,
+    User, ViewerNotification, Watchlist,
 )
 
 NOTICE_VERSION = '2026-11-27'
@@ -69,7 +70,11 @@ def complete_erasure(erasure_id, reviewer):
 
     Room.objects.filter(host=user).delete()
     RoomSuggestion.objects.filter(proposed_by=user).delete()
-    for model in (Watchlist, History, Comment, Rating, Report, RoomJoinRequest, Membership, Chat, PremiereMessage):
+    RoomFilmNomination.objects.filter(proposed_by__user=user).delete()
+    for model in (
+        Watchlist, History, Comment, Rating, Report, RoomJoinRequest, Membership, Chat,
+        PremiereMessage, MovieRequest, MovieFollow, PremiereReminder, ViewerNotification,
+    ):
         model.objects.filter(user=user).delete()
     RoomVoiceSignal.objects.filter(Q(sender=user) | Q(recipient=user)).delete()
     for model in (SubtitleTranslation, SubtitleTranscription):

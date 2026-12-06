@@ -610,3 +610,9 @@ class PremiereMessage(models.Model):
 
     def __str__(self):
         return f'{self.user} · {self.premiere}'
+
+
+# Feature models use lazy foreign keys and are registered with the cinema app.
+from .engagement_models import MovieFollow, PremiereReminder, ViewerNotification
+from .movie_request_models import MovieRequest
+from .room_vote_models import RoomFilmNomination, RoomFilmPoll, RoomFilmVote
