@@ -42,12 +42,31 @@ class CatalogExperienceTests(TestCase):
         self.assertContains(response, reverse('movie', args=[self.unready.slug]))
         self.assertContains(response, 'Đang chuẩn bị')
 
+    def test_ready_shelf_precedes_general_catalog_and_its_link_respects_playback_access(self):
+        premium = Movie.objects.create(title='Ready VIP film', slug='vip-ready-film', published=True, is_vip=True)
+        Episode.objects.create(movie=premium, title='Full film', status='ready')
+
+        home = self.client.get(reverse('catalog'))
+        shelf = home.context['ready_shelf']
+        self.assertLess(home.content.index(b'id="ready-to-watch"'), home.content.index('Mới trên Lumière'.encode()))
+        self.assertEqual([film.pk for film in shelf['movies']], [self.ready.pk])
+        self.assertEqual([film.pk for film in self.client.get(shelf['href']).context['page']], [self.ready.pk])
+        self.assertContains(home, reverse('movie', args=[self.unready.slug]))
+
+        self.viewer.vip_until = timezone.now() + timedelta(days=1)
+        self.viewer.save(update_fields=['vip_until'])
+        self.client.force_login(self.viewer)
+        shelf = self.client.get(reverse('catalog')).context['ready_shelf']
+        self.assertEqual([film.pk for film in shelf['movies']], [premium.pk, self.ready.pk])
+        self.assertEqual([film.pk for film in self.client.get(shelf['href']).context['page']], [premium.pk, self.ready.pk])
+
     def test_catalog_without_ready_videos_keeps_cards_without_promoting_a_fake_feature(self):
         self.episode.status = 'processing'
         self.episode.save(update_fields=['status'])
         response = self.client.get(reverse('catalog'))
         self.assertIsNone(response.context['featured'])
         self.assertEqual(response.context['featured_movies'], [])
+        self.assertIsNone(response.context['ready_shelf'])
         self.assertNotContains(response, 'data-feature-stage')
         self.assertContains(response, reverse('movie', args=[self.ready.slug]))
 

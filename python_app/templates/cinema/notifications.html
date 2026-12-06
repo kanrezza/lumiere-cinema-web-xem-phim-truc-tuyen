@@ -21,7 +21,7 @@
     <ul class="inbox-list">
     {% for follow in follows %}
       <li class="inbox-row">
-        <a class="inbox-target" href="{% url 'movie' follow.movie.slug %}">{{ follow.movie.title }}</a>
+        <a class="inbox-target" href="{% url 'movie' follow.movie.slug %}">{{ follow.title }}</a>
         <form method="post" action="{% url 'movie_follow' follow.movie.slug %}">
           {% csrf_token %}
           <input type="hidden" name="return_to" value="following">
@@ -62,6 +62,9 @@
           <span class="inbox-event-label">{% translate "Có tập mới" %}</span>
           <a class="inbox-target" href="{% url 'movie' item.episode.movie.slug %}#episodes">{{ item.episode.movie.title }}</a>
           <p>{% translate "Tập" %} {{ item.episode.number }} · {{ item.episode.title }}</p>
+        {% elif item.kind == 'movie_available' %}
+          <span class="inbox-event-label">{% translate "Phim bạn yêu cầu đã có bản xem" %}</span>
+          <a class="inbox-target" href="{% url 'movie' item.movie_request.movie.slug %}">{{ item.movie_request.movie.title }}</a>
         {% else %}
           <span class="inbox-event-label">{% if item.kind == 'premiere_soon' %}{% translate "Nhắc lịch công chiếu" %}{% else %}{% translate "Công chiếu đã bắt đầu" %}{% endif %}</span>
           <a class="inbox-target" href="{% url 'premiere' item.premiere_id %}">{{ item.premiere.title }}</a>

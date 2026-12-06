@@ -34,12 +34,14 @@ class ViewerNotification(models.Model):
         EPISODE = 'episode'
         PREMIERE_SOON = 'premiere_soon'
         PREMIERE_STARTED = 'premiere_started'
+        MOVIE_AVAILABLE = 'movie_available'
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     kind = models.CharField(max_length=20, choices=Kind.choices)
     event_key = models.CharField(max_length=100)
     episode = models.ForeignKey('cinema.Episode', on_delete=models.CASCADE, null=True, blank=True)
     premiere = models.ForeignKey('cinema.Premiere', on_delete=models.CASCADE, null=True, blank=True)
+    movie_request = models.ForeignKey('cinema.MovieRequest', on_delete=models.CASCADE, null=True, blank=True)
     scheduled_for = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(default=timezone.now)
     read_at = models.DateTimeField(null=True, blank=True)

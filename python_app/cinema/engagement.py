@@ -7,8 +7,10 @@ from django.db.models import Exists, F, OuterRef, Q
 from django.utils import timezone
 
 from .engagement_models import MovieFollow, PremiereReminder, ViewerNotification
-from .models import Episode, Premiere, User
+from .models import Episode, MovieRequest, Premiere, User
+from .movie_request_models import linked_movie_ready
 from .premieres import can_view_premiere, premiere_phase
+from .series_follows import add_missing_follows, missing_season_follows
 
 REMINDER_LEAD = timedelta(minutes=15)
 
@@ -74,8 +76,20 @@ def _premiere_events(user, now):
             )
 
 
+def _movie_request_events(user, now):
+    notified = ViewerNotification.objects.filter(user=user, movie_request_id=OuterRef('pk'))
+    requests = MovieRequest.objects.filter(user=user, movie__isnull=False).filter(
+        linked_movie_ready(OuterRef('movie_id')), ~Exists(notified),
+    )
+    for request_id in requests.values_list('pk', flat=True):
+        yield ViewerNotification(
+            user=user, kind=ViewerNotification.Kind.MOVIE_AVAILABLE,
+            event_key=f'movie-request:{request_id}', movie_request_id=request_id, created_at=now,
+        )
+
+
 def _pending_events(user, now):
-    events = [*_episode_events(user, now), *_premiere_events(user, now)]
+    events = [*_episode_events(user, now), *_premiere_events(user, now), *_movie_request_events(user, now)]
     if not events:
         return []
     existing = set(ViewerNotification.objects.filter(
@@ -88,7 +102,7 @@ def sync_notifications(user, now=None):
     # Observe the same readiness state as playback, including bulk updates
     # from the video worker. Most polling requests need no write transaction.
     now = now if now is not None else timezone.now()
-    if not _pending_events(user, now):
+    if not missing_season_follows(user) and not _pending_events(user, now):
         return
     with transaction.atomic():
         # Subscriptions and erasure take the same lock as delivery so a poll
@@ -97,6 +111,7 @@ def sync_notifications(user, now=None):
             pk=user.pk, is_active=True, erased_at__isnull=True,
         ).first()
         if active_user is not None:
+            add_missing_follows(active_user, missing_season_follows(active_user))
             ViewerNotification.objects.bulk_create(
                 _pending_events(active_user, now), batch_size=250,
             )
@@ -112,4 +127,5 @@ def visible_notifications(user):
         ~Q(kind=ViewerNotification.Kind.PREMIERE_SOON)
         | Q(scheduled_for=F('premiere__scheduled_at'))
     )
-    return ViewerNotification.objects.filter(Q(user=user) & (episodes | screenings))
+    requested_movies = Q(movie_request__user=user) & Q(linked_movie_ready(OuterRef('movie_request__movie_id')))
+    return ViewerNotification.objects.filter(Q(user=user) & (episodes | screenings | requested_movies))

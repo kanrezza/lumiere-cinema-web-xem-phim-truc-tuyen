@@ -1,0 +1,16 @@
+{% load i18n %}
+<section class="film-shelf poster-shelf" data-shelf{% if shelf_id %} id="{{ shelf_id }}"{% endif %}>
+  <div class="shelf-heading">
+    <div>
+      <h2>{{ shelf.title }}</h2>
+      {% if shelf.subtitle %}<p{% if shelf.preparing %} class="shelf-availability-note"{% endif %}>{{ shelf.subtitle }}</p>{% endif %}
+    </div>
+    <div class="shelf-actions">
+      {% if shelf.href %}<a class="shelf-more" href="{{ shelf.href }}">{% translate "Xem tất cả" %} <span>↗</span></a>{% endif %}
+      {% include 'cinema/shelf_arrows.html' with shelf_title=shelf.title %}
+    </div>
+  </div>
+  <div class="film-row">
+    {% for movie in shelf.movies %}{% include 'cinema/card.html' with portrait=True %}{% endfor %}
+  </div>
+</section>

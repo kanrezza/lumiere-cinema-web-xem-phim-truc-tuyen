@@ -1,0 +1,27 @@
+.series-seasons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .125rem 1.25rem;
+  margin-block: .25rem .75rem;
+}
+
+.series-seasons a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: .875rem;
+  white-space: nowrap;
+}
+
+.series-seasons a:hover,
+.series-seasons a[aria-current] {
+  color: var(--text);
+}
+
+.series-seasons a[aria-current] {
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}

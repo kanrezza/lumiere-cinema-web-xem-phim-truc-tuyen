@@ -23,13 +23,14 @@ export function mountHeader() {
     else if (item.left < rail.left) nav.scrollLeft -= rail.left - item.left + 14
   }) : undefined
   if (nav) observer?.observe(nav)
-  const menu = header.querySelector<HTMLDetailsElement>('.account-menu')
-  if (menu) {
+  const menus = header.querySelectorAll<HTMLDetailsElement>('.account-menu, .nav-library')
+  for (const menu of menus) {
     document.addEventListener('click', event => {
-      if (menu.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false
+      if (menu.open && event.target instanceof Element
+        && (!menu.contains(event.target) || event.target.closest('.nav-library-links a'))) menu.open = false
     }, {signal})
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && menu.open) {
+      if (event.key === 'Escape' && menu.open && menu.contains(document.activeElement)) {
         menu.open = false
         menu.querySelector('summary')?.focus()
       }

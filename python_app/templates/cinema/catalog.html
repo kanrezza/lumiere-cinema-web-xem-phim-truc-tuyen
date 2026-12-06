@@ -1,7 +1,7 @@
 {% extends 'base.html' %}{% load static frontend_assets  i18n %}
 {% block head %}
 <link rel="stylesheet" href="{% static 'catalog-filters.css' %}?v=trailers-2">
-<link rel="stylesheet" href="{% static 'catalog-toolbar.css' %}?v=compact-toolbar-1">
+<link rel="stylesheet" href="{% static 'catalog-toolbar.css' %}?v=mobile-filters-1">
 {% if continue_watching %}<link rel="stylesheet" href="{% static 'continue-watching.css' %}?v=1">{% endif %}
 {% if is_browsing %}{% frontend_assets 'results' %}{% endif %}
 {% endblock %}
@@ -14,20 +14,10 @@
 {% endif %}
 <div class="browse-content {% if not is_browsing %}home-shelves{% endif %}">
 {% if not is_browsing %}
-  <nav class="discovery-bar" aria-label="{% translate 'Khám phá theo thể loại' %}"><span>{% translate "Bạn muốn xem gì?" %}</span><a class="selected" href="{% url 'catalog' %}?sort=newest">{% translate "Tất cả phim" %}</a><a href="{% url 'collections' %}">{% translate "Bộ sưu tập phim" %}</a><a href="{% url 'catalog' %}?availability=upcoming">{% translate "Chưa có bản xem" %}</a><a href="{% url 'catalog' %}?release=cinema">{% translate "Phim chiếu rạp" %}</a><a href="{% url 'catalog' %}?trailer=1">{% translate "Trailer" %}</a>{% for cat in categories %}{% if cat.published_count %}<a href="{% url 'catalog' %}?category={{ cat.slug }}">{% translate cat.name %}</a>{% endif %}{% endfor %}<a href="{% url 'catalog' %}?access=vip" class="discovery-vip">{% translate "Lumière VIP ↗" %}</a></nav>
+  <nav class="discovery-bar" aria-label="{% translate 'Khám phá theo thể loại' %}"><span>{% translate "Bạn muốn xem gì?" %}</span><a class="selected" href="{% url 'catalog' %}?sort=newest">{% translate "Tất cả phim" %}</a>{% if ready_shelf %}<a href="{{ ready_url }}">{% translate "Xem được ngay" %}</a>{% endif %}<a href="{% url 'collections' %}">{% translate "Bộ sưu tập phim" %}</a><a href="{% url 'catalog' %}?availability=upcoming">{% translate "Chưa có bản xem" %}</a><a href="{% url 'catalog' %}?release=cinema">{% translate "Phim chiếu rạp" %}</a><a href="{% url 'catalog' %}?trailer=1">{% translate "Trailer" %}</a>{% for cat in categories %}{% if cat.published_count %}<a href="{% url 'catalog' %}?category={{ cat.slug }}">{% translate cat.name %}</a>{% endif %}{% endfor %}<a href="{% url 'catalog' %}?access=vip" class="discovery-vip">{% translate "Lumière VIP ↗" %}</a></nav>
+  {% if ready_shelf %}{% include 'cinema/catalog_shelf.html' with shelf=ready_shelf shelf_id='ready-to-watch' %}{% endif %}
   {% include 'cinema/continue_shelf.html' with source='catalog' %}
-  {% for shelf in shelves %}
-  <section class="film-shelf poster-shelf" data-shelf>
-    <div class="shelf-heading">
-      <div><h2>{{ shelf.title }}</h2><p{% if shelf.preparing %} class="shelf-availability-note"{% endif %}>{{ shelf.subtitle }}</p></div>
-      <div class="shelf-actions">
-        {% if shelf.href %}<a class="shelf-more" href="{{ shelf.href }}">{% translate "Xem tất cả" %} <span>↗</span></a>{% endif %}
-        {% include 'cinema/shelf_arrows.html' with shelf_title=shelf.title %}
-      </div>
-    </div>
-    <div class="film-row">{% for movie in shelf.movies %}{% include 'cinema/card.html' with portrait=True %}{% endfor %}</div>
-  </section>
-  {% endfor %}
+  {% for shelf in shelves %}{% include 'cinema/catalog_shelf.html' %}{% endfor %}
   <section class="together-banner"><div class="together-icon"><svg aria-hidden="true"><use href="#i-users"/></svg></div><div><span class="eyebrow">{% translate "CÙNG NHAU XEM PHIM" %}</span><h2>{% translate "Xa nhau vẫn chung một buổi chiếu." %}</h2><p>{% translate "Phòng miễn phí 3 người, VIP 10 người, tính cả chủ phòng. Đồng bộ phim và trò chuyện cùng nhau." %}</p></div><a class="btn secondary" href="{% url 'rooms' %}">{% translate "Bắt đầu xem chung" %} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></section>
 {% else %}
   <div data-catalog-app data-catalog-url="{% url 'catalog' %}" hidden></div>
@@ -42,11 +32,15 @@
     <input type="hidden" name="release" value="{{ release }}">
     <input type="hidden" name="trailer" value="{{ trailer_filter }}">
     <label class="browse-query"><span class="sr-only">{% translate "Tìm phim" %}</span><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" name="q" value="{{ q }}" placeholder="{% translate 'Tìm phim, diễn viên…' %}"></label>
+    <label class="catalog-filter-toggle{% if category or selected_country or selected_year or request.GET.kind or request.GET.sort == 'rating' or request.GET.sort == 'popular' or q and request.GET.sort == 'newest' %} has-filters{% endif %}">
+      <input class="sr-only" type="checkbox">
+      <span>{% translate "Bộ lọc" %} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    </label>
     <label class="catalog-filter"><span class="sr-only">{% translate "Thể loại" %}</span><select name="category"><option value="">{% translate "Thể loại" %}</option>{% for cat in categories %}<option value="{{ cat.slug }}" {% if category == cat.slug %}selected{% endif %}>{% translate cat.name %}</option>{% endfor %}</select></label>
     <label class="catalog-filter"><span class="sr-only">{% translate "Quốc gia" %}</span><select name="country"><option value="">{% translate "Quốc gia" %}</option>{% for country in countries %}<option value="{{ country.name }}" {% if selected_country == country.name %}selected{% endif %}>{% translate country.name %}</option>{% endfor %}</select></label>
     <label class="catalog-filter"><span class="sr-only">{% translate "Năm phát hành" %}</span><select name="year"><option value="">{% translate "Năm" %}</option>{% for year in years %}<option value="{{ year }}" {% if selected_year == year|stringformat:'s' %}selected{% endif %}>{{ year }}</option>{% endfor %}</select></label>
     <label class="catalog-filter"><span class="sr-only">{% translate "Định dạng" %}</span><select name="kind"><option value="">{% translate "Định dạng" %}</option><option value="movie" {% if request.GET.kind == 'movie' %}selected{% endif %}>{% translate "Phim lẻ" %}</option><option value="series" {% if request.GET.kind == 'series' %}selected{% endif %}>{% translate "Phim bộ" %}</option></select></label>
-    <label class="catalog-filter"><span class="sr-only">{% translate "Sắp xếp" %}</span><select name="sort" title="{% translate 'Xem nhiều nhất: theo tổng lượt nhấp vào poster hoặc thẻ phim.' %}"><option value="">{% translate "Mới nhất" %}</option><option value="rating" {% if request.GET.sort == 'rating' %}selected{% endif %}>{% translate "Đánh giá cao" %}</option><option value="popular" {% if request.GET.sort == 'popular' %}selected{% endif %}>{% translate "Xem nhiều nhất" %}</option></select></label>
+    <label class="catalog-filter"><span class="sr-only">{% translate "Sắp xếp" %}</span><select name="sort" title="{% translate 'Xem nhiều nhất: theo tổng lượt nhấp vào poster hoặc thẻ phim.' %}"><option value="">{% if q %}{% translate "Phù hợp nhất" %}{% else %}{% translate "Mới nhất" %}{% endif %}</option>{% if q %}<option value="newest" {% if request.GET.sort == 'newest' %}selected{% endif %}>{% translate "Mới nhất" %}</option>{% endif %}<option value="rating" {% if request.GET.sort == 'rating' %}selected{% endif %}>{% translate "Đánh giá cao" %}</option><option value="popular" {% if request.GET.sort == 'popular' %}selected{% endif %}>{% translate "Xem nhiều nhất" %}</option></select></label>
     <button class="catalog-apply" type="submit">{% translate "Áp dụng" %} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
     {% if q or category or selected_country or selected_year or request.GET.kind or request.GET.access or actor_filter or availability or release or trailer_filter or request.GET.sort == 'rating' or request.GET.sort == 'popular' %}<a class="reset-filter" href="{% url 'catalog' %}">{% translate "Xóa bộ lọc" %}</a>{% endif %}
   </form>

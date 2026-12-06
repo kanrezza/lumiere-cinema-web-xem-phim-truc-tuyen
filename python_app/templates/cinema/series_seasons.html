@@ -1,0 +1,10 @@
+{% load i18n %}
+{% if seasons|length > 1 %}
+<nav class="series-seasons" aria-label="{% translate 'Chọn mùa' %}">
+  {% for season in seasons %}
+  <a href="{% url 'movie' season.movie.slug %}#episodes"{% if season.number == current_season.number %} aria-current="true"{% endif %}>
+    {% translate "Mùa" %} {{ season.number }}
+  </a>
+  {% endfor %}
+</nav>
+{% endif %}

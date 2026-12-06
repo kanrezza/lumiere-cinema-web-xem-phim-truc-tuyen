@@ -24,9 +24,11 @@ export function syncCatalogHeader(values: CatalogValues, catalogPath: string) {
   }
 
   mark('.main-nav > a[href="' + catalogPath + '"]', current.home)
-  mark('.main-nav > a[href="' + catalogPath + '?kind=movie"]', current.movie)
-  mark('.main-nav > a[href="' + catalogPath + '?kind=series"]', current.series)
-  mark('.main-nav > a[href="/actors/"]', current.actor)
+  mark('.main-nav a[href="' + catalogPath + '?kind=movie"]', current.movie)
+  mark('.main-nav a[href="' + catalogPath + '?kind=series"]', current.series)
+  mark('.main-nav a[href="/actors/"]', current.actor)
+  mark('.nav-library a[href="/genres/"]', current.genre)
+  mark('.nav-library a[href="/countries/"]', current.country)
   const filters = new URLSearchParams(Object.entries(values).filter(([, value]) => value))
   for (const [menu, field] of [['genre', 'category'], ['country', 'country']] as const) {
     mark(`[data-nav-fallback="${menu}"]`, current[menu])

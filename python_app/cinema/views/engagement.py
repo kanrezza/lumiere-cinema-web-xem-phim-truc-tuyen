@@ -16,6 +16,7 @@ from ..engagement import remaining_reminders, sync_notifications, visible_notifi
 from ..engagement_models import MovieFollow, PremiereReminder
 from ..models import Movie, Premiere, User
 from ..premieres import can_view_premiere, premiere_phase
+from ..series_follows import follow_movie, followed_shows, subscription_movie_ids
 
 
 def _require_active(user):
@@ -33,13 +34,11 @@ def notifications(request):
     if request.GET.get('view') == 'following':
         return render(request, 'cinema/notifications.html', {
             'following_view': True,
-            'follows': MovieFollow.objects.filter(
-                user=user, movie__published=True, movie__kind='series',
-            ).select_related('movie').order_by('-created_at', '-pk'),
+            'follows': followed_shows(user),
             'reminders': remaining_reminders(user),
         })
 
-    rows = visible_notifications(user).select_related('episode__movie', 'premiere__episode__movie')
+    rows = visible_notifications(user).select_related('episode__movie', 'premiere__episode__movie', 'movie_request__movie')
     return render(request, 'cinema/notifications.html', {
         'notifications': Paginator(rows, 30).get_page(request.GET.get('page')),
         'has_unread': rows.filter(read_at__isnull=True).exists(),
@@ -84,12 +83,9 @@ def movie_follow(request, slug):
     movie = get_object_or_404(Movie, slug=slug, published=True, kind='series')
     action = request.POST.get('action')
     if action == 'follow':
-        MovieFollow.objects.get_or_create(
-            user=user, movie=movie,
-            defaults={'initial_episode_ids': lambda: list(movie.episodes.filter(status='ready').values_list('pk', flat=True))},
-        )
+        follow_movie(user, movie)
     elif action == 'unfollow':
-        MovieFollow.objects.filter(user=user, movie=movie).delete()
+        MovieFollow.objects.filter(user=user, movie_id__in=subscription_movie_ids(movie)).delete()
     else:
         return HttpResponseBadRequest(gettext('Thao tác không hợp lệ.'))
     if request.POST.get('return_to') == 'following':

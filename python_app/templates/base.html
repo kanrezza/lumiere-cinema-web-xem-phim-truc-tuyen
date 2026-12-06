@@ -1,4 +1,4 @@
-{% load static cinema_navigation frontend_assets  i18n %}{% genre_menu_data as navigation_genres %}{% country_menu_data as navigation_countries %}
+{% load static frontend_assets i18n %}
 <!doctype html>
 <html lang="{{ LANGUAGE_CODE|default:'vi' }}">
 <head>
@@ -25,6 +25,7 @@
   {% frontend_assets 'shell' %}
   {% block head %}{% endblock %}
   <link rel="stylesheet" href="{% static 'theme.css' %}?v=open-layout-20261204">
+  <link rel="stylesheet" href="{% static 'navigation-library.css' %}?v=2">
   <link rel="stylesheet" href="{% static 'player-fullscreen.css' %}?v=viewport-1">
 </head>
 <body class="{% block body_class %}{% endblock %}">
@@ -44,13 +45,9 @@
 <header class="site-header">
   <div class="header-inner">
     {% block brand %}<a class="brand" href="{% if user.is_authenticated %}{% url 'catalog' %}{% else %}{% url 'landing' %}{% endif %}" aria-label="{% translate 'Lumière — Trang chủ' %}"><span class="brand-mark" aria-hidden="true">{% translate "l" %}<span>›</span></span>lumière<span class="brand-period">.</span></a>{% endblock %}
-    {% block navigation %}<nav class="main-nav" aria-label="{% translate 'Điều hướng chính' %}">
+    {% block navigation %}<nav class="main-nav main-nav--compact" aria-label="{% translate 'Điều hướng chính' %}">
+      {% include 'cinema/navigation_library.html' %}
       <a href="{% url 'premieres' %}" {% if request.resolver_match.url_name == 'premieres' or request.resolver_match.url_name == 'premiere' %}aria-current="page"{% endif %}>{% translate "Công chiếu" %}</a>
-      <a href="/browse/?kind=movie" {% if request.GET.kind == 'movie' and not request.GET.category and not request.GET.country and not request.GET.actor %}aria-current="page"{% endif %}>{% translate "Phim lẻ" %}</a>
-      <a href="/browse/?kind=series" {% if request.GET.kind == 'series' and not request.GET.category and not request.GET.country and not request.GET.actor %}aria-current="page"{% endif %}>{% translate "Phim bộ" %}</a>
-      {% include 'cinema/genre_trigger.html' %}
-      {% include 'cinema/country_trigger.html' %}
-      <a href="{% url 'actors' %}" {% if request.resolver_match.url_name == 'actors' or request.resolver_match.url_name == 'actor' or request.resolver_match.url_name == 'directors' or request.resolver_match.url_name == 'director' or request.GET.actor %}aria-current="page"{% endif %}>{% translate "Diễn viên" %}</a>
       <a href="{% url 'rooms' %}" {% if request.resolver_match.url_name == 'rooms' or request.resolver_match.url_name == 'room' %}aria-current="page"{% endif %}>{% translate "Xem chung" %}</a>
       <a href="{% url 'library' %}" {% if request.path == '/library/' %}aria-current="page"{% endif %}>{% translate "Tủ phim" %}</a>
     </nav>{% endblock %}
@@ -64,8 +61,6 @@
       {% else %}<a class="header-login" href="{% url 'login' %}">{% translate "Đăng nhập" %}</a>{% endif %}
     {% endblock %}</div>
   </div>
-  {% include 'cinema/genre_dropdown.html' %}
-  {% include 'cinema/country_dropdown.html' %}
 </header>
 <main id="main">
   {% if messages %}<div class="messages" role="status">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}

@@ -10,6 +10,7 @@ from ..engagement_models import MovieFollow
 from ..models import Comment, Movie, Watchlist
 from ..movie_credits import credit_groups
 from ..queries import catalog_movies
+from ..series import season_for, series_progress, show_seasons, show_title
 
 
 def movie_detail(request, slug):
@@ -19,6 +20,14 @@ def movie_detail(request, slug):
     first_ready_episode = next((episode for episode in episodes if episode.status == 'ready'), None)
     resume_episode_id = getattr(movie, 'resume_episode_id', None)
     resume_episode = next((episode for episode in episodes if episode.pk == resume_episode_id), None)
+    current_season = season_for(movie)
+    all_seasons = show_seasons(movie, published_only=False)
+    seasons = [season for season in all_seasons if season.movie.published]
+    upcoming_episode = None
+    if current_season:
+        resume_episode, upcoming_episode = series_progress(request.user, seasons)
+    journey_episode = resume_episode or upcoming_episode
+    journey_season = season_for(journey_episode.movie) if journey_episode and current_season else None
     related = movies.filter(categories__in=movie.categories.all()).exclude(pk=movie.pk).distinct()[:8]
     viewer_score = None
     if request.user.is_authenticated:
@@ -26,6 +35,11 @@ def movie_detail(request, slug):
     return render(request, 'cinema/movie.html', {
         'movie': movie, 'episodes': episodes, 'first_ready_episode': first_ready_episode,
         'resume_episode': resume_episode,
+        'upcoming_episode': upcoming_episode,
+        'current_season': current_season,
+        'series_title': show_title(current_season) if current_season else '',
+        'seasons': seasons,
+        'journey_season': journey_season,
         'movie_credits': credit_groups(movie),
         'comments': movie.comments.filter(moderation_status=Comment.Status.PUBLISHED).select_related('user')[:50],
         'comment_count': movie.comments.filter(moderation_status=Comment.Status.PUBLISHED).count(),
@@ -36,7 +50,9 @@ def movie_detail(request, slug):
         'saved': request.user.is_authenticated and Watchlist.objects.filter(user=request.user, movie=movie).exists(),
         'movie_following': (
             request.user.is_authenticated and movie.kind == 'series'
-            and MovieFollow.objects.filter(user=request.user, movie=movie).exists()
+            and MovieFollow.objects.filter(
+                user=request.user, movie_id__in=[season.movie.pk for season in all_seasons] or [movie.pk],
+            ).exists()
         ),
         'related': related,
     })

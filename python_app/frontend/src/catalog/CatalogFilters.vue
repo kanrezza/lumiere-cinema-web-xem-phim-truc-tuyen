@@ -7,11 +7,21 @@ import type { CatalogData } from './types'
 const props = defineProps<{ catalogPath: string; data: CatalogData }>()
 const emit = defineEmits<{ apply: [params: URLSearchParams] }>()
 function formValues(data: CatalogData) {
-  return { ...data.values, sort: ['rating', 'popular'].includes(data.values.sort) ? data.values.sort : '' }
+  const sorts = data.values.q ? ['rating', 'popular', 'newest'] : ['rating', 'popular']
+  return { ...data.values, sort: sorts.includes(data.values.sort) ? data.values.sort : '' }
 }
 const values = reactive(formValues(props.data))
-const hasFilters = computed(() => Object.values(values).some(Boolean))
+const advancedFilters = computed(() => Boolean(
+  values.category || values.country || values.year || values.kind
+  || values.sort === 'rating' || values.sort === 'popular' || (values.q && values.sort === 'newest'),
+))
+const hasFilters = computed(() => advancedFilters.value || Boolean(
+  values.q || values.access || values.actor || values.availability || values.release || values.trailer,
+))
 watch(() => props.data, data => Object.assign(values, formValues(data)))
+watch(() => values.q.trim(), query => {
+  if (!query && values.sort === 'newest') values.sort = ''
+})
 
 function apply(event: Event) {
   const form = event.currentTarget as HTMLFormElement
@@ -35,6 +45,10 @@ function apply(event: Event) {
       <span class="sr-only">{{ uiText('Tìm phim') }}</span>
       <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
       <input v-model="values.q" type="search" name="q" :placeholder="uiText('Tìm phim, diễn viên…')">
+    </label>
+    <label class="catalog-filter-toggle" :class="{ 'has-filters': advancedFilters }">
+      <input class="sr-only" type="checkbox">
+      <span>{{ uiText('Bộ lọc') }} <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
     </label>
     <label class="catalog-filter">
       <span class="sr-only">{{ uiText('Thể loại') }}</span>
@@ -68,7 +82,8 @@ function apply(event: Event) {
     <label class="catalog-filter">
       <span class="sr-only">{{ uiText('Sắp xếp') }}</span>
       <select v-model="values.sort" name="sort" :title="uiText('Xem nhiều nhất: theo tổng lượt nhấp vào poster hoặc thẻ phim.')">
-        <option value="">{{ uiText('Mới nhất') }}</option>
+        <option value="">{{ uiText(values.q.trim() ? 'Phù hợp nhất' : 'Mới nhất') }}</option>
+        <option v-if="values.q.trim()" value="newest">{{ uiText('Mới nhất') }}</option>
         <option value="rating">{{ uiText('Đánh giá cao') }}</option>
         <option value="popular">{{ uiText('Xem nhiều nhất') }}</option>
       </select>

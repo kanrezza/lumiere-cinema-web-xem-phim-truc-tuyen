@@ -5,6 +5,7 @@ import re
 from urllib.parse import urlencode
 
 from django.core.paginator import Paginator
+from django.db.models import Q
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from django.template.loader import render_to_string
@@ -13,7 +14,7 @@ from django.views.decorators.vary import vary_on_headers
 
 from ..models import Actor, Category, Movie, Plan
 from ..queries import catalog_movies, continue_cards, public_categories, public_country_groups
-from ..search import filter_movie_search
+from ..search import ranked_movie_search
 from ..recommendations import recommendation_shelf
 from ..language_preferences import taxonomy_label
 
@@ -94,6 +95,7 @@ def catalog_results(request, context):
         (values['access'] == 'vip', gettext('Phim dành cho thành viên VIP')),
         (values['sort'] == 'rating', gettext('Phim được đánh giá cao')),
         (values['sort'] == 'popular', gettext('Phim được xem nhiều nhất')),
+        (values['availability'] == 'ready', gettext('Xem được ngay')),
     ]
     pagination_query = {name: value for name, value in values.items() if value}
 
@@ -147,7 +149,6 @@ def catalog(request):
     trailer_filter = request.GET.get('trailer', '').strip()[:12]
     is_browsing = any(request.GET.get(key) for key in ('q', 'category', 'country', 'actor', 'year', 'kind', 'sort', 'page', 'access', 'availability', 'release', 'trailer'))
     filtered = movies
-    if q: filtered = filter_movie_search(filtered, q)
     if selected_year:
         filtered = filtered.filter(year=int(selected_year)) if re.fullmatch(r'[1-9][0-9]{0,3}', selected_year) else filtered.none()
     if category: filtered = filtered.filter(categories__slug=category)
@@ -157,20 +158,40 @@ def catalog(request):
         filtered = filtered.filter(actors__pk=actor_id) if actor_id else filtered.none()
     if kind in ('movie', 'series'): filtered = filtered.filter(kind=kind)
     if request.GET.get('access') == 'vip': filtered = filtered.filter(is_vip=True)
+    elif request.GET.get('access') == 'free': filtered = filtered.filter(is_vip=False)
     if availability:
         filtered = filtered.filter(ready_episode_id__isnull=availability == 'upcoming') if availability in ('ready', 'upcoming') else filtered.none()
     if release:
         filtered = filtered.filter(is_cinema_release=True) if release == 'cinema' else filtered.none()
     if trailer_filter:
         filtered = filtered.exclude(trailer_url='', trailer_file='') if trailer_filter == '1' else filtered.none()
-    if request.GET.get('sort') == 'rating': filtered = filtered.order_by('-score', '-created_at', '-pk')
-    elif request.GET.get('sort') == 'popular': filtered = filtered.order_by('-poster_clicks', '-created_at', '-pk')
+    if q:
+        filtered = ranked_movie_search(filtered, q, Q(ready_episode_id__isnull=False))
+    sort = request.GET.get('sort')
+    if sort == 'rating': filtered = filtered.order_by('-score', '-created_at', '-pk')
+    elif sort == 'popular': filtered = filtered.order_by('-poster_clicks', '-created_at', '-pk')
+    elif sort == 'newest': filtered = filtered.order_by('-created_at', '-pk')
 
     shelves = []
+    ready_shelf = None
+    ready_url = ''
     continue_watching = []
     featured_movies = []
     if not is_browsing:
-        featured_movies = list(movies.filter(ready_episode_id__isnull=False)[:3])
+        ready_movies = movies.filter(ready_episode_id__isnull=False)
+        featured_movies = list(ready_movies[:3])
+        can_play_vip = request.user.is_authenticated and request.user.is_active and (request.user.is_vip or request.user.is_staff)
+        playable = ready_movies if can_play_vip else ready_movies.filter(is_vip=False)
+        ready_filters = {'availability': 'ready'}
+        if not can_play_vip:
+            ready_filters['access'] = 'free'
+        ready_url = reverse('catalog') + '?' + urlencode(ready_filters)
+        playable_movies = list(playable[:12])
+        if playable_movies:
+            ready_shelf = {
+                'title': gettext('Xem được ngay'), 'movies': playable_movies,
+                'href': ready_url,
+            }
         personal = recommendation_shelf(request.user)
         if personal:
             shelves.append(personal)
@@ -195,6 +216,7 @@ def catalog(request):
         'featured': featured_movies[0] if featured_movies else None,
         'categories': categories, 'q': q, 'category': category,
         'is_browsing': is_browsing, 'shelves': shelves, 'continue_watching': continue_watching,
+        'ready_shelf': ready_shelf, 'ready_url': ready_url,
         'featured_movies': featured_movies,
         'countries': country_options, 'selected_country': selected_country,
         'years': years, 'selected_year': selected_year,

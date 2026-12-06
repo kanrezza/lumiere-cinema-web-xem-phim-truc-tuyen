@@ -6,7 +6,7 @@ from django.contrib.auth.models import AnonymousUser
 from django.test import RequestFactory, TestCase
 from django.urls import reverse
 
-from .models import Actor, Episode, History, Movie, User
+from .models import Actor, Director, Episode, History, Movie, User
 from .views.search import search_suggestions
 
 
@@ -110,6 +110,43 @@ class InstantSearchTests(TestCase):
         description.save(update_fields=['description'])
         _, result = self.search('dem')
         self.assertEqual([item['id'] for item in result['movies']], [prefix.pk, description.pk])
+
+    def test_browse_and_header_share_ranked_title_aliases_and_ready_tie_break(self):
+        ready = self.film('Tom và Jerry: Bay đến Sao Hỏa', 'tom-and-jerry-blast-off-to-mars')
+        ready.description = 'Tên gốc: Tom and Jerry: Blast Off to Mars! (2005).'
+        ready.save(update_fields=['description'])
+        Episode.objects.create(movie=ready, title='Phim đầy đủ', status='ready')
+        newer = self.film('Tom and Jerry Singapore', 'tom-and-jerry-singapore')
+        exact = self.film('Tom & Jerry', 'tom-and-jerry')
+        Movie.objects.create(title='Tom and Jerry draft', slug='tom-and-jerry-private', published=False)
+        for query, expected in (
+            ('tom n jerry', [exact.pk, ready.pk, newer.pk]),
+            ('tom va jerry', [exact.pk, ready.pk, newer.pk]),
+            ('tom and jerry: blast off to mars', [ready.pk]),
+            ('bay den sao hoa', [ready.pk]),
+            ('tom and jery', [ready.pk, exact.pk, newer.pk]),
+        ):
+            with self.subTest(query=query):
+                _, result = self.search(query)
+                self.assertEqual([item['id'] for item in result['movies']], expected)
+                browse = self.client.get(reverse('catalog'), {'q': query})
+                self.assertEqual([film.pk for film in browse.context['page']], expected)
+        browse = self.client.get(reverse('catalog'), {'q': 'tom n jerry', 'sort': 'newest'})
+        self.assertEqual([film.pk for film in browse.context['page']], [exact.pk, newer.pk, ready.pk])
+
+    def test_original_title_metadata_adjacent_letter_typo_and_director_are_searchable(self):
+        film = self.film('Kỵ sĩ bóng đêm', 'ky-si-bong-dem')
+        film.description = 'Gotham lâm nguy. Tên gốc: The Dark Knight (2008).'
+        film.save(update_fields=['description'])
+        director = Director.objects.create(name='Christopher Nolan')
+        film.directors.add(director)
+        private = Movie.objects.create(title='Một phim riêng', slug='private-nolan-film', published=False)
+        private.directors.add(director)
+        for query in ('The Dark Knight', 'dakr knight', 'nolan'):
+            with self.subTest(query=query):
+                self.assertEqual([item['id'] for item in self.search(query)[1]['movies']], [film.pk])
+                browse = self.client.get(reverse('catalog'), {'q': query, 'year': '2080'})
+                self.assertEqual(list(browse.context['page']), [])
 
     def test_results_are_session_independent_and_not_cached(self):
         movie = self.film('Câu chuyện', 'cau-chuyen')

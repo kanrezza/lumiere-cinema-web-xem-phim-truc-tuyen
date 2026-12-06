@@ -1,0 +1,13 @@
+{% load i18n %}
+<details class="nav-library">
+  <summary>{% translate "Thư viện" %}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
+  <div class="nav-library-links">
+    <a href="{% url 'catalog' %}?kind=movie" {% if request.GET.kind == 'movie' and not request.GET.category and not request.GET.country and not request.GET.actor %}aria-current="page"{% endif %}>{% translate "Phim lẻ" %}</a>
+    <a href="{% url 'catalog' %}?kind=series" {% if request.GET.kind == 'series' and not request.GET.category and not request.GET.country and not request.GET.actor %}aria-current="page"{% endif %}>{% translate "Phim bộ" %}</a>
+    <a href="{% url 'categories' %}" {% if request.resolver_match.url_name == 'categories' or request.GET.category %}aria-current="page"{% endif %}>{% translate "Thể loại" %}</a>
+    <a href="{% url 'countries' %}" {% if request.resolver_match.url_name == 'countries' or request.GET.country %}aria-current="page"{% endif %}>{% translate "Quốc gia" %}</a>
+    <a href="{% url 'actors' %}" {% if request.resolver_match.url_name == 'actors' or request.resolver_match.url_name == 'actor' or request.GET.actor %}aria-current="page"{% endif %}>{% translate "Diễn viên" %}</a>
+    <a href="{% url 'directors' %}" {% if request.resolver_match.url_name == 'directors' or request.resolver_match.url_name == 'director' %}aria-current="page"{% endif %}>{% translate "Đạo diễn" %}</a>
+    <a href="{% url 'collections' %}" {% if request.resolver_match.url_name == 'collections' or request.resolver_match.url_name == 'collection' %}aria-current="page"{% endif %}>{% translate "Bộ sưu tập phim" %}</a>
+  </div>
+</details>
