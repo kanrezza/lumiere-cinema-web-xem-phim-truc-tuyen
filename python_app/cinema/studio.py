@@ -107,6 +107,12 @@ def build_navigation(user, path=''):
                 'label': gettext('Trung tâm xử lý video'), 'icon': 'video',
                 'url': video_url, 'active': path.startswith(video_url),
             })
+        if label == 'Cộng đồng' and can_view(user, 'movierequest'):
+            demand_url = reverse('admin:movie_demand')
+            items.append({
+                'label': gettext('Ưu tiên bổ sung phim'), 'icon': 'film',
+                'url': demand_url, 'active': path == demand_url,
+            })
         if label == 'Hệ thống' and can_view_waf(user):
             waf_url = reverse('admin:waf')
             items.append({

@@ -1,0 +1,79 @@
+{% extends 'admin/base_site.html' %}
+{% load static i18n l10n %}
+{% block content_title %}{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'studio-video-center.css' %}?v=2">{% endblock %}
+{% block content %}
+<section class="studio-dashboard svc" aria-labelledby="demand-title">
+  <header class="sd-heading">
+    <div>
+      <h1 id="demand-title">{% translate "Ưu tiên bổ sung phim" %}</h1>
+      <p class="sd-heading-note">{% translate "Xếp theo số người yêu cầu. File nguồn được tính khi đã gắn vào tập phim trong Studio." %}</p>
+    </div>
+    <div class="sd-heading-actions">
+      <a class="sd-button" href="{{ requests_url }}">{% translate "Yêu cầu thêm phim" %}</a>
+    </div>
+  </header>
+
+  <nav class="svc-summary" aria-label="{% translate 'Lọc theo nguồn phim' %}">
+    {% for value, label in filters %}<a class="svc-summary-link" href="?state={{ value }}"{% if value == selected %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+  </nav>
+  {% if page_obj %}
+  <div class="svc-table-scroll" role="region" tabindex="0" aria-label="{% translate 'Nhu cầu theo phim' %}">
+    <table class="svc-table">
+      <thead><tr>
+        <th scope="col">{% translate "Phim" %}</th>
+        <th scope="col">{% translate "Số người yêu cầu" %}</th>
+        <th scope="col">{% translate "Trạng thái" %}</th>
+        <th scope="col">{% translate "Thao tác" %}</th>
+      </tr></thead>
+      <tbody>
+      {% for row in page_obj %}
+        <tr>
+          <th scope="row">{{ row.movie.title|default:row.title }}{% if row.movie.is_vip %} · VIP{% endif %}</th>
+          <td>{{ row.requesters }}</td>
+          <td>{{ row.state }}</td>
+          <td>
+            <div class="sd-heading-actions">
+              <a class="sd-text-link" href="{{ row.requests_url }}">{% translate "Xem yêu cầu" %}</a>
+              {% if row.movie and not row.ready and can_intake %}
+              <a class="sd-text-link" href="{% url 'admin:video_batch_intake' %}?movie={{ row.movie_id|unlocalize }}">{% translate "Nhập video" %}</a>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if page_obj.has_other_pages %}
+    <nav class="svc-pagination" aria-label="{% translate 'Phân trang' %}">
+      {% if page_obj.has_previous %}<a class="sd-button" href="?state={{ selected }}&amp;page={{ page_obj.previous_page_number }}">{% translate "Trang trước" %}</a>{% endif %}
+      <span>{% translate "Trang" %} {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}<a class="sd-button" href="?state={{ selected }}&amp;page={{ page_obj.next_page_number }}">{% translate "Trang sau" %}</a>{% endif %}
+    </nav>
+  {% endif %}
+  {% else %}
+    <p class="svc-empty">{% translate "Chưa có yêu cầu trong nhóm này." %}</p>
+  {% endif %}
+
+  {% if vip_queue %}
+  <section class="sd-panel" aria-labelledby="demand-vip">
+    <h2 id="demand-vip">{% translate "Phim VIP chờ bản phát" %}</h2>
+    <div class="svc-table-scroll" role="region" tabindex="0" aria-labelledby="demand-vip">
+      <table class="svc-table">
+        <thead><tr><th scope="col">{% translate "Phim" %}</th><th scope="col">{% translate "Nguồn phim" %}</th>{% if can_intake %}<th scope="col">{% translate "Thao tác" %}</th>{% endif %}</tr></thead>
+        <tbody>
+          {% for movie in vip_queue %}
+          <tr>
+            <th scope="row">{% if can_edit_movies %}<a href="{% url 'admin:cinema_movie_change' movie.pk %}">{{ movie.title }}</a>{% else %}{{ movie.title }}{% endif %}</th>
+            <td>{% if movie.has_source %}{% translate "Đã có file nguồn" %}{% else %}{% translate "Chờ nguồn" %}{% endif %}</td>
+            {% if can_intake %}<td><a class="sd-text-link" href="{% url 'admin:video_batch_intake' %}?movie={{ movie.pk|unlocalize }}">{% translate "Nhập video" %}</a></td>{% endif %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {% endif %}
+</section>
+{% endblock %}
