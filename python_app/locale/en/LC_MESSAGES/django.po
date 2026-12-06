@@ -5808,3 +5808,559 @@ msgstr "The source video could not be read. Check its format and duration."
 
 msgid "Không tạo được bản phát HLS. Kiểm tra video gốc hoặc nhật ký xử lý."
 msgstr "HLS encoding failed. Check the source video or the processing log."
+
+msgid "Bộ lọc"
+msgstr "Filters"
+
+msgid "Phù hợp nhất"
+msgstr "Most relevant"
+
+msgid "Xem được ngay"
+msgstr "Ready to watch"
+
+msgid "Chọn mùa"
+msgstr "Choose a season"
+
+msgid "Cương Thi Đạo Trưởng"
+msgstr "Vampire Expert"
+
+msgid "Bạn đã gửi yêu cầu này."
+msgstr "You already submitted this request."
+
+msgid "Phim bạn yêu cầu đã có bản xem"
+msgstr "Your requested film is ready to watch"
+
+msgid "Cùng tên"
+msgstr "Same title"
+
+msgid "Cập nhật các yêu cầu cùng tên"
+msgstr "Update requests with the same title"
+
+msgid "Đối chiếu năm hoặc mùa trước khi cập nhật cả nhóm. Các yêu cầu đã liên kết với phim khác được giữ riêng."
+msgstr "Check the release year or season before updating the group. Requests linked to another film are kept separate."
+
+msgid "Đã cập nhật các yêu cầu cùng tên."
+msgstr "Requests with the same title were updated."
+
+msgid "Phiên bản video"
+msgstr "Video versions"
+
+msgid "Tạo bản thử"
+msgstr "Prepare a test version"
+
+msgid "Video hiện tại vẫn phát trong lúc bản thử được xử lý. Bản thử và các bản trước tiếp tục dùng dung lượng lưu trữ."
+msgstr "Viewers can keep watching the current video while the test version is processed. Test and previous versions continue to use storage."
+
+msgid "Video thay thế"
+msgstr "Replacement video"
+
+msgid "Chỉ chọn một video thay thế mỗi lần."
+msgstr "Select one replacement video at a time."
+
+msgid "Tải bản thử lên"
+msgstr "Upload a test version"
+
+msgid "Tối ưu nguồn hiện tại"
+msgstr "Optimize the current source"
+
+msgid "Tối ưu dung lượng"
+msgstr "Storage optimization"
+
+msgid "Với nguồn 1080p tương thích, giữ nguyên luồng 1080p và nén thêm 480p, 720p."
+msgstr "Compatible sources keep the original 1080p stream and get compressed 480p and 720p versions."
+
+msgid "Đã có bản thử đang chờ hoặc đang xử lý."
+msgstr "A test version is already queued or processing."
+
+msgid "Đang có bản thử trong hàng đợi xử lý."
+msgstr "A test version is in the processing queue."
+
+msgid "Đã đưa bản thử vào hàng đợi xử lý."
+msgstr "The test version was queued for processing."
+
+msgid "Không tối ưu được nguồn. Cần H.264 1080p 8-bit progressive, SAR 1:1, không xoay và AAC-LC hoặc không tiếng."
+msgstr "The source could not be optimized. Use progressive 8-bit H.264 at 1080p with square pixels, zero rotation, and either AAC-LC audio or no audio."
+
+msgid "Video đang được xử lý. Hãy thử lại sau."
+msgstr "The video is processing. Try again later."
+
+msgid "Tải lại trang"
+msgstr "Reload page"
+
+msgid "Thao tác video không hợp lệ."
+msgstr "Invalid video action."
+
+msgid "Xem thử"
+msgstr "Preview"
+
+msgid "Xem thử bản đang phát"
+msgstr "Preview the current version"
+
+msgid "Xem thử phiên bản đã chọn"
+msgstr "Preview the selected version"
+
+msgid "Video xem thử"
+msgstr "Video preview"
+
+msgid "Bản phát này chưa thể xem thử."
+msgstr "A preview for this version is unavailable."
+
+msgid "Không thể phát bản xem thử."
+msgstr "The preview could not play."
+
+msgid "Dung lượng theo chất lượng"
+msgstr "Storage by quality"
+
+msgid "Tổng bản phát HLS"
+msgstr "Total HLS storage"
+
+msgid "File video gốc"
+msgstr "Original video file"
+
+msgid "Bản đang phát"
+msgstr "Current version"
+
+msgid "Bản đang phát trước đó"
+msgstr "Previous version"
+
+msgid "Các bản thử và bản trước"
+msgstr "Test and previous versions"
+
+msgid "Chưa có bản thử nào."
+msgstr "No test versions yet."
+
+msgid "Khôi phục bản này"
+msgstr "Restore this version"
+
+msgid "Dùng bản này"
+msgstr "Use this version"
+
+msgid "Đã đổi bản đang phát. Các bản trước vẫn có thể khôi phục."
+msgstr "The current version was updated. Previous versions are available to restore."
+
+msgid "Bản đang phát đã thay đổi. Hãy tải lại trang."
+msgstr "The current version has changed. Reload the page."
+
+msgid "Bản đang phát đã thay đổi. Hãy tạo bản thử mới."
+msgstr "The current version has changed. Prepare a new test version."
+
+msgid "Bản thử thuộc một phiên bản cũ. Hãy tạo bản thử mới."
+msgstr "This test version was made from a previous version. Prepare a new test version."
+
+msgid "Bản video đã chọn hiện không thể kích hoạt."
+msgstr "The selected version cannot be activated right now."
+
+msgid "Bản phát bị thiếu hoặc không hợp lệ. Video đang phát được giữ nguyên."
+msgstr "The selected version is missing or invalid. Viewers can keep watching the current version."
+
+msgid "Suất chiếu đang diễn ra. Hãy đổi bản video sau khi kết thúc."
+msgstr "A screening is in progress. Switch versions after it ends."
+
+msgid "Mở đầu từ giây"
+msgstr "Intro starts at (seconds)"
+
+msgid "Mở đầu đến giây"
+msgstr "Intro ends at (seconds)"
+
+msgid "Danh đề từ giây"
+msgstr "Credits start at (seconds)"
+
+msgid "Mốc bỏ qua"
+msgstr "Skip markers"
+
+msgid "Nhập số giây tính từ đầu video. Bỏ trống để ẩn nút tương ứng."
+msgstr "Enter seconds from the start of the video. Leave blank to hide that button."
+
+msgid "Danh đề phải bắt đầu sau giây 0."
+msgstr "Credits must start after 0 seconds."
+
+msgid "Danh đề phải bắt đầu sau phần mở đầu."
+msgstr "Credits must start after the intro."
+
+msgid "Mốc bỏ qua phải nằm trước cuối video."
+msgstr "Skip markers must be before the end of the video."
+
+msgid "Ưu tiên bổ sung phim"
+msgstr "Title demand"
+
+msgid "Tệp xuất hiện nhiều lần."
+msgstr "This file appears more than once."
+
+msgid "Số mùa trong tên tệp hoặc thư mục không khớp."
+msgstr "The season number in the file or folder name does not match."
+
+msgid "Không xác định được một số tập từ tên tệp."
+msgstr "Could not read a single episode number from the file name."
+
+msgid "Số tập này chưa có trong danh mục."
+msgstr "This episode number is not in the catalog yet."
+
+msgid "Có nhiều video trùng số tập. Hãy chọn lại một tệp cho tập này."
+msgstr "Several videos share this episode number. Choose one file for this episode."
+
+msgid "Có nhiều phụ đề trùng số tập. Video có thể được nhập riêng."
+msgstr "Several subtitles share this episode number. The video can still be imported on its own."
+
+msgid "Phụ đề chưa có video tương ứng trong danh sách nhập."
+msgstr "This subtitle has no matching video in the import list."
+
+msgid "Phiên đối chiếu này thuộc tài khoản khác."
+msgstr "This review belongs to another account."
+
+msgid "Giữ để khôi phục"
+msgstr "Kept for rollback"
+
+msgid "Đang giữ vé xem của bản trước"
+msgstr "Previous version still has active viewing tickets"
+
+msgid "Thống kê lượt phát"
+msgstr "Playback stats"
+
+msgid "Số mùa cần nằm trong khoảng 1–9999."
+msgstr "Season number must be between 1 and 9999."
+
+msgid "Video tải lên khác với tệp đã đối chiếu."
+msgstr "The uploaded video differs from the reviewed file."
+
+msgid "Phụ đề tải lên khác với tệp đã đối chiếu."
+msgstr "The uploaded subtitle differs from the reviewed file."
+
+msgid "Nhập video theo mùa"
+msgstr "Import a season"
+
+msgid "Hãy xác nhận trước khi dọn bản video."
+msgstr "Confirm before removing this video version."
+
+msgid "HLS chưa gắn với tập hoặc phiên bản"
+msgstr "HLS not linked to an episode or version"
+
+msgid "Xếp theo số người yêu cầu. File nguồn được tính khi đã gắn vào tập phim trong Studio."
+msgstr "Ranked by number of requesters. A source file counts once it is attached to an episode in Studio."
+
+msgid "Số liệu từ trang xem phim. Lượt bấm poster được tính từ trước đến nay."
+msgstr "Figures come from the watch page. Poster clicks are all-time totals."
+
+msgid "Lọc thống kê lượt phát"
+msgstr "Filter playback stats"
+
+msgid "Phát đến cuối"
+msgstr "Watched to the end"
+
+msgid "Phiên bị gián đoạn"
+msgstr "Interrupted sessions"
+
+msgid "Mỗi lượt đối chiếu tối đa 500 tệp."
+msgstr "Each review accepts up to 500 files."
+
+msgid "Đã đối chiếu tệp. Chọn các tập bạn muốn đưa vào hàng đợi."
+msgstr "Files reviewed. Choose the episodes to queue."
+
+msgid "Chưa có tập nào có thể nhập. Hãy xem danh sách cần kiểm tra."
+msgstr "No episodes can be imported yet. See the files to check."
+
+msgid "Đã hoàn tất lượt tải. Xem kết quả bên cạnh từng tập."
+msgstr "Upload finished. See the result next to each episode."
+
+msgid "Chọn phim bộ rồi đối chiếu tên tệp với số tập trước khi tải lên."
+msgstr "Choose a series, then match file names to episode numbers before uploading."
+
+msgid "Số mùa trong tên tệp"
+msgstr "Season number in file names"
+
+msgid "Đặt tên file như S01E03.mp4, Tập 3.mp4 hoặc 03.mp4."
+msgstr "Name files like S01E03.mp4, Tập 3.mp4 or 03.mp4."
+
+msgid "Mỗi tập nhận một tệp .srt hoặc .vtt cùng số tập, theo ngôn ngữ đã chọn."
+msgstr "Each episode takes one .srt or .vtt file with the same episode number, in the selected language."
+
+msgid "Tập có thể nhập"
+msgstr "Episodes ready to import"
+
+msgid "Tệp cần kiểm tra"
+msgstr "Files to check"
+
+msgid "Xem hàng đợi"
+msgstr "View queue"
+
+msgid "Dung lượng file video lưu trong kho riêng."
+msgstr "Size of video files in private storage."
+
+msgid "Có file hoặc thư mục chưa đo được dung lượng."
+msgstr "Some files or folders could not be measured."
+
+msgid "Bao gồm bản phát HLS và file gốc riêng của phiên bản này."
+msgstr "Includes this version's HLS output and its own source file."
+
+msgid "Tôi đồng ý xóa vĩnh viễn các file đã liệt kê."
+msgstr "I agree to permanently delete the listed files."
+
+msgid "Kho giữ bản đang phát, file gốc dùng chung và ít nhất một bản đã phát để khôi phục. Bản phát cũ chỉ được dọn sau khi vé xem hết hạn."
+msgstr "Storage keeps the live version, shared source files and at least one previous version for rollback. Old versions are removed only after viewing tickets expire."
+
+msgid "Nhập cả mốc bắt đầu và kết thúc phần mở đầu."
+msgstr "Enter both the intro start and end."
+
+msgid "Mốc kết thúc mở đầu phải sau mốc bắt đầu."
+msgstr "The intro end must come after its start."
+
+msgid "Đăng nhập quản trị"
+msgstr "Studio sign-in"
+
+msgid "Chỉ tải một video và một phụ đề cho mỗi tập."
+msgstr "Upload only one video and one subtitle per episode."
+
+msgid "Danh sách tệp không hợp lệ."
+msgstr "Invalid file list."
+
+msgid "Chọn từ 1 đến 500 tệp video hoặc phụ đề để đối chiếu."
+msgstr "Choose 1 to 500 video or subtitle files to review."
+
+msgid "Định dạng tệp này chưa được hỗ trợ."
+msgstr "This file format is not supported."
+
+msgid "Tệp rỗng hoặc vượt quá dung lượng cho phép."
+msgstr "The file is empty or exceeds the allowed size."
+
+msgid "Tập này đã có bản phát hoặc đang được xử lý."
+msgstr "This episode already has a playable version or is being processed."
+
+msgid "Tập này đã có phụ đề ở ngôn ngữ đã chọn."
+msgstr "This episode already has subtitles in the selected language."
+
+msgid "Phiên đối chiếu đã hết hạn. Hãy kiểm tra lại thư mục."
+msgstr "The review has expired. Check the folder again."
+
+msgid "Tập phim đã thay đổi. Hãy kiểm tra lại danh sách nhập."
+msgstr "The episode has changed. Review the import list again."
+
+msgid "Đang chờ hoặc đang xử lý"
+msgstr "Queued or processing"
+
+msgid "Cần kiểm tra lại kho video"
+msgstr "Video storage needs checking"
+
+msgid "Bản video đã thay đổi. Hãy tải lại trang."
+msgstr "The video version has changed. Reload the page."
+
+msgid "Cần một bản khôi phục còn phát được trước khi dọn."
+msgstr "A playable rollback version is required before removal."
+
+msgid "Đang dọn"
+msgstr "Removing"
+
+msgid "Chờ nguồn"
+msgstr "Awaiting source"
+
+msgid "Đã có file nguồn"
+msgstr "Source file available"
+
+msgid "Chọn một phim bộ trong danh mục."
+msgstr "Choose a series from the catalog."
+
+msgid "Chọn ngôn ngữ phụ đề hợp lệ."
+msgstr "Choose a valid subtitle language."
+
+msgid "Đã đưa video vào hàng đợi xử lý."
+msgstr "Video added to the processing queue."
+
+msgid "Xác nhận đã hết hạn. Hãy kiểm tra lại bản video."
+msgstr "The confirmation expired. Review the video version again."
+
+msgid "Chưa dọn xong bản video. Hãy kiểm tra ổ đĩa rồi thử lại."
+msgstr "The video version was not fully removed. Check the disk and try again."
+
+msgid "Đã dọn bản video đã chọn."
+msgstr "Removed the selected video version."
+
+msgid "Tổng dung lượng video"
+msgstr "Total video storage"
+
+msgid "HLS của các tập hiện tại"
+msgstr "HLS for current episodes"
+
+msgid "HLS bản thử và bản trước"
+msgstr "HLS for test and previous versions"
+
+msgid "Dung lượng có thể dọn"
+msgstr "Reclaimable space"
+
+msgid "Bản video này hiện chưa thể dọn."
+msgstr "This video version cannot be removed yet."
+
+msgid "Lọc theo nguồn phim"
+msgstr "Filter by source"
+
+msgid "Nhu cầu theo phim"
+msgstr "Demand by title"
+
+msgid "Số người yêu cầu"
+msgstr "Requesters"
+
+msgid "Xem yêu cầu"
+msgstr "View requests"
+
+msgid "Nhập video"
+msgstr "Import video"
+
+msgid "Chưa có yêu cầu trong nhóm này."
+msgstr "No requests in this group yet."
+
+msgid "Phim VIP chờ bản phát"
+msgstr "VIP titles awaiting video"
+
+msgid "Nguồn phim"
+msgstr "Source"
+
+msgid "Khoảng thời gian"
+msgstr "Period"
+
+msgid "Bắt đầu phát"
+msgstr "Started"
+
+msgid "Phiên lỗi"
+msgstr "Failed sessions"
+
+msgid "Thống kê theo phim"
+msgstr "Stats by title"
+
+msgid "Tỷ lệ đến cuối"
+msgstr "Completion rate"
+
+msgid "Không tìm thấy tệp video hoặc phụ đề được hỗ trợ."
+msgstr "No supported video or subtitle files found."
+
+msgid "Đang đối chiếu tên tệp…"
+msgstr "Matching file names…"
+
+msgid "Không gửi được yêu cầu. Kiểm tra kết nối hoặc đăng nhập lại."
+msgstr "The request could not be sent. Check your connection or sign in again."
+
+msgid "Đang tải lên…"
+msgstr "Uploading…"
+
+msgid "Chọn phim bộ"
+msgstr "Choose a series"
+
+msgid "Tùy chọn"
+msgstr "Optional"
+
+msgid "Thư mục video"
+msgstr "Video folder"
+
+msgid "Chọn từng tệp"
+msgstr "Choose files"
+
+msgid "Video và phụ đề"
+msgstr "Video and subtitles"
+
+msgid "Phụ đề đi kèm"
+msgstr "Accompanying subtitles"
+
+msgid "Chỉ nhập video"
+msgstr "Video only"
+
+msgid "Đối chiếu tệp"
+msgstr "Match files"
+
+msgid "Bật JavaScript để đối chiếu và tải lên tệp theo mùa."
+msgstr "Enable JavaScript to match and upload a season's files."
+
+msgid "Tập còn thiếu video phù hợp"
+msgstr "Episodes without a matching video"
+
+msgid "Tải các tập đã chọn"
+msgstr "Upload selected episodes"
+
+msgid "Tiến độ tải lên"
+msgstr "Upload progress"
+
+msgid "Nguồn"
+msgstr "Source"
+
+msgid "Thử lại"
+msgstr "Retry"
+
+msgid "Xác nhận dọn bản video"
+msgstr "Confirm video version removal"
+
+msgid "Xác nhận dọn"
+msgstr "Confirm removal"
+
+msgid "Hủy"
+msgstr "Cancel"
+
+msgid "Dung lượng HLS"
+msgstr "HLS size"
+
+msgid "Xem trước khi dọn"
+msgstr "Preview before removing"
+
+#, python-format
+msgid "Đã áp dụng mốc mở đầu cho %(count)d tập."
+msgid_plural "Đã áp dụng mốc mở đầu cho %(count)d tập."
+msgstr[0] "Applied intro markers to %(count)d episode."
+msgstr[1] "Applied intro markers to %(count)d episodes."
+
+#, python-format
+msgid "%(count)d tập chưa áp dụng được: mốc không hợp lệ hoặc tập đã thay đổi."
+msgid_plural "%(count)d tập chưa áp dụng được: mốc không hợp lệ hoặc tập đã thay đổi."
+msgstr[0] "%(count)d episode was not updated: the markers are invalid or the episode has changed."
+msgstr[1] "%(count)d episodes were not updated: the markers are invalid or the episodes have changed."
+
+#, python-format
+msgid "Đã ẩn %(count)d gợi ý."
+msgid_plural "Đã ẩn %(count)d gợi ý."
+msgstr[0] "Hid %(count)d suggestion."
+msgstr[1] "Hid %(count)d suggestions."
+
+#, python-format
+msgid "Khớp %(count)s tập"
+msgid_plural "Khớp %(count)s tập"
+msgstr[0] "Matches %(count)s episode"
+msgstr[1] "Matches %(count)s episodes"
+
+#, python-format
+msgid "Còn trống %(free)s (%(percent)s%%). Hãy dọn bản video cũ hoặc mở rộng ổ đĩa trước khi nhập thêm."
+msgstr "%(free)s free (%(percent)s%%). Remove old video versions or expand the disk before importing more."
+
+msgid "Đã xếp lịch phân tích lại. Worker video sẽ cập nhật gợi ý khi rảnh."
+msgstr "Re-analysis scheduled. The video worker will update suggestions when it is idle."
+
+msgid "Không có gợi ý nào để phân tích lại."
+msgstr "There are no suggestions to re-analyse."
+
+msgid "Worker video so âm thanh giữa các tập cùng mùa để tìm đoạn mở đầu lặp lại. Kiểm tra số giây, chỉnh nếu cần rồi áp dụng."
+msgstr "The video worker compares audio across a season's episodes to find the repeated opening. Check the seconds, adjust if needed, then apply."
+
+msgid "Độ tin cậy"
+msgstr "Confidence"
+
+msgid "Chưa có gợi ý nào cần duyệt. Gợi ý xuất hiện khi một mùa có từ hai tập sẵn sàng và chưa có mốc mở đầu."
+msgstr "No suggestions to review. Suggestions appear when a season has at least two ready episodes without intro markers."
+
+msgid "Có thể mùa này không có nhạc mở đầu cố định. Bạn vẫn nhập mốc thủ công trong từng tập được."
+msgstr "This season may not have a fixed opening. You can still enter markers manually on each episode."
+
+msgid "Ổ lưu video sắp đầy"
+msgstr "Video storage is almost full"
+
+msgid "Ổ lưu video còn ít chỗ trống"
+msgstr "Video storage is running low"
+
+msgid "Gợi ý mốc mở đầu"
+msgstr "Intro suggestions"
+
+msgid "Áp dụng mốc đã chọn"
+msgstr "Apply selected markers"
+
+msgid "Ẩn gợi ý đã chọn"
+msgstr "Hide selected suggestions"
+
+msgid "Chưa tìm thấy đoạn mở đầu chung"
+msgstr "No shared opening found"
+
+msgid "Phân tích lại"
+msgstr "Analyse again"
+
+msgid "Mở Kho video"
+msgstr "Open video storage"
