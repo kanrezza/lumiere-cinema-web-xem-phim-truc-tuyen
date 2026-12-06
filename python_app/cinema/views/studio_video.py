@@ -94,7 +94,7 @@ def _row(episode, can_change):
 
 
 
-def _pending_intro_count():
+def pending_intro_count():
     from django.db.models import F
 
     from ..models import IntroSuggestion
@@ -138,7 +138,6 @@ def video_center(request, site):
     return TemplateResponse(request, 'studio/video_center.html', {
         **site.each_context(request),
         'title': _('Trung tâm xử lý video'),
-        'intro_suggestion_count': _pending_intro_count(),
         'rows': [_row(episode, allow_change) for episode in page],
         'counts': [
             {'key': key, 'label': STATUS_LABELS[key] if key else _('Tất cả'),

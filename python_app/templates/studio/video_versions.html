@@ -1,6 +1,7 @@
 {% extends 'admin/base_site.html' %}
 {% load static i18n l10n %}
 {% block content_title %}{% endblock %}
+{% block breadcrumbs %}{% include 'studio/video_breadcrumbs.html' %}{% endblock %}
 {% block extrastyle %}
   {{ block.super }}
   <link rel="stylesheet" href="{% static 'studio-video-versions.css' %}?v=1">
@@ -12,8 +13,9 @@
   <a class="svv-back" href="{% url 'admin:video_center' %}?episode={{ episode.pk|unlocalize }}">← {% translate "Trung tâm xử lý video" %}</a>
   <header class="sd-heading">
     <div>
+      <p class="sd-kicker">LUMIÈRE STUDIO</p>
       <h1 id="svv-title">{% translate "Phiên bản video" %}</h1>
-      <p>{{ episode.movie.title }} · {{ episode.title }}</p>
+      <p class="sd-heading-note">{{ episode.movie.title }} · {{ episode.title }}</p>
     </div>
     {% if has_live_asset %}<a class="sd-button" href="{{ current_preview_url }}">{% translate "Xem thử bản đang phát" %}</a>{% endif %}
   </header>

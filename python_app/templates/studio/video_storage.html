@@ -1,17 +1,21 @@
 {% extends 'admin/base_site.html' %}
-{% load static i18n l10n studio_storage %}
+{% load static i18n l10n studio_storage studio_navigation %}
 {% block content_title %}{% endblock %}
+{% block breadcrumbs %}{% include 'studio/video_breadcrumbs.html' %}{% endblock %}
 {% block extrastyle %}
   {{ block.super }}
   <link rel="stylesheet" href="{% static 'studio-video-storage.css' %}">
 {% endblock %}
 {% block content %}
 <section class="studio-dashboard video-storage" aria-labelledby="video-storage-title">
-  <a class="svs-back" href="{% url 'admin:video_center' %}">← {% translate "Trung tâm xử lý video" %}</a>
   <header class="sd-heading">
-    <h1 id="video-storage-title">{% translate "Kho video" %}</h1>
-    <p>{% translate "Dung lượng file video lưu trong kho riêng." %}</p>
+    <div>
+      <p class="sd-kicker">LUMIÈRE STUDIO</p>
+      <h1 id="video-storage-title">{% translate "Kho video" %}</h1>
+      <p class="sd-heading-note">{% translate "Dung lượng file video lưu trong kho riêng." %}</p>
+    </div>
   </header>
+  {% studio_video_tabs %}
   {% storage_alert %}
 
   <dl class="svs-overview">

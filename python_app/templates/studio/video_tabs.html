@@ -1,0 +1,4 @@
+{% load i18n %}
+<nav class="studio-tabs" aria-label="{% translate 'Khu xử lý video' %}">
+  {% for tab in tabs %}<a href="{{ tab.url }}"{% if tab.current %} aria-current="page"{% endif %}>{{ tab.label }}{% if tab.count %} <span class="studio-tab-count">{{ tab.count }}</span>{% endif %}</a>{% endfor %}
+</nav>

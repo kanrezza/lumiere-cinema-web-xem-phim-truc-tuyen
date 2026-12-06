@@ -15,6 +15,7 @@ from django.urls import path
 from django.utils import timezone
 from django.utils.decorators import method_decorator
 from django.views.decorators.http import require_safe
+from django.views.generic import RedirectView
 
 
 WAF_SOURCE_CODE = re.compile(r'[0-9a-f]{16}')
@@ -36,7 +37,9 @@ class LumiereAdminSite(AdminSite):
             path('video-center/storage/', self.admin_view(self.video_storage), name='video_storage'),
             path('video-center/intros/', self.admin_view(self.intro_suggestions), name='intro_suggestions'),
             path('movie-demand/', self.admin_view(self.movie_demand), name='movie_demand'),
-            path('playback-stats/', self.admin_view(self.playback_stats), name='playback_stats'),
+            path('video-center/stats/', self.admin_view(self.playback_stats), name='playback_stats'),
+            # Earlier address, kept so saved links still open the stats tab.
+            path('playback-stats/', RedirectView.as_view(pattern_name='admin:playback_stats', query_string=True)),
             path('video-center/status/', self.admin_view(studio_video.video_center_status), name='video_center_status'),
             path('video-center/<int:pk>/retry/', self.admin_view(studio_video.video_center_retry), name='video_center_retry'),
             path('video-center/<int:pk>/versions/', self.admin_view(self.video_versions), name='video_versions'),

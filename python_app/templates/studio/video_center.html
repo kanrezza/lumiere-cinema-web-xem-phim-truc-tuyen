@@ -1,5 +1,5 @@
 {% extends 'admin/base_site.html' %}
-{% load static i18n l10n studio_storage %}
+{% load static i18n l10n studio_storage studio_navigation %}
 {% block content_title %}{% endblock %}
 {% block extrastyle %}
   {{ block.super }}
@@ -11,22 +11,21 @@
          data-status-url="{% url 'admin:video_center_status' %}"
          data-refresh-error="{% translate 'Chưa cập nhật được trạng thái video. Vui lòng tải lại trang.' %}">
   <header class="sd-heading">
-    <h1 id="svc-title">{% translate "Trung tâm xử lý video" %}</h1>
-    <div class="sd-heading-actions">
-      <a class="sd-button" href="{% url 'admin:video_storage' %}">{% translate "Kho video" %}</a>
-      <a class="sd-button" href="{% url 'admin:playback_stats' %}">{% translate "Thống kê lượt phát" %}</a>
-      <a class="sd-button" href="{% url 'admin:intro_suggestions' %}">{% translate "Gợi ý mốc mở đầu" %}{% if intro_suggestion_count %} · {{ intro_suggestion_count }}{% endif %}</a>
-      {% if can_change_episode %}
-        <a class="sd-button" href="{% url 'admin:video_batch_intake' %}">{% translate "Nhập video theo mùa" %}</a>
-      {% endif %}
-      {% if can_add_episode %}
-        <a class="sd-button sd-button-primary" href="{% url 'admin:cinema_episode_add' %}">
-          <svg aria-hidden="true"><use href="#s-upload"/></svg>
-          {% translate "Tải video lên" %}
-        </a>
-      {% endif %}
+    <div>
+      <p class="sd-kicker">LUMIÈRE STUDIO</p>
+      <h1 id="svc-title">{% translate "Trung tâm xử lý video" %}</h1>
+      <p class="sd-heading-note">{% translate "Theo dõi chuyển mã, thử lại tập lỗi và quản lý phiên bản video." %}</p>
     </div>
+    {% if can_add_episode %}
+    <div class="sd-heading-actions">
+      <a class="sd-button sd-button-primary" href="{% url 'admin:cinema_episode_add' %}">
+        <svg aria-hidden="true"><use href="#s-upload"/></svg>
+        {% translate "Tải video lên" %}
+      </a>
+    </div>
+    {% endif %}
   </header>
+  {% studio_video_tabs %}
   {% storage_alert %}
 
   <nav class="svc-summary" aria-label="{% translate 'Lọc theo trạng thái video' %}">

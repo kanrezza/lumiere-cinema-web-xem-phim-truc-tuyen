@@ -1,16 +1,18 @@
 {% extends 'admin/base_site.html' %}
-{% load static i18n l10n %}
+{% load static i18n l10n studio_navigation %}
 {% block content_title %}{% endblock %}
+{% block breadcrumbs %}{% include 'studio/video_breadcrumbs.html' %}{% endblock %}
 {% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'studio-video-center.css' %}?v=2"><link rel="stylesheet" href="{% static 'studio-intro-suggestions.css' %}?v=1">{% endblock %}
 {% block content %}
 <section class="studio-dashboard svc sis" aria-labelledby="sis-title">
-  <a class="svs-back" href="{% url 'admin:video_center' %}">← {% translate "Trung tâm xử lý video" %}</a>
   <header class="sd-heading">
     <div>
+      <p class="sd-kicker">LUMIÈRE STUDIO</p>
       <h1 id="sis-title">{% translate "Gợi ý mốc mở đầu" %}</h1>
       <p class="sd-heading-note">{% translate "Worker video so âm thanh giữa các tập cùng mùa để tìm đoạn mở đầu lặp lại. Kiểm tra số giây, chỉnh nếu cần rồi áp dụng." %}</p>
     </div>
   </header>
+  {% studio_video_tabs %}
 
   {% if page_obj %}
   <form method="post" action="{% url 'admin:intro_suggestions' %}">

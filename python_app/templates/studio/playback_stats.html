@@ -1,16 +1,18 @@
 {% extends 'admin/base_site.html' %}
-{% load static i18n l10n %}
+{% load static i18n l10n studio_navigation %}
 {% block content_title %}{% endblock %}
+{% block breadcrumbs %}{% include 'studio/video_breadcrumbs.html' %}{% endblock %}
 {% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'studio-video-center.css' %}?v=2">{% endblock %}
 {% block content %}
 <section class="studio-dashboard svc" aria-labelledby="playback-stats-title">
   <header class="sd-heading">
     <div>
+      <p class="sd-kicker">LUMIÈRE STUDIO</p>
       <h1 id="playback-stats-title">{% translate "Thống kê lượt phát" %}</h1>
       <p class="sd-heading-note">{% translate "Số liệu từ trang xem phim. Lượt bấm poster được tính từ trước đến nay." %}</p>
     </div>
-    <a class="sd-button" href="{% url 'admin:video_center' %}">{% translate "Trung tâm xử lý video" %}</a>
   </header>
+  {% studio_video_tabs %}
 
   <form class="svc-filters" method="get" role="search" aria-label="{% translate 'Lọc thống kê lượt phát' %}">
     <div class="svc-field">

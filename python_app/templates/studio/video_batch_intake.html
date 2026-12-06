@@ -1,6 +1,7 @@
 {% extends 'admin/base_site.html' %}
-{% load static i18n l10n studio_storage %}
+{% load static i18n l10n studio_storage studio_navigation %}
 {% block content_title %}{% endblock %}
+{% block breadcrumbs %}{% include 'studio/video_breadcrumbs.html' %}{% endblock %}
 {% block extrastyle %}
   {{ block.super }}
   <link rel="stylesheet" href="{% static 'studio-video-batch.css' %}?v=1">
@@ -18,13 +19,14 @@
          data-request-error="{% translate 'Không gửi được yêu cầu. Kiểm tra kết nối hoặc đăng nhập lại.' %}"
          data-uploading="{% translate 'Đang tải lên…' %}"
          data-finished="{% translate 'Đã hoàn tất lượt tải. Xem kết quả bên cạnh từng tập.' %}">
-  <a class="svb-back" href="{% url 'admin:video_center' %}">← {% translate "Trung tâm xử lý video" %}</a>
   <header class="sd-heading">
     <div>
+      <p class="sd-kicker">LUMIÈRE STUDIO</p>
       <h1 id="svb-title">{% translate "Nhập video theo mùa" %}</h1>
-      <p>{% translate "Chọn phim bộ rồi đối chiếu tên tệp với số tập trước khi tải lên." %}</p>
+      <p class="sd-heading-note">{% translate "Chọn phim bộ rồi đối chiếu tên tệp với số tập trước khi tải lên." %}</p>
     </div>
   </header>
+  {% studio_video_tabs %}
   {% storage_alert %}
   <form class="svb-form" method="post" data-batch-form>
     {% csrf_token %}
