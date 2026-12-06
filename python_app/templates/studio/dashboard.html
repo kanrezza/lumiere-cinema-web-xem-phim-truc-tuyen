@@ -1,4 +1,4 @@
-{% load cinema_format studio_navigation  i18n %}
+{% load cinema_format studio_navigation studio_storage i18n %}
 <section class="studio-dashboard" aria-labelledby="studio-dashboard-title">
   <header class="sd-heading">
     <div><p class="sd-kicker">LUMIÈRE STUDIO</p><h1 id="studio-dashboard-title">{% translate "Tổng quan hệ thống" %}</h1><p class="sd-heading-note">{% translate "Thư viện, thành viên và hoạt động của bạn." %}</p></div>
@@ -10,6 +10,7 @@
     {% endif %}
   </header>
   {% if dashboard_available %}
+  {% if can_manage_episodes %}{% storage_alert %}{% endif %}
   {% if can_manage_movies or can_manage_users or can_view_orders %}
   <div class="sd-metrics" aria-label="{% translate 'Số liệu tổng quan' %}">
     {% if can_manage_movies %}<article class="sd-metric"><div class="sd-metric-top"><span>{% translate "Thư viện phim" %}</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4m10 0h4M3 15h4m10 0h4"/></svg></div><strong>{{ movies_count|vnd }}</strong><div class="sd-metric-bottom"><span>{{ published_movies_count|default:0 }} {% translate "phim công khai" %}</span><a href="{% url 'admin:cinema_movie_changelist' %}" aria-label="{% translate 'Quản lý thư viện phim' %}">↗</a></div></article>{% endif %}

@@ -179,3 +179,8 @@
   .studio-dashboard .sd-work-video-arrow { display:none; }
   .studio-dashboard .sd-community-meta { max-width:95px; overflow-wrap:anywhere; }
 }
+.sd-storage-alert { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin:0 0 18px; padding:12px 14px; border:1px solid var(--studio-line); border-left:4px solid var(--studio-accent); border-radius:8px; background:var(--studio-accent-soft); color:var(--studio-text); font-size:13px; }
+.sd-storage-alert strong { font-weight:600; }
+.sd-storage-alert span { flex:1 1 260px; color:var(--studio-muted); }
+.sd-storage-alert-critical { border-left-color:var(--studio-danger); }
+.sd-storage-alert-critical strong { color:var(--studio-danger); }

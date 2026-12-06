@@ -1,0 +1,7 @@
+{% load i18n %}{% if alert %}
+<div class="sd-storage-alert sd-storage-alert-{{ alert.level }}" role="{% if alert.level == 'critical' %}alert{% else %}status{% endif %}">
+  <strong>{% if alert.level == 'critical' %}{% translate "Ổ lưu video sắp đầy" %}{% else %}{% translate "Ổ lưu video còn ít chỗ trống" %}{% endif %}</strong>
+  <span>{% blocktranslate with free=alert.free_bytes|filesizeformat percent=alert.free_percent %}Còn trống {{ free }} ({{ percent }}%). Hãy dọn bản video cũ hoặc mở rộng ổ đĩa trước khi nhập thêm.{% endblocktranslate %}</span>
+  {% if can_open_storage %}<a class="sd-text-link" href="{% url 'admin:video_storage' %}">{% translate "Mở Kho video" %}</a>{% endif %}
+</div>
+{% endif %}

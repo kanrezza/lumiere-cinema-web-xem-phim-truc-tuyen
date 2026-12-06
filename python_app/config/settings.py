@@ -64,6 +64,11 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = 2 * 1024 * 1024
 DATA_UPLOAD_MAX_NUMBER_FIELDS = 200
 MAX_VIDEO_BYTES = int(os.getenv('MAX_VIDEO_BYTES', str(4 * 1024**3)))
 STREAM_TOKEN_AGE = 600
+# Playback sessions older than this are removed by the video worker (and prune_playback_sessions).
+PLAYBACK_SESSION_RETENTION_DAYS = int(os.getenv('PLAYBACK_SESSION_RETENTION_DAYS', '180'))
+# Studio warns when free space on the private media disk falls below these limits.
+STORAGE_WARNING_FREE_PERCENT = float(os.getenv('STORAGE_WARNING_FREE_PERCENT', '15'))
+STORAGE_CRITICAL_FREE_PERCENT = float(os.getenv('STORAGE_CRITICAL_FREE_PERCENT', '5'))
 # The public IMDb dataset is for personal/non-commercial use. Production must
 # explicitly enable it when that use fits the deployed service.
 IMDB_SYNC_ENABLED = os.getenv('IMDB_SYNC_ENABLED', '1' if DEBUG else '0') == '1'
