@@ -1,0 +1,93 @@
+{% extends 'admin/base_site.html' %}
+{% load static i18n l10n studio_storage %}
+{% block content_title %}{% endblock %}
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'studio-video-storage.css' %}">
+{% endblock %}
+{% block content %}
+<section class="studio-dashboard video-storage" aria-labelledby="video-storage-title">
+  <a class="svs-back" href="{% url 'admin:video_center' %}">← {% translate "Trung tâm xử lý video" %}</a>
+  <header class="sd-heading">
+    <h1 id="video-storage-title">{% translate "Kho video" %}</h1>
+    <p>{% translate "Dung lượng file video lưu trong kho riêng." %}</p>
+  </header>
+  {% storage_alert %}
+
+  <dl class="svs-overview">
+    {% for label, bytes in summary %}
+      <div><dt>{{ label }}</dt><dd>{{ bytes|filesizeformat }}</dd></div>
+    {% endfor %}
+  </dl>
+  {% if incomplete %}<p role="status">{% translate "Có file hoặc thư mục chưa đo được dung lượng." %}</p>{% endif %}
+
+  {% if review %}
+  <section class="svs-confirm" id="storage-review" aria-labelledby="storage-review-title">
+    <h2 id="storage-review-title">{% translate "Xác nhận dọn bản video" %}</h2>
+    <p><strong>{{ review.version.episode }}</strong> · {{ review.version.created_at|date:"d/m/Y H:i" }}</p>
+    <p>{% translate "Dung lượng có thể dọn" %} <strong>{{ review.reclaimable_bytes|filesizeformat }}</strong></p>
+    {% if review.original_bytes is not None %}
+      <p>{% translate "Bao gồm bản phát HLS và file gốc riêng của phiên bản này." %}</p>
+    {% endif %}
+    <form method="post" action="{% url 'admin:video_storage' %}">
+      {% csrf_token %}
+      <input type="hidden" name="plan" value="{{ plan }}">
+      <label><input type="checkbox" name="confirm" value="yes" required> {% translate "Tôi đồng ý xóa vĩnh viễn các file đã liệt kê." %}</label>
+      <button class="sd-button sd-button-primary" type="submit">{% translate "Xác nhận dọn" %}</button>
+      <a href="{% url 'admin:video_storage' %}?page={{ page.number|unlocalize }}">{% translate "Hủy" %}</a>
+    </form>
+  </section>
+  {% endif %}
+
+  <section aria-labelledby="storage-versions-title">
+    <h2 id="storage-versions-title">{% translate "Các bản thử và bản trước" %}</h2>
+    <p>{% translate "Kho giữ bản đang phát, file gốc dùng chung và ít nhất một bản đã phát để khôi phục. Bản phát cũ chỉ được dọn sau khi vé xem hết hạn." %}</p>
+    {% if page %}
+      <div class="svs-table" role="region" tabindex="0" aria-labelledby="storage-versions-title">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{% translate "Phim / tập phim" %}</th>
+              <th scope="col">{% translate "Phiên bản video" %}</th>
+              <th scope="col">{% translate "Dung lượng HLS" %}</th>
+              <th scope="col">{% translate "Dung lượng có thể dọn" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for row in page %}
+            <tr>
+              <th scope="row">
+                {% if can_change %}
+                  <a href="{% url 'admin:video_versions' row.version.episode_id %}">{{ row.version.episode }}</a>
+                {% else %}
+                  {{ row.version.episode }}
+                {% endif %}
+              </th>
+              <td>{{ row.version.get_mode_display }}<small>{{ row.version.created_at|date:"d/m/Y H:i" }} · {{ row.version.get_status_display }}</small></td>
+              <td>{{ row.hls_bytes|filesizeformat }}</td>
+              <td>
+                {% if row.reclaimable %}
+                  <strong>{{ row.reclaimable_bytes|filesizeformat }}</strong>
+                  {% if can_reclaim %}<a class="svs-review" href="?page={{ page.number|unlocalize }}&amp;review={{ row.version.pk }}#storage-review">{% translate "Xem trước khi dọn" %}</a>{% endif %}
+                {% else %}
+                  {{ row.reason|default:"—" }}
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if page.has_other_pages %}
+        <nav class="svs-pages" aria-label="{% translate 'Phân trang' %}">
+          {% if page.has_previous %}<a href="?page={{ page.previous_page_number|unlocalize }}">{% translate "Trang trước" %}</a>{% endif %}
+          <span>{% translate "Trang" %} {{ page.number }} / {{ page.paginator.num_pages }}</span>
+          {% if page.has_next %}<a href="?page={{ page.next_page_number|unlocalize }}">{% translate "Trang sau" %}</a>{% endif %}
+        </nav>
+      {% endif %}
+    {% else %}
+      <p>{% translate "Chưa có bản thử nào." %}</p>
+    {% endif %}
+  </section>
+</section>
+{% endblock %}

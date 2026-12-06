@@ -1,0 +1,24 @@
+.video-storage .svs-back { display: inline-block; margin-bottom: 14px; }
+.video-storage .sd-heading { display: block; }
+.video-storage .svs-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin: 24px 0 30px;
+}
+.video-storage dt { color: var(--studio-muted); }
+.video-storage dd { margin: 5px 0 0; font-size: 1.2rem; font-weight: 650; }
+.video-storage .svs-confirm {
+  background: var(--studio-surface);
+  border-block-start: 3px solid var(--studio-accent);
+  margin-block: 24px;
+  padding: 16px;
+  scroll-margin-block-start: 20px;
+}
+.video-storage .svs-confirm form { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.video-storage .svs-confirm label { width: 100%; }
+.video-storage .svs-table { max-width: 100%; overflow-x: auto; }
+.video-storage table { width: 100%; min-width: 480px; }
+.video-storage th, .video-storage td { padding: 10px; text-align: start; vertical-align: top; }
+.video-storage td small, .video-storage .svs-review { display: block; margin-block-start: 4px; }
+.video-storage .svs-pages { display: flex; gap: 16px; justify-content: flex-end; margin-block-start: 16px; }
