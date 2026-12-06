@@ -65,6 +65,13 @@ Mở `http://127.0.0.1:8000/`; admin tại `/admin/`. Không tạo tài khoản 
 
 Lệnh `process_videos` không có `--watch` xử lý hết hàng đợi rồi thoát. Production có thể dùng service/timer mẫu trong `deploy/`. Chạy FFmpeg dưới tài khoản riêng, giới hạn CPU/RAM/dung lượng và chặn Internet ra ngoài, chỉ mở kết nối database cần thiết. Không chạy worker bằng root. Không bật thư mục `private_media` làm static/media trên web server; cả file gốc lẫn HLS đều riêng tư. Xóa metadata phim/tập không đồng nghĩa dọn toàn bộ file; cần chính sách kiểm kê/dọn file có kiểm soát trước khi dùng lâu dài.
 
+Khi hàng đợi trống, worker `--watch` làm thêm hai việc nền (tắt bằng `--no-housekeeping`):
+
+- **Dọn thống kê lượt phát:** mỗi ngày một lần, xóa phiên phát cũ hơn `PLAYBACK_SESSION_RETENTION_DAYS` (mặc định 180 ngày). Chạy tay bằng `python manage.py prune_playback_sessions [--days N]`.
+- **Gợi ý mốc mở đầu:** với phim bộ có từ hai tập `ready` chưa có mốc mở đầu, worker đọc 10 phút đầu của mỗi tập, so âm thanh với tối đa ba tập gần nhất và lưu đoạn lặp lại (10–180 giây). Mốc được làm tròn vào trong nên không bỏ qua nội dung của tập. Admin duyệt, chỉnh và áp dụng ở **Trung tâm xử lý video → Gợi ý mốc mở đầu**; gợi ý tự hết hiệu lực khi tập được thay video. Chạy tay bằng `python manage.py detect_intros [--movie ID]`.
+
+Studio cảnh báo trên Dashboard, Trung tâm xử lý video, Kho video và trang Nhập theo mùa khi ổ chứa `PRIVATE_MEDIA_ROOT` còn dưới `STORAGE_WARNING_FREE_PERCENT` (mặc định 15%). Mức nghiêm trọng khi dưới `STORAGE_CRITICAL_FREE_PERCENT` (mặc định 5%) hoặc không còn đủ chỗ cho một file `MAX_VIDEO_BYTES`.
+
 ### Chuẩn bị danh mục Phineas and Ferb mùa 1
 
 ```bash
