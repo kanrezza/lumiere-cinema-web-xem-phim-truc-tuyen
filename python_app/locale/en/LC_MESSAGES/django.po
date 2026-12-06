@@ -6364,3 +6364,66 @@ msgstr "Analyse again"
 
 msgid "Mở Kho video"
 msgstr "Open video storage"
+
+msgid "Lumière sẽ báo cho bạn khi phim có thể xem."
+msgstr "Lumière will let you know when this film is ready to watch."
+
+msgid "Phim đang được chuẩn bị. Theo dõi để nhận thông báo khi có tập đầu tiên."
+msgstr "This title is being prepared. Follow it to hear when the first episode is out."
+
+msgid "Báo tôi khi có phim"
+msgstr "Notify me when it’s out"
+
+msgid "Sẽ báo khi có phim"
+msgstr "You’ll be notified"
+
+msgid "Phim bộ được theo dõi nhưng chưa có tập"
+msgstr "Followed series with no episodes yet"
+
+msgid "Theo dõi chuyển mã, thử lại tập lỗi và quản lý phiên bản video."
+msgstr "Track transcoding, retry failed episodes and manage video versions."
+
+msgid "Hàng đợi"
+msgstr "Queue"
+
+msgid "Nhập theo mùa"
+msgstr "Season import"
+
+msgid "Mốc mở đầu"
+msgstr "Intro markers"
+
+msgid "Thống kê"
+msgstr "Stats"
+
+msgid "Phim đã có thể xem."
+msgstr "This film is ready to watch."
+
+msgid "Đang áp dụng"
+msgstr "Active"
+
+msgid "Bạn sẽ nhận thông báo ngay khi phim có thể xem."
+msgstr "You’ll get a notification as soon as this film is ready to watch."
+
+msgid "Phim đang được chuẩn bị."
+msgstr "This film is being prepared."
+
+msgid "Tắt thông báo cho phim này"
+msgstr "Stop notifications for this film"
+
+msgid "Nhận thông báo khi phim có thể xem"
+msgstr "Get a notification when this film is ready to watch"
+
+msgid "Phim đang chờ có bản xem"
+msgstr "Films you’re waiting for"
+
+msgid "Tắt thông báo"
+msgstr "Turn off"
+
+msgid "Bạn chưa đăng ký nhận báo cho phim nào."
+msgstr "You aren’t waiting on any films yet."
+
+msgid "Người theo dõi"
+msgstr "Followers"
+
+msgid "Khu xử lý video"
+msgstr "Video workspace"
