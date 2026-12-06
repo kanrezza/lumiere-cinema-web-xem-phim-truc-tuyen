@@ -1,0 +1,106 @@
+{% extends 'admin/base_site.html' %}
+{% load static i18n l10n studio_storage %}
+{% block content_title %}{% endblock %}
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'studio-video-batch.css' %}?v=1">
+  <script src="{% static 'studio-video-batch.js' %}?v=1" defer></script>
+{% endblock %}
+{% block content %}
+<section class="studio-dashboard svb" aria-labelledby="svb-title"
+         data-video-batch data-url="{% url 'admin:video_batch_intake' %}"
+         data-limit="{{ max_files|unlocalize }}"
+         data-no-files="{% translate 'Không tìm thấy tệp video hoặc phụ đề được hỗ trợ.' %}"
+         data-too-many="{% translate 'Mỗi lượt đối chiếu tối đa 500 tệp.' %}"
+         data-reviewing="{% translate 'Đang đối chiếu tên tệp…' %}"
+         data-review-ready="{% translate 'Đã đối chiếu tệp. Chọn các tập bạn muốn đưa vào hàng đợi.' %}"
+         data-no-candidates="{% translate 'Chưa có tập nào có thể nhập. Hãy xem danh sách cần kiểm tra.' %}"
+         data-request-error="{% translate 'Không gửi được yêu cầu. Kiểm tra kết nối hoặc đăng nhập lại.' %}"
+         data-uploading="{% translate 'Đang tải lên…' %}"
+         data-finished="{% translate 'Đã hoàn tất lượt tải. Xem kết quả bên cạnh từng tập.' %}">
+  <a class="svb-back" href="{% url 'admin:video_center' %}">← {% translate "Trung tâm xử lý video" %}</a>
+  <header class="sd-heading">
+    <div>
+      <h1 id="svb-title">{% translate "Nhập video theo mùa" %}</h1>
+      <p>{% translate "Chọn phim bộ rồi đối chiếu tên tệp với số tập trước khi tải lên." %}</p>
+    </div>
+  </header>
+  {% storage_alert %}
+  <form class="svb-form" method="post" data-batch-form>
+    {% csrf_token %}
+    <div class="svb-field">
+      <label for="batch-movie">{% translate "Phim bộ" %}</label>
+      <select id="batch-movie" data-batch-movie required>
+        <option value="">{% translate "Chọn phim bộ" %}</option>
+        {% for item in movie_options %}
+          <option value="{{ item.movie.pk|unlocalize }}" data-season="{{ item.season|default_if_none:''|unlocalize }}"{% if item.selected %} selected{% endif %}>{{ item.movie.title }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="svb-field" data-batch-season-field hidden>
+      <label for="batch-season">{% translate "Số mùa trong tên tệp" %}</label>
+      <input id="batch-season" type="number" min="1" max="9999" step="1" placeholder="{% translate 'Tùy chọn' %}" data-batch-season>
+    </div>
+    <div class="svb-field">
+      <label for="batch-folder">{% translate "Thư mục video" %}</label>
+      <input id="batch-folder" type="file" webkitdirectory multiple data-batch-picker aria-describedby="batch-naming">
+      <small id="batch-naming">{% translate "Đặt tên file như S01E03.mp4, Tập 3.mp4 hoặc 03.mp4." %}</small>
+      <details class="svb-file-alternative">
+        <summary>{% translate "Chọn từng tệp" %}</summary>
+        <label for="batch-files">{% translate "Video và phụ đề" %}</label>
+        <input id="batch-files" type="file" multiple accept=".mp4,.mkv,.mov,.webm,.vtt,.srt" data-batch-picker>
+      </details>
+    </div>
+    {% if can_add_subtitle %}
+      <div class="svb-field">
+        <label for="batch-language">{% translate "Phụ đề đi kèm" %}</label>
+        <select id="batch-language" data-batch-language>
+          <option value="">{% translate "Chỉ nhập video" %}</option>
+          <option value="vi">Tiếng Việt</option>
+          <option value="en">English</option>
+        </select>
+        <small>{% translate "Mỗi tập nhận một tệp .srt hoặc .vtt cùng số tập, theo ngôn ngữ đã chọn." %}</small>
+      </div>
+    {% endif %}
+    <button type="submit" class="sd-button sd-button-primary" data-batch-review disabled>{% translate "Đối chiếu tệp" %}</button>
+    <p class="svb-status" role="status" data-batch-status></p>
+  </form>
+  <noscript><p>{% translate "Bật JavaScript để đối chiếu và tải lên tệp theo mùa." %}</p></noscript>
+
+  <section class="svb-results" data-batch-results hidden aria-labelledby="batch-results-title">
+    <header class="sd-heading">
+      <h2 id="batch-results-title">{% translate "Tập có thể nhập" %}</h2>
+      <span data-batch-count></span>
+    </header>
+    <ul class="svb-list" data-batch-candidates></ul>
+    <details class="svb-details" data-batch-issues-wrap hidden>
+      <summary>{% translate "Tệp cần kiểm tra" %} <span data-batch-section-count></span></summary>
+      <ul class="svb-list" data-batch-issues></ul>
+    </details>
+    <details class="svb-details" data-batch-missing-wrap hidden>
+      <summary>{% translate "Tập còn thiếu video phù hợp" %} <span data-batch-section-count></span></summary>
+      <ul class="svb-list" data-batch-missing></ul>
+    </details>
+    <div class="svb-actions">
+      <button class="sd-button sd-button-primary" type="button" data-batch-queue disabled>{% translate "Tải các tập đã chọn" %}</button>
+      <a class="sd-button" href="{% url 'admin:video_center' %}" data-batch-queue-link hidden>{% translate "Xem hàng đợi" %}</a>
+    </div>
+  </section>
+  <template data-batch-row>
+    <li class="svb-row">
+      <label>
+        <input type="checkbox" checked>
+        <span>
+          <strong data-batch-episode></strong>
+          <small data-batch-video></small>
+          <small data-batch-subtitle hidden></small>
+        </span>
+      </label>
+      <div class="svb-row-state">
+        <progress max="100" aria-label="{% translate 'Tiến độ tải lên' %}" hidden></progress>
+        <small data-batch-result></small>
+      </div>
+    </li>
+  </template>
+</section>
+{% endblock %}

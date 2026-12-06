@@ -57,6 +57,35 @@ class BoundedUploadHandler(FileUploadHandler):
                 self.request._trailer_upload_error = gettext('Trailer tối đa 50 MB.')
                 raise StopUpload(connection_reset=True)
             return
+        view_name = getattr(getattr(self.request, 'resolver_match', None), 'view_name', '')
+        if view_name == 'admin:video_batch_intake':
+            if not (self.request.method == 'POST' and self.field_name in ('source', 'batch_subtitle')
+                    and user.is_authenticated and user.is_active and user.is_staff and user.has_perm('cinema.change_episode')):
+                raise StopUpload(connection_reset=True)
+            if self.field_name == 'batch_subtitle' and not user.has_perm('cinema.add_subtitle'):
+                raise StopUpload(connection_reset=True)
+            files = getattr(self, 'batch_files', set())
+            if self.field_name in files:
+                self.request._video_upload_error = gettext('Chỉ tải một video và một phụ đề cho mỗi tập.')
+                raise StopUpload(connection_reset=True)
+            self.batch_files = files | {self.field_name}
+            self.received = 0
+            self.limit = MAX_SUBTITLE_BYTES if self.field_name == 'batch_subtitle' else settings.MAX_VIDEO_BYTES
+            if self.content_length and self.content_length > self.limit:
+                if self.field_name == 'source':
+                    self.request._video_upload_error = gettext('Video vượt quá dung lượng cho phép.')
+                else:
+                    self.request._subtitle_upload_error = gettext('Phụ đề tối đa 2 MB.')
+                raise StopUpload(connection_reset=True)
+            return
+        if view_name == 'admin:video_versions':
+            if not (self.request.method == 'POST' and self.field_name == 'source' and user.is_authenticated
+                    and user.is_active and user.is_staff and user.has_perm('cinema.change_episode')):
+                raise StopUpload(connection_reset=True)
+            self.version_files = getattr(self, 'version_files', 0) + 1
+            if self.version_files > 1:
+                self.request._video_upload_error = gettext('Chỉ chọn một video thay thế mỗi lần.')
+                raise StopUpload(connection_reset=True)
         # Other public forms cannot upload files; video/admin permissions stay unchanged.
         if not (user.is_authenticated and user.is_active and user.is_staff):
             raise StopUpload(connection_reset=True)
@@ -75,7 +104,7 @@ class BoundedUploadHandler(FileUploadHandler):
                 self.request._avatar_upload_error = gettext('Ảnh đại diện tối đa 5 MB.')
             if self.field_name == 'trailer_file':
                 self.request._trailer_upload_error = gettext('Trailer tối đa 50 MB.')
-            if self.field_name == 'upload_file':
+            if self.field_name in ('upload_file', 'batch_subtitle'):
                 self.request._subtitle_upload_error = gettext('Phụ đề tối đa 2 MB.')
             if self.field_name == 'source':
                 self.request._video_upload_error = gettext('Video vượt quá dung lượng cho phép.')
