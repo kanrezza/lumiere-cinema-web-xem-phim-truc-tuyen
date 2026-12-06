@@ -1,7 +1,12 @@
 {% load l10n  i18n %}
 {% with subtitles=episode.subtitles.all %}
 <div class="player-wrap" tabindex="0" role="group" aria-label="{% translate 'Trình phát phim' %}" data-viewer="{{ user.pk|unlocalize }}" data-can-seek="{% if premiere or room and not is_host %}false{% else %}true{% endif %}">
-  <video id="player" controls playsinline preload="metadata" controlslist="nodownload" disablepictureinpicture {% if episode.movie.backdrop %}poster="{{ episode.movie.backdrop.url }}"{% endif %} data-ticket="{% if premiere %}{{ premiere_ticket_url }}{% else %}{% url 'ticket' episode.pk %}{% endif %}" data-progress="{% url 'progress' episode.pk %}" data-position="{{ position|default:0|unlocalize }}" data-duration="{{ episode.duration|unlocalize }}"{% if not room and request.GET.play == '1' %} data-play-on-ready="true"{% endif %}>
+  <video id="player" controls playsinline preload="metadata" controlslist="nodownload" disablepictureinpicture {% if episode.movie.backdrop %}poster="{{ episode.movie.backdrop.url }}"{% endif %} data-ticket="{% if premiere %}{{ premiere_ticket_url }}{% else %}{% url 'ticket' episode.pk %}{% endif %}" data-progress="{% url 'progress' episode.pk %}" data-position="{{ position|default:0|unlocalize }}" data-duration="{{ episode.duration|unlocalize }}"{% if not room and request.GET.play == '1' %} data-play-on-ready="true"{% endif %}
+    {% if allow_episode_skips and not premiere and not room %}
+      data-intro-start-seconds="{{ episode.intro_start_seconds|default_if_none:''|unlocalize }}"
+      data-intro-end-seconds="{{ episode.intro_end_seconds|default_if_none:''|unlocalize }}"
+      data-credits-start-seconds="{{ episode.credits_start_seconds|default_if_none:''|unlocalize }}"
+    {% endif %}>
     {% for subtitle in subtitles %}<track data-subtitle data-subtitle-id="{{ subtitle.pk }}" kind="subtitles" src="{% url 'subtitle' episode.pk subtitle.pk %}" srclang="{{ subtitle.language }}" label="{{ subtitle.label }}">{% endfor %}
   </video>
   <div class="player-caption-display" data-caption-display aria-hidden="true" hidden><span data-caption-text></span></div>
@@ -27,7 +32,7 @@
   {% if next_episode and not room %}
   <section class="player-next" aria-labelledby="player-next-title" data-next-episode hidden>
     <p class="player-next-label">{% translate "Tập tiếp theo" %}</p>
-    <h2 id="player-next-title">{% translate "Tập" %} {{ next_episode.number }} · {{ next_episode.title }}</h2>
+    <h2 id="player-next-title">{% if next_season %}{% translate "Mùa" %} {{ next_season.number }} · {% endif %}{% translate "Tập" %} {{ next_episode.number }} · {{ next_episode.title }}</h2>
     <p class="player-next-countdown" data-next-countdown hidden>{% translate "Tự phát sau" %} <span data-next-seconds>7</span> {% translate "giây" %}</p>
     <div class="player-next-actions">
       <a class="btn small" href="{% url 'watch' next_episode.pk %}?play=1" data-next-link>{% translate "Phát tập kế" %}</a>

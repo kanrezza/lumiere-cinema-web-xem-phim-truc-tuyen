@@ -228,13 +228,23 @@ class EpisodeAdmin(LocalizedAdminMixin, admin.ModelAdmin):
     search_help_text = gettext_lazy('Tìm theo tên phim hoặc tên tập.')
     autocomplete_fields = ('movie',)
     readonly_fields = ('asset_identifier', 'processing_state', 'duration_display', 'processing_error')
-    field_labels = {'movie': gettext_lazy('Phim'), 'number': gettext_lazy('Số tập'), 'title': gettext_lazy('Tên tập phim'), 'source': gettext_lazy('File phim gốc'), 'status': gettext_lazy('Trạng thái')}
+    field_labels = {
+        'movie': gettext_lazy('Phim'), 'number': gettext_lazy('Số tập'), 'title': gettext_lazy('Tên tập phim'),
+        'source': gettext_lazy('File phim gốc'), 'status': gettext_lazy('Trạng thái'),
+        'intro_start_seconds': gettext_lazy('Mở đầu từ giây'), 'intro_end_seconds': gettext_lazy('Mở đầu đến giây'),
+        'credits_start_seconds': gettext_lazy('Danh đề từ giây'),
+    }
     field_help = {'source': gettext_lazy('Chọn MP4, MKV, MOV hoặc WebM. Video được lưu riêng tư và xử lý trước khi phát.')}
 
     def get_fieldsets(self, request, obj=None):
         sections = [(gettext('Thông tin tập phim'), {'fields': ('movie', ('number', 'title'))})]
         if not obj or not obj.source:
             sections.append((gettext('Tải video'), {'fields': ('source',)}))
+        sections.append((gettext('Mốc bỏ qua'), {
+            'fields': (('intro_start_seconds', 'intro_end_seconds'), 'credits_start_seconds'),
+            'description': gettext('Nhập số giây tính từ đầu video. Bỏ trống để ẩn nút tương ứng.'),
+            'classes': ('collapse',),
+        }))
         sections.append((gettext('Trạng thái xử lý'), {'fields': ('processing_state', 'duration_display', 'processing_error', 'asset_identifier')}))
         return sections
 

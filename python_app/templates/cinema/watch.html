@@ -1,25 +1,26 @@
 {% extends 'base.html' %}{% load static frontend_assets  i18n %}
 {% block title %}{% translate "Đang xem" %} {{ episode.movie.title }} {% translate "· Lumière" %}{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'watch-room.css' %}?v=open-layout-20261204"><link rel="stylesheet" href="{% static 'movie-people.css' %}?v=credits-20261204-2">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'watch-room.css' %}?v=open-layout-20261204"><link rel="stylesheet" href="{% static 'movie-people.css' %}?v=credits-20261204-2"><link rel="stylesheet" href="{% static 'player-skip.css' %}?v=1">{% if current_season %}<link rel="stylesheet" href="{% static 'series-seasons.css' %}">{% endif %}{% endblock %}
 
 {% block content %}
 <section class="content-section watch-page">
+  {% include 'cinema/playback_metrics.html' %}
   <div class="watch-topline">
     <a class="breadcrumb" href="{% url 'movie' episode.movie.slug %}"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>{% translate "Thông tin phim" %}</a>
     <span class="watch-quality">LUMIÈRE CINEMA</span>
   </div>
 
-  {% include 'cinema/player.html' %}
+  {% include 'cinema/player.html' with allow_episode_skips=True %}
 
   <div class="watch-info">
     <div>
-      <h1><a href="{% url 'movie' episode.movie.slug %}">{{ episode.movie.title }}<span class="watch-title-arrow" aria-hidden="true">↗</span></a></h1>
-      <p>{% if episode.movie.kind == 'series' %}{% translate "Tập" %} {{ episode.number }} · {% endif %}{{ episode.title }} · {{ episode.movie.year }} · {{ duration_minutes }} {% translate "phút" %}</p>
+      <h1><a href="{% url 'movie' episode.movie.slug %}">{{ series_title|default:episode.movie.title }}<span class="watch-title-arrow" aria-hidden="true">↗</span></a></h1>
+      <p>{% if current_season %}{% translate "Mùa" %} {{ current_season.number }} · {% endif %}{% if episode.movie.kind == 'series' %}{% translate "Tập" %} {{ episode.number }} · {% endif %}{{ episode.title }} · {{ episode.movie.year }} · {{ duration_minutes }} {% translate "phút" %}</p>
     </div>
     <div class="actions watch-actions">
       {% if start_over_url %}<a class="btn secondary small" href="{{ start_over_url }}">{% translate "Xem từ đầu" %}</a>{% endif %}
       <a class="btn secondary small" href="#watch-together"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>{% translate "Xem cùng bạn bè" %}</a>
-      {% if next_episode %}<a class="btn small" href="{% url 'watch' next_episode.pk %}?play=1">{% translate "Tập tiếp theo" %} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>{% endif %}
+      {% if next_episode %}<a class="btn small" href="{% url 'watch' next_episode.pk %}?play=1">{% if next_season %}{% translate "Mùa" %} {{ next_season.number }} · {% translate "Tập" %} {{ next_episode.number }}{% else %}{% translate "Tập tiếp theo" %}{% endif %} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>{% endif %}
     </div>
   </div>
 
@@ -28,11 +29,12 @@
       <h2>{% translate "Về bộ phim" %}</h2>
       <p class="muted">{{ episode.movie.description|urlize|linebreaksbr }}</p>
       {% include 'cinema/movie_people.html' with compact=True %}
-      {% if episodes|length > 1 %}
+      {% if episodes|length > 1 or seasons|length > 1 or next_episode %}
       <div class="watch-episode-heading">
         <h2>{% translate "Chọn tập" %}</h2>
         {% if next_episode %}<label class="watch-autoplay" data-autoplay-setting hidden><input type="checkbox" data-autoplay-next> {% translate "Tự phát tập tiếp theo" %}</label>{% endif %}
       </div>
+      {% include 'cinema/series_seasons.html' %}
       <div class="actions">
         {% for ep in episodes %}
         <a class="btn small {% if ep.pk != episode.pk %}secondary{% endif %}" href="{% url 'watch' ep.pk %}"{% if ep.pk == episode.pk %} aria-current="page"{% endif %}>{% translate "Tập" %} {{ ep.number }}</a>

@@ -2,7 +2,7 @@
 import { uiText } from '../shared/i18n'
 
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
-import { formatTime, seekPosition } from './seek'
+import { activeSkip, formatTime, seekPosition } from './seek'
 import type { PlayerQualityState } from './playback'
 
 type CaptionChange = CustomEvent<{ selected?: string | number; remember?: boolean }>
@@ -37,6 +37,11 @@ const settingsPanel = ref<HTMLElement>()
 const qualitySummary = computed(() => selectedQuality.value === 'auto' ? uiText('Tự động') : selectedQuality.value + 'p')
 const canUseRange = computed(() => canSeek && ready.value && duration.value > 0)
 const seekLabel = computed(() => uiText('{p0} trên {p1}', { p0: formatTime(position.value), p1: formatTime(duration.value) }))
+const skipChapter = computed(() => {
+  if (canUseRange.value && !room && !premiere && !ended.value && !settingsOpen.value) {
+    return activeSkip(video.dataset, position.value, duration.value)
+  }
+})
 
 const listeners = new AbortController()
 const signal = listeners.signal
@@ -100,6 +105,12 @@ function seekTo(requested: number) {
 
 function skip(amount: number) {
   return seekTo((pendingSeek ?? video.currentTime) + amount)
+}
+
+function skipSegment(event: MouseEvent) {
+  const chapter = activeSkip(video.dataset, video.currentTime, video.duration)
+  if (chapter && skipChapter.value?.kind === chapter.kind && seekTo(chapter.target)
+    && document.activeElement === event.currentTarget) wrap.focus({ preventScroll: true })
 }
 
 function seekFromRange(event: Event) {
@@ -326,6 +337,10 @@ onUnmounted(() => listeners.abort())
 </script>
 
 <template>
+  <button v-if="skipChapter" type="button" class="player-segment-skip" @click="skipSegment">
+    {{ uiText(skipChapter.kind === 'intro' ? 'Bỏ qua mở đầu' : 'Bỏ qua danh đề') }}
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+  </button>
   <button type="button" class="player-center" data-player-action="play" :aria-label="ended ? uiText('Phát lại phim') : uiText('Phát phim')" :hidden="!ready" @click="togglePlay"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
   <div class="player-controls" :hidden="!ready">
     <input class="player-range" type="range" min="0" :max="duration || 100" :value="position" step="1" :aria-label="uiText('Vị trí phát')" :aria-valuetext="seekLabel" :disabled="!canUseRange" @input="seekFromRange">

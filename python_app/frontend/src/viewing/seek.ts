@@ -22,3 +22,18 @@ export function seekPosition(target: number, duration: number, seekable: TimeRan
   }
   return nearest
 }
+
+export type SkipMarkers = Partial<Pick<DOMStringMap, 'introStartSeconds' | 'introEndSeconds' | 'creditsStartSeconds'>>
+
+export function activeSkip(markers: SkipMarkers, position: number, duration: number) {
+  if (!Number.isFinite(position) || !Number.isFinite(duration) || position < 0 || position >= duration) return
+  const start = markers.introStartSeconds ? Number(markers.introStartSeconds) : NaN
+  const end = markers.introEndSeconds ? Number(markers.introEndSeconds) : NaN
+  const credits = markers.creditsStartSeconds ? Number(markers.creditsStartSeconds) : NaN
+  if (Number.isInteger(credits) && credits > 0 && credits <= position) {
+    return { kind: 'credits', target: duration } as const
+  }
+  if (Number.isInteger(start) && Number.isInteger(end) && start >= 0 && end < duration && start <= position && position < end) {
+    return { kind: 'intro', target: end } as const
+  }
+}

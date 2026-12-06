@@ -2,7 +2,7 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const loadFrontend = require('./load-frontend.cjs');
-const {formatTime, seekPosition} = loadFrontend('viewing/seek.ts');
+const {activeSkip, formatTime, seekPosition} = loadFrontend('viewing/seek.ts');
 
 function windows(...ranges) {
   return {length: ranges.length, start: index => ranges[index][0], end: index => ranges[index][1]};
@@ -24,6 +24,27 @@ test('seek targets clamp to video bounds and to the nearest HLS boundary', () =>
 test('seek rejects non-finite targets and unavailable metadata', () => {
   for (const duration of [0, NaN, Infinity]) assert.equal(seekPosition(10, duration, windows()), undefined);
   assert.equal(seekPosition(NaN, 30, windows()), undefined);
+});
+
+test('episode skip appears only inside the marked intro or credits', () => {
+  const markers = {introStartSeconds: '5', introEndSeconds: '28', creditsStartSeconds: '100'};
+  assert.equal(activeSkip(markers, 4.95, 115), undefined);
+  assert.equal(activeSkip(markers, 5, 115).target, 28);
+  assert.equal(activeSkip(markers, 27.95, 115).kind, 'intro');
+  assert.equal(activeSkip(markers, 28, 115), undefined);
+  assert.equal(activeSkip(markers, 99, 115), undefined);
+  assert.equal(activeSkip(markers, 100, 115).kind, 'credits');
+  assert.equal(activeSkip(markers, 114, 115).target, 115);
+  assert.equal(activeSkip(markers, 115, 115), undefined);
+});
+
+test('zero is a valid intro start, but a missing or stale marker cannot cause a skip', () => {
+  assert.equal(activeSkip({introStartSeconds: '0', introEndSeconds: '8'}, 0, 50).target, 8);
+  assert.equal(activeSkip({introStartSeconds: '', introEndSeconds: '8'}, 0, 50), undefined);
+  assert.equal(activeSkip({introStartSeconds: '18', introEndSeconds: '8'}, 18, 50), undefined);
+  assert.equal(activeSkip({introStartSeconds: '0', introEndSeconds: '61', creditsStartSeconds: '80'}, 5, 60), undefined);
+  assert.equal(activeSkip({creditsStartSeconds: '8'}, 10, Infinity), undefined);
+  assert.equal(activeSkip({creditsStartSeconds: '0'}, 5, 60), undefined);
 });
 
 class Element {
