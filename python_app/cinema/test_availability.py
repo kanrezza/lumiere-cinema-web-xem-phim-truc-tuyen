@@ -100,4 +100,4 @@ class AvailabilityTests(TestCase):
         self.client.force_login(self.viewer)
         response = self.client.get(reverse('library'))
         self.assertContains(response, 'card-availability--preparing')
-        self.assertContains(response, 'data-movie-status="Đang chuẩn bị"')
+        self.assertNotContains(response, 'class="quickview-trigger"')

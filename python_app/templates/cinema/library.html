@@ -26,8 +26,8 @@
       <div class="movie-grid library-grid">
       {% for movie in movies %}
         <div class="library-film">
-          {% include 'cinema/card.html' %}
-          <div class="library-film-meta"><label class="library-pick"><input type="checkbox" name="movies" value="{{ movie.pk }}" aria-label="{% translate 'Chọn' %} {{ movie.title }}"><span>{% translate "Chọn" %}</span></label><span class="library-film-state">{{ movie.library_state_label }}{% if movie.library_ready_count > 1 %}<small>{{ movie.library_completed_count }}/{{ movie.library_ready_count }} {% translate "tập hiện có đã xem" %}</small>{% endif %}</span></div>
+          {% include 'cinema/card.html' with hide_card_overlays=True %}
+          <div class="library-film-meta"><label class="library-pick"><input type="checkbox" name="movies" value="{{ movie.pk }}" aria-label="{% translate 'Chọn' %} {{ movie.title }}"><span>{% translate "Chọn" %}</span></label>{% if movie.library_ready_count > 1 %}<small class="library-film-state">{{ movie.library_completed_count }}/{{ movie.library_ready_count }} {% translate "tập hiện có đã xem" %}</small>{% endif %}</div>
         </div>
       {% empty %}
         <div class="library-empty">

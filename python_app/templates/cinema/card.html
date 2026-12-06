@@ -9,13 +9,16 @@
       {% if movie.is_vip %}<span class="vip-badge">{% translate "VIP" %}</span>{% endif %}
       {% if not movie.ready_episode_id %}<span class="card-availability card-availability--preparing">{% translate "Đang chuẩn bị" %}</span>
       {% elif movie.is_vip and not user.is_vip and not user.is_staff %}<span class="card-availability card-availability--vip">{% translate "Xem với VIP" %}</span>
+      {% elif movie.library_state_label %}<span class="card-availability">{{ movie.library_state_label }}</span>
       {% elif movie.resume_episode_id %}<span class="card-availability">{% translate "Đang xem" %}</span>
       {% elif user.is_authenticated %}<span class="card-availability">{% translate "Có thể xem" %}</span>
       {% else %}<span class="card-availability">{% translate "Đã có phim" %}</span>{% endif %}
-      <span class="poster-hover" aria-hidden="true"><span><svg class="icon"><use href="#i-info"/></svg>{% translate "Chi tiết phim" %}</span></span>
+      {% if not hide_card_overlays %}
+        <span class="poster-hover" aria-hidden="true"><span><svg class="icon"><use href="#i-info"/></svg>{% translate "Chi tiết phim" %}</span></span>
+      {% endif %}
     </div>
     <div class="card-title"><h3>{{ movie.title }}</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></div>
-    <p>{{ movie.year }}<span>·</span>{{ movie.get_kind_display }}{% if movie.duration_minutes %}<span>·</span>{{ movie.duration_minutes }} {% translate "phút" %}{% endif %}</p>
+    <p>{{ movie.year }}<span>·</span>{% if collection_season %}{% translate "Mùa" %} {{ collection_season }}{% else %}{{ movie.get_kind_display }}{% endif %}{% if movie.duration_minutes %}<span>·</span>{{ movie.duration_minutes }} {% translate "phút" %}{% endif %}</p>
   </a>
   {% if movie.recommendation_reason %}<p class="card-recommendation-reason">{{ movie.recommendation_reason }}</p>{% endif %}
   {% if movie.is_cinema_release or movie.has_trailer or movie.has_imdb_rating %}<div class="card-content-tags">
@@ -23,6 +26,7 @@
     {% if movie.has_trailer %}<a class="card-trailer-link" href="{% url 'trailer' movie.slug %}" data-trailer-open data-trailer-endpoint="{% url 'trailer_data' movie.slug %}" data-trailer-title="{{ movie.title }}" aria-label="{% translate 'Xem trailer' %} {{ movie.title }}" aria-haspopup="dialog" aria-controls="movie-trailer-dialog"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>{% translate "Xem trailer" %}</a>{% endif %}
     {% if movie.has_imdb_rating %}<a class="imdb-rating imdb-rating--compact" href="{{ movie.imdb_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ movie.imdb_rating_label }} {{ movie.imdb_rating|floatformat:1 }} {% translate 'trên 10 của' %} {{ movie.title }} {% translate '— mở nguồn IMDb' %}"><span class="imdb-wordmark">{% translate "IMDb" %}</span><span class="imdb-score">{{ movie.imdb_rating|floatformat:1 }}<small>/10</small></span>{% if movie.imdb_rating_scope == 'series' %}<span class="imdb-scope">{% translate "Loạt phim" %}</span>{% endif %}</a>{% endif %}
   </div>{% endif %}
+  {% if not hide_card_overlays %}
   <button class="quickview-trigger" type="button" aria-label="{% translate 'Xem nhanh' %} {{ movie.title }}" aria-haspopup="dialog" aria-controls="movie-quickview" hidden
     data-movie-title="{{ movie.title }}"
     data-movie-year="{{ movie.year }}"
@@ -45,4 +49,5 @@
     data-movie-vip="{% if movie.is_vip %}1{% else %}0{% endif %}">
     <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>{% translate "Xem nhanh" %}</span>
   </button>
+  {% endif %}
 </article>
