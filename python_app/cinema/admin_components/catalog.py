@@ -5,7 +5,7 @@ from urllib.parse import urlencode
 from django.conf import settings
 from django.contrib import admin, messages
 from django.core.exceptions import PermissionDenied
-from django.http import Http404, HttpResponseRedirect
+from django.http import Http404, HttpResponseRedirect, JsonResponse
 from django.urls import path, reverse
 from django.utils.html import format_html
 from django.views.decorators.http import require_POST
@@ -218,6 +218,7 @@ class MovieAdmin(UploadValidationAdminMixin, LocalizedAdminMixin, admin.ModelAdm
 
 
 class EpisodeAdmin(LocalizedAdminMixin, admin.ModelAdmin):
+    change_form_template = 'admin/cinema/episode/change_form.html'
     model_label = gettext_lazy('Tập phim')
     model_label_plural = gettext_lazy('Tập phim và video')
     list_display = ('episode_title', 'movie_name', 'episode_number', 'processing_state', 'duration_display')
@@ -256,6 +257,47 @@ class EpisodeAdmin(LocalizedAdminMixin, admin.ModelAdmin):
                 return cleaned
 
         return EpisodeForm
+
+    @staticmethod
+    def _upload_progress_requested(request):
+        return request.method == 'POST' and request.headers.get('X-Lumiere-Video-Upload') == '1'
+
+    def changeform_view(self, request, object_id=None, form_url='', extra_context=None):
+        response = super().changeform_view(request, object_id, form_url, extra_context)
+        if not self._upload_progress_requested(request) or response.status_code != 200:
+            return response
+
+        context = getattr(response, 'context_data', None) or {}
+        admin_form = context.get('adminform')
+        if not admin_form or not admin_form.form.errors:
+            return response
+
+        form = admin_form.form
+        errors = []
+        for name, field_errors in form.errors.get_json_data().items():
+            label = str(form[name].label) if name in form.fields else ''
+            errors.extend({'label': label, 'message': entry['message']} for entry in field_errors)
+        return JsonResponse({'errors': errors}, status=422)
+
+    def _upload_response(self, request, obj, response):
+        if not self._upload_progress_requested(request) or not isinstance(response, HttpResponseRedirect):
+            return response
+
+        location = response.url
+        save_and_finish = not any(
+            key in request.POST for key in ('_continue', '_addanother', '_saveasnew')
+        )
+        if save_and_finish and 'source' in request.FILES and self.has_view_or_change_permission(request, obj):
+            location = reverse('admin:video_center') + '?' + urlencode({'episode': obj.pk})
+        return JsonResponse({'redirect': location})
+
+    def response_add(self, request, obj, post_url_continue=None):
+        response = super().response_add(request, obj, post_url_continue)
+        return self._upload_response(request, obj, response)
+
+    def response_change(self, request, obj):
+        response = super().response_change(request, obj)
+        return self._upload_response(request, obj, response)
 
     @admin.display(description=gettext_lazy('Tên tập phim'), ordering='title')
     def episode_title(self, obj): return obj.title

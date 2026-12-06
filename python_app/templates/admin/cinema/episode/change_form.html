@@ -1,0 +1,34 @@
+{% extends 'admin/change_form.html' %}{% load static i18n %}
+{% block extrastyle %}
+  {{ block.super }}
+  {% if adminform.form.source and not is_popup %}
+    <link rel="stylesheet" href="{% static 'studio-video-upload.css' %}?v=1">
+  {% endif %}
+{% endblock %}
+{% block after_field_sets %}
+  {{ block.super }}
+  {% if adminform.form.source and not is_popup %}
+    <div class="studio-video-upload" data-video-upload hidden
+         data-sending="{% translate 'Đang tải video lên…' %}"
+         data-saving="{% translate 'Đã tải xong. Máy chủ đang lưu video…' %}"
+         data-aborted="{% translate 'Đã dừng tải lên. Kiểm tra danh sách tập phim trước khi gửi lại.' %}"
+         data-invalid="{% translate 'Kiểm tra lại thông tin video.' %}"
+         data-uncertain="{% translate 'Không thể xác nhận video đã được lưu. Kiểm tra danh sách tập phim trước khi gửi lại.' %}"
+         data-denied="{% translate 'Phiên đăng nhập đã hết hạn hoặc bạn không có quyền tải video.' %}"
+         data-too-large="{% translate 'Video vượt quá dung lượng cho phép.' %}">
+      <p data-upload-status role="status" aria-live="polite"></p>
+      <div class="studio-video-upload-meter">
+        <progress data-upload-progress max="100" value="0" aria-label="{% translate 'Tiến độ tải video' %}"></progress>
+        <span data-upload-percent aria-hidden="true"></span>
+        <button type="button" data-upload-cancel>{% translate "Dừng tải lên" %}</button>
+      </div>
+      <ul data-upload-errors class="errorlist" hidden></ul>
+    </div>
+  {% endif %}
+{% endblock %}
+{% block admin_change_form_document_ready %}
+  {{ block.super }}
+  {% if adminform.form.source and not is_popup %}
+    <script defer src="{% static 'studio-video-upload.js' %}?v=1"></script>
+  {% endif %}
+{% endblock %}

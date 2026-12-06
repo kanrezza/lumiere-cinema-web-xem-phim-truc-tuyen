@@ -4,13 +4,14 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
+from django.contrib.auth.models import Permission
 from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.core.files.storage import FileSystemStorage
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.files.uploadhandler import StopUpload
 from django.core.management import call_command
-from django.test import RequestFactory, TestCase, override_settings
+from django.test import Client, RequestFactory, TestCase, override_settings
 from django.urls import reverse
 
 from .admin import EpisodeAdmin
@@ -95,6 +96,63 @@ class EpisodePlanningTests(TestCase):
         self.assertTrue(Path(self.episode.source.path).is_relative_to(self.private_root))
         self.assertTrue(Path(self.episode.source.path).is_file())
         self.assertNotEqual(Path(self.episode.source.name).name, 'episode.mp4')
+
+    def test_progress_upload_requires_csrf_then_saves_and_opens_video_center(self):
+        client = Client(enforce_csrf_checks=True)
+        client.force_login(self.admin)
+        form = client.get(self.change_url)
+        self.assertContains(form, 'data-video-upload')
+        self.assertContains(form, 'studio-video-upload.js')
+        token = client.cookies['csrftoken'].value
+        for csrf in ({}, {'csrfmiddlewaretoken': token}):
+            with self.subTest(csrf=bool(csrf)):
+                response = client.post(self.change_url, self.metadata(
+                    source=SimpleUploadedFile('episode.mp4', b'worker-validates-video', content_type='video/mp4'),
+                    **csrf,
+                ), headers={'X-Lumiere-Video-Upload': '1'})
+                if not csrf:
+                    self.assertEqual(response.status_code, 403)
+                    self.episode.refresh_from_db()
+                    self.assertFalse(self.episode.source)
+                else:
+                    self.assertEqual(response.status_code, 200)
+                    self.assertEqual(response.json(), {
+                        'redirect': reverse('admin:video_center') + f'?episode={self.episode.pk}',
+                    })
+                    self.episode.refresh_from_db()
+                    self.assertEqual(self.episode.status, 'pending')
+                    self.assertTrue(Path(self.episode.source.path).is_file())
+
+    def test_progress_upload_returns_validation_errors_without_saving(self):
+        response = self.client.post(self.change_url, self.metadata(
+            source=SimpleUploadedFile('invalid.txt', b'not-video', content_type='text/plain'),
+        ), headers={'X-Lumiere-Video-Upload': '1'})
+        self.assertEqual(response.status_code, 422)
+        self.assertEqual(response.json()['errors'][0]['label'], 'File phim gốc')
+        self.assertTrue(response.json()['errors'][0]['message'])
+        self.episode.refresh_from_db()
+        self.assertEqual((self.episode.status, self.episode.title), ('planned', 'First planned episode'))
+        self.assertFalse(self.episode.source)
+
+    def test_progress_upload_preserves_save_and_continue_navigation(self):
+        response = self.client.post(self.change_url, self.metadata(
+            _continue='Save and continue editing',
+            source=SimpleUploadedFile('episode.mp4', b'worker-validates-video', content_type='video/mp4'),
+        ), headers={'X-Lumiere-Video-Upload': '1'})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {'redirect': self.change_url})
+
+    def test_progress_upload_does_not_send_add_only_staff_to_video_center(self):
+        uploader = User.objects.create_user('upload-only', is_staff=True)
+        uploader.user_permissions.add(Permission.objects.get(codename='add_episode'))
+        self.client.force_login(uploader)
+        response = self.client.post(reverse('admin:cinema_episode_add'), self.metadata(
+            number=2,
+            source=SimpleUploadedFile('episode.mp4', b'worker-validates-video', content_type='video/mp4'),
+        ), headers={'X-Lumiere-Video-Upload': '1'})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {'redirect': reverse('admin:index')})
+        self.assertTrue(self.movie.episodes.filter(number=2, status='pending').exists())
 
     def test_invalid_and_oversized_uploads_do_not_silently_save_planned_metadata(self):
         for filename, limit in (('invalid.php', 100), ('oversized.mp4', 1)):

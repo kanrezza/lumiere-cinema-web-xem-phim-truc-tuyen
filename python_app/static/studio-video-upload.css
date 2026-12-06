@@ -1,0 +1,45 @@
+.studio-video-upload {
+  margin: 18px 0;
+  padding: 14px 0;
+  border-block: 1px solid var(--studio-line);
+  color: var(--studio-text);
+}
+
+.studio-video-upload p {
+  margin: 0 0 6px;
+}
+
+.studio-video-upload-meter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.studio-video-upload-meter progress {
+  flex: 1;
+  min-width: 32px;
+  max-width: 400px;
+  height: 10px;
+  accent-color: var(--studio-accent);
+}
+
+.studio-video-upload-meter span {
+  min-width: 3ch;
+  font-variant-numeric: tabular-nums;
+}
+
+.studio-video-upload-meter button {
+  border: 0;
+  padding: 6px 4px;
+  color: var(--studio-accent);
+  background: transparent;
+  cursor: pointer;
+}
+
+.studio-video-upload-meter button:disabled {
+  display: none;
+}
+
+.studio-video-upload [hidden] {
+  display: none;
+}
