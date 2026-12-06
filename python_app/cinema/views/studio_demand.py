@@ -59,12 +59,18 @@ def movie_demand(request, site):
     vip_queue = Movie.objects.filter(published=True, is_vip=True).annotate(
         has_source=_episode_source(OuterRef('pk')),
     ).filter(~linked_movie_ready(OuterRef('pk'))).order_by('-has_source', 'title', 'pk')[:12]
+    # Series followers are demand too: following an empty season waits for its first episode.
+    followed_waiting = Movie.objects.filter(published=True, kind='series').filter(
+        ~linked_movie_ready(OuterRef('pk')),
+    ).annotate(
+        followers=Count('moviefollow', distinct=True), has_source=_episode_source(OuterRef('pk')),
+    ).filter(followers__gt=0).order_by('-followers', '-has_source', 'title', 'pk')[:12]
     request.current_app = site.name
     return TemplateResponse(request, 'studio/movie_demand.html', {
         **site.each_context(request),
         'title': _('Ưu tiên bổ sung phim'),
         'filters': filters.items(), 'selected': selected, 'page_obj': page,
-        'vip_queue': vip_queue, 'requests_url': requests_url,
+        'vip_queue': vip_queue, 'followed_waiting': followed_waiting, 'requests_url': requests_url,
         'can_edit_movies': request.user.has_perm('cinema.change_movie'),
         'can_intake': request.user.has_perm('cinema.change_episode'),
     })
