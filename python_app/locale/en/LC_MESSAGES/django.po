@@ -5511,3 +5511,300 @@ msgstr "watch room"
 
 msgid "báo lỗi"
 msgstr "report"
+
+msgid "Yêu cầu thêm phim"
+msgstr "Request a title"
+
+msgid "yêu cầu thêm phim"
+msgstr "title request"
+
+msgid "Ghi chú (tùy chọn)"
+msgstr "Note (optional)"
+
+msgid "Phim trong thư viện"
+msgstr "Catalog title"
+
+msgid "Cập nhật lần cuối"
+msgstr "Last updated"
+
+msgid "Chờ tiếp nhận"
+msgstr "Awaiting review"
+
+msgid "Đã nhận"
+msgstr "Received"
+
+msgid "Đã có"
+msgstr "Available"
+
+msgid "Đã gửi yêu cầu thêm phim."
+msgstr "Your title request was submitted."
+
+msgid "Bạn muốn xem phim nào trên Lumière?"
+msgstr "What would you like to watch on Lumière?"
+
+msgid "Có thể ghi thêm tên gốc, năm phát hành hoặc mùa phim."
+msgstr "You can include the original title, release year or season."
+
+msgid "Yêu cầu của bạn"
+msgstr "Your requests"
+
+msgid "Bạn chưa gửi yêu cầu nào."
+msgstr "You haven't sent any requests yet."
+
+msgid "Bộ sưu tập"
+msgstr "Collection"
+
+msgid "Bộ sưu tập phim"
+msgstr "Collections"
+
+msgid "Bộ sưu tập phim · Lumière"
+msgstr "Collections · Lumière"
+
+msgid "Tìm các mùa, phim ngắn và phim dài trong cùng một bộ sưu tập."
+msgstr "Find seasons, short films and feature films in one place."
+
+msgid "Từ những cuộc rượt đuổi kinh điển đến các loạt truyền hình và phim dài."
+msgstr "From the classic chases to television series and feature films."
+
+msgid "Những kỳ nghỉ hè của Phineas, Ferb và Perry, cùng các chuyến phiêu lưu trong phim dài."
+msgstr "Summer vacations with Phineas, Ferb and Perry, plus their feature-length adventures."
+
+msgid "Các mùa, phim ngắn và chuyến phiêu lưu của Courage cùng Scooby-Doo."
+msgstr "Courage's seasons, shorts, and his adventure with Scooby-Doo."
+
+msgid "Các vai diễn của Lâm Chánh Anh trong phim cương thi và loạt truyền hình."
+msgstr "Lam Ching-ying's roles in jiangshi films and television series."
+
+msgid "Các mùa và loạt phim"
+msgstr "Seasons and series"
+
+msgid "Phim dài"
+msgstr "Feature films"
+
+msgid "Tập và phim đặc biệt"
+msgstr "Specials"
+
+msgid "Nhóm phim trong bộ sưu tập"
+msgstr "Collection sections"
+
+msgid "Chưa có bộ sưu tập nào."
+msgstr "No collections yet."
+
+#, python-format
+msgid "%(count)s tựa phim"
+msgid_plural "%(count)s tựa phim trong bộ"
+msgstr[0] "%(count)s title"
+msgstr[1] "%(count)s titles"
+
+msgid "Chú chó nhút nhát"
+msgstr "Courage the Cowardly Dog"
+
+msgid "Mùa"
+msgstr "Season"
+
+msgid "Thông báo"
+msgstr "Notifications"
+
+msgid "Bỏ theo dõi"
+msgstr "Unfollow"
+
+msgid "Nhận thông báo khi có tập mới"
+msgstr "Get notified when a new episode is available"
+
+msgid "Đang theo dõi"
+msgstr "Following"
+
+msgid "Theo dõi phim"
+msgstr "Follow series"
+
+msgid "Tắt nhắc lịch"
+msgstr "Turn off reminder"
+
+msgid "Nhắc trước 15 phút và khi công chiếu bắt đầu"
+msgstr "Remind me 15 minutes before the premiere and when it starts"
+
+msgid "Đã bật nhắc"
+msgstr "Reminder on"
+
+msgid "Nhắc tôi"
+msgstr "Remind me"
+
+msgid "Đánh dấu tất cả đã đọc"
+msgstr "Mark all as read"
+
+msgid "Mục thông báo"
+msgstr "Notification sections"
+
+msgid "Hộp thư"
+msgstr "Inbox"
+
+msgid "Phim bộ theo dõi"
+msgstr "Followed series"
+
+msgid "Bạn chưa theo dõi phim bộ nào."
+msgstr "You haven’t followed any series yet."
+
+msgid "Lịch nhắc công chiếu"
+msgstr "Premiere reminders"
+
+msgid "Bạn chưa đặt nhắc lịch công chiếu."
+msgstr "You haven’t set any premiere reminders."
+
+msgid "Có tập mới"
+msgstr "New episode"
+
+msgid "Nhắc lịch công chiếu"
+msgstr "Premiere reminder"
+
+msgid "Công chiếu đã bắt đầu"
+msgstr "Premiere started"
+
+msgid "Đánh dấu đã đọc"
+msgstr "Mark as read"
+
+msgid "Bạn chưa có thông báo."
+msgstr "You don’t have any notifications yet."
+
+msgid "Theo dõi phim bộ hoặc đặt nhắc lịch để nhận thông báo tại đây."
+msgstr "Follow a series or set a reminder to receive notifications here."
+
+msgid "Các trang thông báo"
+msgstr "Notification pages"
+
+msgid "Bình chọn phim tiếp theo"
+msgstr "Vote for the next film"
+
+msgid "Đề cử phim"
+msgstr "Nominate a film"
+
+msgid "Chọn một phim để cả phòng bình chọn."
+msgstr "Pick a film for everyone to vote on."
+
+msgid "Đề cử"
+msgstr "Nominate"
+
+msgid "Vòng bình chọn đã đổi. Vui lòng chọn lại."
+msgstr "The voting round has changed. Choose again."
+
+msgid "Chủ phòng chưa có quyền xem phim này."
+msgstr "The host cannot watch this film."
+
+msgid "Phim này đang được chiếu trong phòng."
+msgstr "This film is already playing in the room."
+
+msgid "Phim này đã có trong vòng bình chọn."
+msgstr "This film has already been nominated."
+
+msgid "Vòng bình chọn đã đủ 12 đề cử."
+msgstr "This round already has 12 nominees."
+
+msgid "Đã thêm phim vào bình chọn."
+msgstr "Film nominated."
+
+msgid "Đề cử này không còn khả dụng."
+msgstr "This nominee is no longer available."
+
+msgid "Đã lưu phiếu bình chọn."
+msgstr "Vote saved."
+
+msgid "Chọn phim đang có nhiều phiếu nhất."
+msgstr "Choose a film with the most votes."
+
+msgid "Đã đưa phim thắng bình chọn lên lịch chiếu tiếp theo."
+msgstr "The winning film is queued to play next."
+
+msgid "Trung tâm xử lý video"
+msgstr "Video processing center"
+
+msgid "Đang kiểm tra video gốc"
+msgstr "Checking the source video"
+
+msgid "Đang tạo bản phát"
+msgstr "Encoding playback versions"
+
+msgid "Đang hoàn tất bản phát"
+msgstr "Finishing playback versions"
+
+msgid "Chưa nhận được tiến độ mới từ bộ xử lý."
+msgstr "No recent progress from the video worker."
+
+msgid "Bản phát HLS"
+msgstr "HLS version"
+
+msgid "Không đọc được đầy đủ các bản phát trong kho video."
+msgstr "Some playback files could not be read from video storage."
+
+msgid "Không tìm thấy file gốc trong kho video."
+msgstr "The source file is missing from video storage."
+
+msgid "Đã đưa video vào hàng đợi xử lý lại."
+msgstr "The video was queued for processing again."
+
+msgid "Video này hiện không thể xử lý lại."
+msgstr "This video cannot be retried right now."
+
+msgid "Chưa cập nhật được trạng thái video. Vui lòng tải lại trang."
+msgstr "Video status could not be refreshed. Reload the page to try again."
+
+msgid "Lọc theo trạng thái video"
+msgstr "Filter by video status"
+
+msgid "Tìm video"
+msgstr "Find a video"
+
+msgid "Tên phim hoặc tên tập"
+msgstr "Film or episode title"
+
+msgid "Danh sách video"
+msgstr "Video list"
+
+msgid "Tiến độ xử lý"
+msgstr "Processing progress"
+
+msgid "Dung lượng"
+msgstr "Size"
+
+msgid "Các bản video"
+msgstr "Video versions"
+
+msgid "Thử xử lý lại"
+msgstr "Retry video processing"
+
+msgid "Không có video phù hợp"
+msgstr "No matching videos"
+
+msgid "Tiến độ tải video"
+msgstr "Video upload progress"
+
+msgid "Đang tải video lên…"
+msgstr "Uploading video…"
+
+msgid "Đã tải xong. Máy chủ đang lưu video…"
+msgstr "Upload complete. The server is saving the video…"
+
+msgid "Dừng tải lên"
+msgstr "Cancel upload"
+
+msgid "Đã dừng tải lên. Kiểm tra danh sách tập phim trước khi gửi lại."
+msgstr "Upload canceled. Check the episode list before trying again."
+
+msgid "Kiểm tra lại thông tin video."
+msgstr "Review the video details."
+
+msgid "Không thể xác nhận video đã được lưu. Kiểm tra danh sách tập phim trước khi gửi lại."
+msgstr "The save could not be confirmed. Check the episode list before trying again."
+
+msgid "Phiên đăng nhập đã hết hạn hoặc bạn không có quyền tải video."
+msgstr "Your session expired or you do not have permission to upload video."
+
+msgid "Xử lý video vượt quá thời gian cho phép."
+msgstr "Video processing timed out."
+
+msgid "Không thể đọc hoặc ghi file trong kho video. Kiểm tra file và dung lượng ổ đĩa."
+msgstr "Video storage could not be read or written. Check the files and available disk space."
+
+msgid "Không đọc được video gốc. Kiểm tra định dạng và thời lượng của file."
+msgstr "The source video could not be read. Check its format and duration."
+
+msgid "Không tạo được bản phát HLS. Kiểm tra video gốc hoặc nhật ký xử lý."
+msgstr "HLS encoding failed. Check the source video or the processing log."
