@@ -32,11 +32,11 @@
             <div>
               <strong>{{ entry.title }}</strong>
               <time datetime="{{ entry.created_at|date:'c' }}">{{ entry.created_at|date:'d/m/Y' }}</time>
-              {% if entry.status == 'available' and entry.movie.published %}
+              {% if entry.movie.published %}
                 <a href="{% url 'movie' entry.movie.slug %}">{% translate "Thông tin phim" %} ↗</a>
               {% endif %}
             </div>
-            <span class="request-status" data-state="{{ entry.status }}">{{ entry.get_status_display }}</span>
+            <span class="request-status" data-state="{{ entry.viewer_status }}">{{ entry.viewer_status_label }}</span>
           </li>
         {% empty %}
           <li class="request-empty">{% translate "Bạn chưa gửi yêu cầu nào." %}</li>
