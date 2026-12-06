@@ -506,5 +506,17 @@
   "Đã xem": "Watched",
   "Mới lưu gần đây": "Recently saved",
   "Tên phim A–Z": "Title A–Z",
-  "Lưu ảnh": "Save avatar"
+  "Lưu ảnh": "Save avatar",
+  "1 phiếu": "1 vote",
+  "Bỏ phiếu": "Vote",
+  "Chiếu tiếp theo": "Queue next",
+  "Chưa có đề cử. Chọn một phim để cả phòng bình chọn.": "No nominees yet. Pick a film to put to a vote.",
+  "Chưa thể cập nhật bình chọn. Vui lòng thử lại.": "Could not update the vote. Try again.",
+  "Chưa tải được bình chọn.": "Could not load the vote.",
+  "Cần VIP": "VIP required",
+  "Mỗi người có một phiếu và có thể đổi lựa chọn.": "Everyone gets one vote and can change it.",
+  "Phim được chọn ở vòng trước": "Previous round’s choice",
+  "{p0} phiếu": "{p0} votes",
+  "Đang tải bình chọn…": "Loading votes…",
+  "Đã bỏ phiếu": "Voted"
 }

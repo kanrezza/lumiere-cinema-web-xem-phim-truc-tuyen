@@ -1,0 +1,40 @@
+.room-film-vote {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 90px;
+}
+.room-vote-heading, .room-vote-row, .room-vote-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.room-vote-heading { justify-content: space-between; }
+.room-vote-heading h2 { margin: 0; font-size: 18px; font-weight: 600; }
+.room-vote-heading .btn, .room-vote-actions .btn { white-space: nowrap; }
+.room-vote-hint, .room-vote-result, .room-vote-status {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.room-vote-status.is-error { color: var(--danger, var(--accent)); }
+.room-vote-result strong { margin-inline-start: 6px; color: var(--text); }
+.room-vote-list { list-style: none; margin: 10px 0 0; padding: 0; }
+.room-vote-row { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.room-vote-row img { flex: none; border-radius: 4px; object-fit: cover; }
+.room-vote-film { flex: 1; min-width: 0; }
+.room-vote-film strong, .room-vote-film small { display: block; overflow-wrap: anywhere; }
+.room-vote-film strong { font-size: 14px; font-weight: 600; }
+.room-vote-film small, .room-vote-count { color: var(--muted); font-size: 12px; }
+.room-vote-count { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.room-vote-actions { gap: 7px; }
+.room-vote-actions .btn[aria-pressed=true] {
+  color: var(--accent);
+  border-color: var(--accent);
+  opacity: 1;
+}
+@media (max-width: 620px) {
+  .room-vote-heading h2 { font-size: 16px; }
+  .room-vote-row { flex-wrap: wrap; }
+  .room-vote-actions { justify-content: flex-end; flex-basis: 100%; }
+}
