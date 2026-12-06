@@ -28,12 +28,22 @@ class LumiereAdminSite(AdminSite):
 
     def get_urls(self):
         from .privacy_views import review_action
-        from .views import studio_video
+        from .views import studio_video, video_versions
 
         return [
             path('video-center/', self.admin_view(self.video_center), name='video_center'),
+            path('video-center/batch/', self.admin_view(self.video_batch_intake), name='video_batch_intake'),
+            path('video-center/storage/', self.admin_view(self.video_storage), name='video_storage'),
+            path('video-center/intros/', self.admin_view(self.intro_suggestions), name='intro_suggestions'),
+            path('movie-demand/', self.admin_view(self.movie_demand), name='movie_demand'),
+            path('playback-stats/', self.admin_view(self.playback_stats), name='playback_stats'),
             path('video-center/status/', self.admin_view(studio_video.video_center_status), name='video_center_status'),
             path('video-center/<int:pk>/retry/', self.admin_view(studio_video.video_center_retry), name='video_center_retry'),
+            path('video-center/<int:pk>/versions/', self.admin_view(self.video_versions), name='video_versions'),
+            path(
+                'video-center/<int:pk>/versions/<uuid:version_id>/<str:filename>',
+                self.admin_view(video_versions.preview_stream), name='video_version_stream',
+            ),
             path('security/', self.admin_view(self.waf), name='waf'),
             path('privacy/', self.admin_view(self.privacy_queue), name='privacy_requests'),
             path('privacy/<uuid:erasure_id>/', self.admin_view(review_action), name='privacy_review'),
@@ -43,6 +53,36 @@ class LumiereAdminSite(AdminSite):
         from .views.studio_video import video_center
 
         return video_center(request, self)
+
+    def video_batch_intake(self, request):
+        from .views.video_batch_intake import batch_intake
+
+        return batch_intake(request, self)
+
+    def video_storage(self, request):
+        from .views.video_storage import video_storage
+
+        return video_storage(request, self)
+
+    def intro_suggestions(self, request):
+        from .views.intro_suggestions import intro_suggestions
+
+        return intro_suggestions(request, self)
+
+    def movie_demand(self, request):
+        from .views.studio_demand import movie_demand
+
+        return movie_demand(request, self)
+
+    def playback_stats(self, request):
+        from .views.studio_playback import playback_stats
+
+        return playback_stats(request, self)
+
+    def video_versions(self, request, pk):
+        from .views.video_versions import versions
+
+        return versions(request, pk, self)
 
     def privacy_queue(self, request):
         from .privacy_views import review_queue

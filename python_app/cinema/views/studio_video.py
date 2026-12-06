@@ -88,9 +88,21 @@ def _row(episode, can_change):
         'renditions': renditions,
         'error': _(episode.error) if episode.status == 'failed' and episode.error else '',
         'note': note,
+        'versions_url': reverse('admin:video_versions', args=[episode.pk]) if can_change else '',
         'can_retry': can_change and episode.status == 'failed' and size is not None,
     }
 
+
+
+def _pending_intro_count():
+    from django.db.models import F
+
+    from ..models import IntroSuggestion
+
+    return IntroSuggestion.objects.filter(
+        asset_id=F('episode__asset_id'), episode__intro_start_seconds__isnull=True, episode__status='ready',
+        dismissed=False, start_seconds__isnull=False,
+    ).count()
 
 @require_safe
 @never_cache
@@ -126,6 +138,7 @@ def video_center(request, site):
     return TemplateResponse(request, 'studio/video_center.html', {
         **site.each_context(request),
         'title': _('Trung tâm xử lý video'),
+        'intro_suggestion_count': _pending_intro_count(),
         'rows': [_row(episode, allow_change) for episode in page],
         'counts': [
             {'key': key, 'label': STATUS_LABELS[key] if key else _('Tất cả'),

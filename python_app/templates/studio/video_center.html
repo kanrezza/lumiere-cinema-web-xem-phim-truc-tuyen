@@ -1,10 +1,10 @@
 {% extends 'admin/base_site.html' %}
-{% load static i18n l10n %}
+{% load static i18n l10n studio_storage %}
 {% block content_title %}{% endblock %}
 {% block extrastyle %}
   {{ block.super }}
-  <link rel="stylesheet" href="{% static 'studio-video-center.css' %}?v=1">
-  <script src="{% static 'studio-video-center.js' %}?v=1" defer></script>
+  <link rel="stylesheet" href="{% static 'studio-video-center.css' %}?v=2">
+  <script src="{% static 'studio-video-center.js' %}?v=2" defer></script>
 {% endblock %}
 {% block content %}
 <section class="studio-dashboard svc" aria-labelledby="svc-title" data-video-center
@@ -12,15 +12,22 @@
          data-refresh-error="{% translate 'Chưa cập nhật được trạng thái video. Vui lòng tải lại trang.' %}">
   <header class="sd-heading">
     <h1 id="svc-title">{% translate "Trung tâm xử lý video" %}</h1>
-    {% if can_add_episode %}
-      <div class="sd-heading-actions">
+    <div class="sd-heading-actions">
+      <a class="sd-button" href="{% url 'admin:video_storage' %}">{% translate "Kho video" %}</a>
+      <a class="sd-button" href="{% url 'admin:playback_stats' %}">{% translate "Thống kê lượt phát" %}</a>
+      <a class="sd-button" href="{% url 'admin:intro_suggestions' %}">{% translate "Gợi ý mốc mở đầu" %}{% if intro_suggestion_count %} · {{ intro_suggestion_count }}{% endif %}</a>
+      {% if can_change_episode %}
+        <a class="sd-button" href="{% url 'admin:video_batch_intake' %}">{% translate "Nhập video theo mùa" %}</a>
+      {% endif %}
+      {% if can_add_episode %}
         <a class="sd-button sd-button-primary" href="{% url 'admin:cinema_episode_add' %}">
           <svg aria-hidden="true"><use href="#s-upload"/></svg>
           {% translate "Tải video lên" %}
         </a>
-      </div>
-    {% endif %}
+      {% endif %}
+    </div>
   </header>
+  {% storage_alert %}
 
   <nav class="svc-summary" aria-label="{% translate 'Lọc theo trạng thái video' %}">
     {% for entry in counts %}
@@ -95,6 +102,7 @@
               </td>
               {% if can_change_episode %}
                 <td class="svc-action">
+                  <a class="sd-button" href="{{ row.versions_url }}" data-video-versions-link{% if row.status != 'ready' %} hidden{% endif %}>{% translate "Phiên bản video" %}</a>
                   <form method="post" action="{% url 'admin:video_center_retry' row.id %}" data-video-retry{% if not row.can_retry %} hidden{% endif %}>
                     {% csrf_token %}
                     <button class="sd-button svc-retry" type="submit" aria-label="{% translate 'Thử xử lý lại' %} · {{ row.movie_title }}">{% translate "Thử lại" %}</button>

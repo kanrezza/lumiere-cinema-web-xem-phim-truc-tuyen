@@ -1,0 +1,80 @@
+{% extends 'admin/base_site.html' %}
+{% load static i18n l10n %}
+{% block content_title %}{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'studio-video-center.css' %}?v=2"><link rel="stylesheet" href="{% static 'studio-intro-suggestions.css' %}?v=1">{% endblock %}
+{% block content %}
+<section class="studio-dashboard svc sis" aria-labelledby="sis-title">
+  <a class="svs-back" href="{% url 'admin:video_center' %}">← {% translate "Trung tâm xử lý video" %}</a>
+  <header class="sd-heading">
+    <div>
+      <h1 id="sis-title">{% translate "Gợi ý mốc mở đầu" %}</h1>
+      <p class="sd-heading-note">{% translate "Worker video so âm thanh giữa các tập cùng mùa để tìm đoạn mở đầu lặp lại. Kiểm tra số giây, chỉnh nếu cần rồi áp dụng." %}</p>
+    </div>
+  </header>
+
+  {% if page_obj %}
+  <form method="post" action="{% url 'admin:intro_suggestions' %}">
+    {% csrf_token %}
+    <div class="svc-table-scroll" role="region" tabindex="0" aria-label="{% translate 'Gợi ý mốc mở đầu' %}">
+      <table class="svc-table">
+        <thead><tr>
+          {% if can_change %}<th scope="col"><span class="sd-visually-hidden">{% translate "Chọn" %}</span></th>{% endif %}
+          <th scope="col">{% translate "Phim / tập phim" %}</th>
+          <th scope="col">{% translate "Mở đầu từ giây" %}</th>
+          <th scope="col">{% translate "Mở đầu đến giây" %}</th>
+          <th scope="col">{% translate "Độ tin cậy" %}</th>
+        </tr></thead>
+        <tbody>
+        {% for suggestion in page_obj %}
+          {% with episode=suggestion.episode pk=suggestion.pk|unlocalize %}
+          <tr>
+            {% if can_change %}<td><input type="checkbox" name="selected" value="{{ pk }}" id="sis-{{ pk }}" checked></td>{% endif %}
+            <th scope="row"><label for="sis-{{ pk }}"><strong>{{ episode.movie.title }}</strong><br><small>{% translate "Tập" %} {{ episode.number }} · {{ episode.title }}</small></label></th>
+            <td>{% if can_change %}<input class="sis-seconds" type="number" min="0" step="1" name="start_{{ pk }}" value="{{ suggestion.start_seconds|unlocalize }}" aria-label="{% translate 'Mở đầu từ giây' %} · {% translate 'Tập' %} {{ episode.number }}">{% else %}{{ suggestion.start_seconds }}{% endif %}</td>
+            <td>{% if can_change %}<input class="sis-seconds" type="number" min="1" step="1" name="end_{{ pk }}" value="{{ suggestion.end_seconds|unlocalize }}" aria-label="{% translate 'Mở đầu đến giây' %} · {% translate 'Tập' %} {{ episode.number }}">{% else %}{{ suggestion.end_seconds }}{% endif %}</td>
+            <td>{% blocktranslate count count=suggestion.matched_episodes %}Khớp {{ count }} tập{% plural %}Khớp {{ count }} tập{% endblocktranslate %}</td>
+          </tr>
+          {% endwith %}
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if can_change %}
+    <div class="sd-heading-actions sis-actions">
+      <button class="sd-button sd-button-primary" type="submit" name="action" value="apply">{% translate "Áp dụng mốc đã chọn" %}</button>
+      <button class="sd-button" type="submit" name="action" value="dismiss">{% translate "Ẩn gợi ý đã chọn" %}</button>
+    </div>
+    {% endif %}
+  </form>
+  {% if page_obj.has_other_pages %}
+    <nav class="svc-pagination" aria-label="{% translate 'Phân trang' %}">
+      {% if page_obj.has_previous %}<a class="sd-button" href="?page={{ page_obj.previous_page_number }}">{% translate "Trang trước" %}</a>{% endif %}
+      <span>{% translate "Trang" %} {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}<a class="sd-button" href="?page={{ page_obj.next_page_number }}">{% translate "Trang sau" %}</a>{% endif %}
+    </nav>
+  {% endif %}
+  {% else %}
+    <p class="svc-empty">{% translate "Chưa có gợi ý nào cần duyệt. Gợi ý xuất hiện khi một mùa có từ hai tập sẵn sàng và chưa có mốc mở đầu." %}</p>
+  {% endif %}
+
+  {% if unmatched %}
+  <section class="sd-panel" aria-labelledby="sis-unmatched">
+    <h2 id="sis-unmatched">{% translate "Chưa tìm thấy đoạn mở đầu chung" %}</h2>
+    <p class="sd-heading-note">{% translate "Có thể mùa này không có nhạc mở đầu cố định. Bạn vẫn nhập mốc thủ công trong từng tập được." %}</p>
+    <ul class="sis-unmatched">
+      {% for row in unmatched %}
+      <li>
+        <span>{{ row.episode__movie__title }}</span>
+        {% if can_change %}
+        <form method="post" action="{% url 'admin:intro_suggestions' %}">
+          {% csrf_token %}<input type="hidden" name="movie" value="{{ row.episode__movie_id|unlocalize }}">
+          <button class="sd-text-link" type="submit" name="action" value="reanalyse">{% translate "Phân tích lại" %}</button>
+        </form>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</section>
+{% endblock %}

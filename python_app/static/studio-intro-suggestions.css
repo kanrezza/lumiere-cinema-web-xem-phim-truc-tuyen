@@ -1,0 +1,8 @@
+.sis .sis-seconds { width: 7em; padding: 6px 8px; border: 1px solid var(--studio-line); border-radius: 6px; background: var(--studio-surface); color: var(--studio-text); font: inherit; }
+.sis .svc-table label { cursor: pointer; }
+.sis .svc-table small { color: var(--studio-muted); }
+.sis .sis-actions { margin: 16px 0 24px; }
+.sis .sis-unmatched { margin: 12px 0 0; padding: 0; list-style: none; }
+.sis .sis-unmatched li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0; border-top: 1px solid var(--studio-line); }
+.sis .sis-unmatched form { margin: 0; }
+.sis .sis-unmatched button { border: 0; background: none; padding: 0; cursor: pointer; font: inherit; }

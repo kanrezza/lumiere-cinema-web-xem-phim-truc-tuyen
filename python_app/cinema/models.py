@@ -188,6 +188,9 @@ class Episode(models.Model):
     status = models.CharField(max_length=20, choices=[('planned', gettext_lazy('Chờ video')), ('pending', gettext_lazy('Chờ xử lý')), ('processing', gettext_lazy('Đang xử lý')), ('ready', gettext_lazy('Sẵn sàng')), ('failed', gettext_lazy('Lỗi'))], default='pending')
     duration = models.FloatField(default=0)
     error = models.CharField(max_length=500, blank=True)
+    intro_start_seconds = models.PositiveIntegerField(null=True, blank=True)
+    intro_end_seconds = models.PositiveIntegerField(null=True, blank=True)
+    credits_start_seconds = models.PositiveIntegerField(null=True, blank=True)
     class Meta:
         ordering = ['number']
         constraints = [models.UniqueConstraint(fields=['movie', 'number'], name='unique_episode')]
@@ -198,6 +201,12 @@ class Episode(models.Model):
         if self.status == 'planned' and not self.source:
             exclude = set(exclude or ()) | {'source'}
         return super().clean_fields(exclude=exclude)
+
+    def clean(self):
+        from .episode_markers import validate_episode_markers
+
+        super().clean()
+        validate_episode_markers(self)
 
 class Subtitle(models.Model):
     episode = models.ForeignKey(Episode, on_delete=models.CASCADE, related_name='subtitles', verbose_name=gettext_lazy('Tập phim'))
@@ -614,5 +623,8 @@ class PremiereMessage(models.Model):
 
 # Feature models use lazy foreign keys and are registered with the cinema app.
 from .engagement_models import MovieFollow, PremiereReminder, ViewerNotification
+from .intro_suggestion_models import IntroSuggestion
 from .movie_request_models import MovieRequest
+from .playback_metrics_models import PlaybackSession
 from .room_vote_models import RoomFilmNomination, RoomFilmPoll, RoomFilmVote
+from .video_version_models import VideoVersion

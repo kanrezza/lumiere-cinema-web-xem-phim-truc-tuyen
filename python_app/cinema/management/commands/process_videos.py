@@ -23,6 +23,7 @@ from cinema.video_quality import encoding_renditions, master_playlist, probe_dim
 
 
 ENCODE_TIMEOUT = 6 * 3600
+HOUSEKEEPING_PRUNE_SECONDS = 24 * 3600
 _encoding_progress = ContextVar('video_encoding_progress', default=None)
 
 
@@ -93,6 +94,7 @@ class Command(BaseCommand):
         parser.add_argument('--watch', action='store_true', help='Chờ và xử lý video mới liên tục.')
         parser.add_argument('--interval', type=int, default=5, help='Số giây giữa các lần kiểm tra hàng đợi (1–60).')
         parser.add_argument('--reencode', action='store_true', help='Tạo lại các mức chất lượng cho tập đã ready từ video gốc.')
+        parser.add_argument('--no-housekeeping', action='store_true', help='Với --watch: không dọn thống kê cũ và không gợi ý mốc mở đầu.')
 
     def handle(self, *args, **options):
         if not shutil.which('ffmpeg') or not shutil.which('ffprobe'):
@@ -112,11 +114,14 @@ class Command(BaseCommand):
             raise KeyboardInterrupt
 
         previous_handler = signal.signal(signal.SIGTERM, stop)
+        last_prune = None
         try:
             while True:
                 close_old_connections()
                 try:
                     self.process_pending(options)
+                    if not options.get('no_housekeeping'):
+                        last_prune = self.housekeeping(last_prune)
                 except (OperationalError, InterfaceError) as exc:
                     self.stderr.write(f'Video queue temporarily unavailable: {type(exc).__name__}')
                 finally:
@@ -126,6 +131,34 @@ class Command(BaseCommand):
             return
         finally:
             signal.signal(signal.SIGTERM, previous_handler)
+
+    def housekeeping(self, last_prune):
+        """Idle-time work: prune old playback stats daily, then analyse one season's intro."""
+        from cinema.intro_detection import pending_movie_ids, suggest_for_movie
+        from cinema.playback_retention import prune_playback_sessions
+
+        now = time.monotonic()
+        if last_prune is None or now - last_prune >= HOUSEKEEPING_PRUNE_SECONDS:
+            try:
+                removed = prune_playback_sessions()
+                if removed:
+                    self.stdout.write(f'Pruned {removed} playback session(s)')
+            except (OperationalError, InterfaceError):
+                raise
+            except Exception as exc:
+                self.stderr.write(f'Playback pruning failed: {type(exc).__name__}')
+            last_prune = now
+        if Episode.objects.filter(status__in=('pending', 'processing')).exclude(source='').exists():
+            return last_prune
+        try:
+            for movie_id in pending_movie_ids(limit=1):
+                count = suggest_for_movie(movie_id)
+                self.stdout.write(f'Movie {movie_id}: {count} intro suggestion(s)')
+        except (OperationalError, InterfaceError):
+            raise
+        except Exception as exc:
+            self.stderr.write(f'Intro detection failed: {type(exc).__name__}')
+        return last_prune
 
     def process_pending(self, options):
         hls_root = settings.PRIVATE_MEDIA_ROOT / 'hls'
@@ -148,6 +181,22 @@ class Command(BaseCommand):
                 episode = query.filter(pk=pk, asset_id=asset_id).first()
                 if episode is not None:
                     self.process(episode, work_root, hls_root / str(asset_id))
+
+        if not options['retry_failed'] and not options.get('reencode'):
+            self.process_versions(options['episode'])
+
+    def process_versions(self, episode_id):
+        from cinema.models import VideoVersion
+        from cinema.video_versions import process_version
+
+        pending = VideoVersion.objects.filter(
+            status__in=(VideoVersion.Status.PENDING, VideoVersion.Status.PROCESSING),
+            base_asset_id__isnull=False,
+        ).order_by('created_at')
+        if episode_id is not None:
+            pending = pending.filter(episode_id=episode_id)
+        for version_id, base_asset_id in list(pending.values_list('pk', 'base_asset_id')):
+            process_version(self, version_id, base_asset_id)
 
     def process(self, episode, work_root, output):
         record = Episode.objects.filter(pk=episode.pk, asset_id=episode.asset_id, source=episode.source.name)
