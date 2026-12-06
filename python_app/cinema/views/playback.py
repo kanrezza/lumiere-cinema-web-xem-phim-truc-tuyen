@@ -3,6 +3,7 @@
 from django.utils.translation import gettext
 import math
 from urllib.parse import urlencode
+from uuid import UUID
 
 from django.conf import settings
 from django.contrib import messages
@@ -10,6 +11,7 @@ from django.contrib.auth.decorators import login_required
 from django.core import signing
 from django.core.cache import cache
 from django.core.exceptions import PermissionDenied
+from django.db import transaction
 from django.http import FileResponse, Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -17,12 +19,14 @@ from django.utils.crypto import salted_hmac
 from django.views.decorators.http import require_GET, require_POST
 
 from ..access import require_watch
-from ..models import Episode, History, Report
+from ..models import Episode, History, Report, VideoVersion
 from ..movie_credits import credit_groups
 from ..rooms.access import host_capacity
+from ..series import next_viewable_episode, season_for, show_seasons, show_title
 from ..video_quality import (LEGACY_SEGMENT, RENDITION_PLAYLIST, RENDITION_SEGMENT,
                              asset_renditions, master_playlist, max_quality, media_segments, permitted_renditions)
 from ..premieres import require_premiere_playback, premiere_phase, premiere_stream_limit
+from .playback_metrics import issue_metrics_token
 
 
 @login_required
@@ -34,14 +38,21 @@ def watch(request, pk):
     history = History.objects.filter(user=request.user, episode=episode).first()
     restarting = request.GET.get('start') == '1'
     position = history.position if history and not restarting and 0 < history.position < episode.duration - 1 else 0
-    episodes = list(episode.movie.episodes.filter(status='ready'))
-    next_episode = next((item for item in episodes if item.number > episode.number), None)
+    current_episodes = list(episode.movie.episodes.all())
+    episodes = [item for item in current_episodes if item.status == 'ready']
+    current_season = season_for(episode.movie)
+    seasons = show_seasons(episode.movie)
+    next_episode = next_viewable_episode(request.user, episode, seasons, current_episodes=current_episodes)
+    next_season = season_for(next_episode.movie) if next_episode and next_episode.movie_id != episode.movie_id else None
     return render(request, 'cinema/watch.html', {
         'episode': episode, 'position': position, 'room_capacity': host_capacity(request.user),
         'start_over_url': reverse('watch', args=[episode.pk]) + '?start=1' if position > 0 else '',
         'episodes': episodes, 'next_episode': next_episode,
+        'current_season': current_season, 'seasons': seasons, 'next_season': next_season,
+        'series_title': show_title(current_season) if current_season else '',
         'duration_minutes': math.ceil(max(0, episode.duration) / 60),
         'movie_credits': credit_groups(episode.movie),
+        'playback_metrics_token': issue_metrics_token(request, episode),
     })
 
 
@@ -92,25 +103,32 @@ def _stream_url(episode_id, filename, token, premiere=None):
 @login_required
 @require_POST
 def stream_ticket(request, pk):
-    episode = get_object_or_404(Episode.objects.select_related('movie'), pk=pk)
-    require_watch(request.user, episode)
-    premiere = require_premiere_playback(request, episode)
-    directory = settings.PRIVATE_MEDIA_ROOT / 'hls' / str(episode.asset_id)
-    source_qualities = asset_renditions(directory)
-    qualities = permitted_renditions(request.user, directory, renditions=source_qualities)
     if not request.session.session_key:
         request.session.save()
-    # One current browser session per account. Every segment rechecks authentication,
-    # the subscription and any premiere scope, including after a ticket was issued.
-    cache.set(f'playback:{request.user.pk}', request.session.session_key, settings.STREAM_TOKEN_AGE + 60)
-    token = signing.dumps(_playback_claims(request, episode, premiere), salt='video')
-    return JsonResponse({
-        'url': _stream_url(episode.pk, 'index.m3u8', token, premiere),
-        'qualities': [{'height': item.height, 'label': item.label,
-                       'url': _stream_url(episode.pk, item.playlist, token, premiere)} for item in qualities],
-        'max_quality': max_quality(request.user),
-        'source_max_quality': max(item.height for item in source_qualities),
-    })
+    for _ in range(2):
+        episode = get_object_or_404(Episode.objects.select_related('movie'), pk=pk)
+        require_watch(request.user, episode)
+        premiere = require_premiere_playback(request, episode)
+        directory = settings.PRIVATE_MEDIA_ROOT / 'hls' / str(episode.asset_id)
+        source_qualities = asset_renditions(directory)
+        qualities = permitted_renditions(request.user, directory, renditions=source_qualities)
+        with transaction.atomic():
+            current = Episode.objects.select_for_update().filter(pk=pk, status='ready').values_list('asset_id', flat=True).first()
+            if current != episode.asset_id:
+                continue
+            # Switches take the same row lock, so no ticket can be minted for
+            # a retired version after its retirement timestamp.
+            claims = {**_playback_claims(request, episode, premiere), 'a': str(current)}
+            token = signing.dumps(claims, salt='video')
+        cache.set(f'playback:{request.user.pk}', request.session.session_key, settings.STREAM_TOKEN_AGE + 60)
+        return JsonResponse({
+            'url': _stream_url(episode.pk, 'index.m3u8', token, premiere),
+            'qualities': [{'height': item.height, 'label': item.label,
+                           'url': _stream_url(episode.pk, item.playlist, token, premiere)} for item in qualities],
+            'max_quality': max_quality(request.user),
+            'source_max_quality': max(item.height for item in source_qualities),
+        })
+    return JsonResponse({'error': gettext('Bản đang phát đã thay đổi. Hãy tải lại trang.')}, status=409)
 
 
 def _media_manifest(path, rendition, url_for, premiere=None):
@@ -146,11 +164,25 @@ def stream(request, pk, filename):
         ticket = signing.loads(token, salt='video', max_age=settings.STREAM_TOKEN_AGE)
     except signing.BadSignature:
         raise PermissionDenied(gettext('Nguồn phát đã hết hạn.'))
+    if not isinstance(ticket, dict):
+        raise PermissionDenied(gettext('Phiên phát không hợp lệ.'))
+    issued_asset = ticket.pop('a', str(episode.asset_id))
     if ticket != _playback_claims(request, episode, premiere) or cache.get(f'playback:{request.user.pk}') != request.session.session_key:
         raise PermissionDenied(gettext('Phiên phát không hợp lệ.'))
+    try:
+        asset_id = UUID(issued_asset)
+    except (ValueError, TypeError, AttributeError):
+        raise PermissionDenied(gettext('Phiên phát không hợp lệ.')) from None
+    if asset_id != episode.asset_id:
+        # Existing VOD tickets keep playing the issued asset until renewal.
+        # Premiere delivery must keep the current episode timeline.
+        if premiere is not None or not episode.video_versions.filter(
+            pk=asset_id, status=VideoVersion.Status.READY, activated_at__isnull=False,
+        ).exists():
+            raise PermissionDenied(gettext('Phiên phát không hợp lệ.'))
     if filename != 'index.m3u8' and not any(pattern.fullmatch(filename) for pattern in (RENDITION_PLAYLIST, RENDITION_SEGMENT, LEGACY_SEGMENT)):
         raise Http404
-    directory = settings.PRIVATE_MEDIA_ROOT / 'hls' / str(episode.asset_id)
+    directory = settings.PRIVATE_MEDIA_ROOT / 'hls' / str(asset_id)
     qualities = permitted_renditions(request.user, directory)
     url_for = lambda name: _stream_url(pk, name, token, premiere)
     if filename == 'index.m3u8' and qualities[0].playlist != 'index.m3u8':

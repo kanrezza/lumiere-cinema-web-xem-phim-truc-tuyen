@@ -1,0 +1,3 @@
+{% load static %}
+<span id="playback-metrics" data-url="{% url 'playback_metrics' episode.pk %}" data-token="{{ playback_metrics_token }}" hidden></span>
+<script defer src="{% static 'playback-metrics.js' %}?v=1"></script>

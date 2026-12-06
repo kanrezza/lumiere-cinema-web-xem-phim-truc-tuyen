@@ -1,0 +1,71 @@
+{% extends 'admin/base_site.html' %}
+{% load static i18n l10n %}
+{% block content_title %}{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'studio-video-center.css' %}?v=2">{% endblock %}
+{% block content %}
+<section class="studio-dashboard svc" aria-labelledby="playback-stats-title">
+  <header class="sd-heading">
+    <div>
+      <h1 id="playback-stats-title">{% translate "Thống kê lượt phát" %}</h1>
+      <p class="sd-heading-note">{% translate "Số liệu từ trang xem phim. Lượt bấm poster được tính từ trước đến nay." %}</p>
+    </div>
+    <a class="sd-button" href="{% url 'admin:video_center' %}">{% translate "Trung tâm xử lý video" %}</a>
+  </header>
+
+  <form class="svc-filters" method="get" role="search" aria-label="{% translate 'Lọc thống kê lượt phát' %}">
+    <div class="svc-field">
+      <label for="playback-days">{% translate "Khoảng thời gian" %}</label>
+      <select name="days" id="playback-days">
+      {% for window in windows %}<option value="{{ window|unlocalize }}"{% if window == days %} selected{% endif %}>{{ window }} {% translate "ngày" %}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="svc-field svc-search">
+      <label for="playback-query">{% translate "Tìm phim" %}</label>
+      <input type="search" id="playback-query" name="q" value="{{ query }}" maxlength="120">
+    </div>
+    <button type="submit" class="sd-button">{% translate "Áp dụng" %}</button>
+  </form>
+
+  <dl class="svc-summary">
+    <div class="svc-summary-link"><dt>{% translate "Bắt đầu phát" %}</dt><dd><strong>{{ totals.starts }}</strong></dd></div>
+    <div class="svc-summary-link"><dt>{% translate "Phát đến cuối" %}</dt><dd><strong>{{ totals.finishes }}</strong></dd></div>
+    <div class="svc-summary-link"><dt>{% translate "Phiên lỗi" %}</dt><dd><strong>{{ totals.failures }}</strong></dd></div>
+    <div class="svc-summary-link"><dt>{% translate "Phiên bị gián đoạn" %}</dt><dd><strong>{{ totals.stalls }}</strong></dd></div>
+  </dl>
+
+  {% if page_obj %}
+    <div class="svc-table-scroll" role="region" tabindex="0" aria-label="{% translate 'Thống kê theo phim' %}">
+      <table class="svc-table">
+        <thead><tr>
+          <th scope="col">{% translate "Phim" %}</th>
+          <th scope="col">{% translate "Lượt bấm poster" %}</th>
+          <th scope="col">{% translate "Bắt đầu phát" %}</th>
+          <th scope="col">{% translate "Phát đến cuối" %}</th>
+          <th scope="col">{% translate "Tỷ lệ đến cuối" %}</th>
+          <th scope="col">{% translate "Phiên lỗi" %}</th>
+          <th scope="col">{% translate "Phiên bị gián đoạn" %}</th>
+        </tr></thead>
+        <tbody>
+          {% for movie in page_obj %}
+          <tr>
+            <th scope="row"><a href="{% url 'movie' movie.slug %}">{{ movie.title }}</a></th>
+            <td>{{ movie.poster_clicks }}</td><td>{{ movie.starts }}</td><td>{{ movie.finishes }}</td>
+            <td>{% if movie.completion_percent != None %}{{ movie.completion_percent }}%{% else %}—{% endif %}</td>
+            <td>{{ movie.failures }}</td><td>{{ movie.stalls }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if page_obj.has_other_pages %}
+      <nav class="svc-pagination" aria-label="{% translate 'Phân trang' %}">
+        {% if page_obj.has_previous %}<a class="sd-button" href="?days={{ days }}&amp;q={{ query|urlencode }}&amp;page={{ page_obj.previous_page_number }}">{% translate "Trang trước" %}</a>{% endif %}
+        <span>{% translate "Trang" %} {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}<a class="sd-button" href="?days={{ days }}&amp;q={{ query|urlencode }}&amp;page={{ page_obj.next_page_number }}">{% translate "Trang sau" %}</a>{% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <p class="svc-empty">{% translate "Chưa có phim phù hợp" %}</p>
+  {% endif %}
+</section>
+{% endblock %}

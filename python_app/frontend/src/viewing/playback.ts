@@ -65,6 +65,7 @@ export function initPlayback(video: HTMLVideoElement) {
     video.dataset.loading = 'false'
     status.textContent = message
     retry.hidden = false
+    video.dispatchEvent(new Event('lumiere:playback-error'))
   }
 
   async function resume(playing: boolean, playOnReady: boolean, current: number) {

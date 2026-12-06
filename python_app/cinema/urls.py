@@ -7,6 +7,7 @@ from . import privacy_views, room_voice, views as v
 from .forms import LoginForm
 from .views import engagement
 from .views.movie_requests import movie_requests
+from .views.playback_metrics import playback_metrics
 from .views.room_vote import room_vote
 from .views.search import search_suggestions
 from .privacy_auth import LockedPasswordChangeForm, LockedSetPasswordForm
@@ -38,6 +39,7 @@ urlpatterns = [
     path('profile/privacy/', privacy_views.account_privacy, name='account_privacy'),
     path('movies/<int:pk>/save/', v.watchlist_toggle, name='save'), path('movies/<int:pk>/comment/', v.comment, name='comment'), path('movies/<int:pk>/rate/', v.rate, name='rate'),
     path('watch/<int:pk>/', v.watch, name='watch'), path('watch/<int:pk>/progress/', v.progress, name='progress'), path('watch/<int:pk>/report/', v.report, name='report'),
+    path('watch/<int:pk>/metrics/', playback_metrics, name='playback_metrics'),
     path('watch/<int:pk>/subtitles/<int:subtitle_pk>.vtt', subtitle, name='subtitle'),
     path('watch/<int:pk>/subtitles/<int:subtitle_pk>/translate/', subtitle_translate, name='subtitle_translate'),
     path('watch/<int:pk>/translations/<uuid:translation_pk>/', subtitle_translation_status, name='subtitle_translation_status'),
