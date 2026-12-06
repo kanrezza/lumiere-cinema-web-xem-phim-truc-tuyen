@@ -1,0 +1,6 @@
+{% load cinema_collections i18n %}
+{% movie_collection movie as movie_group %}
+<a class="breadcrumb" href="{% if movie_group %}{% url 'collection' movie_group.slug %}{% else %}{% url 'catalog' %}{% endif %}">
+  <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+  {% if movie_group %}{% translate "Bộ sưu tập" %} · {% translate movie_group.title %}{% else %}{% translate "Khám phá phim" %}{% endif %}
+</a>

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static cinema_format i18n %}
+{% block title %}{% translate "Bộ sưu tập phim · Lumière" %}{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="{% static 'collections.css' %}?v=1">
+{% endblock %}
+{% block content %}
+  <section class="content-section collections-page" aria-labelledby="collections-title">
+    <header class="collections-heading">
+      <h1 id="collections-title">{% translate "Bộ sưu tập phim" %}</h1>
+      <p>{% translate "Tìm các mùa, phim ngắn và phim dài trong cùng một bộ sưu tập." %}</p>
+    </header>
+    <div class="collections-grid">
+      {% for collection in collections %}
+        <article class="collection-card">
+          <a href="{% url 'collection' collection.slug %}">
+            <div class="collection-art" aria-hidden="true">
+              {% for movie in collection.covers %}
+                <img src="{{ movie|cinema_poster }}" width="400" height="600" alt="" loading="lazy">
+              {% endfor %}
+            </div>
+            <div class="collection-card-title">
+              <h2>{{ collection.title }}</h2>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </div>
+          </a>
+          <p>{{ collection.description }}</p>
+          <span class="collection-count">{% blocktranslate count count=collection.count %}{{ count }} tựa phim{% plural %}{{ count }} tựa phim trong bộ{% endblocktranslate %}</span>
+        </article>
+      {% empty %}
+        <p class="collection-empty">{% translate "Chưa có bộ sưu tập nào." %}</p>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+{% block title %}{{ title }} · Lumière{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="{% static 'collections.css' %}?v=1">
+{% endblock %}
+{% block content %}
+  <div class="content-section collections-page">
+    <header class="collections-heading">
+      <a class="collection-back" href="{% url 'collections' %}">
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        {% translate "Bộ sưu tập phim" %}
+      </a>
+      <h1>{{ title }}</h1>
+      <p>{{ description }}</p>
+    </header>
+    {% if sections|length > 1 %}
+      <nav class="collection-sections" aria-label="{% translate 'Nhóm phim trong bộ sưu tập' %}">
+        {% for section in sections %}<a href="#{{ section.key }}">{{ section.label }}</a>{% endfor %}
+      </nav>
+    {% endif %}
+    {% for section in sections %}
+      <section class="collection-shelf" id="{{ section.key }}" aria-labelledby="{{ section.key }}-title">
+        <h2 id="{{ section.key }}-title">{{ section.label }}</h2>
+        <div class="movie-grid portrait-grid">
+          {% for movie in section.movies %}
+            {% include 'cinema/card.html' with portrait=True collection_season=movie.collection_season %}
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+  </div>
+{% endblock %}
