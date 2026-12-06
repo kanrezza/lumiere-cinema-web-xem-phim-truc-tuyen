@@ -1,4 +1,4 @@
-{% extends 'admin/change_list.html' %}{% load admin_urls studio_navigation  i18n %}
+{% extends 'admin/change_list.html' %}{% load admin_list admin_urls studio_navigation  i18n %}
 {% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">{% translate "Tổng quan" %}</a> <span aria-hidden="true">/</span> {{ cl.opts|studio_model_label }}</div>{% endblock %}
 {% block content_title %}
   {% if community %}
@@ -21,6 +21,30 @@
   </div>
   {% endif %}
   {{ block.super }}
+{% endblock %}
+{% block filters %}
+  {# Django's filter panel, plus a toggle that collapses it on narrow screens (see studio main.ts). #}
+  {% if cl.has_filters %}
+  <nav id="changelist-filter" aria-labelledby="changelist-filter-header">
+    <button class="studio-filter-toggle" type="button" aria-expanded="false" aria-controls="changelist-filter-body" data-studio-filter-toggle hidden>
+      <span>{% translate 'Filter' %}</span>{% if cl.has_active_filters %}<span class="studio-filter-state">{% translate "Đang áp dụng" %}</span>{% endif %}
+      <svg class="studio-icon" aria-hidden="true"><use href="#s-chevron"/></svg>
+    </button>
+    <h2 id="changelist-filter-header">{% translate 'Filter' %}</h2>
+    <div id="changelist-filter-body">
+      {% if cl.is_facets_optional or cl.has_active_filters %}<div id="changelist-filter-extra-actions">
+        {% if cl.is_facets_optional %}<h3>
+          {% if cl.add_facets %}<a href="{{ cl.remove_facet_link }}" class="hidelink">{% translate "Hide counts" %}</a>
+          {% else %}<a href="{{ cl.add_facet_link }}" class="viewlink">{% translate "Show counts" %}</a>{% endif %}
+        </h3>{% endif %}
+        {% if cl.has_active_filters %}<h3>
+          <a href="{{ cl.clear_all_filters_qs }}">&#10006; {% translate "Clear all filters" %}</a>
+        </h3>{% endif %}
+      </div>{% endif %}
+      {% for spec in cl.filter_specs %}{% admin_list_filter cl spec %}{% endfor %}
+    </div>
+  </nav>
+  {% endif %}
 {% endblock %}
 {% block result_list %}
   {% if cl.result_count %}{{ block.super }}{% else %}

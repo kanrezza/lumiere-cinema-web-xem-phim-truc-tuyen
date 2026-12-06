@@ -75,6 +75,21 @@ function mountVideoFilter() {
   createApp(RecentVideoFilter, { rows, options }).mount(mount)
 }
 
+// Long changelist filters collapse behind one button on narrow screens so the
+// results stay in view. Without this script the panel simply stays open.
+function mountFilterToggle() {
+  const panel = document.getElementById('changelist-filter')
+  const toggle = panel?.querySelector<HTMLButtonElement>('[data-studio-filter-toggle]')
+  if (!panel || !toggle) return
+  toggle.hidden = false
+  panel.classList.add('is-collapsible')
+  toggle.addEventListener('click', () => {
+    const open = !panel.classList.contains('is-open')
+    panel.classList.toggle('is-open', open)
+    toggle.setAttribute('aria-expanded', String(open))
+  })
+}
+
 function mountPasswordToggle() {
   const input = document.querySelector<HTMLInputElement>('#login-form input[type=password][id]')
   if (!input) return
@@ -112,3 +127,4 @@ mountSearch()
 mountVideoFilter()
 mountPasswordToggle()
 mountBulkActions()
+mountFilterToggle()

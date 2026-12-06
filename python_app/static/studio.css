@@ -148,6 +148,7 @@ html[data-theme="light"] .theme-icon-moon { display: block; }
 .studio-shell #changelist-filter li { font-size: 11px; line-height: 2; }
 .studio-shell #changelist-filter li.selected { border: 0; margin: 0; padding: 0; }
 .studio-shell #changelist-filter li.selected a { color: var(--studio-accent); font-weight: 600; }
+.studio-shell .studio-filter-toggle { display: none; }
 .studio-shell #changelist .paginator { padding: 18px 0; margin: 0; border: 0; background: transparent; font-size: 11px; }
 .studio-shell .paginator a { padding: 6px 10px; background: var(--studio-raised); border-radius: 5px; color: var(--studio-text); }
 .studio-shell .paginator .this-page { padding: 6px 10px; border-radius: 5px; background: var(--studio-accent-soft); color: var(--studio-accent); }
@@ -245,7 +246,17 @@ a.studio-community-metric:is(:hover, [aria-current]) span { color: inherit; }
   :root { --studio-sidebar-width: 216px; }
   .studio-shell #header, .studio-shell .main > .content { padding-left: 24px; padding-right: 24px; }
   .studio-shell #changelist { flex-wrap: wrap; }
-  .studio-shell #changelist-filter { flex-basis: 100%; order: -1; display: flex; align-items: flex-start; flex-wrap: wrap; padding: 10px 0 16px; border-left: 0; border-bottom: 1px solid var(--studio-line); }
+  .studio-shell #changelist-filter { flex-basis: 100%; order: -1; padding: 10px 0 16px; border-left: 0; border-bottom: 1px solid var(--studio-line); }
+  .studio-shell #changelist-filter-body { display: flex; align-items: flex-start; flex-wrap: wrap; }
+  /* With the toggle script loaded the panel starts closed, so the list stays in view. */
+  .studio-shell #changelist-filter.is-collapsible { padding-top: 0; }
+  .studio-shell #changelist-filter.is-collapsible > h2,
+  .studio-shell #changelist-filter.is-collapsible:not(.is-open) > #changelist-filter-body { display: none; }
+  .studio-shell .studio-filter-toggle:not([hidden]) { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 10px 14px; border: 1px solid var(--studio-line); border-radius: 8px; background: var(--studio-surface); color: var(--studio-text); font-size: 12px; font-weight: 600; text-align: left; cursor: pointer; }
+  .studio-shell .studio-filter-toggle .studio-icon { width: 16px; height: 16px; margin-left: auto; transition: transform .2s; }
+  .studio-shell #changelist-filter.is-open .studio-filter-toggle { margin-bottom: 10px; }
+  .studio-shell #changelist-filter.is-open .studio-filter-toggle .studio-icon { transform: rotate(180deg); }
+  .studio-shell .studio-filter-state { padding: 2px 8px; border-radius: 10px; background: var(--studio-accent-soft); color: var(--studio-accent); font-size: 10px; font-weight: 600; }
   .studio-shell #changelist-filter h2 { border: 0; margin: 0; padding: 10px 14px; }
   .studio-shell #changelist-filter details { min-width: 140px; }
   .studio-shell #changelist-filter ul { border: 0; }
