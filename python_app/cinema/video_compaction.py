@@ -69,7 +69,7 @@ def _first_video_pts(path):
     return float(json.loads(result.stdout)['streams'][0]['start_time'])
 
 
-def encode_compact(source, output):
+def encode_compact(source, output, *, run_encode=None):
     """Build 480/720/1080p, retaining the highest video/audio bitstreams.
 
     ``output`` must already exist and be empty. Exceptions leave only an
@@ -86,7 +86,9 @@ def encode_compact(source, output):
         '-map', '0:v:0', '-map', '0:a:0?', '-map_metadata', '-1',
     ]
     manifests = {}
-    for rendition in reversed(renditions):
+    encode_order = list(reversed(renditions))
+    qualities = tuple(rendition.height for rendition in encode_order)
+    for index, rendition in enumerate(encode_order):
         if rendition.height == 1080:
             codec = ['-c', 'copy']
         else:
@@ -101,11 +103,15 @@ def encode_compact(source, output):
                 '-fps_mode', 'passthrough', '-enc_time_base:v', '1:90000',
                 '-maxrate', str(rate), '-bufsize', str(rate * 2), '-c:a', 'copy',
             ]
-        _run(common + codec + [
+        arguments = common + codec + [
             '-f', 'hls', '-hls_time', '6', '-hls_playlist_type', 'vod',
             '-hls_flags', 'independent_segments', '-hls_segment_filename',
             str(output / f'q{rendition.height}_seg%05d.ts'), str(output / rendition.playlist),
-        ], timeout=6 * 3600)
+        ]
+        if run_encode is None:
+            _run(arguments, timeout=6 * 3600)
+        else:
+            run_encode(arguments, index, qualities)
         playlist = output / rendition.playlist
         if '#EXT-X-ENDLIST' not in playlist.read_text(encoding='utf-8').splitlines():
             raise ValueError('Bản thử chưa có danh sách phát hoàn tất.')

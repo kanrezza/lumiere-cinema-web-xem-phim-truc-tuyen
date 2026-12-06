@@ -55,6 +55,8 @@
     }
     updateRenditions(row, entry.renditions)
 
+    const versions = row.querySelector('[data-video-versions-link]')
+    if (versions && versions !== document.activeElement) versions.hidden = entry.status !== 'ready'
     const form = row.querySelector('[data-video-retry]')
     if (form && !form.contains(document.activeElement)) form.hidden = !entry.can_retry
   }

@@ -1,0 +1,130 @@
+{% extends 'admin/base_site.html' %}
+{% load static i18n l10n %}
+{% block content_title %}{% endblock %}
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'studio-video-versions.css' %}?v=1">
+  {% if preview_url %}<script src="{% static 'vendor/hls.min.js' %}" defer></script>{% endif %}
+  <script src="{% static 'studio-video-versions.js' %}?v=1" defer></script>
+{% endblock %}
+{% block content %}
+<section class="studio-dashboard svv" aria-labelledby="svv-title" data-video-versions data-status-url="{{ status_url }}">
+  <a class="svv-back" href="{% url 'admin:video_center' %}?episode={{ episode.pk|unlocalize }}">← {% translate "Trung tâm xử lý video" %}</a>
+  <header class="sd-heading">
+    <div>
+      <h1 id="svv-title">{% translate "Phiên bản video" %}</h1>
+      <p>{{ episode.movie.title }} · {{ episode.title }}</p>
+    </div>
+    {% if has_live_asset %}<a class="sd-button" href="{{ current_preview_url }}">{% translate "Xem thử bản đang phát" %}</a>{% endif %}
+  </header>
+
+  {% if has_live_asset %}
+    <section class="svv-section" aria-labelledby="version-prepare-title">
+      <h2 id="version-prepare-title">{% translate "Tạo bản thử" %}</h2>
+      <p>{% translate "Video hiện tại vẫn phát trong lúc bản thử được xử lý. Bản thử và các bản trước tiếp tục dùng dung lượng lưu trữ." %}</p>
+      {% if can_prepare %}
+        <div class="svv-actions">
+          <form action="{% url 'admin:video_versions' episode.pk %}" method="post" enctype="multipart/form-data" class="svv-upload">
+            {% csrf_token %}
+            <input type="hidden" name="current" value="{{ episode.asset_id }}">
+            <input type="hidden" name="action" value="upload">
+            <label for="version-source">{% translate "Video thay thế" %}</label>
+            <div class="svv-file">
+              <input id="version-source" type="file" name="source" accept=".mp4,.mkv,.mov,.webm" required>
+              <button class="sd-button sd-button-primary" type="submit">{% translate "Tải bản thử lên" %}</button>
+            </div>
+          </form>
+          {% if has_source %}
+            <form action="{% url 'admin:video_versions' episode.pk %}" method="post">
+              {% csrf_token %}
+              <input type="hidden" name="current" value="{{ episode.asset_id }}">
+              <input type="hidden" name="action" value="compact">
+              <button class="sd-button" type="submit">{% translate "Tối ưu nguồn hiện tại" %}</button>
+              <p>{% translate "Với nguồn 1080p tương thích, giữ nguyên luồng 1080p và nén thêm 480p, 720p." %}</p>
+            </form>
+          {% endif %}
+        </div>
+      {% else %}
+        <p>{% translate "Đang có bản thử trong hàng đợi xử lý." %} <a href="{{ reload_url }}">{% translate "Tải lại trang" %}</a></p>
+      {% endif %}
+    </section>
+  {% endif %}
+
+  {% if preview_requested %}
+    <section class="svv-section svv-preview" id="video-preview" aria-labelledby="version-preview-title">
+      <h2 id="version-preview-title">{% if preview_is_current %}{% translate "Xem thử bản đang phát" %}{% else %}{% translate "Xem thử phiên bản đã chọn" %}{% endif %}</h2>
+      {% if preview_url %}
+        <div class="svv-player" data-version-preview data-player-error="{% translate 'Không thể phát bản xem thử.' %}">
+          <video controls playsinline preload="metadata" data-src="{{ preview_url }}" aria-label="{% translate 'Video xem thử' %}"></video>
+          {% if preview_choices|length > 1 %}
+            <label for="version-quality">{% translate "Chất lượng" %}</label>
+            <select id="version-quality">
+              <option value="{{ preview_url }}">{% translate "Tự động" %}</option>
+              {% for quality in preview_choices %}<option value="{{ quality.url }}">{{ quality.label }}</option>{% endfor %}
+            </select>
+          {% endif %}
+          <p role="status" data-preview-error></p>
+        </div>
+      {% else %}
+        <p>{% translate "Bản phát này chưa thể xem thử." %}</p>
+      {% endif %}
+    </section>
+  {% endif %}
+
+  <section class="svv-section" aria-labelledby="version-size-title">
+    <h2 id="version-size-title">{% translate "Dung lượng theo chất lượng" %}</h2>
+    <table class="svv-sizes">
+      <thead>
+        <tr><th scope="col">{% translate "Chất lượng" %}</th><th scope="col">{% translate "Bản đang phát" %}</th>{% if compare %}<th scope="col">{{ compare.get_mode_display }} <small>{{ compare.created_at|date:"d/m H:i" }}</small></th>{% endif %}</tr>
+      </thead>
+      <tbody>
+        {% for row in comparison %}
+          <tr><th scope="row">{{ row.label }}</th><td>{{ row.current }}</td>{% if compare %}<td>{{ row.candidate }}</td>{% endif %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% if incomplete %}<p>{% translate "Không đọc được đầy đủ các bản phát trong kho video." %}</p>{% endif %}
+  </section>
+
+  <section class="svv-section" aria-labelledby="version-history-title">
+    <h2 id="version-history-title">{% translate "Các bản thử và bản trước" %}</h2>
+    {% if rows %}
+      <ul class="svv-list">
+        {% for row in rows %}
+          <li data-version-id="{{ row.version.pk }}" data-version-state="{{ row.status.state }}">
+            <div>
+              <strong>{{ row.version.get_mode_display }}</strong>
+              <time datetime="{{ row.version.created_at|date:'c' }}">{{ row.version.created_at|date:"d/m/Y H:i" }}</time>
+              <p data-version-stage>{{ row.status.stage }}</p>
+              <progress data-version-progress max="100" value="{{ row.status.percent|default_if_none:0|unlocalize }}" aria-label="{% translate 'Tiến độ xử lý' %}"{% if row.status.percent == None %} hidden{% endif %}></progress>
+              {% if row.error %}<p class="svv-error">{{ row.error }}</p>{% endif %}
+              <a class="svv-reload" href="{{ reload_url }}" data-version-reload hidden>{% translate "Tải lại trang" %}</a>
+            </div>
+            <div class="svv-row-actions">
+              {% if row.preview_url %}<a class="sd-button" href="{{ row.preview_url }}">{% translate "Xem thử" %}</a>{% endif %}
+              {% if row.can_activate and preview_url and not preview_is_current and compare.pk == row.version.pk %}
+                <form action="{% url 'admin:video_versions' episode.pk %}" method="post">
+                  {% csrf_token %}
+                  <input type="hidden" name="current" value="{{ episode.asset_id }}">
+                  <input type="hidden" name="target" value="{{ row.version.pk }}">
+                  <input type="hidden" name="action" value="activate">
+                  <button class="sd-button sd-button-primary" type="submit">{% if row.restorable %}{% translate "Khôi phục bản này" %}{% else %}{% translate "Dùng bản này" %}{% endif %}</button>
+                </form>
+              {% endif %}
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+      {% if page.has_other_pages %}
+        <nav class="svv-pages" aria-label="{% translate 'Phân trang' %}">
+          {% if prev_url %}<a href="{{ prev_url }}">{% translate "Trang trước" %}</a>{% endif %}
+          <span>{% translate "Trang" %} {{ page.number }} / {{ page.paginator.num_pages }}</span>
+          {% if next_url %}<a href="{{ next_url }}">{% translate "Trang sau" %}</a>{% endif %}
+        </nav>
+      {% endif %}
+    {% else %}
+      <p>{% translate "Chưa có bản thử nào." %}</p>
+    {% endif %}
+  </section>
+</section>
+{% endblock %}

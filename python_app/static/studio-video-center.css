@@ -149,3 +149,5 @@ tr[data-video-status="failed"] .svc-status { color: var(--studio-danger); }
   .svc-filters { align-items: end; }
   .svc-search { flex-basis: 100%; max-width: none; }
 }
+
+.svc [data-video-versions-link][hidden] { display: none; }
