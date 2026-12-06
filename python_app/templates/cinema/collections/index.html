@@ -6,9 +6,11 @@
 {% endblock %}
 {% block content %}
   <section class="content-section collections-page" aria-labelledby="collections-title">
-    <header class="collections-heading">
-      <h1 id="collections-title">{% translate "Bộ sưu tập phim" %}</h1>
-      <p>{% translate "Tìm các mùa, phim ngắn và phim dài trong cùng một bộ sưu tập." %}</p>
+    <header class="collections-heading page-heading">
+      <div>
+        <h1 id="collections-title">{% translate "Bộ sưu tập phim" %}</h1>
+        <p>{% translate "Tìm các mùa, phim ngắn và phim dài trong cùng một bộ sưu tập." %}</p>
+      </div>
     </header>
     <div class="collections-grid">
       {% for collection in collections %}

@@ -81,10 +81,6 @@
 }
 .player-wrap > [data-vue-player-controls], [data-vue-next], [data-vue-next-preference] { display: contents; }
 
-.rooms-page, .rooms-selection-page { max-width: 1180px; }
-.rooms-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; }
-.rooms-heading h1 { margin: 0 0 6px; font-size: clamp(28px, 4vw, 42px); }
-.rooms-heading p { margin: 0; color: var(--muted); max-width: 55ch; }
 .rooms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 0 32px; margin-bottom: 40px; }
 .rooms-page .room-card { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; gap: 22px; padding: 25px 0; overflow: hidden; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; }
 .room-card-art { display: grid; place-items: center; height: 150px; border-radius: 4px; overflow: hidden; color: var(--accent); background: var(--field); }

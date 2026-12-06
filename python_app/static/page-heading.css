@@ -1,0 +1,57 @@
+/* Viewer pages share one title size and one left edge: the header logo's.
+   Width modifiers only narrow a page's content; they never re-centre it, so
+   moving between pages never shifts the title sideways. */
+:root {
+  --page-title-size: clamp(28px, 1.5vw + 17px, 38px);
+  --page-width-medium: 1180px;
+  --page-width-reading: 820px;
+}
+
+.page-width-medium,
+.page-width-reading {
+  margin-left: max(0px, (100% - var(--width)) / 2);
+  margin-right: auto;
+}
+.page-width-medium { max-width: calc(var(--page-width-medium) + 2 * var(--gutter)); }
+.page-width-reading { max-width: calc(var(--page-width-reading) + 2 * var(--gutter)); }
+
+.page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin: 0 0 28px;
+  padding: 0;
+}
+.page-heading > div { min-width: 0; max-width: 720px; }
+.page-heading h1 {
+  margin: 0;
+  font-size: var(--page-title-size);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+.page-heading h1 ~ p {
+  margin: 8px 0 0;
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.page-heading .eyebrow,
+.page-heading .premiere-eyebrow {
+  display: block;
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .page-heading { align-items: flex-start; margin-bottom: 22px; }
+  .page-heading h1 ~ p { font-size: 12px; }
+}

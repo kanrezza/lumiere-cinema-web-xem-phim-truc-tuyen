@@ -1,8 +1,8 @@
 {% extends 'base.html' %}{% load i18n %}
 {% block title %}{% translate "Thông báo" %} {% translate "· Lumière" %}{% endblock %}
 {% block content %}
-<section class="content-section inbox-page" aria-labelledby="inbox-title">
-  <header class="inbox-header">
+<section class="content-section inbox-page page-width-reading" aria-labelledby="inbox-title">
+  <header class="inbox-header page-heading">
     <h1 id="inbox-title">{% translate "Thông báo" %}</h1>
     {% if has_unread %}
     <form method="post" action="{% url 'notification_read' %}">

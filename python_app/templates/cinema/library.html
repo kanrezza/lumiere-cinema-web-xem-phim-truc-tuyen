@@ -7,7 +7,7 @@
 {% endblock %}
 {% block content %}
 <section class="content-section library-page">
-  <header class="library-heading"><h1>{% translate "Tủ phim" %}</h1><p>{{ saved_count }} {% translate "phim đã lưu" %}</p></header>
+  <header class="library-heading page-heading"><div><h1>{% translate "Tủ phim" %}</h1><p>{{ saved_count }} {% translate "phim đã lưu" %}</p></div></header>
   {% include 'cinema/continue_shelf.html' with source='library' shelf_vue=True %}
   <section class="film-shelf library-saved" id="saved-films" aria-labelledby="saved-heading">
     <div class="library-toolbar">

@@ -2,10 +2,12 @@
 {% block title %}{% translate "Yêu cầu thêm phim" %} · Lumière{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% static 'movie-requests.css' %}?v=1">{% endblock %}
 {% block content %}
-<section class="content-section request-page" aria-labelledby="request-title">
-  <header class="request-heading">
-    <h1 id="request-title">{% translate "Yêu cầu thêm phim" %}</h1>
-    <p>{% translate "Bạn muốn xem phim nào trên Lumière?" %}</p>
+<section class="content-section request-page page-width-medium" aria-labelledby="request-title">
+  <header class="request-heading page-heading">
+    <div>
+      <h1 id="request-title">{% translate "Yêu cầu thêm phim" %}</h1>
+      <p>{% translate "Bạn muốn xem phim nào trên Lumière?" %}</p>
+    </div>
   </header>
   <div class="request-layout">
     <form class="request-form" method="post">

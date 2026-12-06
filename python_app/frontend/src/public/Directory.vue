@@ -97,7 +97,7 @@ onUnmounted(() => {
     <nav v-if="isPeople && result.tabs" class="people-tabs" :aria-label="uiText('Khám phá người làm phim')">
       <a v-for="tab in result.tabs" :key="tab.href" :href="tab.href" :aria-current="tab.active ? 'page' : undefined">{{ uiText(tab.label) }}</a>
     </nav>
-    <div :class="isPeople ? 'actors-heading' : 'discovery-heading'">
+    <div :class="[isPeople ? 'actors-heading' : 'discovery-heading', 'page-heading']">
       <div>
         <p class="eyebrow">{{ uiText(result.eyebrow) }}</p>
         <h1 ref="heading" tabindex="-1">{{ uiText(result.title) }}</h1>

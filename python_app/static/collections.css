@@ -1,17 +1,6 @@
 .collections-page {
   min-height: 65vh;
-  padding-top: clamp(30px, 5vw, 64px);
 }
-.collections-heading {
-  margin-bottom: 26px;
-}
-.collections-heading h1 {
-  margin: 0 0 8px;
-  font-size: clamp(30px, 5vw, 52px);
-  line-height: 1.08;
-  letter-spacing: -.045em;
-}
-.collections-heading p,
 .collection-card p {
   margin: 0;
   color: var(--muted);

@@ -1,7 +1,4 @@
-.library-page { --library-columns: 4; --library-column-gap: 20px; padding-top: 28px; }
-.library-page .library-heading { display: flex; align-items: baseline; gap: 14px; padding-bottom: 19px; }
-.library-heading h1 { margin: 0; font-size: 27px; letter-spacing: -.035em; }
-.library-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+.library-page { --library-columns: 4; --library-column-gap: 20px; }
 .library-page .film-shelf { margin-bottom: 30px; }
 .library-page .shelf-heading { margin-bottom: 16px; }
 .library-page .shelf-heading h2 { font-size: 18px; }

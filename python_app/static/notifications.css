@@ -40,28 +40,11 @@
   .header-actions:has(.notification-bell) { gap: 10px; }
 }
 
-.inbox-page {
-  width: min(100%, 780px);
-  min-height: 60vh;
-  margin-inline: auto;
-}
-.inbox-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px 20px;
-  flex-wrap: wrap;
-}
-.inbox-header h1 {
-  margin: 0;
-  font-size: clamp(28px, 4vw, 38px);
-  letter-spacing: -.04em;
-}
+.inbox-page { min-height: 60vh; }
 .inbox-tabs {
   display: flex;
   gap: 24px;
   border-bottom: 1px solid var(--line);
-  margin-top: 24px;
 }
 .inbox-tabs a {
   border-bottom: 2px solid transparent;

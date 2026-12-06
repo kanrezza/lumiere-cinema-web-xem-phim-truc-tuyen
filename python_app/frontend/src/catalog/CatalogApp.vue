@@ -97,7 +97,7 @@ onUnmounted(() => {
 
 <template>
   <section class="catalog-section">
-    <div class="browse-heading">
+    <div class="browse-heading page-heading">
       <div>
         <p class="eyebrow">{{ uiText('THƯ VIỆN LUMIÈRE') }}</p>
         <h1 ref="heading" tabindex="-1">{{ uiText(data.title) }}</h1>

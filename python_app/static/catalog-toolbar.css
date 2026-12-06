@@ -1,9 +1,5 @@
 /* A quiet catalog toolbar: text navigation and one compact row of native controls. */
-.catalog-section .browse-heading { padding: 1px 0 23px; }
-.catalog-section .browse-heading > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 18px; }
 .catalog-section .browse-heading .eyebrow { display: none; }
-.catalog-section .browse-heading h1 { margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -.8px; }
-.catalog-section .browse-heading .muted { margin: 0; color: var(--muted); font-size: 12px; }
 
 .catalog-section .catalog-segments {
   display: flex;
@@ -122,10 +118,6 @@
   .catalog-section .catalog-filter { flex-basis: 122px; }
 }
 @media (max-width: 600px) {
-  .catalog-section .browse-heading { padding-bottom: 19px; }
-  .catalog-section .browse-heading h1 { font-size: 26px; }
-  .catalog-section .browse-heading > div { gap: 6px 13px; }
-  .catalog-section .browse-heading .muted { font-size: 11px; }
   .catalog-section .catalog-segments { gap: 22px; }
   .catalog-section .catalog-segments a { min-height: 40px; padding-bottom: 11px; font-size: 11px; }
   .catalog-section .browse-filters.catalog-filters { gap: 4px 14px; padding-top: 12px; padding-bottom: 14px; margin-bottom: 12px; }

@@ -1,7 +1,4 @@
-.request-page { max-width: 1120px; }
-.request-heading { margin-bottom: 28px; }
-.request-heading h1 { margin: 0 0 8px; }
-.request-heading p, .request-hint { margin: 0; color: var(--muted); }
+.request-hint { margin: 0; color: var(--muted); }
 .request-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);

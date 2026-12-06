@@ -1,12 +1,5 @@
-.privacy-page {
-  width: min(760px, calc(100% - 2 * var(--page-gutter, 24px)));
-  margin: clamp(32px, 7vw, 80px) auto;
-  overflow-wrap: anywhere;
-}
+.privacy-page { overflow-wrap: anywhere; }
 
-.privacy-heading { margin: 0 0 24px; }
-.privacy-heading h1 { font-size: clamp(30px, 5vw, 48px); }
-.privacy-heading p { color: var(--muted); }
 .privacy-page .settings-section + .settings-section { margin-top: 16px; }
 .privacy-page .settings-section h2 { margin: 0 0 10px; font-size: clamp(19px, 3vw, 24px); }
 .privacy-page .settings-section p, .privacy-page li { line-height: 1.65; }

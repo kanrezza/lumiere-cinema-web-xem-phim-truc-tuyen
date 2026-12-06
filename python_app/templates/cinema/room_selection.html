@@ -2,9 +2,9 @@
 {% block title %}{% translate "Chọn phim cho phòng · Lumière" %}{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% static 'watch-room.css' %}?v=open-layout-20261204">{% endblock %}
 {% block content %}
-<section class="content-section rooms-selection-page">
+<section class="content-section rooms-selection-page page-width-medium">
   <a class="room-back" href="{% url 'room' room.pk %}{% if nominating %}#room-film-vote{% endif %}">{% translate "← Quay lại" %} {{ room.name }}</a>
-  <header class="rooms-heading"><div><h1>{% if nominating %}{% translate "Đề cử phim" %}{% elif is_host %}{% translate "Thêm phim vào lịch chiếu" %}{% else %}{% translate "Gợi ý phim cho phòng" %}{% endif %}</h1><p>{% if nominating %}{% translate "Chọn một phim để cả phòng bình chọn." %}{% elif is_host %}{% translate "Thêm nhiều phim rồi sắp xếp thứ tự trong phòng." %}{% else %}{% translate "Chủ phòng sẽ duyệt trước khi phim được thêm vào lịch chiếu." %}{% endif %}</p></div></header>
+  <header class="rooms-heading page-heading"><div><h1>{% if nominating %}{% translate "Đề cử phim" %}{% elif is_host %}{% translate "Thêm phim vào lịch chiếu" %}{% else %}{% translate "Gợi ý phim cho phòng" %}{% endif %}</h1><p>{% if nominating %}{% translate "Chọn một phim để cả phòng bình chọn." %}{% elif is_host %}{% translate "Thêm nhiều phim rồi sắp xếp thứ tự trong phòng." %}{% else %}{% translate "Chủ phòng sẽ duyệt trước khi phim được thêm vào lịch chiếu." %}{% endif %}</p></div></header>
   {% include 'cinema/room_selection_results.html' %}
 </section>
 {% endblock %}

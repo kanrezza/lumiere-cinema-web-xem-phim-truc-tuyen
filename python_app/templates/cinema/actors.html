@@ -6,7 +6,7 @@
 <div data-vue-directory hidden></div>
 <section data-directory-fallback class="content-section actors-directory">
   <nav class="people-tabs" aria-label="{% translate 'Khám phá người làm phim' %}">{% for tab in people_tabs %}<a href="{{ tab.href }}"{% if tab.active %} aria-current="page"{% endif %}>{{ tab.label }}</a>{% endfor %}</nav>
-  <div class="actors-heading">
+  <div class="actors-heading page-heading">
     <div><p class="eyebrow">{% translate "KHÁM PHÁ LUMIÈRE" %}</p><h1>{{ people_title }}</h1><p class="muted">{{ people_description }}</p></div>
     {% if people %}<span class="actors-count">{{ total_count }} {{ person_label }}</span>{% endif %}
   </div>

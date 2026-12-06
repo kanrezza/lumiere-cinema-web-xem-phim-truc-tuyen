@@ -2,9 +2,9 @@
 {% block title %}{% translate "Dữ liệu cá nhân · Lumière" %}{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% static 'account.css' %}?v=open-layout-20261204"><link rel="stylesheet" href="{% static 'privacy.css' %}">{% endblock %}
 {% block content %}
-<section class="privacy-page" aria-labelledby="privacy-title">
+<section class="content-section privacy-page page-width-reading" aria-labelledby="privacy-title">
   <a class="settings-back" href="{% url 'profile' %}">{% translate "← Quay lại tài khoản" %}</a>
-  <header class="privacy-heading"><h1 id="privacy-title">{% translate "Dữ liệu cá nhân" %}</h1><p>{% translate "Xem và quản lý yêu cầu xử lý dữ liệu của bạn." %}</p></header>
+  <header class="privacy-heading page-heading"><div><h1 id="privacy-title">{% translate "Dữ liệu cá nhân" %}</h1><p>{% translate "Xem và quản lý yêu cầu xử lý dữ liệu của bạn." %}</p></div></header>
   <section class="settings-section">
     <h2>{% translate "Đóng tài khoản và xử lý dữ liệu" %}</h2>
     <p>{% translate "Quản trị viên sẽ xem xét yêu cầu. Sau khi xử lý, tài khoản và quyền VIP sẽ ngừng hoạt động. Lumière giữ thông tin giao dịch cần cho đối soát." %}</p>

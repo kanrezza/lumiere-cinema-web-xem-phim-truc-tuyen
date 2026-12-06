@@ -23,7 +23,7 @@
   <div data-catalog-app data-catalog-url="{% url 'catalog' %}" hidden></div>
   {{ catalog_results|json_script:"catalog-data" }}
   <section class="catalog-section" data-catalog-fallback>
-  <div class="browse-heading"><div><p class="eyebrow">{% translate "THƯ VIỆN LUMIÈRE" %}</p><h1>{{ catalog_results.title }}</h1><p class="muted">{{ catalog_results.count }} {% translate "phim trong thư viện" %}</p></div></div>
+  <div class="browse-heading page-heading"><div><p class="eyebrow">{% translate "THƯ VIỆN LUMIÈRE" %}</p><h1>{{ catalog_results.title }}</h1><p class="muted">{{ catalog_results.count }} {% translate "phim trong thư viện" %}</p></div></div>
   <nav class="catalog-segments" aria-label="{% translate 'Lọc trạng thái và nội dung' %}">{% for item in catalog_results.contentLinks %}<a href="{{ item.href }}"{% if item.active %} class="selected" aria-current="true"{% endif %}>{{ item.label }}</a>{% endfor %}</nav>
   <form id="browse-search" class="browse-filters catalog-filters" method="get" action="{% url 'catalog' %}">
     <input type="hidden" name="access" value="{{ request.GET.access }}">
