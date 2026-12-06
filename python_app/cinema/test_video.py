@@ -18,6 +18,7 @@ from django.urls import reverse
 
 from .admin import EpisodeAdmin
 from .models import Episode, Movie
+from .video_processing_progress import VideoProcessingProgress, read_video_progress
 
 
 @skipUnless(shutil.which('ffmpeg') and shutil.which('ffprobe'), 'FFmpeg and ffprobe are required')
@@ -131,6 +132,38 @@ class VideoPipelineTests(TestCase):
         self.assertIn('no-store', segment_response['Cache-Control'])
         self.client.logout()
         self.assertEqual(self.client.get(protected_segment).status_code, 302)
+
+    def test_watch_processes_a_later_upload_and_reports_real_encoding_progress(self):
+        states = []
+        encoded_times = []
+        episode = None
+        write = VideoProcessingProgress.write
+
+        def record_snapshot(meter, stage, **kwargs):
+            write(meter, stage, **kwargs)
+            states.append(read_video_progress(episode.asset_id))
+            if stage == 'encoding' and kwargs.get('seconds'):
+                encoded_times.append(kwargs['seconds'])
+
+        def queue_after_first_poll(_seconds):
+            nonlocal episode
+            if episode is not None:
+                raise KeyboardInterrupt
+            self.assertEqual(self.upload().status_code, 302)
+            episode = Episode.objects.get()
+
+        with patch('cinema.management.commands.process_videos.sleep', side_effect=queue_after_first_poll), patch.object(
+            VideoProcessingProgress, 'write', new=record_snapshot,
+        ):
+            call_command('process_videos', watch=True, stdout=io.StringIO(), stderr=io.StringIO())
+
+        episode.refresh_from_db()
+        self.assertEqual(episode.status, 'ready', episode.error)
+        self.assertEqual(states[0]['stage'], 'probing')
+        self.assertEqual(states[-1]['stage'], 'finalizing')
+        self.assertEqual(states[-1]['renditions'], [{'quality': 90, 'percent': 100}])
+        self.assertGreater(max(encoded_times), 1)
+        self.assertIsNone(read_video_progress(episode.asset_id))
 
     def test_file_with_mp4_extension_but_no_video_fails_closed(self):
         self.assertEqual(self.upload(b'<html>not a video</html>').status_code, 302)

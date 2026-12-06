@@ -1,17 +1,75 @@
 import fcntl
 import json
+import os
+import selectors
 import shutil
+import signal
 import subprocess
+import time
 from contextlib import contextmanager
+from contextvars import ContextVar
 from pathlib import Path
 from tempfile import mkdtemp
+from time import sleep
 
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
-from django.db import transaction
+from django.db import InterfaceError, OperationalError, close_old_connections, transaction
+from django.utils.translation import gettext_noop
 
 from cinema.models import Episode
+from cinema.video_processing_progress import VideoProcessingProgress
 from cinema.video_quality import encoding_renditions, master_playlist, probe_dimensions, write_quality_metadata
+
+
+ENCODE_TIMEOUT = 6 * 3600
+_encoding_progress = ContextVar('video_encoding_progress', default=None)
+
+
+def run_encoder(arguments, progress=None):
+    """Read FFmpeg's machine-readable media time and enforce the wall-clock timeout."""
+    if progress is None:
+        subprocess.run(arguments, capture_output=True, check=True, timeout=ENCODE_TIMEOUT)
+        return
+
+    # Drain progress while the encoder runs. Its diagnostics are never sent to
+    # Studio, as FFmpeg may print private source filenames.
+    arguments = [*arguments[:1], '-progress', 'pipe:1', '-nostats', *arguments[1:]]
+    deadline = time.monotonic() + ENCODE_TIMEOUT
+    with subprocess.Popen(arguments, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as process:
+        try:
+            pending = b''
+            latest_seconds = 0.0
+            with selectors.DefaultSelector() as selector:
+                selector.register(process.stdout, selectors.EVENT_READ)
+                while True:
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise subprocess.TimeoutExpired('ffmpeg', ENCODE_TIMEOUT)
+                    if not selector.select(timeout=min(remaining, 1)):
+                        continue
+                    chunk = os.read(process.stdout.fileno(), 32768)
+                    if not chunk:
+                        break
+                    lines = (pending + chunk).split(b'\n')
+                    pending = lines.pop()
+                    for line in lines:
+                        key, _, value = line.strip().partition(b'=')
+                        if key in (b'out_time_us', b'out_time_ms'):
+                            try:
+                                seconds = int(value) / 1_000_000
+                            except (ValueError, OverflowError):
+                                continue
+                            if seconds > latest_seconds:
+                                latest_seconds = seconds
+                                progress(seconds)
+            if process.wait(timeout=max(0, deadline - time.monotonic())) != 0:
+                raise subprocess.CalledProcessError(process.returncode, 'ffmpeg')
+        except BaseException:
+            if process.poll() is None:
+                process.kill()
+            process.wait()
+            raise
 
 
 @contextmanager
@@ -32,12 +90,44 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument('--episode', type=int)
         parser.add_argument('--retry-failed', action='store_true')
+        parser.add_argument('--watch', action='store_true', help='Chờ và xử lý video mới liên tục.')
+        parser.add_argument('--interval', type=int, default=5, help='Số giây giữa các lần kiểm tra hàng đợi (1–60).')
         parser.add_argument('--reencode', action='store_true', help='Tạo lại các mức chất lượng cho tập đã ready từ video gốc.')
 
     def handle(self, *args, **options):
         if not shutil.which('ffmpeg') or not shutil.which('ffprobe'):
             raise CommandError('Cần cài FFmpeg và ffprobe.')
 
+        if not options.get('watch'):
+            self.process_pending(options)
+            return
+        if options['retry_failed'] or options.get('reencode') or options['episode'] is not None:
+            raise CommandError('--watch không kết hợp với --episode, --retry-failed hoặc --reencode.')
+        if not 1 <= options['interval'] <= 60:
+            raise CommandError('--interval phải từ 1 đến 60 giây.')
+
+        def stop(*_):
+            # The launcher may signal both the worker and its process group.
+            signal.signal(signal.SIGTERM, signal.SIG_IGN)
+            raise KeyboardInterrupt
+
+        previous_handler = signal.signal(signal.SIGTERM, stop)
+        try:
+            while True:
+                close_old_connections()
+                try:
+                    self.process_pending(options)
+                except (OperationalError, InterfaceError) as exc:
+                    self.stderr.write(f'Video queue temporarily unavailable: {type(exc).__name__}')
+                finally:
+                    close_old_connections()
+                sleep(options['interval'])
+        except KeyboardInterrupt:
+            return
+        finally:
+            signal.signal(signal.SIGTERM, previous_handler)
+
+    def process_pending(self, options):
         hls_root = settings.PRIVATE_MEDIA_ROOT / 'hls'
         work_root = hls_root / '.processing'
         statuses = ['pending', 'processing']
@@ -45,7 +135,7 @@ class Command(BaseCommand):
             statuses.append('failed')
         if options.get('reencode'):
             statuses.append('ready')
-        query = Episode.objects.filter(status__in=statuses)
+        query = Episode.objects.filter(status__in=statuses).exclude(source='').order_by('pk')
         if options['episode'] is not None:
             query = query.filter(pk=options['episode'])
 
@@ -65,6 +155,7 @@ class Command(BaseCommand):
             return
         claimed = record.filter(status='processing')
         workspace = work_root / str(episode.asset_id)
+        reading_source = True
         try:
             if workspace.exists():
                 shutil.rmtree(workspace)
@@ -72,8 +163,16 @@ class Command(BaseCommand):
             # A child encoder that survives a hard stop can only write to its old path.
             staging = Path(mkdtemp(dir=workspace))
             source = episode.source.path
+            progress = VideoProcessingProgress(workspace, duration=0)
+            progress.write('probing', force=True)
             duration = self.probe_duration(source)
-            self.encode(source, staging)
+            progress.duration = duration
+            reading_source = False
+            token = _encoding_progress.set(progress)
+            try:
+                self.encode(source, staging)
+            finally:
+                _encoding_progress.reset(token)
             with transaction.atomic():
                 if claimed.select_for_update().first() is None:
                     return
@@ -86,10 +185,15 @@ class Command(BaseCommand):
                 shutil.rmtree(output, ignore_errors=True)
             raise
         except Exception as exc:
-            changed = claimed.update(
-                status='failed',
-                error=f'{type(exc).__name__}: kiểm tra định dạng video và log worker.',
-            )
+            if isinstance(exc, subprocess.TimeoutExpired):
+                error = gettext_noop('Xử lý video vượt quá thời gian cho phép.')
+            elif isinstance(exc, OSError):
+                error = gettext_noop('Không thể đọc hoặc ghi file trong kho video. Kiểm tra file và dung lượng ổ đĩa.')
+            elif reading_source:
+                error = gettext_noop('Không đọc được video gốc. Kiểm tra định dạng và thời lượng của file.')
+            else:
+                error = gettext_noop('Không tạo được bản phát HLS. Kiểm tra video gốc hoặc nhật ký xử lý.')
+            changed = claimed.update(status='failed', error=error)
             if changed:
                 shutil.rmtree(output, ignore_errors=True)
             self.stderr.write(f'Episode {episode.pk}: {type(exc).__name__}')
@@ -117,8 +221,16 @@ class Command(BaseCommand):
     @staticmethod
     def encode(source, output):
         renditions = encoding_renditions(*probe_dimensions(source))
-        for rendition in renditions:
-            subprocess.run(
+        progress = _encoding_progress.get()
+        qualities = tuple(rendition.height for rendition in renditions)
+        for index, rendition in enumerate(renditions):
+            if progress:
+                progress.write('encoding', index=index, qualities=qualities, force=True)
+
+                def update(seconds):
+                    progress.write('encoding', index=index, qualities=qualities, seconds=seconds)
+
+            run_encoder(
                 ['ffmpeg', '-nostdin', '-y', '-v', 'error', '-protocol_whitelist', 'file,pipe',
                  '-format_whitelist', 'mov,matroska,webm', '-i', source, '-map', '0:v:0',
                  '-map', '0:a:0?', '-map_metadata', '-1',
@@ -131,7 +243,9 @@ class Command(BaseCommand):
                  '-hls_flags', 'independent_segments',
                  '-hls_segment_filename', str(output / f'q{rendition.height}_seg%05d.ts'),
                  str(output / rendition.playlist)],
-                capture_output=True, check=True, timeout=6 * 3600,
+                update if progress else None,
             )
+        if progress:
+            progress.write('finalizing', index=len(qualities), qualities=qualities, force=True)
         write_quality_metadata(output, renditions)
         (output / 'index.m3u8').write_text(master_playlist(renditions, lambda name: name), encoding='utf-8')
