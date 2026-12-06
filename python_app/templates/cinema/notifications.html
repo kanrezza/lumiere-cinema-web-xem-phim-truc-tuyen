@@ -1,0 +1,97 @@
+{% extends 'base.html' %}{% load i18n %}
+{% block title %}{% translate "Thông báo" %} {% translate "· Lumière" %}{% endblock %}
+{% block content %}
+<section class="content-section inbox-page" aria-labelledby="inbox-title">
+  <header class="inbox-header">
+    <h1 id="inbox-title">{% translate "Thông báo" %}</h1>
+    {% if has_unread %}
+    <form method="post" action="{% url 'notification_read' %}">
+      {% csrf_token %}
+      <button class="inbox-text-button" type="submit" name="notification" value="all">{% translate "Đánh dấu tất cả đã đọc" %}</button>
+    </form>
+    {% endif %}
+  </header>
+  <nav class="inbox-tabs" aria-label="{% translate 'Mục thông báo' %}">
+    <a href="{% url 'notifications' %}"{% if not following_view %} aria-current="page"{% endif %}>{% translate "Hộp thư" %}</a>
+    <a href="{% url 'notifications' %}?view=following"{% if following_view %} aria-current="page"{% endif %}>{% translate "Đang theo dõi" %}</a>
+  </nav>
+  {% if following_view %}
+  <section class="inbox-subscriptions" aria-labelledby="inbox-series-title">
+    <h2 id="inbox-series-title">{% translate "Phim bộ theo dõi" %}</h2>
+    <ul class="inbox-list">
+    {% for follow in follows %}
+      <li class="inbox-row">
+        <a class="inbox-target" href="{% url 'movie' follow.movie.slug %}">{{ follow.movie.title }}</a>
+        <form method="post" action="{% url 'movie_follow' follow.movie.slug %}">
+          {% csrf_token %}
+          <input type="hidden" name="return_to" value="following">
+          <button class="inbox-text-button" type="submit" name="action" value="unfollow">{% translate "Bỏ theo dõi" %}</button>
+        </form>
+      </li>
+    {% empty %}
+      <li class="inbox-empty">{% translate "Bạn chưa theo dõi phim bộ nào." %}</li>
+    {% endfor %}
+    </ul>
+  </section>
+  <section class="inbox-subscriptions" aria-labelledby="inbox-premieres-title">
+    <h2 id="inbox-premieres-title">{% translate "Lịch nhắc công chiếu" %}</h2>
+    <ul class="inbox-list">
+    {% for reminder in reminders %}
+      <li class="inbox-row">
+        <div>
+          <a class="inbox-target" href="{% url 'premiere' reminder.premiere_id %}">{{ reminder.premiere.title }}</a>
+          <time datetime="{{ reminder.premiere.scheduled_at|date:'c' }}">{{ reminder.premiere.scheduled_at|date:'H:i · d/m/Y' }}</time>
+        </div>
+        <form method="post" action="{% url 'premiere_reminder' reminder.premiere_id %}">
+          {% csrf_token %}
+          <input type="hidden" name="return_to" value="following">
+          <button class="inbox-text-button" type="submit" name="action" value="cancel">{% translate "Tắt nhắc lịch" %}</button>
+        </form>
+      </li>
+    {% empty %}
+      <li class="inbox-empty">{% translate "Bạn chưa đặt nhắc lịch công chiếu." %}</li>
+    {% endfor %}
+    </ul>
+  </section>
+  {% else %}
+  <ul class="inbox-list">
+  {% for item in notifications %}
+    <li class="inbox-row{% if not item.read_at %} inbox-unread{% endif %}">
+      <div class="inbox-event">
+        {% if item.kind == 'episode' %}
+          <span class="inbox-event-label">{% translate "Có tập mới" %}</span>
+          <a class="inbox-target" href="{% url 'movie' item.episode.movie.slug %}#episodes">{{ item.episode.movie.title }}</a>
+          <p>{% translate "Tập" %} {{ item.episode.number }} · {{ item.episode.title }}</p>
+        {% else %}
+          <span class="inbox-event-label">{% if item.kind == 'premiere_soon' %}{% translate "Nhắc lịch công chiếu" %}{% else %}{% translate "Công chiếu đã bắt đầu" %}{% endif %}</span>
+          <a class="inbox-target" href="{% url 'premiere' item.premiere_id %}">{{ item.premiere.title }}</a>
+          <p><time datetime="{{ item.scheduled_for|date:'c' }}">{{ item.scheduled_for|date:'H:i · d/m/Y' }}</time></p>
+        {% endif %}
+      </div>
+      <div class="inbox-event-controls">
+        <time datetime="{{ item.created_at|date:'c' }}">{{ item.created_at|date:'H:i · d/m/Y' }}</time>
+        {% if not item.read_at %}
+        <form method="post" action="{% url 'notification_read' %}">
+          {% csrf_token %}
+          <button class="inbox-text-button" type="submit" name="notification" value="{{ item.pk }}">{% translate "Đánh dấu đã đọc" %}</button>
+        </form>
+        {% endif %}
+      </div>
+    </li>
+  {% empty %}
+    <li class="inbox-empty">
+      <p>{% translate "Bạn chưa có thông báo." %}</p>
+      <p>{% translate "Theo dõi phim bộ hoặc đặt nhắc lịch để nhận thông báo tại đây." %}</p>
+    </li>
+  {% endfor %}
+  </ul>
+  {% if notifications.has_other_pages %}
+  <nav class="pagination" aria-label="{% translate 'Các trang thông báo' %}">
+    {% if notifications.has_previous %}<a href="?page={{ notifications.previous_page_number }}">{% translate "← Trước" %}</a>{% endif %}
+    <span>{{ notifications.number }} / {{ notifications.paginator.num_pages }}</span>
+    {% if notifications.has_next %}<a href="?page={{ notifications.next_page_number }}">{% translate "Sau →" %}</a>{% endif %}
+  </nav>
+  {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

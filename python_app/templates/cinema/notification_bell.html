@@ -1,0 +1,7 @@
+{% load i18n %}
+<a class="notification-bell" href="{% url 'notifications' %}" data-notification-summary="{% url 'notification_summary' %}"
+   aria-label="{% translate 'Thông báo' %}" title="{% translate 'Thông báo' %}"
+   {% if request.resolver_match.url_name == 'notifications' %}aria-current="page"{% endif %}>
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
+  <span class="notification-badge" data-notification-badge aria-hidden="true" hidden></span>
+</a>

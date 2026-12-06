@@ -1,0 +1,17 @@
+{% load i18n %}
+{% if movie.kind == 'series' %}
+  {% if user.is_authenticated %}
+  <form class="follow-form" method="post" action="{% url 'movie_follow' movie.slug %}">
+    {% csrf_token %}
+    <button class="btn glass subscription-button" type="submit" name="action" value="{% if movie_following %}unfollow{% else %}follow{% endif %}" aria-pressed="{{ movie_following|yesno:'true,false' }}"
+            title="{% if movie_following %}{% translate 'Bỏ theo dõi' %}{% else %}{% translate 'Nhận thông báo khi có tập mới' %}{% endif %}">
+      <svg class="icon" aria-hidden="true"><use href="{% if movie_following %}#i-check{% else %}#i-plus{% endif %}"/></svg>
+      {% if movie_following %}{% translate "Đang theo dõi" %}{% else %}{% translate "Theo dõi phim" %}{% endif %}
+    </button>
+  </form>
+  {% else %}
+  <a class="btn glass subscription-button" href="{% url 'login' %}?next={% url 'movie' movie.slug %}">
+    <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>{% translate "Theo dõi phim" %}
+  </a>
+  {% endif %}
+{% endif %}

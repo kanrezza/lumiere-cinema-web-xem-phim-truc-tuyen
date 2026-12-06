@@ -1,0 +1,10 @@
+{% load i18n %}
+<form class="reminder-form" method="post" action="{% url 'premiere_reminder' premiere.pk %}">
+  {% csrf_token %}
+  {% if return_to %}<input type="hidden" name="return_to" value="{{ return_to }}">{% endif %}
+  <button class="btn secondary small subscription-button" type="submit" name="action" value="{% if reminding %}cancel{% else %}remind{% endif %}" aria-pressed="{{ reminding|yesno:'true,false' }}"
+          title="{% if reminding %}{% translate 'Tắt nhắc lịch' %}{% else %}{% translate 'Nhắc trước 15 phút và khi công chiếu bắt đầu' %}{% endif %}">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
+    {% if reminding %}{% translate "Đã bật nhắc" %}{% else %}{% translate "Nhắc tôi" %}{% endif %}
+  </button>
+</form>
