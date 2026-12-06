@@ -55,15 +55,15 @@ Mở `http://127.0.0.1:8000/`; admin tại `/admin/`. Không tạo tài khoản 
 
 1. Đăng nhập `/admin/`, tạo Movie, chọn thể loại, poster và quyền VIP; bật `published` khi muốn công khai thông tin.
 2. Thêm Episode, chọn Movie, số tập, tên tập và file video. Dung lượng mặc định tối đa 4 GiB, cấu hình bằng `MAX_VIDEO_BYTES`.
-3. Chạy worker trong terminal khác, cùng môi trường và database:
+3. Mở **Studio → Trung tâm xử lý video** để xem hàng đợi, tiến độ tạo từng chất lượng, dung lượng và lỗi. `./run-local.sh` tự chạy worker khi có FFmpeg và ffprobe. Nếu mở Django trực tiếp, giữ worker chạy trong terminal thứ hai:
 
    ```bash
-   python manage.py process_videos
+   python manage.py process_videos --watch
    ```
 
-4. Khi trạng thái chuyển thành `ready`, đăng nhập tài khoản có quyền để phát từ trang chi tiết phim. Nếu lỗi, kiểm tra định dạng rồi chạy `python manage.py process_videos --episode ID --retry-failed`.
+4. Khi trạng thái chuyển thành `ready`, đăng nhập tài khoản có quyền để phát từ trang chi tiết phim. Nếu lỗi, kiểm tra thông báo ở Trung tâm xử lý video rồi bấm **Thử lại** để đưa video về hàng đợi.
 
-Worker kết thúc khi xử lý xong các mục đang chờ; local chạy lại sau mỗi đợt upload. Production dùng service/timer mẫu trong `deploy/`. Chạy FFmpeg dưới tài khoản riêng, giới hạn CPU/RAM/dung lượng và chặn Internet ra ngoài, chỉ mở kết nối database cần thiết. Không chạy worker bằng root. Không bật thư mục `private_media` làm static/media trên web server; cả file gốc lẫn HLS đều riêng tư. Xóa metadata phim/tập không đồng nghĩa dọn toàn bộ file; cần chính sách kiểm kê/dọn file có kiểm soát trước khi dùng lâu dài.
+Lệnh `process_videos` không có `--watch` xử lý hết hàng đợi rồi thoát. Production có thể dùng service/timer mẫu trong `deploy/`. Chạy FFmpeg dưới tài khoản riêng, giới hạn CPU/RAM/dung lượng và chặn Internet ra ngoài, chỉ mở kết nối database cần thiết. Không chạy worker bằng root. Không bật thư mục `private_media` làm static/media trên web server; cả file gốc lẫn HLS đều riêng tư. Xóa metadata phim/tập không đồng nghĩa dọn toàn bộ file; cần chính sách kiểm kê/dọn file có kiểm soát trước khi dùng lâu dài.
 
 ### Chuẩn bị danh mục Phineas and Ferb mùa 1
 
