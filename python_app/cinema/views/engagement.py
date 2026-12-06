@@ -1,9 +1,11 @@
 """Manage per-account follows, screening reminders and read state."""
 
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
 from django.db import transaction
+from django.db.models import OuterRef
 from django.http import HttpResponseBadRequest, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -14,7 +16,8 @@ from django.views.decorators.http import require_GET, require_POST
 
 from ..engagement import remaining_reminders, sync_notifications, visible_notifications
 from ..engagement_models import MovieFollow, PremiereReminder
-from ..models import Movie, Premiere, User
+from ..models import Episode, Movie, MovieRequest, Premiere, User
+from ..movie_request_models import linked_movie_ready
 from ..premieres import can_view_premiere, premiere_phase
 from ..series_follows import follow_movie, followed_shows, subscription_movie_ids
 
@@ -36,6 +39,7 @@ def notifications(request):
             'following_view': True,
             'follows': followed_shows(user),
             'reminders': remaining_reminders(user),
+            'awaited_movies': awaited_movies(user),
         })
 
     rows = visible_notifications(user).select_related('episode__movie', 'premiere__episode__movie', 'movie_request__movie')
@@ -86,6 +90,51 @@ def movie_follow(request, slug):
         follow_movie(user, movie)
     elif action == 'unfollow':
         MovieFollow.objects.filter(user=user, movie_id__in=subscription_movie_ids(movie)).delete()
+    else:
+        return HttpResponseBadRequest(gettext('Thao tác không hợp lệ.'))
+    if request.POST.get('return_to') == 'following':
+        return redirect(reverse('notifications') + '?view=following')
+    return redirect('movie', slug=movie.slug)
+
+
+def awaited_movies(user):
+    """Published films the viewer asked to hear about that cannot be played yet."""
+    requests = MovieRequest.objects.filter(
+        user=user, movie__published=True,
+    ).exclude(linked_movie_ready(OuterRef('movie_id'))).select_related('movie').order_by('-created_at', '-pk')
+    movies = {}
+    for movie_request in requests:
+        movies.setdefault(movie_request.movie_id, movie_request.movie)
+    return list(movies.values())
+
+
+@login_required
+@require_POST
+@never_cache
+@transaction.atomic
+def movie_notify(request, slug):
+    """Ask to be told when a film without a playable video becomes watchable.
+
+    The request is linked to the film, so delivery reuses the movie request
+    notification and Studio counts it as demand for that title.
+    """
+    user = get_object_or_404(User.objects.select_for_update(), pk=request.user.pk)
+    _require_active(user)
+    movie = get_object_or_404(Movie.objects.exclude(kind='series'), slug=slug, published=True)
+    action = request.POST.get('action')
+    ready = Episode.objects.filter(movie=movie, status='ready').exists()
+    linked = MovieRequest.objects.filter(user=user, movie=movie)
+    if action == 'notify':
+        if ready:
+            messages.info(request, gettext('Phim đã có thể xem.'))
+        elif not linked.exists():
+            MovieRequest.objects.create(
+                user=user, movie=movie, title=movie.title, status=MovieRequest.Status.PREPARING,
+            )
+            messages.success(request, gettext('Lumière sẽ báo cho bạn khi phim có thể xem.'))
+    elif action == 'cancel':
+        if not ready:
+            linked.delete()
     else:
         return HttpResponseBadRequest(gettext('Thao tác không hợp lệ.'))
     if request.POST.get('return_to') == 'following':

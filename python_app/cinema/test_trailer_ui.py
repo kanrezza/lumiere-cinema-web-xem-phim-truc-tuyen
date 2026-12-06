@@ -117,7 +117,7 @@ class TrailerExperienceTests(TestCase):
         response = self.client.get(reverse('movie', args=[self.future.slug]))
         self.assertContains(response, reverse('trailer', args=[self.future.slug]))
         self.assertContains(response, 'Phim đang được chuẩn bị')
-        self.assertContains(response, 'Bản phim đầy đủ chưa sẵn sàng')
+        self.assertContains(response, 'Báo tôi khi có phim')
         self.assertContains(response, 'Phim chiếu rạp')
         self.assertNotContains(response, 'href="' + reverse('watch', args=[self.episode.pk]) + '"')
 

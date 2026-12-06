@@ -1,0 +1,15 @@
+{% load i18n %}
+{% if user.is_authenticated %}
+<form class="follow-form" method="post" action="{% url 'movie_notify' movie.slug %}">
+  {% csrf_token %}
+  <button class="btn{% if movie_notify_pending %} glass{% endif %} subscription-button notify-button" type="submit" name="action" value="{% if movie_notify_pending %}cancel{% else %}notify{% endif %}" aria-pressed="{{ movie_notify_pending|yesno:'true,false' }}"
+          title="{% if movie_notify_pending %}{% translate 'Tắt thông báo cho phim này' %}{% else %}{% translate 'Nhận thông báo khi phim có thể xem' %}{% endif %}">
+    <svg class="icon" aria-hidden="true"><use href="{% if movie_notify_pending %}#i-check{% else %}#i-bell{% endif %}"/></svg>
+    {% if movie_notify_pending %}{% translate "Sẽ báo khi có phim" %}{% else %}{% translate "Báo tôi khi có phim" %}{% endif %}
+  </button>
+</form>
+{% else %}
+<a class="btn subscription-button notify-button" href="{% url 'login' %}?next={% url 'movie' movie.slug %}">
+  <svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>{% translate "Báo tôi khi có phim" %}
+</a>
+{% endif %}

@@ -7,7 +7,7 @@ from django.shortcuts import get_object_or_404, render
 from django.views.decorators.http import require_GET, require_POST
 
 from ..engagement_models import MovieFollow
-from ..models import Comment, Movie, Watchlist
+from ..models import Comment, Movie, MovieRequest, Watchlist
 from ..movie_credits import credit_groups
 from ..queries import catalog_movies
 from ..series import season_for, series_progress, show_seasons, show_title
@@ -53,6 +53,10 @@ def movie_detail(request, slug):
             and MovieFollow.objects.filter(
                 user=request.user, movie_id__in=[season.movie.pk for season in all_seasons] or [movie.pk],
             ).exists()
+        ),
+        'movie_notify_pending': (
+            request.user.is_authenticated and movie.kind != 'series' and first_ready_episode is None
+            and MovieRequest.objects.filter(user=request.user, movie=movie).exists()
         ),
         'related': related,
     })

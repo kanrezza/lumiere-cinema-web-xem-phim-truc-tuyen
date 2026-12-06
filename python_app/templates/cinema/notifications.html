@@ -33,6 +33,25 @@
     {% endfor %}
     </ul>
   </section>
+  <section class="inbox-subscriptions" aria-labelledby="inbox-awaited-title">
+    <h2 id="inbox-awaited-title">{% translate "Phim đang chờ có bản xem" %}</h2>
+    <ul class="inbox-list">
+    {% for awaited in awaited_movies %}
+      <li class="inbox-row">
+        <a class="inbox-target" href="{% url 'movie' awaited.slug %}">{{ awaited.title }}</a>
+        {% if awaited.kind != 'series' %}
+        <form method="post" action="{% url 'movie_notify' awaited.slug %}">
+          {% csrf_token %}
+          <input type="hidden" name="return_to" value="following">
+          <button class="inbox-text-button" type="submit" name="action" value="cancel">{% translate "Tắt thông báo" %}</button>
+        </form>
+        {% endif %}
+      </li>
+    {% empty %}
+      <li class="inbox-empty">{% translate "Bạn chưa đăng ký nhận báo cho phim nào." %}</li>
+    {% endfor %}
+    </ul>
+  </section>
   <section class="inbox-subscriptions" aria-labelledby="inbox-premieres-title">
     <h2 id="inbox-premieres-title">{% translate "Lịch nhắc công chiếu" %}</h2>
     <ul class="inbox-list">

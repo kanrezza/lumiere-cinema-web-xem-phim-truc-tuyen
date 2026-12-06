@@ -23,6 +23,7 @@ urlpatterns = [
     path('notifications/summary/', engagement.notification_summary, name='notification_summary'),
     path('notifications/read/', engagement.notification_read, name='notification_read'),
     path('movies/<slug:slug>/follow/', engagement.movie_follow, name='movie_follow'),
+    path('movies/<slug:slug>/notify/', engagement.movie_notify, name='movie_notify'),
     path('premieres/<uuid:pk>/reminder/', engagement.premiere_reminder, name='premiere_reminder'),
     path('search/suggestions/', search_suggestions, name='search_suggestions'),
     path('movies/<slug:slug>/trailer/', v.movie_trailer, name='trailer'),
