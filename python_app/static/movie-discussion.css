@@ -38,6 +38,13 @@
 .movie-comment-remove { margin: 7px 0 0; padding: 0; border: 0; background: none; color: var(--muted); font-size: 10px; }
 .movie-comment-remove:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .movie-comments-empty { margin: 0 0 0 49px; color: var(--muted); font-size: 12px; }
+.movie-comments-more { margin: 6px 0 0 49px; font-size: 12px; }
+
+/* On the watch page the discussion sits under the film notes, above the error report. */
+.watch-discussion { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line); }
+.watch-bottom .watch-discussion h2 { display: flex; align-items: baseline; gap: 9px; margin: 0 0 18px; }
+.watch-discussion h2 > span { color: var(--muted); font-size: 13px; font-weight: 400; }
+.watch-discussion + .report-details { margin-top: 20px; }
 
 @media (max-width: 600px) {
   .detail-content .movie-discussion { margin-top: 25px; padding-top: 20px; }
@@ -45,5 +52,6 @@
   .movie-discussion .movie-discussion-heading h2 { width: 100%; font-size: 18px; }
   .movie-comment-composer, .movie-comment { gap: 10px; }
   .discussion-avatar { flex-basis: 30px; width: 30px; height: 30px; font-size: 12px; }
-  .movie-comments-empty, .movie-discussion .movie-pending-comments h3 { margin-left: 40px; }
+  .movie-comments-empty, .movie-comments-more, .movie-discussion .movie-pending-comments h3 { margin-left: 40px; }
+  .watch-discussion { margin-top: 24px; padding-top: 20px; }
 }

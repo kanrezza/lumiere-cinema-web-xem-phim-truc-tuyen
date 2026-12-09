@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% load static frontend_assets  i18n %}
 {% block title %}{% translate "Đang xem" %} {{ episode.movie.title }} {% translate "· Lumière" %}{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'watch-room.css' %}?v=open-layout-20261204"><link rel="stylesheet" href="{% static 'movie-people.css' %}?v=credits-20261204-2"><link rel="stylesheet" href="{% static 'player-skip.css' %}?v=1"><link rel="stylesheet" href="{% static 'public-controls.css' %}"><link rel="stylesheet" href="{% static 'movie-rating.css' %}?v=watch-rating-2">{% if current_season %}<link rel="stylesheet" href="{% static 'series-seasons.css' %}">{% endif %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'watch-room.css' %}?v=open-layout-20261204"><link rel="stylesheet" href="{% static 'movie-people.css' %}?v=credits-20261204-2"><link rel="stylesheet" href="{% static 'player-skip.css' %}?v=1"><link rel="stylesheet" href="{% static 'public-controls.css' %}"><link rel="stylesheet" href="{% static 'movie-rating.css' %}?v=watch-rating-2"><link rel="stylesheet" href="{% static 'movie-discussion.css' %}?v=watch-rating-2">{% if current_season %}<link rel="stylesheet" href="{% static 'series-seasons.css' %}">{% endif %}{% endblock %}
 
 {% block content %}
 <section class="content-section watch-page">
@@ -50,6 +50,11 @@
         {% endfor %}
       </div>
       {% endif %}
+      <section class="movie-discussion watch-discussion" id="discussion" aria-labelledby="watch-discussion-title">
+        <h2 id="watch-discussion-title">{% translate "Bình luận" %} <span>{{ comment_count }}</span></h2>
+        {% url 'movie' episode.movie.slug as film_url %}
+        {% include 'cinema/movie_comments.html' with movie=episode.movie next_url=request.path more_url=film_url|add:'#discussion' %}
+      </section>
       <details class="report-details">
         <summary>{% translate "Gặp vấn đề khi xem? Báo lỗi video" %}</summary>
         <form method="post" action="{% url 'report' episode.pk %}">

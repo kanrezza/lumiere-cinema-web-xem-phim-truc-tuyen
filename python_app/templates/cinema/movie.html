@@ -39,47 +39,7 @@
     {% include 'cinema/movie_rating_form.html' %}
     {% endif %}
   </div>
-  {% if user.is_authenticated %}
-  <form method="post" action="{% url 'comment' movie.pk %}" class="movie-comment-composer">
-    {% csrf_token %}
-    <span class="discussion-avatar" aria-hidden="true"><span>{{ user.username|slice:':1'|upper }}</span>{% if user.avatar %}<img src="{{ user.avatar.url }}" alt="" width="36" height="36" loading="lazy">{% endif %}</span>
-    <div class="movie-comment-field">
-      <textarea id="movie-comment-content" data-vue-count name="content" rows="1" maxlength="1000" required placeholder="{% translate 'Viết bình luận…' %}" aria-label="{% translate 'Bình luận' %}"></textarea>
-      <button class="movie-comment-submit" type="submit">{% translate "Gửi bình luận" %} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-    </div>
-  </form>
-  {% else %}
-  <p class="movie-discussion-login"><a class="inline-link" href="{% url 'login' %}?next={% url 'movie' movie.slug %}">{% translate "Đăng nhập" %}</a> {% translate "để đánh giá và bình luận." %}</p>
-  {% endif %}
-  {% if pending_comments %}
-  <section class="movie-pending-comments" aria-labelledby="pending-comments-title">
-    <h3 id="pending-comments-title">{% translate "Bình luận của bạn đang chờ duyệt" %}</h3>
-    {% for comment in pending_comments %}
-    <article class="movie-comment movie-comment-pending">
-      <span class="discussion-avatar" aria-hidden="true"><span>{{ user.username|slice:':1'|upper }}</span>{% if user.avatar %}<img src="{{ user.avatar.url }}" alt="" width="36" height="36" loading="lazy">{% endif %}</span>
-      <div class="movie-comment-body">
-        <header><strong>{{ user.username }}</strong><span class="movie-comment-pending-label">{% translate "Chờ duyệt" %}</span></header>
-        <p>{{ comment.content }}</p>
-        <form method="post" action="{% url 'delete_comment' comment.pk %}">{% csrf_token %}<button class="movie-comment-remove" type="submit">{% translate "Rút bình luận" %}</button></form>
-      </div>
-    </article>
-    {% endfor %}
-  </section>
-  {% endif %}
-  <div class="movie-comment-list" aria-label="{% translate 'Bình luận công khai' %}">
-    {% for comment in comments %}
-    <article class="movie-comment">
-      <span class="discussion-avatar" aria-hidden="true"><span>{{ comment.user.username|slice:':1'|upper }}</span>{% if comment.user.avatar %}<img src="{{ comment.user.avatar.url }}" alt="" width="36" height="36" loading="lazy">{% endif %}</span>
-      <div class="movie-comment-body">
-        <header><strong>{{ comment.user.username }}</strong><time datetime="{{ comment.created_at|date:'c' }}" title="{{ comment.created_at|date:'d/m/Y H:i' }}">{{ comment.created_at|date:'d/m/Y' }}</time></header>
-        <p>{{ comment.content }}</p>
-        {% if user == comment.user or perms.cinema.delete_comment %}
-        <form method="post" action="{% url 'delete_comment' comment.pk %}">{% csrf_token %}<button class="movie-comment-remove" type="submit">{% translate "Xóa bình luận" %}</button></form>
-        {% endif %}
-      </div>
-    </article>
-    {% empty %}<p class="movie-comments-empty">{% translate "Chưa có bình luận." %}</p>{% endfor %}
-  </div>
+  {% include 'cinema/movie_comments.html' %}
 </section>
 {% if related %}<section class="film-shelf"><div class="shelf-heading"><h2>{% translate "Có thể bạn cũng thích" %}</h2></div><div class="film-row">{% for movie in related %}{% include 'cinema/card.html' %}{% endfor %}</div></section>{% endif %}</section>
 {% endblock %}

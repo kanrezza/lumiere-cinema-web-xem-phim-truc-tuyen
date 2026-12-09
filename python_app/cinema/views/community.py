@@ -55,7 +55,7 @@ def comment(request, pk):
         submitted = Comment.objects.create(user=request.user, movie=movie, content=content)
         if submitted.moderation_status == Comment.Status.PENDING:
             messages.info(request, gettext('Bình luận đã được gửi và đang chờ duyệt.'))
-    return redirect(reverse('movie', args=[movie.slug]) + '#discussion')
+    return redirect(_return_address(request, movie, '#discussion'))
 
 
 @login_required
@@ -86,6 +86,6 @@ def delete_comment(request, pk):
         if comment.moderation_status != Comment.Status.PUBLISHED:
             raise Http404
         raise PermissionDenied
-    slug = comment.movie.slug
+    destination = _return_address(request, comment.movie, '#discussion')
     comment.delete()
-    return redirect('movie', slug=slug)
+    return redirect(destination)

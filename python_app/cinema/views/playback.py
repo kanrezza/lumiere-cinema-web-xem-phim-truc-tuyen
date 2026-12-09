@@ -30,6 +30,9 @@ from ..premieres import require_premiere_playback, premiere_phase, premiere_stre
 from .playback_metrics import issue_metrics_token
 
 
+WATCH_PAGE_COMMENTS = 10
+
+
 @login_required
 def watch(request, pk):
     episode = get_object_or_404(Episode.objects.select_related('movie').prefetch_related(
@@ -58,6 +61,9 @@ def watch(request, pk):
         'score': ratings['score'], 'rating_count': ratings['count'], 'rating_choices': range(5, 0, -1),
         'viewer_score': episode.movie.ratings.filter(user=request.user).values_list('score', flat=True).first(),
         'comment_count': episode.movie.comments.filter(moderation_status=Comment.Status.PUBLISHED).count(),
+        # The newest few; the film page keeps the full discussion.
+        'comments': list(episode.movie.comments.filter(moderation_status=Comment.Status.PUBLISHED).select_related('user')[:WATCH_PAGE_COMMENTS]),
+        'pending_comments': episode.movie.comments.filter(user=request.user, moderation_status=Comment.Status.PENDING)[:3],
     })
 
 
