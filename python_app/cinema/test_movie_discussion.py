@@ -24,7 +24,7 @@ class MovieDiscussionTests(TestCase):
         for score in (2, 2, 4):
             response = self.client.post(self.endpoint, {'score': score}, HTTP_ACCEPT='application/json')
             self.assertEqual(response.status_code, 200)
-            self.assertEqual(response.json(), {'score': score})
+            self.assertEqual(response.json(), {'score': score, 'average': (score + 5) / 2, 'count': 2})
             self.assertIn('private', response['Cache-Control'])
             self.assertIn('no-store', response['Cache-Control'])
         self.assertEqual(Rating.objects.filter(user=self.viewer, movie=self.movie).count(), 1)
@@ -56,7 +56,7 @@ class MovieDiscussionTests(TestCase):
         self.assertEqual(strict.post(self.endpoint, {'score': 4}, HTTP_ACCEPT='application/json').status_code, 403)
         strict.get(reverse('movie', args=[self.movie.slug]))
         response = strict.post(self.endpoint, {'score': 4}, HTTP_ACCEPT='application/json', HTTP_X_CSRFTOKEN=strict.cookies['csrftoken'].value)
-        self.assertEqual(response.json(), {'score': 4})
+        self.assertEqual(response.json()['score'], 4)
 
     def test_public_comment_total_excludes_moderated_rows_and_is_not_the_list_limit(self):
         Comment.objects.bulk_create([

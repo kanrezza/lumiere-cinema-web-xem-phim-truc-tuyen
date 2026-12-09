@@ -12,6 +12,7 @@ from django.core import signing
 from django.core.cache import cache
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
+from django.db.models import Avg, Count
 from django.http import FileResponse, Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -19,7 +20,7 @@ from django.utils.crypto import salted_hmac
 from django.views.decorators.http import require_GET, require_POST
 
 from ..access import require_watch
-from ..models import Episode, History, Report, VideoVersion
+from ..models import Comment, Episode, History, Report, VideoVersion
 from ..movie_credits import credit_groups
 from ..rooms.access import host_capacity
 from ..series import next_viewable_episode, season_for, show_seasons, show_title
@@ -44,6 +45,7 @@ def watch(request, pk):
     seasons = show_seasons(episode.movie)
     next_episode = next_viewable_episode(request.user, episode, seasons, current_episodes=current_episodes)
     next_season = season_for(next_episode.movie) if next_episode and next_episode.movie_id != episode.movie_id else None
+    ratings = episode.movie.ratings.aggregate(score=Avg('score'), count=Count('pk'))
     return render(request, 'cinema/watch.html', {
         'episode': episode, 'position': position, 'room_capacity': host_capacity(request.user),
         'start_over_url': reverse('watch', args=[episode.pk]) + '?start=1' if position > 0 else '',
@@ -53,6 +55,9 @@ def watch(request, pk):
         'duration_minutes': math.ceil(max(0, episode.duration) / 60),
         'movie_credits': credit_groups(episode.movie),
         'playback_metrics_token': issue_metrics_token(request, episode),
+        'score': ratings['score'], 'rating_count': ratings['count'], 'rating_choices': range(5, 0, -1),
+        'viewer_score': episode.movie.ratings.filter(user=request.user).values_list('score', flat=True).first(),
+        'comment_count': episode.movie.comments.filter(moderation_status=Comment.Status.PUBLISHED).count(),
     })
 
 

@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% load static frontend_assets  i18n %}
 {% block title %}{{ movie.title }} {% translate "· Lumière" %}{% endblock %}
-{% block head %}{% frontend_assets 'public' %}<link rel="stylesheet" href="{% static 'public-controls.css' %}"><link rel="stylesheet" href="{% static 'movie-discussion.css' %}?v=compact-discussion-1"><link rel="stylesheet" href="{% static 'movie-people.css' %}?v=credits-20261204-2">{% if current_season %}<link rel="stylesheet" href="{% static 'series-seasons.css' %}">{% endif %}{% endblock %}
+{% block head %}{% frontend_assets 'public' %}<link rel="stylesheet" href="{% static 'public-controls.css' %}"><link rel="stylesheet" href="{% static 'movie-rating.css' %}?v=watch-rating-2"><link rel="stylesheet" href="{% static 'movie-discussion.css' %}?v=watch-rating-2"><link rel="stylesheet" href="{% static 'movie-people.css' %}?v=credits-20261204-2">{% if current_season %}<link rel="stylesheet" href="{% static 'series-seasons.css' %}">{% endif %}{% endblock %}
 {% block content %}
 <section class="detail-hero">
 {% if movie.backdrop %}<img class="detail-backdrop" src="{{ movie.backdrop.url }}" alt="">{% elif movie.poster %}<img class="detail-backdrop" src="{{ movie.poster.url }}" alt="">{% else %}<img class="detail-backdrop" src="{% static 'imagery/' %}{{ movie.artwork }}.jpg" alt="">{% endif %}<div class="detail-shade"></div>
@@ -36,20 +36,7 @@
   <div class="movie-discussion-heading">
     <h2 id="movie-discussion-title">{% translate "Bình luận" %} <span>{{ comment_count }}</span></h2>
     {% if user.is_authenticated %}
-    <form method="post" action="{% url 'rate' movie.pk %}" class="movie-rating-form" data-vue-rating data-current-score="{{ viewer_score|default_if_none:'' }}">
-      {% csrf_token %}
-      <div class="movie-rating-controls" data-rating-controls>
-        <span class="movie-rating-label">{% translate "Đánh giá của bạn" %}</span>
-        <div class="movie-rating-stars" role="group" aria-label="{% translate 'Chấm điểm phim từ 1 đến 5 sao' %}">
-          {% for points in rating_choices reversed %}
-          <button type="submit" name="score" value="{{ points }}" class="movie-rating-star{% if viewer_score and points <= viewer_score %} is-filled{% endif %}" aria-label="{% translate 'Chấm' %} {{ points }} {% translate 'trên 5 sao' %}" aria-pressed="{% if points == viewer_score %}true{% else %}false{% endif %}">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg>
-          </button>
-          {% endfor %}
-        </div>
-        <span class="movie-rating-status">{% if viewer_score %}{{ viewer_score }}/5{% endif %}</span>
-      </div>
-    </form>
+    {% include 'cinema/movie_rating_form.html' %}
     {% endif %}
   </div>
   {% if user.is_authenticated %}

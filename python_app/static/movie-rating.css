@@ -1,0 +1,31 @@
+/* Star ratings for a film, shared by the film page and the watch page. */
+.movie-rating-form { margin: 0; }
+.movie-rating-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 10px; }
+.movie-rating-label { font-size: 11px; color: var(--muted); }
+.movie-rating-stars { display: flex; align-items: center; gap: 0; min-width: 0; margin: 0; padding: 0; border: 0; }
+.movie-rating-star { position: relative; display: grid; place-items: center; width: 32px; height: 36px; margin: 0; padding: 5px; border: 0; border-radius: 3px; background: none; color: var(--muted); cursor: pointer; }
+.movie-rating-star svg { display: block; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linejoin: round; }
+.movie-rating-star.is-filled { color: var(--accent); }
+.movie-rating-star.is-filled svg { fill: currentColor; }
+.movie-rating-star:hover { color: var(--accent); background: none; }
+.movie-rating-star:focus-visible, .movie-rating-star:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+.movie-rating-star input[type="radio"] { position: absolute; width: 1px; height: 1px; padding: 0; margin: 0; opacity: 0; }
+.movie-rating-stars:disabled { opacity: .6; }
+.movie-rating-stars:disabled .movie-rating-star { cursor: wait; }
+.movie-rating-status { color: var(--muted); font-size: 11px; }
+.movie-rating-status.is-error { color: var(--accent); }
+.movie-rating-stars .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Under the title on the watch page: your stars, the Lumière average and a way to the comments. */
+.watch-rating { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 22px; margin-top: 12px; }
+.watch-info .watch-rating-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; color: var(--muted); font-size: 12px; }
+.watch-rating-summary b { color: var(--text); font-weight: 600; }
+.watch-rating-star { color: var(--accent); }
+.watch-rating-summary a { color: var(--accent); }
+.watch-rating-summary a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 600px) {
+  .movie-rating-controls { gap: 3px 8px; }
+  .movie-rating-star { width: 36px; height: 40px; }
+  .watch-rating { gap: 2px 16px; margin-top: 8px; }
+}

@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% load static frontend_assets  i18n %}
 {% block title %}{% translate "Đang xem" %} {{ episode.movie.title }} {% translate "· Lumière" %}{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'watch-room.css' %}?v=open-layout-20261204"><link rel="stylesheet" href="{% static 'movie-people.css' %}?v=credits-20261204-2"><link rel="stylesheet" href="{% static 'player-skip.css' %}?v=1">{% if current_season %}<link rel="stylesheet" href="{% static 'series-seasons.css' %}">{% endif %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'watch-room.css' %}?v=open-layout-20261204"><link rel="stylesheet" href="{% static 'movie-people.css' %}?v=credits-20261204-2"><link rel="stylesheet" href="{% static 'player-skip.css' %}?v=1"><link rel="stylesheet" href="{% static 'public-controls.css' %}"><link rel="stylesheet" href="{% static 'movie-rating.css' %}?v=watch-rating-2">{% if current_season %}<link rel="stylesheet" href="{% static 'series-seasons.css' %}">{% endif %}{% endblock %}
 
 {% block content %}
 <section class="content-section watch-page">
@@ -16,6 +16,15 @@
     <div>
       <h1><a href="{% url 'movie' episode.movie.slug %}">{{ series_title|default:episode.movie.title }}<span class="watch-title-arrow" aria-hidden="true">↗</span></a></h1>
       <p>{% if current_season %}{% translate "Mùa" %} {{ current_season.number }} · {% endif %}{% if episode.movie.kind == 'series' %}{% translate "Tập" %} {{ episode.number }} · {% endif %}{{ episode.title }} · {{ episode.movie.year }} · {{ duration_minutes }} {% translate "phút" %}</p>
+      <div class="watch-rating" id="rating">
+        {% include 'cinema/movie_rating_form.html' with movie=episode.movie next_url=request.path %}
+        <p class="watch-rating-summary" data-rating-summary>
+          <span data-rating-empty{% if rating_count %} hidden{% endif %}>{% translate "Chưa có ai chấm phim này" %}</span>
+          <b data-rating-filled{% if not rating_count %} hidden{% endif %}><span class="watch-rating-star" aria-hidden="true">★</span> <span data-rating-average>{{ score|floatformat:1 }}</span>/5</b>
+          <span data-rating-filled{% if not rating_count %} hidden{% endif %}><span data-rating-count>{{ rating_count }}</span> {% translate "lượt chấm trên Lumière" %}</span>
+          <a href="#discussion">{% translate "Bình luận" %} ({{ comment_count }})</a>
+        </p>
+      </div>
     </div>
     <div class="actions watch-actions">
       {% if start_over_url %}<a class="btn secondary small" href="{{ start_over_url }}">{% translate "Xem từ đầu" %}</a>{% endif %}

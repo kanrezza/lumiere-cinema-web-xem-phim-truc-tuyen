@@ -18,6 +18,8 @@ import { initCaptions } from './captions'
 import { initCinemaControls } from './cinema-controls'
 import PremiereExperience from './PremiereExperience.vue'
 import type { PremiereState } from './premiere-state'
+import { mountMovieRating } from '../public/movie-rating'
+import { mountCharacterCounts } from '../public/character-count'
 
 function mountPlayer(video: HTMLVideoElement) {
   const disposers: (() => void)[] = []
@@ -117,6 +119,13 @@ if (premiere) {
 if (!room && !premiere) {
   const video = document.getElementById('player')
   if (video instanceof HTMLVideoElement) mountPlayer(video)
+  for (const enhance of [mountMovieRating, mountCharacterCounts]) {
+    try {
+      enhance()
+    } catch (error) {
+      console.error(error)
+    }
+  }
 }
 
 const lobby = document.querySelector<HTMLElement>('[data-room-lobby]')

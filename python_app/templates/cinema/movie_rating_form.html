@@ -1,0 +1,15 @@
+{% load i18n %}{# Star rating for one film. Pass next_url to return to the current page when JavaScript is off. #}
+<form method="post" action="{% url 'rate' movie.pk %}" class="movie-rating-form" data-vue-rating data-current-score="{{ viewer_score|default_if_none:'' }}">
+  {% csrf_token %}{% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
+  <div class="movie-rating-controls" data-rating-controls>
+    <span class="movie-rating-label">{% translate "Đánh giá của bạn" %}</span>
+    <div class="movie-rating-stars" role="group" aria-label="{% translate 'Chấm điểm phim từ 1 đến 5 sao' %}">
+      {% for points in rating_choices reversed %}
+      <button type="submit" name="score" value="{{ points }}" class="movie-rating-star{% if viewer_score and points <= viewer_score %} is-filled{% endif %}" aria-label="{% translate 'Chấm' %} {{ points }} {% translate 'trên 5 sao' %}" aria-pressed="{% if points == viewer_score %}true{% else %}false{% endif %}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg>
+      </button>
+      {% endfor %}
+    </div>
+    <span class="movie-rating-status">{% if viewer_score %}{{ viewer_score }}/5{% endif %}</span>
+  </div>
+</form>
