@@ -3,7 +3,6 @@
 {% block body_class %}{% translate "landing-page welcome-page home-page" %}{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% static 'landing.css' %}?v=tokens-20261207b">{% endblock %}
 {% block brand %}<a class="brand" href="{% url 'landing' %}" aria-label="{% translate 'Lumière — Trang chủ' %}"><span class="brand-mark" aria-hidden="true">{% translate "l" %}<span>›</span></span>lumière<span class="brand-period">.</span></a>{% endblock %}
-{% block navigation %}<nav class="main-nav main-nav--compact" aria-label="{% translate 'Điều hướng chính' %}">{% include 'cinema/navigation_library.html' %}<a href="#discover">{% translate "Điện ảnh" %}</a><a href="#experience">{% translate "Trải nghiệm" %}</a><a href="#membership">{% translate "Thành viên" %}</a></nav>{% endblock %}
 {% block header_actions %}
   {% if user.is_authenticated %}
     <a class="welcome-login welcome-member-explore" href="{% url 'catalog' %}">{% translate "Khám phá phim" %}</a>

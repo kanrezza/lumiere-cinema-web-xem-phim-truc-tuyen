@@ -1,4 +1,4 @@
-"""Shared page headings for viewers, and shared navigation inside Studio."""
+"""Shared page headings and menus for viewers, shared navigation inside Studio, and one colour source."""
 
 import re
 from pathlib import Path
@@ -30,6 +30,18 @@ class ViewerHeadingTests(TestCase):
                 self.assertEqual(response.status_code, 200)
                 self.assertContains(response, 'page-heading.css')
                 self.assertContains(response, 'page-heading"', count=1)
+
+    def test_welcome_page_uses_the_same_menu_as_the_catalog(self):
+        menu = re.compile(r'<nav class="main-nav[^"]*".*?</nav>', re.S)
+        links = lambda html: re.findall(r'href="([^"#]+)"', menu.search(html).group(0))
+        for client_user in (None, self.viewer):
+            with self.subTest(signed_in=bool(client_user)):
+                if client_user:
+                    self.client.force_login(client_user)
+                welcome = self.client.get(reverse('landing')).content.decode()
+                catalog = self.client.get(reverse('catalog')).content.decode()
+                self.assertEqual(links(welcome), links(catalog))
+                self.assertNotIn('href="#discover"', menu.search(welcome).group(0))
 
     def test_narrow_pages_keep_the_shared_left_edge(self):
         self.client.force_login(self.viewer)
