@@ -6427,3 +6427,21 @@ msgstr "Followers"
 
 msgid "Khu xử lý video"
 msgstr "Video workspace"
+
+msgid "Sắp có trên Lumière"
+msgstr "Coming soon to Lumière"
+
+msgid "Mở phim và bấm “Báo tôi khi có phim” để nhận thông báo khi có bản xem."
+msgstr "Open a film and choose “Notify me when it’s out” to hear when it can be watched."
+
+msgid "Xem được trước"
+msgstr "Watchable first"
+
+msgid "Đã ghi nhận: bạn cũng muốn xem phim này."
+msgstr "Noted: you want to watch this too."
+
+msgid "lượt chấm trên Lumière"
+msgstr "ratings on Lumière"
+
+msgid "Chưa có ai chấm phim này"
+msgstr "No ratings yet"

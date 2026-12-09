@@ -522,5 +522,17 @@
   "Phim được chọn ở vòng trước": "Previous round’s choice",
   "{p0} phiếu": "{p0} votes",
   "Đang tải bình chọn…": "Loading votes…",
-  "Đã bỏ phiếu": "Voted"
+  "Đã bỏ phiếu": "Voted",
+  "Xem phim": "Watch",
+  "Sẽ báo khi có phim": "You’ll be notified",
+  "Báo tôi khi có phim": "Notify me when it’s out",
+  "Theo dõi phim": "Follow",
+  "Tôi cũng muốn xem": "I want this too",
+  "Bạn đã yêu cầu": "You asked for this",
+  "Người khác cũng đang chờ": "Others are waiting too",
+  "Có thể phim đã có trên Lumière": "This may already be on Lumière",
+  "{p0} người đã yêu cầu": "{p0} viewers asked",
+  "{p0} phim có sẵn, {p1} yêu cầu tương tự.": "{p0} films available, {p1} similar requests.",
+  "Chưa tải được gợi ý. Bạn vẫn có thể gửi yêu cầu.": "Suggestions could not load. You can still send your request.",
+  "Xem được trước": "Watchable first"
 }
