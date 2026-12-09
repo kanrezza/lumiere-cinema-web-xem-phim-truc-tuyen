@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% load static cinema_format frontend_assets  i18n %}
 {% block title %}{% if member_dashboard %}{% translate "VIP của bạn" %}{% elif renewing %}{% translate "Gia hạn VIP" %}{% else %}{% translate "Gói thành viên" %}{% endif %} {% translate "· Lumière" %}{% endblock %}
-{% block head %}{% frontend_assets 'public' %}<link rel="stylesheet" href="{% static 'account.css' %}?v=open-layout-20261204"><link rel="stylesheet" href="{% static 'membership-comparison.css' %}?v=quality-premiere-1"><link rel="stylesheet" href="{% static 'membership-timeline.css' %}?v=queued-1">{% endblock %}
+{% block head %}{% frontend_assets 'public' %}<link rel="stylesheet" href="{% static 'account.css' %}?v=tokens-20261207b"><link rel="stylesheet" href="{% static 'membership-comparison.css' %}?v=quality-premiere-1"><link rel="stylesheet" href="{% static 'membership-timeline.css' %}?v=queued-1">{% endblock %}
 {% block content %}
 {% if member_dashboard %}
 <section class="membership-page membership-dashboard">

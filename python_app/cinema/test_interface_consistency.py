@@ -1,9 +1,11 @@
 """Shared page headings for viewers, and shared navigation inside Studio."""
 
 import re
+from pathlib import Path
 
+from django.conf import settings
 from django.contrib.auth.models import Permission
-from django.test import TestCase
+from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
 from .models import Movie, User
@@ -103,3 +105,22 @@ class StudioFilterPanelTests(TestCase):
         filtered = self.client.get(url, {'is_vip__exact': '1'})
         self.assertContains(filtered, 'Đang áp dụng')
         self.assertContains(filtered, 'Xóa tất cả bộ lọc')
+
+
+class StylesheetTests(SimpleTestCase):
+    static = Path(settings.BASE_DIR) / 'static'
+
+    def test_colour_tokens_load_before_every_other_stylesheet(self):
+        base = (Path(settings.BASE_DIR) / 'templates' / 'base.html').read_text()
+        sheets = re.findall(r"\{% static '([\w-]+\.css)' %\}", base)
+        self.assertEqual(sheets[0], 'tokens.css')
+        self.assertLess(sheets.index('tokens.css'), sheets.index('streaming.css'))
+
+    def test_every_stylesheet_is_used(self):
+        """Stylesheets nobody loads drift out of date and mislead whoever edits colours next."""
+        sources = [*Path(settings.BASE_DIR, 'templates').rglob('*.html'), *Path(settings.BASE_DIR, 'cinema').rglob('*.py'),
+                   *Path(settings.BASE_DIR, 'frontend', 'src').rglob('*.[tv][su]*'), *self.static.glob('*.css')]
+        text = {path: path.read_text(errors='ignore') for path in sources}
+        unused = [sheet.name for sheet in self.static.glob('*.css')
+                  if not any(sheet.name in body for path, body in text.items() if path != sheet)]
+        self.assertEqual(unused, [])

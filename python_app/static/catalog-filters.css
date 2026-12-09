@@ -21,7 +21,7 @@
   padding: 12px 0;
 }
 .catalog-filter { min-width: 0; }
-.catalog-filter > span { display: block; margin: 0 0 8px; font-size: 11px; color: #b3b7bd; }
+.catalog-filter > span { display: block; margin: 0 0 8px; font-size: 11px; color: var(--muted-medium); }
 .catalog-filters .catalog-filter select { width: 100%; min-height: 42px; margin: 0; }
 .catalog-filters > .btn { min-height: 42px; margin: 0; padding: 10px 24px; font-size: 12px; }
 .catalog-filters :is(input, select, button, a):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

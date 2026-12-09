@@ -9,13 +9,14 @@
   <meta name="description" content="{% translate 'Khám phá phim, lưu những tựa phim yêu thích và tận hưởng những buổi xem chung cùng Lumière.' %}">
   <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
   <title>{% block title %}{% translate "Lumière · Phim cho buổi tối của bạn" %}{% endblock %}</title>
-  <link rel="stylesheet" href="{% static 'streaming.css' %}?v=open-layout-20261204">
-  <link rel="stylesheet" href="{% static 'quickview.css' %}?v=trailers-2">
+  <link rel="stylesheet" href="{% static 'tokens.css' %}?v=tokens-20261207b">
+  <link rel="stylesheet" href="{% static 'streaming.css' %}?v=tokens-20261207c">
+  <link rel="stylesheet" href="{% static 'quickview.css' %}?v=tokens-20261207b">
   <link rel="stylesheet" href="{% static 'imdb.css' %}?v=open-layout-20261204">
   <link rel="stylesheet" href="{% static 'player-captions.css' %}?v=flat-settings-3">
   <link rel="stylesheet" href="{% static 'trailers.css' %}?v=trailers-2">
   <link rel="stylesheet" href="{% static 'movie-actions.css' %}?v=favorite-clean-5">
-  <link rel="stylesheet" href="{% static 'discovery.css' %}?v=language-header-20261205">
+  <link rel="stylesheet" href="{% static 'discovery.css' %}?v=tokens-20261207b">
   <link rel="stylesheet" href="{% static 'avatar.css' %}?v=profile-avatar-2">
   <link rel="stylesheet" href="{% static 'search-suggestions.css' %}?v=instant-1">
   <link rel="stylesheet" href="{% static 'notifications.css' %}?v=1">
@@ -25,7 +26,7 @@
   {% frontend_assets 'shell' %}
   {% block head %}{% endblock %}
   <link rel="stylesheet" href="{% static 'page-heading.css' %}?v=1">
-  <link rel="stylesheet" href="{% static 'theme.css' %}?v=open-layout-20261204">
+  <link rel="stylesheet" href="{% static 'theme.css' %}?v=tokens-20261207b">
   <link rel="stylesheet" href="{% static 'navigation-library.css' %}?v=2">
   <link rel="stylesheet" href="{% static 'player-fullscreen.css' %}?v=viewport-1">
 </head>
