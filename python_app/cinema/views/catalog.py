@@ -13,7 +13,7 @@ from django.urls import reverse
 from django.views.decorators.vary import vary_on_headers
 
 from ..models import Actor, Category, Movie, Plan
-from ..queries import catalog_movies, continue_cards, public_categories, public_country_groups
+from ..queries import catalog_movies, continue_cards, public_categories, public_country_groups, ready_first
 from ..search import ranked_movie_search
 from ..recommendations import recommendation_shelf
 from ..language_preferences import taxonomy_label
@@ -50,7 +50,7 @@ def landing(request):
         return redirect(reverse('catalog') + '?' + request.GET.urlencode())
     movies = catalog_movies(request.user)
     return render(request, 'cinema/landing.html', {
-        'landing_movies': list(movies[:7]),
+        'landing_movies': list(ready_first(movies)[:7]),
         'featured': movies.filter(is_vip=False, ready_episode_id__isnull=False).first() or movies.filter(ready_episode_id__isnull=False).first() or movies.first(),
         'plans': Plan.objects.filter(active=True).order_by('price', 'pk'),
         'free_movie_count': movies.filter(is_vip=False).count(),
@@ -170,7 +170,9 @@ def catalog(request):
     sort = request.GET.get('sort')
     if sort == 'rating': filtered = filtered.order_by('-score', '-created_at', '-pk')
     elif sort == 'popular': filtered = filtered.order_by('-poster_clicks', '-created_at', '-pk')
-    elif sort == 'newest': filtered = filtered.order_by('-created_at', '-pk')
+    elif sort == 'newest' and q: filtered = filtered.order_by('-created_at', '-pk')
+    # Browsing without a search shows what can be watched before what is still being prepared.
+    elif not q: filtered = ready_first(filtered)
 
     shelves = []
     ready_shelf = None
@@ -195,8 +197,7 @@ def catalog(request):
         personal = recommendation_shelf(request.user)
         if personal:
             shelves.append(personal)
-        shelves.append({'title': gettext('Mới trên Lumière'), 'subtitle': gettext('Những câu chuyện mới trong thư viện.'), 'movies': list(movies[:12]), 'href': reverse('catalog') + '?sort=newest'})
-        vip_movies = list(movies.filter(is_vip=True)[:12])
+        vip_movies = list(ready_first(movies.filter(is_vip=True))[:12])
         if vip_movies:
             preparing = not any(film.ready_episode_id for film in vip_movies)
             subtitle = gettext('Những bộ phim VIP đang được chuẩn bị.') if preparing else gettext('Mở thêm những bộ phim dành riêng cho bạn.')
@@ -204,12 +205,21 @@ def catalog(request):
         for genre in categories:
             if genre.published_count < 2:
                 continue
-            selections = list(movies.filter(categories=genre)[:12])
+            selections = list(ready_first(movies.filter(categories=genre))[:12])
             if not selections:
                 continue
             shelves.append({'title': taxonomy_label(genre.name), 'subtitle': '', 'movies': selections, 'href': reverse('catalog') + '?' + urlencode({'category': genre.slug})})
             if len(shelves) >= 4:
                 break
+        # Films without video wait in their own shelf, where viewers can ask to be notified.
+        upcoming = list(movies.filter(ready_episode_id__isnull=True)[:12])
+        if upcoming:
+            shelves.append({
+                'title': gettext('Sắp có trên Lumière'),
+                'subtitle': gettext('Mở phim và bấm “Báo tôi khi có phim” để nhận thông báo khi có bản xem.'),
+                'preparing': True, 'movies': upcoming,
+                'href': reverse('catalog') + '?availability=upcoming',
+            })
         continue_watching = continue_cards(request.user)
     context = {
         'page': Paginator(filtered.distinct(), 12).get_page(request.GET.get('page')),

@@ -48,7 +48,7 @@ class CatalogExperienceTests(TestCase):
 
         home = self.client.get(reverse('catalog'))
         shelf = home.context['ready_shelf']
-        self.assertLess(home.content.index(b'id="ready-to-watch"'), home.content.index('Mới trên Lumière'.encode()))
+        self.assertLess(home.content.index(b'id="ready-to-watch"'), home.content.index('Sắp có trên Lumière'.encode()))
         self.assertEqual([film.pk for film in shelf['movies']], [self.ready.pk])
         self.assertEqual([film.pk for film in self.client.get(shelf['href']).context['page']], [self.ready.pk])
         self.assertContains(home, reverse('movie', args=[self.unready.slug]))
@@ -126,7 +126,7 @@ class CatalogExperienceTests(TestCase):
 
         response = self.client.get(reverse('catalog'))
         self.assertEqual([item.episode_id for item in response.context['continue_watching']], [later.pk])
-        self.assertLess(response.content.index(b'id="continue-watching"'), response.content.index('Mới trên Lumière'.encode()))
+        self.assertLess(response.content.index(b'id="continue-watching"'), response.content.index('Sắp có trên Lumière'.encode()))
         self.assertContains(response, f'data-movie-play="{reverse("watch", args=[later.pk])}"')
         self.assertContains(response, 'data-movie-play-label="Xem tiếp"')
 

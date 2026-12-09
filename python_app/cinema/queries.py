@@ -2,7 +2,7 @@
 
 import math
 
-from django.db.models import Avg, Count, F, IntegerField, OuterRef, Q, Subquery
+from django.db.models import Avg, Case, Count, F, IntegerField, OuterRef, Q, Subquery, Value, When
 from django.db.models.functions import Cast, Ceil
 
 from .models import Category, Episode, History, Movie
@@ -49,6 +49,17 @@ def catalog_movies(user=None):
         resume = unfinished_history(user).filter(episode__movie_id=OuterRef('pk'))
         movies = movies.annotate(resume_episode_id=Subquery(resume.values('episode_id')[:1]))
     return movies
+
+
+def ready_first(movies):
+    """Films with a playable episode lead; each group stays newest first.
+
+    Expects the ``ready_episode_id`` annotation from ``catalog_movies``.
+    """
+    return movies.order_by(
+        Case(When(ready_episode_id__isnull=False, then=Value(0)), default=Value(1), output_field=IntegerField()),
+        '-created_at', '-pk',
+    )
 
 
 def public_categories():

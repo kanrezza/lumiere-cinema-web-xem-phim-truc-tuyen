@@ -82,7 +82,7 @@ function apply(event: Event) {
     <label class="catalog-filter">
       <span class="sr-only">{{ uiText('Sắp xếp') }}</span>
       <select v-model="values.sort" name="sort" :title="uiText('Xem nhiều nhất: theo tổng lượt nhấp vào poster hoặc thẻ phim.')">
-        <option value="">{{ uiText(values.q.trim() ? 'Phù hợp nhất' : 'Mới nhất') }}</option>
+        <option value="">{{ uiText(values.q.trim() ? 'Phù hợp nhất' : 'Xem được trước') }}</option>
         <option v-if="values.q.trim()" value="newest">{{ uiText('Mới nhất') }}</option>
         <option value="rating">{{ uiText('Đánh giá cao') }}</option>
         <option value="popular">{{ uiText('Xem nhiều nhất') }}</option>

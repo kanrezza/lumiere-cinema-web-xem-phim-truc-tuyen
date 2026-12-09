@@ -9,7 +9,7 @@ from django.views.decorators.http import require_GET, require_POST
 from ..engagement_models import MovieFollow
 from ..models import Comment, Movie, MovieRequest, Watchlist
 from ..movie_credits import credit_groups
-from ..queries import catalog_movies
+from ..queries import catalog_movies, ready_first
 from ..series import season_for, series_progress, show_seasons, show_title
 
 
@@ -28,7 +28,7 @@ def movie_detail(request, slug):
         resume_episode, upcoming_episode = series_progress(request.user, seasons)
     journey_episode = resume_episode or upcoming_episode
     journey_season = season_for(journey_episode.movie) if journey_episode and current_season else None
-    related = movies.filter(categories__in=movie.categories.all()).exclude(pk=movie.pk).distinct()[:8]
+    related = ready_first(movies.filter(categories__in=movie.categories.all()).exclude(pk=movie.pk).distinct())[:8]
     viewer_score = None
     if request.user.is_authenticated:
         viewer_score = movie.ratings.filter(user=request.user).values_list('score', flat=True).first()
