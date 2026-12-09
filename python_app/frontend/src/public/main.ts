@@ -10,6 +10,7 @@ import type { DirectoryData } from './directory'
 import MembershipPlans from './MembershipPlans.vue'
 import MovieRating from './MovieRating.vue'
 import PasswordToggle from './PasswordToggle.vue'
+import RequestSuggestions from './RequestSuggestions.vue'
 import { bindMovieFavorites } from './favorites'
 import { localUrl } from '../shared/local-url'
 
@@ -119,7 +120,17 @@ function mountFieldControls() {
   }
 }
 
-for (const enhance of [mountDirectory, mountMembership, mountLibraryTools, mountAvatar, mountMovieRating, mountFieldControls]) {
+function mountRequestSuggestions() {
+  const form = document.querySelector<HTMLFormElement>('form[data-request-suggestions]')
+  const field = form?.querySelector<HTMLInputElement>('input[name="title"]')
+  const endpoint = localUrl(form?.dataset.requestSuggestions)
+  if (!form || !field || !endpoint) return
+  const root = document.createElement('div')
+  field.after(root)
+  createApp(RequestSuggestions, { endpoint, field, form }).mount(root)
+}
+
+for (const enhance of [mountDirectory, mountMembership, mountLibraryTools, mountAvatar, mountMovieRating, mountFieldControls, mountRequestSuggestions]) {
   try {
     enhance()
   } catch (error) {

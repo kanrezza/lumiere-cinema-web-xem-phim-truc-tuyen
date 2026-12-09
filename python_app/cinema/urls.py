@@ -6,7 +6,7 @@ from django.urls import include, path
 from . import privacy_views, room_voice, views as v
 from .forms import LoginForm
 from .views import engagement
-from .views.movie_requests import movie_requests
+from .views.movie_requests import movie_request_suggestions, movie_requests
 from .views.playback_metrics import playback_metrics
 from .views.room_vote import room_vote
 from .views.search import search_suggestions
@@ -19,6 +19,7 @@ urlpatterns = [
     path('', v.landing, name='landing'), path('browse/', v.catalog, name='catalog'), path('movies/<slug:slug>/', v.movie_detail, name='movie'),
     path('collections/', include('cinema.collection_urls')),
     path('movie-requests/', movie_requests, name='movie_requests'),
+    path('movie-requests/suggestions/', movie_request_suggestions, name='movie_request_suggestions'),
     path('notifications/', engagement.notifications, name='notifications'),
     path('notifications/summary/', engagement.notification_summary, name='notification_summary'),
     path('notifications/read/', engagement.notification_read, name='notification_read'),

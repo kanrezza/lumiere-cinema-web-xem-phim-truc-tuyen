@@ -28,6 +28,19 @@
 .request-list a { margin-inline-start: 8px; color: var(--accent); }
 .request-status { flex-shrink: 0; font-size: 12px; }
 .request-status[data-state="available"] { color: var(--accent); }
+/* Suggestions under the title field: films already here, then what others asked for. */
+.request-suggestions { display: grid; gap: 14px; margin-top: 10px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--field); }
+.request-suggestions h3 { margin: 0 0 6px; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.request-suggestions ul { list-style: none; margin: 0; padding: 0; }
+.request-suggestions li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 8px 0; }
+.request-suggestions li + li { border-top: 1px solid var(--line); }
+.request-suggestions li > div { min-width: 0; }
+.request-suggestions li > div > :is(a, strong) { display: block; overflow-wrap: anywhere; font-weight: 600; }
+.request-suggestions li > div > a:hover { color: var(--accent); }
+.request-suggestions small { color: var(--muted); font-size: 12px; }
+.request-suggestion-action { flex-shrink: 0; padding: 6px 12px; border: 1px solid var(--accent); border-radius: 999px; background: transparent; color: var(--accent); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.request-suggestion-action:hover { background: var(--accent); color: var(--accent-ink); }
+.request-suggestion-done { flex-shrink: 0; color: var(--muted); font-size: 12px; white-space: nowrap; }
 @media (max-width: 720px) {
   .request-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 }

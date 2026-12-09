@@ -1,6 +1,6 @@
-{% extends 'base.html' %}{% load static i18n %}
+{% extends 'base.html' %}{% load static frontend_assets i18n %}
 {% block title %}{% translate "Yêu cầu thêm phim" %} · Lumière{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'movie-requests.css' %}?v=1">{% endblock %}
+{% block head %}{% frontend_assets 'public' %}<link rel="stylesheet" href="{% static 'movie-requests.css' %}?v=2">{% endblock %}
 {% block content %}
 <section class="content-section request-page page-width-medium" aria-labelledby="request-title">
   <header class="request-heading page-heading">
@@ -10,8 +10,9 @@
     </div>
   </header>
   <div class="request-layout">
-    <form class="request-form" method="post">
+    <form class="request-form" method="post" data-request-suggestions="{% url 'movie_request_suggestions' %}">
       {% csrf_token %}
+      <input type="hidden" name="return_to" value="requests">
       {{ form.non_field_errors }}
       <div>
         {{ form.title.label_tag }}

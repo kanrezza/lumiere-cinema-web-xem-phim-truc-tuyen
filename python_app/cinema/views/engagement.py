@@ -137,8 +137,11 @@ def movie_notify(request, slug):
             linked.delete()
     else:
         return HttpResponseBadRequest(gettext('Thao tác không hợp lệ.'))
-    if request.POST.get('return_to') == 'following':
+    return_to = request.POST.get('return_to')
+    if return_to == 'following':
         return redirect(reverse('notifications') + '?view=following')
+    if return_to == 'requests':
+        return redirect('movie_requests')
     return redirect('movie', slug=movie.slug)
 
 
