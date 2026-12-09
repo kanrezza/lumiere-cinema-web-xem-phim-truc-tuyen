@@ -2,15 +2,15 @@ import { uiText } from '../shared/i18n'
 import { createApp } from 'vue'
 import { mountShelves } from '../home/shelves'
 import { AvatarController } from './avatar'
-import CharacterCount from './CharacterCount.vue'
+import { mountCharacterCounts } from './character-count'
 import { bindCheckoutSubmission } from './checkout'
 import Directory from './Directory.vue'
 import LibraryTools from './LibraryTools.vue'
 import type { DirectoryData } from './directory'
 import MembershipPlans from './MembershipPlans.vue'
-import MovieRating from './MovieRating.vue'
 import PasswordToggle from './PasswordToggle.vue'
 import RequestSuggestions from './RequestSuggestions.vue'
+import { mountMovieRating } from './movie-rating'
 import { bindMovieFavorites } from './favorites'
 import { localUrl } from '../shared/local-url'
 
@@ -91,33 +91,13 @@ function mountAvatar() {
   form.dataset.vueAvatar = 'mounted'
 }
 
-function mountMovieRating() {
-  const form = document.querySelector<HTMLFormElement>('[data-vue-rating]')
-  const controls = form?.querySelector<HTMLElement>('[data-rating-controls]')
-  const endpoint = localUrl(form?.getAttribute('action') || undefined)
-  if (!form || !controls || !endpoint) return
-  const root = document.createElement('span')
-  root.className = 'public-control-mount'
-  const app = createApp(MovieRating, { endpoint, current: Number(form.dataset.currentScore || 0) })
-  app.mount(root)
-  if (root.querySelector('input[name="score"]')) {
-    controls.replaceWith(root)
-    form.dataset.vueRating = 'mounted'
-  } else app.unmount()
-}
-
 function mountFieldControls() {
   for (const field of document.querySelectorAll<HTMLInputElement>('[data-vue-passwords] input[type=password][id]')) {
     const root = document.createElement('span')
     field.after(root)
     createApp(PasswordToggle, { field }).mount(root)
   }
-  for (const field of document.querySelectorAll<HTMLTextAreaElement>('textarea[data-vue-count][maxlength]')) {
-    if (field.maxLength <= 0) continue
-    const root = document.createElement('span')
-    field.after(root)
-    createApp(CharacterCount, { field }).mount(root)
-  }
+  mountCharacterCounts()
 }
 
 function mountRequestSuggestions() {

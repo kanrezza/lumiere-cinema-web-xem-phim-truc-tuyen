@@ -4,7 +4,10 @@ import { uiText } from '../shared/i18n'
 import { computed, ref } from 'vue'
 import { postForm } from '../shared/http'
 
+export interface RatingResult { score: number; average?: number; count?: number }
+
 const props = defineProps<{ endpoint: string; current: number }>()
+const emit = defineEmits<{ saved: [result: RatingResult] }>()
 const saved = ref(props.current >= 1 && props.current <= 5 ? props.current : 0)
 const selected = ref(saved.value)
 const hovered = ref(0)
@@ -19,11 +22,12 @@ async function save(points: number) {
   error.value = false
   message.value = uiText('Đang lưu…')
   try {
-    const result = await postForm<{ score: number }>(props.endpoint, { score: points })
+    const result = await postForm<RatingResult>(props.endpoint, { score: points })
     if (!Number.isInteger(result.score) || result.score < 1 || result.score > 5) throw new Error('Invalid score')
     saved.value = result.score
     selected.value = result.score
     message.value = uiText('Đã lưu {p0}/5', { p0: result.score })
+    emit('saved', result)
   } catch {
     selected.value = saved.value
     error.value = true
