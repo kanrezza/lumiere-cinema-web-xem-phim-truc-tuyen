@@ -22,7 +22,6 @@ from django.views.decorators.http import require_GET, require_POST
 from ..access import require_watch
 from ..models import Comment, Episode, History, Report, VideoVersion
 from ..movie_credits import credit_groups
-from ..rooms.access import host_capacity
 from ..series import next_viewable_episode, season_for, show_seasons, show_title
 from ..video_quality import (LEGACY_SEGMENT, RENDITION_PLAYLIST, RENDITION_SEGMENT,
                              asset_renditions, master_playlist, max_quality, media_segments, permitted_renditions)
@@ -50,7 +49,7 @@ def watch(request, pk):
     next_season = season_for(next_episode.movie) if next_episode and next_episode.movie_id != episode.movie_id else None
     ratings = episode.movie.ratings.aggregate(score=Avg('score'), count=Count('pk'))
     return render(request, 'cinema/watch.html', {
-        'episode': episode, 'position': position, 'room_capacity': host_capacity(request.user),
+        'episode': episode, 'position': position,
         'start_over_url': reverse('watch', args=[episode.pk]) + '?start=1' if position > 0 else '',
         'episodes': episodes, 'next_episode': next_episode,
         'current_season': current_season, 'seasons': seasons, 'next_season': next_season,

@@ -7,7 +7,6 @@ from django.core.exceptions import PermissionDenied
 from django.db import transaction
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
-from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST, require_http_methods
 
@@ -52,7 +51,7 @@ def create_room(request, pk):
     form = RoomAccessForm(request.POST)
     if not form.is_valid():
         messages.error(request, gettext('Mật khẩu phòng cần từ 4 đến 128 ký tự.'))
-        return redirect(reverse('watch', args=[pk]) + '#watch-together')
+        return redirect('watch', pk=pk)
     created = create_watch_room(request, episode, form)
     if not created:
         messages.error(request, gettext('Bạn đã có 3 phòng đang hoạt động.'))

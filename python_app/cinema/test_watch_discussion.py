@@ -4,7 +4,7 @@ from django.contrib.auth.models import Permission
 from django.test import TestCase
 from django.urls import reverse
 
-from .models import Comment, Episode, Movie, User
+from .models import Comment, Episode, Movie, Room, User
 from .views.playback import WATCH_PAGE_COMMENTS
 
 
@@ -91,3 +91,26 @@ class WatchDiscussionTests(TestCase):
                 mine = Comment.objects.filter(user=self.viewer).latest('pk')
                 response = self.client.post(reverse('delete_comment', args=[mine.pk]), {'next': destination})
                 self.assertRedirects(response, self.film_discussion, fetch_redirect_response=False)
+
+
+class WatchTogetherButtonTests(TestCase):
+    """The watch page no longer carries a room form; one button opens a room with the film."""
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.viewer = User.objects.create_user('watch-room-viewer', 'watch-room-viewer@example.test')
+        cls.movie = Movie.objects.create(title='Phim xem chung', slug='watch-room-film', published=True)
+        cls.episode = Episode.objects.create(movie=cls.movie, number=1, title='Bản đầy đủ', status='ready', duration=600)
+
+    def test_watch_with_friends_opens_a_room_for_this_film_in_one_click(self):
+        self.client.force_login(self.viewer)
+        page = self.client.get(reverse('watch', args=[self.episode.pk]))
+        self.assertNotContains(page, 'Mời bạn bè vào buổi chiếu')
+        self.assertNotContains(page, 'watch-together')
+        self.assertNotContains(page, 'name="password"')
+        self.assertContains(page, f'<form method="post" action="{reverse("create_room", args=[self.episode.pk])}" class="watch-room-form">')
+
+        response = self.client.post(reverse('create_room', args=[self.episode.pk]))
+        room = Room.objects.get(host=self.viewer)
+        self.assertRedirects(response, reverse('room', args=[room.pk]), fetch_redirect_response=False)
+        self.assertEqual((room.episode_id, room.name, room.password_hash), (self.episode.pk, self.movie.title, ''))

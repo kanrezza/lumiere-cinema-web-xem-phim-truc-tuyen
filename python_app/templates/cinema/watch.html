@@ -28,7 +28,7 @@
     </div>
     <div class="actions watch-actions">
       {% if start_over_url %}<a class="btn secondary small" href="{{ start_over_url }}">{% translate "Xem từ đầu" %}</a>{% endif %}
-      <a class="btn secondary small" href="#watch-together"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>{% translate "Xem cùng bạn bè" %}</a>
+      <form method="post" action="{% url 'create_room' episode.pk %}" class="watch-room-form">{% csrf_token %}<button class="btn secondary small" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>{% translate "Xem cùng bạn bè" %}</button></form>
       {% if next_episode %}<a class="btn small" href="{% url 'watch' next_episode.pk %}?play=1">{% if next_season %}{% translate "Mùa" %} {{ next_season.number }} · {% translate "Tập" %} {{ next_episode.number }}{% else %}{% translate "Tập tiếp theo" %}{% endif %} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>{% endif %}
     </div>
   </div>
@@ -63,20 +63,6 @@
           <button class="btn small secondary">{% translate "Gửi báo lỗi" %}</button>
         </form>
       </details>
-    </div>
-    <div id="watch-together">
-      <h2>{% translate "Mời bạn bè vào buổi chiếu" %}</h2>
-      <p class="muted">{% translate "Tạo phòng với phim này rồi chọn thêm phim hoặc đổi tập ngay trong phòng." %}</p>
-      <p><a class="inline-link" href="{% url 'rooms' %}">{% translate "Vào phòng xem chung của bạn ↗" %}</a></p>
-      <form method="post" action="{% url 'create_room' episode.pk %}" class="room-access-form">
-        {% csrf_token %}
-        <label>{% translate "Tên phòng" %}<input name="name" placeholder="{% translate 'Cuối tuần xem phim' %}" maxlength="100"></label>
-        <label>{% translate "Mật khẩu phòng (không bắt buộc)" %}<input name="password" type="password" minlength="4" maxlength="128" autocomplete="new-password" placeholder="{% translate '4 ký tự trở lên' %}"></label>
-        <label class="room-check"><input type="checkbox" name="requires_approval"> {% translate "Duyệt người vào phòng" %}</label>
-        <button class="btn small">{% translate "Tạo phòng với phim này" %}</button>
-      </form>
-      <p class="watch-credit">{% translate "Phòng của bạn tối đa" %} {{ room_capacity }} {% translate "người, tính cả bạn · Mỗi người cần đăng nhập" %}</p>
-      {% if not user.is_vip and not user.is_staff %}<a class="inline-link" href="{% url 'plans' %}">{% translate "Nâng cấp VIP để mở phòng 10 người ↗" %}</a>{% endif %}
     </div>
   </div>
 </section>
